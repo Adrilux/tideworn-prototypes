@@ -1,0 +1,365 @@
+/* ==========================================================================
+   socle.css — base du prototype HUD refondu (Tideworn, lot 1 Chrome)
+   --------------------------------------------------------------------------
+   Réinitialisation, tokens « Port englouti », page de présentation (en-tête,
+   légende, barre d’états, notes, pied). 100 % CSS, polices système, aucune
+   image ni ressource externe. Les styles du canvas 1120 × 630 sont dans
+   hud.css.
+   ========================================================================== */
+
+/* 1. Tokens de la charte ------------------------------------------------ */
+:root {
+  color-scheme: dark;
+
+  --fond-nuit: #17110d;
+  --fond-bois: #2a1f17;
+  --fond-bois-clair: #3a2b1f;
+  --parchemin: #ebdab3;
+  --metal: #3f4a46;
+  --bordure-bois: #120d09;
+  --or: #c9a24a;
+  --or-clair: #e8ce80;
+  --texte: #f2e8d2;
+  --texte-attenue: #cdbfa5;
+  --encre: #2a1e13;
+  --focus: #ffe08a;
+  --info: #7fa6bf;
+  --ok: #8fbe8f;
+  --erreur: #c96a5a;
+  --cuivre: #b87333;
+  --cuivre-clair: #d89a5e;
+  --algue: #4e6b5a;
+  --algue-clair: #7fa08c;
+  --brume: #a9b7ae;
+  --abysse: #0b1210;
+  --abysse-2: #0e1815;
+
+  /* Tokens de jauges (direction §1.2) */
+  --vie: #D45B4F;
+  --endurance: #45A07C;
+  --xp: #D8B45A;
+  --progression: #7FA6BF;
+
+  --police-titre: Georgia, 'Times New Roman', serif;
+  --police-corps: 'Segoe UI', system-ui, sans-serif;
+  --police-mono: Consolas, 'Courier New', monospace;
+
+  --rayon-panneau: 6px;
+  --ombre: 0 2px 8px rgba(0, 0, 0, 0.5);
+  --duree-survol: 120ms;
+}
+
+/* 2. Réinitialisation --------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+}
+
+body.hud-page-corps {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  isolation: isolate;
+  font-family: var(--police-corps);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--texte);
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(78, 107, 90, 0.22), transparent 55%),
+    radial-gradient(ellipse at 85% 8%, rgba(201, 162, 74, 0.08), transparent 40%),
+    linear-gradient(180deg, #0b1210 0%, #0e1512 40%, #0a100e 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--police-titre);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+::selection {
+  color: var(--fond-nuit);
+  background: var(--or-clair);
+}
+
+/* Utilitaires ----------------------------------------------------------- */
+.tw-visuellement-cache {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.hud-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hud-mono {
+  font-family: var(--police-mono);
+  font-size: 0.92em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Lien d’évitement (masqué jusqu’au focus) */
+.hud-evitement {
+  position: absolute !important;
+  z-index: 50;
+}
+
+.hud-evitement:focus-visible {
+  top: 8px;
+  left: 8px;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 8px 12px !important;
+  clip: auto !important;
+  clip-path: none !important;
+  white-space: nowrap !important;
+  color: #1a1208;
+  font-weight: 700;
+  background: var(--or-clair);
+  border-radius: 4px;
+}
+
+/* 3. Mise en page de la page de présentation ---------------------------- */
+/* 1120 px : le canvas 16:9 est à l’échelle 1:1 vers 1280 px de large. */
+.hud-entete,
+.hud-main,
+.hud-pied {
+  width: min(1120px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.hud-entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 24px 14px;
+}
+
+.hud-sur-titre {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--brume);
+}
+
+.hud-titre {
+  margin-top: 4px;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--or-clair);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+}
+
+.hud-titre em {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.52em;
+  font-style: normal;
+  letter-spacing: 0.04em;
+  color: var(--texte-attenue);
+}
+
+.hud-sous-titre {
+  margin-top: 6px;
+  max-width: 78ch;
+  font-size: 13px;
+  color: var(--texte-attenue);
+}
+
+.hud-entete-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 4px;
+}
+
+.hud-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 9px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff4d6;
+  background: #6a4e16;
+  border: 1px solid #8f6b26;
+  border-radius: 4px;
+}
+
+.hud-badge--cuivre {
+  color: var(--texte);
+  background: rgba(184, 115, 51, 0.24);
+  border-color: rgba(216, 154, 94, 0.6);
+}
+
+/* 4. Présentation du HUD ------------------------------------------------ */
+.hud-main {
+  display: grid;
+  gap: 14px;
+  padding-bottom: 26px;
+}
+
+.hud-presentation {
+  display: grid;
+  gap: 8px;
+}
+
+.hud-legende {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--brume);
+}
+
+.hud-legende p {
+  min-width: 0;
+}
+
+.hud-legende strong {
+  color: var(--texte);
+  font-weight: 600;
+}
+
+/* 5. Notes de validation ------------------------------------------------ */
+.hud-notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hud-note {
+  padding: 12px 14px;
+  background: linear-gradient(180deg, rgba(42, 31, 23, 0.78), rgba(14, 24, 21, 0.88));
+  border: 1px solid rgba(201, 162, 74, 0.2);
+  border-radius: var(--rayon-panneau);
+  box-shadow: inset 0 1px 0 rgba(242, 232, 210, 0.06), var(--ombre);
+}
+
+.hud-note h2 {
+  margin-bottom: 5px;
+  font-family: var(--police-corps);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--or-clair);
+}
+
+.hud-note p {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--texte-attenue);
+}
+
+/* 6. Pied de page et noscript ------------------------------------------- */
+.hud-pied {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding-block: 12px 26px;
+  border-top: 1px solid rgba(201, 162, 74, 0.14);
+  font-size: 11.5px;
+  color: var(--brume);
+}
+
+.hud-pied-note {
+  color: var(--texte-attenue);
+}
+
+.hud-noscript {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto 20px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: #1a1208;
+  background: var(--or-clair);
+  border-radius: 4px;
+}
+
+/* 7. Adaptations petit écran -------------------------------------------- */
+@media (max-width: 900px) {
+  .hud-notes {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .hud-entete,
+  .hud-main,
+  .hud-pied {
+    width: calc(100% - 28px);
+  }
+}
+
+/* 8. Mouvement réduit : toutes les animations et transitions sont figées - */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
