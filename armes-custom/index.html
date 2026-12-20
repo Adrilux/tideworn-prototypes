@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tideworn — 10 armes custom, Port englouti</title>
+<style>
+:root {
+  --abysse: #0B1210;
+  --carte: #121C18;
+  --carte-bord: #27362F;
+  --or: #C9A24A;
+  --or-clair: #E8CE80;
+  --cuivre: #B87333;
+  --texte: #EAF2F7;
+  --texte-doux: #C3D0CA;
+  --bordure: #2A3A34;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--abysse);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.page { max-width: 920px; margin: 0 auto; padding: 14px 14px 36px; }
+a { color: var(--or-clair); }
+a:hover, a:focus { color: #FFFFFF; }
+.retour { font-size: 0.95rem; margin: 0 0 10px; }
+.retour-bas { margin: 26px 0 0; }
+h1 { font-size: 1.55rem; line-height: 1.25; margin: 0.3rem 0 0.6rem; color: var(--or-clair); }
+h2 {
+  font-size: 1.18rem;
+  margin: 2rem 0 0.8rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--bordure);
+  color: var(--or-clair);
+}
+.intro { margin: 0 0 1rem; color: var(--texte-doux); }
+code {
+  background: #0F1A16;
+  border: 1px solid var(--bordure);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+figure {
+  margin: 0 0 20px;
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  overflow: hidden;
+}
+figure a { display: block; background: #0A0F0D; }
+img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+figcaption {
+  padding: 10px 13px;
+  font-size: 0.92rem;
+  color: var(--texte);
+  border-top: 1px solid var(--carte-bord);
+  overflow-wrap: anywhere;
+}
+figcaption .fichier {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: var(--texte-doux);
+}
+.armes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 640px) {
+  .armes { grid-template-columns: 1fr 1fr; }
+}
+.arme {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.arme-titre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+.arme-nom { font-weight: 600; }
+.badge {
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 0 7px;
+  white-space: nowrap;
+}
+.r-commun { color: #FFFFFF; }
+.r-peu-commun { color: #FFFF55; }
+.r-rare { color: #55FFFF; }
+.r-epique { color: #FF55FF; }
+.r-legendaire { color: #FFAA00; }
+.arme-type { color: var(--texte-doux); font-size: 0.88rem; margin: 2px 0 6px; }
+.arme code {
+  display: block;
+  padding: 5px 7px;
+  font-size: 0.82rem;
+  background: #0A120F;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.note { font-size: 0.88rem; color: var(--texte-doux); margin: 0.5rem 0 0; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<nav class="retour"><a href="../">← Retour aux prototypes</a></nav>
+
+<header>
+  <h1>Tideworn — 10 armes custom, Port englouti</h1>
+  <p class="intro">Les 10 armes custom <code>tideworn:&lt;id&gt;</code> du lot <code>armes-custom-mmorpg</code>, sur le thème du Port englouti, vérifiées en jeu le 20/12/2026 : obtention par <code>/give @s tideworn:&lt;id&gt;</code>, textures réelles en main, dans l'inventaire, le HUD et les menus E6 / E2, tooltips et raretés conformes. Cette page regroupe la planche des 10 textures sources (16×16, agrandies ×12) et les 16 captures du test en jeu (écrans et zooms). Touchez une image pour l'ouvrir en plein écran.</p>
+</header>
+
+<main>
+
+<section id="textures">
+  <h2>Planche des textures sources</h2>
+  <figure>
+    <a href="ref-textures-sources-10-armes.png"><img src="ref-textures-sources-10-armes.png" width="1056" height="432" alt="Planche des 10 textures pixel art 16×16 des armes Tideworn, agrandies 12 fois" loading="lazy" decoding="async"></a>
+    <figcaption>Planche des 10 textures sources : agrandissement ×12 des 10 PNG sources 16×16 des armes (couteau de quai → lame du port englouti).
+      <span class="fichier">ref-textures-sources-10-armes.png</span>
+    </figcaption>
+  </figure>
+</section>
+
+<section id="ecran-de-jeu">
+  <h2>Écran de jeu, HUD et inventaire</h2>
+  <figure>
+    <a href="01-ecran-initial-hud.png"><img src="01-ecran-initial-hud.png" width="854" height="480" alt="Écran initial du jeu avec le HUD Tideworn complet avant les armes" loading="lazy" decoding="async"></a>
+    <figcaption>Écran initial : HUD Tideworn complet avant les armes — quête en cours, boussole, mini-carte « Les quais », carte personnage (Player1, Niveau 2, Matelot du quai, vie 20/20, endurance 100/100, 25 pièces d'or, 18 Wornium), barre d'action stylée et XP 75/150.
+      <span class="fichier">01-ecran-initial-hud.png</span>
+    </figcaption>
+  </figure>
+  <figure>
+    <a href="02-hud-main-baton-maree-noire.png"><img src="02-hud-main-baton-maree-noire.png" width="854" height="480" alt="Écran de jeu avec le bâton de la marée noire en main et les 9 slots du HUD" loading="lazy" decoding="async"></a>
+    <figcaption>Écran de jeu avec le bâton de la marée noire en main : les 9 slots du HUD affichent les vraies textures des 9 premières armes, slot 9 sélectionné, slot 10 verrouillé (cadenas), libellé « BÂTON DE LA MARÉE NOIRE 2150 / 2150 ».
+      <span class="fichier">02-hud-main-baton-maree-noire.png</span>
+    </figcaption>
+  </figure>
+  <figure>
+    <a href="03-inventaire-vanilla-10-armes.png"><img src="03-inventaire-vanilla-10-armes.png" width="854" height="480" alt="Inventaire vanilla avec les 10 armes et leurs textures réelles, curseur sur l'Arc des brumes" loading="lazy" decoding="async"></a>
+    <figcaption>Inventaire vanilla : les 10 armes avec leurs textures réelles (9 en ligne 1, lame du port englouti en ligne 2) et la hotbar ; le curseur survole l'Arc des brumes, tooltip affiché.
+      <span class="fichier">03-inventaire-vanilla-10-armes.png</span>
+    </figcaption>
+  </figure>
+</section>
+
+<section id="e6">
+  <h2>Menu E6 — Équipement</h2>
+  <figure>
+    <a href="04-e6-equipement.png"><img src="04-e6-equipement.png" width="854" height="480" alt="Menu E6 Équipement avec la grille de 27 cases contenant les 10 armes" loading="lazy" decoding="async"></a>
+    <figcaption>Menu E6 Équipement : les 10 textures réelles dans la grille de 27 cases (« 10 objets rangés sur 27 cases »), équipement porté 1 / 6, MAIN PRINCIPALE = bâton de la marée noire.
+      <span class="fichier">04-e6-equipement.png</span>
+    </figcaption>
+  </figure>
+  <figure>
+    <a href="04b-e6-equipement-bas.png"><img src="04b-e6-equipement-bas.png" width="854" height="480" alt="Bas du menu E6 Équipement : détail de l'objet équipé et durabilité 2150 / 2150" loading="lazy" decoding="async"></a>
+    <figcaption>Bas du menu E6 après défilement : MAIN PRINCIPALE avec l'icône réelle du bâton, détail de l'objet « ÉQUIPÉ » (Bâton de la marée noire, main principale) et durabilité 2150 / 2150.
+      <span class="fichier">04b-e6-equipement-bas.png</span>
+    </figcaption>
+  </figure>
+</section>
+
+<section id="e2">
+  <h2>Menu E2 — Personnage</h2>
+  <figure>
+    <a href="05-e2-personnage.png"><img src="05-e2-personnage.png" width="854" height="480" alt="Fiche E2 Personnage de Player1, niveau 2, 75 / 150 XP" loading="lazy" decoding="async"></a>
+    <figcaption>Fiche E2 Personnage de Player1 : niveau 2, 75 / 150 XP.
+      <span class="fichier">05-e2-personnage.png</span>
+    </figcaption>
+  </figure>
+  <figure>
+    <a href="05b-e2-equipement.png"><img src="05b-e2-equipement.png" width="854" height="480" alt="Section Équipement du menu E2 : Bâton de la marée noire en main principale, autres emplacements vides" loading="lazy" decoding="async"></a>
+    <figcaption>Section Équipement du menu E2 : MAIN PRINCIPALE « Bâton de la marée noire » avec sa vraie texture et sa jauge de durabilité ; les autres emplacements affichent « Vide ».
+      <span class="fichier">05b-e2-equipement.png</span>
+    </figcaption>
+  </figure>
+</section>
+
+<section id="tooltips">
+  <h2>Tooltips et rareté</h2>
+  <figure>
+    <a href="06-tooltip-baton-maree-noire.png"><img src="06-tooltip-baton-maree-noire.png" width="854" height="480" alt="Tooltip du Bâton de la marée noire : nom or légendaire, lore 2 lignes et attributs" loading="lazy" decoding="async"></a>
+    <figcaption>Tooltip du Bâton de la marée noire : nom or (légendaire), lore 2 lignes, « Dans la main principale : +8 en points d'attaque, -2.6 en vitesse d'attaque, +1 en portée d'interaction avec les entités ».
+      <span class="fichier">06-tooltip-baton-maree-noire.png</span>
+    </figcaption>
+  </figure>
+  <figure>
+    <a href="07-tooltip-masse-des-abysses.png"><img src="07-tooltip-masse-des-abysses.png" width="854" height="480" alt="Tooltip de la Masse des abysses : nom violet clair épique, lore 2 lignes et attributs" loading="lazy" decoding="async"></a>
+    <figcaption>Tooltip de la Masse des abysses : nom violet clair (Épique), lore 2 lignes, « Dans la main principale : +11 en points d'attaque, -3.4 en vitesse d'attaque ».
+      <span class="fichier">07-tooltip-masse-des-abysses.png</span>
+    </figcaption>
+  </figure>
+</section>
+
+<section id="zooms">
+  <h2>Zooms</h2>
+  <figure>
+    <a href="zoom-02-hud-slots.png"><img src="zoom-02-hud-slots.png" width="1460" height="240" alt="Zoom ×4 de la barre d'action du HUD : slots 1 à 9 avec textures réelles, slot 10 verrouillé" loading="lazy" decoding="async"></a>
+    <figcaption>Zoom ×4 de la barre d'action de la capture 02 : slots 1 à 9 avec les textures réelles des 9 premières armes (couteau de quai → bâton de la marée noire), slot 10 verrouillé (cadenas).
+      <span class="fichier">zoom-02-hud-slots.png</span>
+    </figcaption>
+  </figure>
+  <figure>
+    <a href="zoom-03-tooltip-arc.png"><img src="zoom-03-tooltip-arc.png" width="1440" height="460" alt="Tooltip de l'Arc des brumes : nom aqua rare, lore 2 lignes, +2 en points d'attaque et -3 en vitesse d'attaque" loading="lazy" decoding="async"></a>
+    <figcaption>Tooltip de l'Arc des brumes : nom aqua (Rare), lore 2 lignes, « Dans la main principale : +2 en points d'attaque, -3 en vitesse d'attaque ».
+      <span class="fichier">zoom-03-tooltip-arc.png</span>
+    </figcaption>
+  </figure>
+  <figure>
+    <a href="zoom-04-e6-inventaire.png"><img src="zoom-04-e6-inventaire.png" width="1580" height="480" alt="Zoom ×4 de la grille E6 : cases 1 à 10 avec les armes et leurs jauges de durabilité" loading="lazy" decoding="async"></a>
+    <figcaption>Zoom ×4 de la grille E6 : cases 1 à 9 (couteau de quai → bâton de la marée noire) et case 10 en ligne 2 (lame du port englouti), avec jauges de durabilité dorées.
+      <span class="fichier">zoom-04-e6-inventaire.png</span>
+    </figcaption>
+  </figure>
+  <figure>
+    <a href="zoom-04b-e6-detail.png"><img src="zoom-04b-e6-detail.png" width="1600" height="740" alt="Zoom ×2 du médaillon de détail E6 et du slot MAIN PRINCIPALE avec le bâton de la marée noire" loading="lazy" decoding="async"></a>
+    <figcaption>Zoom ×2 du médaillon de détail E6 et du slot MAIN PRINCIPALE : texture réelle du bâton de la marée noire (anneau doré + perle noire).
+      <span class="fichier">zoom-04b-e6-detail.png</span>
+    </figcaption>
+  </figure>
+  <figure>
+    <a href="zoom-05-e2-main.png"><img src="zoom-05-e2-main.png" width="2400" height="375" alt="Zoom ×3 de la ligne Bâton de la marée noire / MAIN PRINCIPALE du menu E2" loading="lazy" decoding="async"></a>
+    <figcaption>Zoom ×3 de la ligne « Bâton de la marée noire / MAIN PRINCIPALE » du menu E2 avec l'icône réelle.
+      <span class="fichier">zoom-05-e2-main.png</span>
+    </figcaption>
+  </figure>
+  <figure>
+    <a href="zoom-06-tooltip-baton.png"><img src="zoom-06-tooltip-baton.png" width="1580" height="420" alt="Zoom du tooltip du Bâton de la marée noire : nom or légendaire et attributs +8, -2.6, +1 portée" loading="lazy" decoding="async"></a>
+    <figcaption>Zoom du tooltip du Bâton de la marée noire : nom or (légendaire), +8 en points d'attaque, -2.6 en vitesse d'attaque, +1 en portée d'interaction avec les entités.
+      <span class="fichier">zoom-06-tooltip-baton.png</span>
+    </figcaption>
+  </figure>
+  <figure>
+    <a href="zoom-07-tooltip-masse.png"><img src="zoom-07-tooltip-masse.png" width="1600" height="420" alt="Zoom du tooltip de la Masse des abysses : nom violet clair épique et attributs +11, -3.4" loading="lazy" decoding="async"></a>
+    <figcaption>Zoom du tooltip de la Masse des abysses : nom violet clair (Épique), +11 en points d'attaque, -3.4 en vitesse d'attaque.
+      <span class="fichier">zoom-07-tooltip-masse.png</span>
+    </figcaption>
+  </figure>
+</section>
+
+<section id="armes">
+  <h2>Les 10 armes</h2>
+  <p class="note">Chaque arme s'obtient avec la commande <code>/give @s tideworn:&lt;id&gt;</code> ; la couleur du libellé de rareté reprend celle du nom en jeu (blanc, jaune, aqua, violet clair, or).</p>
+  <ul class="armes">
+    <li class="arme">
+      <div class="arme-titre"><span class="arme-nom">Couteau de quai</span> <span class="badge r-commun">Commun</span></div>
+      <div class="arme-type">Dague</div>
+      <code>/give @s tideworn:couteau_de_quai</code>
+    </li>
+    <li class="arme">
+      <div class="arme-titre"><span class="arme-nom">Épée d’écume</span> <span class="badge r-commun">Commun</span></div>
+      <div class="arme-type">Épée</div>
+      <code>/give @s tideworn:epee_ecume</code>
+    </li>
+    <li class="arme">
+      <div class="arme-titre"><span class="arme-nom">Hache des quais</span> <span class="badge r-peu-commun">Peu commun</span></div>
+      <div class="arme-type">Hache</div>
+      <code>/give @s tideworn:hache_des_quais</code>
+    </li>
+    <li class="arme">
+      <div class="arme-titre"><span class="arme-nom">Bâton du veilleur</span> <span class="badge r-peu-commun">Peu commun</span></div>
+      <div class="arme-type">Bâton de magicien</div>
+      <code>/give @s tideworn:baton_du_veilleur</code>
+    </li>
+    <li class="arme">
+      <div class="arme-titre"><span class="arme-nom">Arc des brumes</span> <span class="badge r-rare">Rare</span></div>
+      <div class="arme-type">Arc</div>
+      <code>/give @s tideworn:arc_des_brumes</code>
+    </li>
+    <li class="arme">
+      <div class="arme-titre"><span class="arme-nom">Harpon des épaves</span> <span class="badge r-rare">Rare</span></div>
+      <div class="arme-type">Lance (harpon)</div>
+      <code>/give @s tideworn:harpon_des_epaves</code>
+    </li>
+    <li class="arme">
+      <div class="arme-titre"><span class="arme-nom">Masse des abysses</span> <span class="badge r-epique">Épique</span></div>
+      <div class="arme-type">Masse</div>
+      <code>/give @s tideworn:masse_des_abysses</code>
+    </li>
+    <li class="arme">
+      <div class="arme-titre"><span class="arme-nom">Trident du roi noyé</span> <span class="badge r-epique">Épique</span></div>
+      <div class="arme-type">Trident (lance)</div>
+      <code>/give @s tideworn:trident_du_roi_noye</code>
+    </li>
+    <li class="arme">
+      <div class="arme-titre"><span class="arme-nom">Bâton de la marée noire</span> <span class="badge r-legendaire">Légendaire</span></div>
+      <div class="arme-type">Bâton de magicien</div>
+      <code>/give @s tideworn:baton_maree_noire</code>
+    </li>
+    <li class="arme">
+      <div class="arme-titre"><span class="arme-nom">Lame du port englouti</span> <span class="badge r-legendaire">Légendaire</span></div>
+      <div class="arme-type">Épée</div>
+      <code>/give @s tideworn:lame_port_englouti</code>
+    </li>
+  </ul>
+</section>
+
+</main>
+
+<nav class="retour retour-bas"><a href="../">← Retour aux prototypes</a></nav>
+
+</div>
+</body>
+</html>
