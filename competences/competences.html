@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="fr" data-etat="normal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compétences — Tideworn</title>
+  <link rel="stylesheet" href="assets/css/competences.css">
+  <script src="assets/js/competences.js" defer></script>
+</head>
+<body>
+  <a class="tw-evitement" href="#tw-principal">Aller au contenu</a>
+
+  <main id="tw-principal" class="tw-page">
+    <div class="tw-normal">
+      <header class="tw-entete">
+        <div class="tw-entete-texte">
+          <p class="tw-sur-titre" data-cle="tideworn.skills.eyebrow">Compétences · E3</p>
+          <h1 data-cle="tideworn.skills.tree.title">Arbre de compétences</h1>
+          <p class="tw-sous-titre" data-cle="tideworn.skills.subtitle">Dépensez vos points dans les savoirs du port.</p>
+        </div>
+        <div class="tw-entete-actions">
+          <p class="tw-points" id="tw-points" data-cle="tideworn.book.skills.points">Points disponibles : <strong id="tw-points-valeur">3</strong></p>
+          <button type="button" class="tw-bouton tw-bouton--discret" id="tw-bascule-zero" aria-pressed="false" data-cle="tideworn.skills.demo.zero">Démo : 0 point</button>
+          <button type="button" class="tw-bouton tw-bouton--discret" id="tw-fiche" aria-expanded="false" aria-controls="tw-fiche-note" data-cle="tideworn.skills.to_character">Fiche du personnage</button>
+        </div>
+      </header>
+
+      <section class="tw-fiche-note" id="tw-fiche-note" hidden aria-label="Fiche du personnage">
+        <p class="tw-fiche-nom">Testeur · <span data-cle="tideworn.hud.level">Niveau 7</span> · Matelot du quai</p>
+        <p class="tw-fiche-texte" data-cle="tideworn.skills.character_preview">Aperçu de démonstration de la fiche du personnage.</p>
+      </section>
+
+      <p class="tw-msg-zero" id="tw-msg-zero" hidden data-cle="tideworn.skills.no_points">Aucun point de compétence disponible</p>
+
+      <div class="tw-grille">
+        <section class="tw-panneau tw-panneau-arbre" aria-labelledby="tw-titre-arbre">
+          <h2 id="tw-titre-arbre" class="tw-titre-section" data-cle="tideworn.skills.branches.title">Savoirs du port</h2>
+
+          <div class="tw-onglets" role="tablist" aria-label="Catégories de compétences" data-cle="tideworn.skills.tabs.aria">
+            <button type="button" class="tw-onglet" role="tab" id="tw-onglet-combat" aria-controls="tw-panneau-combat" aria-selected="true" tabindex="0" data-cat="combat">
+              <span class="tw-onglet-nom" data-cle="tideworn.skills.category.combat">Combat</span>
+              <span class="tw-onglet-compteur" data-compteur="combat" data-cle="tideworn.skills.category.count">0/4</span>
+            </button>
+            <button type="button" class="tw-onglet" role="tab" id="tw-onglet-defense" aria-controls="tw-panneau-defense" aria-selected="false" tabindex="-1" data-cat="defense">
+              <span class="tw-onglet-nom" data-cle="tideworn.skills.category.defense">Défense</span>
+              <span class="tw-onglet-compteur" data-compteur="defense" data-cle="tideworn.skills.category.count">1/4</span>
+            </button>
+            <button type="button" class="tw-onglet" role="tab" id="tw-onglet-endurance" aria-controls="tw-panneau-endurance" aria-selected="false" tabindex="-1" data-cat="endurance">
+              <span class="tw-onglet-nom" data-cle="tideworn.skills.category.endurance">Endurance</span>
+              <span class="tw-onglet-compteur" data-compteur="endurance" data-cle="tideworn.skills.category.count">0/2</span>
+            </button>
+            <button type="button" class="tw-onglet" role="tab" id="tw-onglet-exploration" aria-controls="tw-panneau-exploration" aria-selected="false" tabindex="-1" data-cat="exploration">
+              <span class="tw-onglet-nom" data-cle="tideworn.skills.category.exploration">Exploration</span>
+              <span class="tw-onglet-compteur" data-compteur="exploration" data-cle="tideworn.skills.category.count">0/3</span>
+            </button>
+            <button type="button" class="tw-onglet" role="tab" id="tw-onglet-artisanat" aria-controls="tw-panneau-artisanat" aria-selected="false" tabindex="-1" data-cat="artisanat">
+              <span class="tw-onglet-nom" data-cle="tideworn.skills.category.artisanat">Artisanat</span>
+              <span class="tw-onglet-compteur" data-compteur="artisanat" data-cle="tideworn.skills.category.count">0/3</span>
+            </button>
+          </div>
+
+          <div class="tw-tabpanel" id="tw-panneau-combat" role="tabpanel" aria-labelledby="tw-onglet-combat" data-cat="combat">
+            <header class="tw-cat-entete">
+              <span class="tw-cat-embleme" data-embleme="combat" aria-hidden="true">
+                <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <path d="M11 37L29 9"/>
+                  <path d="M25.5 13.5c3.8-3.6 8.4-4.2 12-2.2-1.1 4.6-4.7 7.4-9.5 7.2-1.6-.1-2.7-.7-3.8-1.8z"/>
+                  <path d="M9 34l-2.8 2.8 3.3 3.3 2.8-2.8"/>
+                  <path d="M31.5 6.5l4.5 6-4.5 5"/>
+                </svg>
+              </span>
+              <div>
+                <h3 data-cle="tideworn.skills.category.combat">Combat</h3>
+                <p class="tw-cat-hint" data-cle="tideworn.skills.category.combat.hint">Frappez plus fort et plus juste.</p>
+              </div>
+            </header>
+            <div class="tw-arbre-zone">
+              <div class="tw-arbre" role="tree" data-cle="tideworn.skills.tree.aria" aria-label="Arbre de compétences — Combat" data-arbre="combat" data-forme="escalier">
+                <svg class="tw-liens" viewBox="0 0 600 380" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+              </div>
+            </div>
+            <p class="tw-scroll-hint" data-cle="tideworn.skills.tree.scroll_hint" hidden>Carte défilante : faites défiler pour voir tous les rangs.</p>
+          </div>
+
+          <div class="tw-tabpanel" id="tw-panneau-defense" role="tabpanel" aria-labelledby="tw-onglet-defense" data-cat="defense" hidden>
+            <header class="tw-cat-entete">
+              <span class="tw-cat-embleme" data-embleme="defense" aria-hidden="true">
+                <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <path d="M22 6l14 5v11c0 8-5.6 13.6-14 16-8.4-2.4-14-8-14-16V11z"/>
+                  <path d="M22 12v20"/>
+                  <path d="M14 20h16"/>
+                </svg>
+              </span>
+              <div>
+                <h3 data-cle="tideworn.skills.category.defense">Défense</h3>
+                <p class="tw-cat-hint" data-cle="tideworn.skills.category.defense.hint">Encaissez les coups de la marée.</p>
+              </div>
+            </header>
+            <div class="tw-arbre-zone">
+              <div class="tw-arbre" role="tree" data-cle="tideworn.skills.tree.aria" aria-label="Arbre de compétences — Défense" data-arbre="defense" data-forme="verticale">
+                <svg class="tw-liens" viewBox="0 0 600 380" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+              </div>
+            </div>
+            <p class="tw-scroll-hint" data-cle="tideworn.skills.tree.scroll_hint" hidden>Carte défilante : faites défiler pour voir tous les rangs.</p>
+          </div>
+
+          <div class="tw-tabpanel" id="tw-panneau-endurance" role="tabpanel" aria-labelledby="tw-onglet-endurance" data-cat="endurance" hidden>
+            <header class="tw-cat-entete">
+              <span class="tw-cat-embleme" data-embleme="endurance" aria-hidden="true">
+                <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <path d="M5 27c4-4 8-4 12 0s8 4 12 0 6-4 10 0"/>
+                  <path d="M5 34c4-4 8-4 12 0s8 4 12 0 6-4 10 0"/>
+                  <path d="M15 18c2.6-4.4 4.4-6.6 7-9 2.6 2.4 4.4 4.6 7 9"/>
+                  <path d="M22 9v6"/>
+                </svg>
+              </span>
+              <div>
+                <h3 data-cle="tideworn.skills.category.endurance">Endurance</h3>
+                <p class="tw-cat-hint" data-cle="tideworn.skills.category.endurance.hint">Tenez l’effort plus longtemps.</p>
+              </div>
+            </header>
+            <div class="tw-arbre-zone">
+              <div class="tw-arbre" role="tree" data-cle="tideworn.skills.tree.aria" aria-label="Arbre de compétences — Endurance" data-arbre="endurance" data-forme="diagonale">
+                <svg class="tw-liens" viewBox="0 0 600 380" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+              </div>
+            </div>
+            <p class="tw-scroll-hint" data-cle="tideworn.skills.tree.scroll_hint" hidden>Carte défilante : faites défiler pour voir tous les rangs.</p>
+          </div>
+
+          <div class="tw-tabpanel" id="tw-panneau-exploration" role="tabpanel" aria-labelledby="tw-onglet-exploration" data-cat="exploration" hidden>
+            <header class="tw-cat-entete">
+              <span class="tw-cat-embleme" data-embleme="exploration" aria-hidden="true">
+                <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <path d="M8 30L32 14l6 8-24 16z"/>
+                  <path d="M14 26l6 8"/>
+                  <circle cx="34" cy="10" r="2.4"/>
+                  <path d="M34 13v5"/>
+                  <path d="M28 12l3-2"/>
+                </svg>
+              </span>
+              <div>
+                <h3 data-cle="tideworn.skills.category.exploration">Exploration</h3>
+                <p class="tw-cat-hint" data-cle="tideworn.skills.category.exploration.hint">Repérez les quais et leurs secrets.</p>
+              </div>
+            </header>
+            <div class="tw-arbre-zone">
+              <div class="tw-arbre" role="tree" data-cle="tideworn.skills.tree.aria" aria-label="Arbre de compétences — Exploration" data-arbre="exploration" data-forme="eventail">
+                <svg class="tw-liens" viewBox="0 0 600 380" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+              </div>
+            </div>
+            <p class="tw-scroll-hint" data-cle="tideworn.skills.tree.scroll_hint" hidden>Carte défilante : faites défiler pour voir tous les rangs.</p>
+          </div>
+
+          <div class="tw-tabpanel" id="tw-panneau-artisanat" role="tabpanel" aria-labelledby="tw-onglet-artisanat" data-cat="artisanat" hidden>
+            <header class="tw-cat-entete">
+              <span class="tw-cat-embleme" data-embleme="artisanat" aria-hidden="true">
+                <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <path d="M8 30c0-6 4-9 9-9h10c5 0 9 3 9 9v3H8z"/>
+                  <path d="M19 21l3-13 3 13"/>
+                  <path d="M12 37h20"/>
+                  <path d="M26 27l7 7"/>
+                </svg>
+              </span>
+              <div>
+                <h3 data-cle="tideworn.skills.category.artisanat">Artisanat</h3>
+                <p class="tw-cat-hint" data-cle="tideworn.skills.category.artisanat.hint">Façonnez ce que le port réclame.</p>
+              </div>
+            </header>
+            <div class="tw-arbre-zone">
+              <div class="tw-arbre" role="tree" data-cle="tideworn.skills.tree.aria" aria-label="Arbre de compétences — Artisanat" data-arbre="artisanat" data-forme="constellation">
+                <svg class="tw-liens" viewBox="0 0 600 380" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+              </div>
+            </div>
+            <p class="tw-scroll-hint" data-cle="tideworn.skills.tree.scroll_hint" hidden>Carte défilante : faites défiler pour voir tous les rangs.</p>
+          </div>
+        </section>
+
+        <aside class="tw-panneau tw-detail" id="tw-detail" aria-labelledby="tw-detail-nom" tabindex="-1">
+          <header class="tw-detail-entete">
+            <div>
+              <p class="tw-detail-cat" id="tw-detail-categorie">Combat</p>
+              <h2 id="tw-detail-nom">Manier la hache</h2>
+            </div>
+            <span class="tw-badge tw-badge--etat" id="tw-detail-etat">Disponible</span>
+          </header>
+
+          <div class="tw-detail-corps">
+            <span class="tw-detail-icone" id="tw-detail-icone" aria-hidden="true"></span>
+            <p class="tw-detail-desc" id="tw-detail-desc"></p>
+
+            <dl class="tw-detail-liste">
+              <div class="tw-detail-ligne">
+                <dt data-cle="tideworn.skills.effect">Effet</dt>
+                <dd id="tw-detail-effet"></dd>
+              </div>
+              <div class="tw-detail-ligne">
+                <dt id="tw-detail-cout-label" data-cle="tideworn.skills.cost_label">Coût</dt>
+                <dd id="tw-detail-cout" data-cle="tideworn.skills.cost_value"></dd>
+              </div>
+              <div class="tw-detail-ligne">
+                <dt data-cle="tideworn.skills.prerequisites">Prérequis</dt>
+                <dd id="tw-detail-prerequis"></dd>
+              </div>
+              <div class="tw-detail-ligne">
+                <dt data-cle="tideworn.skills.level_label">Niveau</dt>
+                <dd id="tw-detail-niveau"></dd>
+              </div>
+            </dl>
+
+            <p class="tw-detail-raison" id="tw-detail-raison"></p>
+            <p class="tw-detail-reserve" id="tw-detail-reserve" hidden data-cle="tideworn.skills.placeholder.detail">Cette case de l’arbre est prête : son contenu (nom, effet, coût et prérequis) sera défini prochainement.</p>
+            <button type="button" class="tw-bouton tw-bouton--primaire tw-detail-action" id="tw-debloquer" aria-describedby="tw-detail-raison" data-cle="tideworn.skills.unlock">Débloquer</button>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="tw-pied-arbre">
+        <div class="tw-legende">
+          <h2 class="tw-legende-titre" data-cle="tideworn.skills.legend.title">Légende</h2>
+          <ul role="list" class="tw-legende-liste">
+            <li><span class="tw-pastille est-debloquee" aria-hidden="true">✓</span><span data-cle="tideworn.skills.state.unlocked">Débloquée</span></li>
+            <li><span class="tw-pastille est-disponible" aria-hidden="true">◆</span><span data-cle="tideworn.skills.state.available">Disponible</span></li>
+            <li><span class="tw-pastille est-verrouillee" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" focusable="false"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg></span><span data-cle="tideworn.skills.state.locked">Verrouillée</span></li>
+            <li><span class="tw-pastille est-a-venir" aria-hidden="true">?</span><span data-cle="tideworn.skills.placeholder.short">À venir</span></li>
+          </ul>
+        </div>
+        <p class="tw-aide" data-cle="tideworn.skills.tree.hint">Flèches pour parcourir, Entrée pour sélectionner puis débloquer.</p>
+        <p class="tw-aide tw-aide--demo" data-cle="tideworn.skills.footer.hint.categories">Onglets : ←/→ changer de catégorie · Arbre : flèches parcourir, Entrée sélectionner · Échap : annuler · 1–5 : états de démo</p>
+      </footer>
+    </div>
+
+    <section class="tw-etat-bloc" data-bloc="chargement" role="status" aria-live="polite">
+      <p class="tw-sur-titre">Compétences</p>
+      <h2 data-cle="tideworn.book.loading">Chargement…</h2>
+      <p data-cle="tideworn.hud.waiting">En attente des données…</p>
+    </section>
+
+    <section class="tw-etat-bloc" data-bloc="vide">
+      <p class="tw-sur-titre">Compétences</p>
+      <h2 data-cle="tideworn.skills.empty">Aucune compétence</h2>
+      <p class="tw-etat-note" data-cle="tideworn.book.empty">Aucune donnée à afficher</p>
+    </section>
+
+    <section class="tw-etat-bloc" data-bloc="erreur" role="alert">
+      <p class="tw-sur-titre">Compétences</p>
+      <h2 data-cle="tideworn.skills.error.title">Compétences indisponibles</h2>
+      <p data-cle="tideworn.skills.error.hint">Vérifiez la connexion au serveur puis réessayez.</p>
+      <button type="button" class="tw-bouton tw-bouton--primaire" id="tw-reessayer" data-cle="tideworn.common.retry">Réessayer</button>
+    </section>
+  </main>
+
+  <footer class="tw-barre-demo" aria-label="États de démo">
+    <span class="tw-barre-titre">États de démo</span>
+    <div class="tw-barre-boutons" role="group" aria-label="États de démo">
+      <button type="button" class="tw-etat-bouton" data-etat-cible="normal" aria-pressed="true">Normal <span class="tw-touche" aria-hidden="true">1</span></button>
+      <button type="button" class="tw-etat-bouton" data-etat-cible="zero" aria-pressed="false">0 point <span class="tw-touche" aria-hidden="true">2</span></button>
+      <button type="button" class="tw-etat-bouton" data-etat-cible="chargement" aria-pressed="false">Chargement <span class="tw-touche" aria-hidden="true">3</span></button>
+      <button type="button" class="tw-etat-bouton" data-etat-cible="vide" aria-pressed="false">Vide <span class="tw-touche" aria-hidden="true">4</span></button>
+      <button type="button" class="tw-etat-bouton" data-etat-cible="erreur" aria-pressed="false">Erreur <span class="tw-touche" aria-hidden="true">5</span></button>
+    </div>
+    <span class="tw-barre-live" aria-live="polite" id="tw-demo-live"></span>
+  </footer>
+
+  <div class="tw-voile" id="tw-confirmation-voile" hidden></div>
+  <div class="tw-dialogue" id="tw-confirmation" role="alertdialog" aria-modal="true" aria-labelledby="tw-conf-titre" aria-describedby="tw-conf-texte" hidden>
+    <p class="tw-sur-titre" data-cle="tideworn.skills.confirm.eyebrow">Déblocage</p>
+    <h2 id="tw-conf-titre" data-cle="tideworn.skills.confirm.title">Confirmer le déblocage</h2>
+    <p id="tw-conf-texte"></p>
+    <div class="tw-dialogue-actions">
+      <button type="button" class="tw-bouton" id="tw-conf-annuler" data-cle="tideworn.skills.confirm.cancel">Annuler</button>
+      <button type="button" class="tw-bouton tw-bouton--primaire" id="tw-conf-confirmer" data-cle="tideworn.skills.confirm.yes">Confirmer</button>
+    </div>
+  </div>
+
+  <p class="tw-sr" id="tw-annonce" aria-live="polite" role="status"></p>
+</body>
+</html>
