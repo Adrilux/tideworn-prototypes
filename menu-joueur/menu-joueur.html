@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="fr" data-etat="normal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu joueur — Inventaire — Tideworn</title>
+  <link rel="stylesheet" href="assets/css/menu-joueur.css">
+  <script src="assets/js/menu-joueur.js" defer></script>
+</head>
+<body>
+  <a class="mj-evitement" href="#mj-principal">Aller au contenu</a>
+
+  <!-- ====================== SPRITE D’ICÔNES SVG INLINE ====================== -->
+  <svg class="mj-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="mj-ic-epee" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2l2.2 2.4V12h-4.4V4.4z" fill="currentColor" fill-opacity=".18"/>
+          <path d="M7 13h10M12 13v6"/>
+          <circle cx="12" cy="20" r="1.3"/>
+        </g>
+      </symbol>
+      <symbol id="mj-ic-lanterne" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 7h6l1 3v8a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-8z"/>
+          <path d="M12 3v4M8.5 7h7M7 20h10"/>
+          <path d="M12 10.5l1.3 2.2 2.2 1.3-2.2 1.3L12 17.5l-1.3-2.2L8.5 14l2.2-1.3z" fill="currentColor" stroke="none"/>
+        </g>
+      </symbol>
+      <symbol id="mj-ic-lanterne-veilleur" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9.5 8h5l1 2.6v7.2a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-7.2z"/>
+          <path d="M12 3v5M8 8h8M5.5 20.5h13"/>
+          <path d="M12 11.2l1.1 1.8 1.8 1.1-1.8 1.1-1.1 1.8-1.1-1.8-1.8-1.1 1.8-1.1z" fill="currentColor" stroke="none"/>
+          <path d="M4 5l1.6 1.6M20 5l-1.6 1.6M3 10h2M19 10h2" opacity=".7"/>
+        </g>
+      </symbol>
+      <symbol id="mj-ic-lampe" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 13h8l1.4 3.2a1.6 1.6 0 0 1-1.5 2.3H8.1a1.6 1.6 0 0 1-1.5-2.3z" fill="currentColor" fill-opacity=".16"/>
+          <path d="M12 4.5c1.8 1.7 2.4 3.4 1.4 5-.6 1-1.5 1-2.1 0-.9-1.4-.7-3.3.7-5z" fill="currentColor" fill-opacity=".35"/>
+          <path d="M9.5 10.2h5M6.5 20.5c1-1.4 3-2 5.5-2s4.5.6 5.5 2"/>
+        </g>
+      </symbol>
+      <symbol id="mj-ic-canne" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 20L18 5"/>
+          <path d="M18 5c-.5 5-2 9-5 11"/>
+          <path d="M13 16c.8 1 .2 2.5-1 3"/>
+          <path d="M5 20l3-1"/>
+        </g>
+      </symbol>
+      <symbol id="mj-ic-carte" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 7l5-2 6 2 5-2v12l-5 2-6-2-5 2z"/>
+          <path d="M9 5v12M15 7v12"/>
+          <path d="M12 9.2l.9 1.9 1.9.9-1.9.9-.9 1.9-.9-1.9-1.9-.9 1.9-.9z" fill="currentColor" stroke="none"/>
+        </g>
+      </symbol>
+      <symbol id="mj-ic-carte-tresor" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 7l5-2 6 2 5-2v12l-5 2-6-2-5 2z"/>
+          <path d="M9 5v12M15 7v12"/>
+          <path d="M10.6 12.4l2.8 2.8M13.4 12.4l-2.8 2.8" stroke-width="1.8"/>
+          <circle cx="12" cy="13.8" r="3.4" stroke-dasharray="1.4 1.8" opacity=".7"/>
+        </g>
+      </symbol>
+      <symbol id="mj-ic-torche" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21v-9"/>
+          <path d="M9.2 12h5.6l-.9-3.2H10.1z" fill="currentColor" fill-opacity=".22"/>
+          <path d="M12 3.5c2 1.8 2.7 3.6 1.6 5.3-.7 1.1-1.6 1.1-2.3 0-1-1.5-.8-3.5.7-5.3z" fill="currentColor" fill-opacity=".35"/>
+        </g>
+      </symbol>
+      <symbol id="mj-ic-pain" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.5 12c0-3 2-5.2 5-5.2h5c3 0 5 2.2 5 5.2 0 2-1.5 3.2-3.2 3.2H7.7c-1.7 0-3.2-1.2-3.2-3.2z" fill="currentColor" fill-opacity=".14"/>
+          <path d="M8.5 10l1.1 3.2M12 9.4l1 3.8M15.6 10l1 3.2"/>
+        </g>
+      </symbol>
+      <symbol id="mj-ic-corde" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="12" cy="8" rx="5" ry="3.4"/>
+          <path d="M12 11.4V19M9.5 19h5M8 16.8h8" opacity=".85"/>
+          <path d="M8.6 7.2c1.8 1.4 5 1.4 6.8 0" opacity=".6"/>
+        </g>
+      </symbol>
+      <symbol id="mj-ic-crochet" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 20L12 9V5.5a3 3 0 0 1 6 0v1.8a3 3 0 0 1-2.6 3"/>
+          <path d="M4.5 20.5h4"/>
+          <circle cx="6" cy="20" r="1.1" fill="currentColor" stroke="none"/>
+        </g>
+      </symbol>
+      <symbol id="mj-ic-poisson" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3.5 12c2.6-3.6 6-5.2 9.4-5.2 3 0 5.4 1.6 6.6 5.2-1.2 3.6-3.6 5.2-6.6 5.2-3.4 0-6.8-1.6-9.4-5.2z" fill="currentColor" fill-opacity=".14"/>
+          <path d="M19.5 12l2.5-3v6z" fill="currentColor" fill-opacity=".25"/>
+          <circle cx="7.6" cy="11" r=".9" fill="currentColor" stroke="none"/>
+          <path d="M11.5 9.4c.8 1.8.8 3.4 0 5.2" opacity=".7"/>
+        </g>
+      </symbol>
+      <symbol id="mj-ic-filets" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 6h13v10H4z" fill="currentColor" fill-opacity=".08"/>
+          <path d="M4 6l13 10M17 6L4 16M8.3 6v10M12.7 6v10M4 11.3h13"/>
+          <path d="M17 11h3.2M15.5 14l4.5 3.5" stroke-width="1.6"/>
+        </g>
+      </symbol>
+      <symbol id="mj-ic-piece" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="8" fill="currentColor" fill-opacity=".18"/>
+          <circle cx="12" cy="12" r="4.8" opacity=".7"/>
+          <path d="M12 8.6v6.8M10 10.4h4M10 13.6h4" opacity=".8"/>
+        </g>
+      </symbol>
+      <symbol id="mj-ic-wornium" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l5.4 5.2L12 21 6.6 8.2z" fill="currentColor" fill-opacity=".18"/>
+          <path d="M6.6 8.2h10.8M12 3v18M9.6 8.2L12 21l2.4-12.8"/>
+        </g>
+      </symbol>
+      <symbol id="mj-ic-competence" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l2.4 5.4 5.9.6-4.4 4 1.3 5.8L12 15.8 6.8 18.8 8.1 13l-4.4-4 5.9-.6z" fill="currentColor" fill-opacity=".18"/>
+          <circle cx="12" cy="10.6" r="1.6" fill="currentColor" stroke="none"/>
+        </g>
+      </symbol>
+      <symbol id="mj-ic-vide" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 4l6 8-6 8-6-8z" stroke-dasharray="2 2.4"/>
+        </g>
+      </symbol>
+      <symbol id="mj-ic-avatar" viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r="23" fill="#2a1f17"/>
+        <path d="M24 9c-6.5 0-11 5-11 12 0 2.6.7 5 1.9 7C13 31.5 11 35 11 39h26c0-4-2-7.5-3.9-11 1.2-2 1.9-4.4 1.9-7 0-7-4.5-12-11-12z" fill="#3f4a46"/>
+        <path d="M15.5 40c2.6-4 5.4-6 8.5-6s5.9 2 8.5 6" fill="#4e6b5a"/>
+        <ellipse cx="24" cy="24" rx="7.2" ry="8.2" fill="#d5be90"/>
+        <path d="M16 20c1.5-5 5-7.5 8-7.5s6.5 2.5 8 7.5c-2.5-2-5-3-8-3s-5.5 1-8 3z" fill="#b87333"/>
+        <circle cx="21" cy="24" r="1.2" fill="#2a1e13"/>
+        <circle cx="27" cy="24" r="1.2" fill="#2a1e13"/>
+        <path d="M21.5 28.5c1.6 1.2 3.4 1.2 5 0" stroke="#2a1e13" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        <circle cx="24" cy="24" r="23" fill="none" stroke="#c9a24a" stroke-width="2"/>
+      </symbol>
+    </defs>
+  </svg>
+  <main id="mj-principal" class="mj-page">
+    <header class="mj-page-entete">
+      <p class="mj-sur-titre">Prototype · Refonte HUD — écrans</p>
+      <p class="mj-page-titre">Menu joueur — écran E · Inventaire</p>
+      <p class="mj-page-sous-titre">Direction B « port englouti » — maquette interactive autonome, données de démonstration.</p>
+    </header>
+
+    <!-- ===================== ÉTATS DE DÉMO (HORS CADRE) ===================== -->
+    <section class="mj-barre-demo" aria-labelledby="mj-demo-titre">
+      <p class="mj-demo-titre" id="mj-demo-titre">États de démo</p>
+      <div class="mj-demo-boutons" role="toolbar" aria-label="États de démo" id="mj-demo-toolbar">
+        <button type="button" class="mj-etat-bouton" data-etat-cible="normal" aria-pressed="true" tabindex="0">Normal <kbd>1</kbd></button>
+        <button type="button" class="mj-etat-bouton" data-etat-cible="chargement" aria-pressed="false" tabindex="-1">Chargement <kbd>2</kbd></button>
+        <button type="button" class="mj-etat-bouton" data-etat-cible="vide" aria-pressed="false" tabindex="-1">Vide <kbd>3</kbd></button>
+        <button type="button" class="mj-etat-bouton" data-etat-cible="erreur" aria-pressed="false" tabindex="-1">Erreur <kbd>4</kbd></button>
+      </div>
+      <p class="mj-demo-aide">Raccourcis <kbd>1</kbd>–<kbd>4</kbd> · flèches, <kbd>Origine</kbd> / <kbd>Fin</kbd> pour parcourir la barre.</p>
+      <p id="mj-annonces-demo" class="mj-visuellement-cache" aria-live="polite"></p>
+    </section>
+
+    <!-- ============================ CADRE ÉCRAN E ============================ -->
+    <section class="mj-cadre" id="mj-cadre" aria-labelledby="mj-titre">
+      <div class="mj-cadre-contenu" id="mj-cadre-contenu">
+        <header class="mj-cadre-entete">
+          <div class="mj-cadre-titres">
+            <p class="mj-sur-titre" data-cle="tideworn.inventory.eyebrow">Inventaire · Écran E</p>
+            <h1 id="mj-titre" data-cle="tideworn.inventory.title">Inventaire</h1>
+          </div>
+          <div class="mj-cadre-meta mj-meta">
+            <span class="mj-meta-joueur">Testeur · <span data-cle="tideworn.hud.level">Niveau&nbsp;7</span></span>
+            <button type="button" class="mj-bouton mj-bouton--discret" id="mj-fermer" data-mj-fermer data-cle="tideworn.menu.close">Fermer <kbd>Échap</kbd></button>
+          </div>
+        </header>
+
+        <div class="mj-colonnes" id="mj-colonnes">
+          <!-- ------------------------- COLONNE GAUCHE ------------------------- -->
+          <div class="mj-colonne-gauche">
+            <section class="mj-panneau mj-panneau-inventaire" aria-labelledby="mj-inv-titre">
+              <header class="mj-panneau-entete">
+                <h2 id="mj-inv-titre" data-cle="tideworn.inventory.title">Inventaire</h2>
+                <p class="mj-panneau-aide">Clic ou <kbd>Entrée</kbd> pour sélectionner · <kbd>M</kbd> pour déplacer</p>
+              </header>
+              <div class="mj-grille mj-grille-inv" id="mj-grille-inventaire" role="grid" aria-label="Inventaire" data-cle="tideworn.inventory.title" aria-rowcount="3" aria-colcount="9"></div>
+            </section>
+
+            <section class="mj-panneau mj-panneau-barre" aria-labelledby="mj-barre-titre">
+              <header class="mj-panneau-entete">
+                <h2 id="mj-barre-titre" data-cle="tideworn.inventory.hotbar">Barre d’action</h2>
+              </header>
+              <div class="mj-grille mj-grille-barre" id="mj-grille-barre" role="grid" aria-label="Barre d’action" data-cle="tideworn.inventory.hotbar" aria-rowcount="1" aria-colcount="9"></div>
+            </section>
+
+            <section class="mj-panneau mj-detail" aria-labelledby="mj-detail-titre" aria-live="polite">
+              <header class="mj-panneau-entete">
+                <h2 id="mj-detail-titre" data-cle="tideworn.gear.detail.title">Détail de l’objet</h2>
+                <button type="button" class="mj-bouton mj-bouton--or" id="mj-deplacer" data-mj-deplacer data-cle="tideworn.inventory.move" aria-pressed="false">Déplacer <kbd>M</kbd></button>
+              </header>
+              <div class="mj-detail-rempli" id="mj-detail-rempli">
+                <div class="mj-detail-tete">
+                  <span class="mj-detail-icone" id="mj-detail-icone" aria-hidden="true"></span>
+                  <div class="mj-detail-titres">
+                    <h3 id="mj-detail-nom">Épée en fer</h3>
+                    <p class="mj-detail-desc" id="mj-detail-desc"></p>
+                  </div>
+                </div>
+                <dl class="mj-detail-grille">
+                  <div>
+                    <dt data-cle="tideworn.gear.detail.type">Type</dt>
+                    <dd id="mj-detail-type"></dd>
+                  </div>
+                  <div>
+                    <dt data-cle="tideworn.gear.detail.location">Emplacement</dt>
+                    <dd id="mj-detail-emplacement"></dd>
+                  </div>
+                  <div>
+                    <dt data-cle="tideworn.gear.detail.rarity">Rareté</dt>
+                    <dd id="mj-detail-rarete"></dd>
+                  </div>
+                  <div id="mj-detail-qte-bloc">
+                    <dt data-cle="tideworn.gear.detail.quantity">Quantité</dt>
+                    <dd id="mj-detail-qte">1</dd>
+                  </div>
+                  <div id="mj-detail-dura-bloc">
+                    <dt data-cle="tideworn.gear.detail.durability">Durabilité</dt>
+                    <dd>
+                      <span id="mj-detail-dura">183&nbsp;/&nbsp;250</span>
+                      <span class="mj-jauge mj-jauge--dura" aria-hidden="true"><span id="mj-detail-dura-jauge" style="width:73.2%"></span></span>
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="mj-detail-vide" id="mj-detail-vide" hidden>
+                <p class="mj-detail-vide-titre" data-cle="tideworn.gear.detail.empty">Vide</p>
+                <p class="mj-detail-vide-nom" data-cle="tideworn.inventory.empty_slot">Emplacement vide</p>
+                <p class="mj-detail-vide-lieu" id="mj-detail-vide-lieu"></p>
+                <p class="mj-detail-vide-texte" id="mj-detail-vide-texte" data-cle="tideworn.inventory.detail.empty_hint">Choisissez un objet dans l’inventaire ou la barre d’action pour afficher son détail.</p>
+              </div>
+            </section>
+          </div>
+          <!-- -------------------------- COLONNE DROITE -------------------------- -->
+          <aside class="mj-colonne-droite" aria-label="Résumé du joueur">
+            <section class="mj-panneau mj-identite" aria-labelledby="mj-identite-nom">
+              <span class="mj-avatar" aria-hidden="true">
+                <svg class="mj-icone" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#mj-ic-avatar"></use></svg>
+              </span>
+              <div class="mj-identite-textes">
+                <p class="mj-identite-nom" id="mj-identite-nom">Testeur</p>
+                <p class="mj-identite-grade"><span data-cle="tideworn.hud.level">Niveau&nbsp;7</span> · <span data-cle="tideworn.menu.ranks.matelot_du_quai.label">Matelot du quai</span></p>
+              </div>
+            </section>
+
+            <section class="mj-panneau mj-stats-panneau" aria-labelledby="mj-stats-titre">
+              <header class="mj-panneau-entete">
+                <h2 id="mj-stats-titre" data-cle="tideworn.character.vitals.title">État du personnage</h2>
+              </header>
+              <ul class="mj-stats" role="list">
+                <li class="mj-stat mj-stat--jauge">
+                  <div class="mj-stat-ligne">
+                    <span class="mj-stat-libelle" data-cle="tideworn.book.character.health">Vie</span>
+                    <span class="mj-stat-valeur" data-cle="tideworn.hud.bar.value">20&nbsp;/&nbsp;20</span>
+                  </div>
+                  <span class="mj-jauge mj-jauge--vie" role="progressbar" aria-label="Vie" aria-valuemin="0" aria-valuemax="20" aria-valuenow="20"><span style="width:100%"></span></span>
+                </li>
+                <li class="mj-stat mj-stat--jauge">
+                  <div class="mj-stat-ligne">
+                    <span class="mj-stat-libelle" data-cle="tideworn.book.character.endurance">Endurance</span>
+                    <span class="mj-stat-valeur" data-cle="tideworn.hud.bar.value">82&nbsp;/&nbsp;100</span>
+                  </div>
+                  <span class="mj-jauge mj-jauge--endurance" role="progressbar" aria-label="Endurance" aria-valuemin="0" aria-valuemax="100" aria-valuenow="82"><span style="width:82%"></span></span>
+                </li>
+                <li class="mj-stat">
+                  <div class="mj-stat-ligne">
+                    <span class="mj-stat-libelle" data-cle="tideworn.stats.combat_points">Points de combat</span>
+                    <span class="mj-stat-valeur">14</span>
+                  </div>
+                </li>
+                <li class="mj-stat">
+                  <div class="mj-stat-ligne">
+                    <span class="mj-stat-libelle" data-cle="tideworn.stats.damage">Dégâts</span>
+                    <span class="mj-stat-valeur">7</span>
+                  </div>
+                </li>
+                <li class="mj-stat">
+                  <div class="mj-stat-ligne">
+                    <span class="mj-stat-libelle" data-cle="tideworn.stats.resistance">Résistance</span>
+                    <span class="mj-stat-valeur">2</span>
+                  </div>
+                </li>
+                <li class="mj-stat">
+                  <div class="mj-stat-ligne">
+                    <span class="mj-stat-libelle" data-cle="tideworn.stats.armor">Armure</span>
+                    <span class="mj-stat-valeur">12</span>
+                  </div>
+                </li>
+                <li class="mj-stat">
+                  <div class="mj-stat-ligne">
+                    <span class="mj-stat-libelle" data-cle="tideworn.stats.armor_points">Points d’armure</span>
+                    <span class="mj-stat-valeur">4</span>
+                  </div>
+                </li>
+                <li class="mj-stat mj-stat--jauge">
+                  <div class="mj-stat-ligne">
+                    <span class="mj-stat-libelle" data-cle="tideworn.book.character.xp">Expérience</span>
+                    <span class="mj-stat-valeur" data-cle="tideworn.hud.xp.value">640&nbsp;/&nbsp;900&nbsp;XP</span>
+                  </div>
+                  <span class="mj-jauge mj-jauge--xp" role="progressbar" aria-label="Expérience" aria-valuemin="0" aria-valuemax="900" aria-valuenow="640"><span style="width:71%"></span></span>
+                </li>
+              </ul>
+              <p class="mj-stats-note" data-cle="tideworn.stats.demo_note">Valeurs de démonstration en attente des données du serveur.</p>
+            </section>
+
+            <button type="button" class="mj-bouton mj-bouton--primaire mj-bouton--large" id="mj-personnage" data-mj-personnage data-cle="tideworn.book.tab.character">Personnage</button>
+
+            <section class="mj-panneau mj-soldes" aria-label="Soldes et points">
+              <ul class="mj-solde-liste" role="list">
+                <li class="mj-solde">
+                  <svg class="mj-icone mj-icone--or" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-ic-piece"></use></svg>
+                  <span class="mj-solde-valeur">1&nbsp;280</span>
+                  <span class="mj-solde-libelle" data-cle="tideworn.currency.coins">pièces d’or</span>
+                </li>
+                <li class="mj-solde">
+                  <svg class="mj-icone mj-icone--cuivre" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-ic-wornium"></use></svg>
+                  <span class="mj-solde-valeur">48</span>
+                  <span class="mj-solde-libelle" data-cle="tideworn.currency.wornium">Wornium</span>
+                </li>
+                <li class="mj-solde">
+                  <svg class="mj-icone mj-icone--algue" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-ic-competence"></use></svg>
+                  <span class="mj-solde-valeur">3</span>
+                  <span class="mj-solde-libelle" data-cle="tideworn.book.character.skill_points">points de compétence</span>
+                </li>
+              </ul>
+            </section>
+          </aside>
+        </div>
+
+        <!-- ====================== ÉTATS DE DÉMO (DANS LE CADRE) ====================== -->
+        <div class="mj-etat mj-etat-chargement" role="status">
+          <div class="mj-runes" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b>
+          </div>
+          <p class="mj-etat-titre" data-cle="tideworn.book.loading">Chargement…</p>
+          <p class="mj-etat-texte" data-cle="tideworn.hud.waiting">En attente des données…</p>
+          <div class="mj-squelette" data-mj-squelette="27" aria-hidden="true"></div>
+          <div class="mj-squelette" data-mj-squelette="9" aria-hidden="true"></div>
+        </div>
+
+        <div class="mj-etat mj-etat-vide">
+          <p class="mj-etat-titre" data-cle="tideworn.book.empty">Aucune donnée à afficher</p>
+          <p class="mj-etat-texte" data-cle="tideworn.inventory.empty_hint">Votre inventaire et votre barre d’action apparaîtront ici dès que le serveur aura répondu.</p>
+          <div class="mj-squelette" data-mj-squelette="27" aria-hidden="true"></div>
+          <div class="mj-squelette" data-mj-squelette="9" aria-hidden="true"></div>
+        </div>
+
+        <div class="mj-etat mj-etat-erreur" role="alert">
+          <p class="mj-etat-titre" data-cle="tideworn.inventory.unavailable">Écran indisponible</p>
+          <p class="mj-etat-texte" data-cle="tideworn.inventory.server_only">L’inventaire n’est disponible que sur le serveur Tideworn</p>
+          <p class="mj-etat-texte" data-cle="tideworn.character.error.hint">Vérifiez la connexion au serveur puis réessayez.</p>
+          <div class="mj-etat-actions">
+            <button type="button" class="mj-bouton mj-bouton--primaire" id="mj-reessayer" data-mj-reessayer data-cle="tideworn.common.retry">Réessayer</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Voile « Menu fermé » : le clic sur le fond est une amélioration non exclusive ;
+           le bouton réel « Rouvrir le menu » reste le contrôle clavier et lecteur d’écran. -->
+      <div class="mj-voile" id="mj-voile" hidden>
+        <p class="mj-voile-titre" data-cle="tideworn.menu.closed.title">Menu fermé</p>
+        <p class="mj-voile-texte" data-cle="tideworn.menu.closed.hint">Appuyez sur Échap ou cliquez pour rouvrir.</p>
+        <button type="button" class="mj-bouton mj-bouton--primaire" id="mj-rouvrir" data-mj-rouvrir data-cle="tideworn.menu.closed.reopen">Rouvrir le menu</button>
+      </div>
+    </section>
+
+    <!-- ============================ NOTES HORS CADRE ============================ -->
+    <section class="mj-notes" aria-labelledby="mj-notes-titre">
+      <h2 id="mj-notes-titre">Notes de prototype</h2>
+      <ul role="list">
+        <li>Les cinq nouvelles statistiques (Points de combat 14, Dégâts 7, Résistance 2, Armure 12, Points d’armure 4) sont des valeurs de démonstration.</li>
+        <li>Hors interface&nbsp;: pas de grille 2×2, pas de livre de recettes, aucun onglet de création d’objets.</li>
+        <li><kbd>Tab</kbd>/flèches parcourent les cases, <kbd>Origine</kbd>/<kbd>Fin</kbd> vont aux extrémités, <kbd>Entrée</kbd>/<kbd>Espace</kbd> sélectionne, <kbd>M</kbd> déplace, <kbd>Échap</kbd> ferme, <kbd>E</kbd> rouvre.</li>
+        <li>Prototype HTML — direction « port englouti » — données de démo, sans réseau ni stockage.</li>
+      </ul>
+    </section>
+  </main>
+
+  <p id="mj-annonces" class="mj-visuellement-cache" role="status" aria-live="polite" aria-atomic="true"></p>
+
+  <!-- ============================ INFOBULLE FLOTTANTE ============================ -->
+  <div class="mj-infobulle mj-parchemin" id="mj-infobulle" role="tooltip" hidden></div>
+
+  <!-- ======================= DIALOGUE PERSONNAGE (SUPERPOSÉ) =======================
+       Le clic sur le fond referme le dialogue à titre d’amélioration non exclusive ;
+       le bouton « Fermer » et Échap restent les contrôles accessibles principaux. -->
+  <div class="mj-dialogue-fond" id="mj-dialogue-fond" hidden>
+    <div class="mj-dialogue" role="dialog" aria-modal="true" aria-labelledby="mj-dialogue-titre" aria-describedby="mj-dialogue-apercu" tabindex="-1">
+      <header class="mj-dialogue-entete">
+        <div>
+          <p class="mj-sur-titre" data-cle="tideworn.character.eyebrow">Fiche de personnage</p>
+          <h2 id="mj-dialogue-titre" data-cle="tideworn.book.tab.character">Personnage</h2>
+        </div>
+        <button type="button" class="mj-bouton mj-bouton--discret" id="mj-dialogue-fermer" data-mj-dialogue-fermer data-cle="tideworn.menu.close">Fermer <kbd>Échap</kbd></button>
+      </header>
+      <div class="mj-dialogue-corps">
+        <div class="mj-dialogue-identite">
+          <span class="mj-avatar mj-avatar--grand" aria-hidden="true">
+            <svg class="mj-icone" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#mj-ic-avatar"></use></svg>
+          </span>
+          <div>
+            <p class="mj-dialogue-nom">Testeur</p>
+            <p class="mj-dialogue-grade"><span data-cle="tideworn.hud.level">Niveau&nbsp;7</span> · <span data-cle="tideworn.menu.ranks.matelot_du_quai.label">Matelot du quai</span></p>
+          </div>
+        </div>
+
+        <div class="mj-dialogue-blocs">
+          <section class="mj-dialogue-bloc" aria-labelledby="mj-dlg-identite-titre">
+            <h3 id="mj-dlg-identite-titre" data-cle="tideworn.character.identity.title">Identité</h3>
+            <dl class="mj-fiche">
+              <div><dt data-cle="tideworn.book.character.name">Nom</dt><dd>Testeur</dd></div>
+              <div><dt data-cle="tideworn.character.rank">Grade</dt><dd data-cle="tideworn.menu.ranks.matelot_du_quai.label">Matelot du quai</dd></div>
+              <div><dt data-cle="tideworn.book.character.level">Niveau</dt><dd>7</dd></div>
+            </dl>
+          </section>
+
+          <section class="mj-dialogue-bloc" aria-labelledby="mj-dlg-vitals-titre">
+            <h3 id="mj-dlg-vitals-titre" data-cle="tideworn.character.vitals.title">État du personnage</h3>
+            <ul class="mj-stats mj-stats--dialogue" role="list">
+              <li class="mj-stat mj-stat--jauge">
+                <div class="mj-stat-ligne">
+                  <span class="mj-stat-libelle" data-cle="tideworn.book.character.health">Vie</span>
+                  <span class="mj-stat-valeur" data-cle="tideworn.hud.bar.value">20&nbsp;/&nbsp;20</span>
+                </div>
+                <span class="mj-jauge mj-jauge--vie" aria-hidden="true"><span style="width:100%"></span></span>
+              </li>
+              <li class="mj-stat mj-stat--jauge">
+                <div class="mj-stat-ligne">
+                  <span class="mj-stat-libelle" data-cle="tideworn.book.character.endurance">Endurance</span>
+                  <span class="mj-stat-valeur" data-cle="tideworn.hud.bar.value">82&nbsp;/&nbsp;100</span>
+                </div>
+                <span class="mj-jauge mj-jauge--endurance" aria-hidden="true"><span style="width:82%"></span></span>
+              </li>
+              <li class="mj-stat mj-stat--jauge">
+                <div class="mj-stat-ligne">
+                  <span class="mj-stat-libelle" data-cle="tideworn.book.character.xp">Expérience</span>
+                  <span class="mj-stat-valeur" data-cle="tideworn.hud.xp.value">640&nbsp;/&nbsp;900&nbsp;XP</span>
+                </div>
+                <span class="mj-jauge mj-jauge--xp" aria-hidden="true"><span style="width:71%"></span></span>
+              </li>
+            </ul>
+          </section>
+
+          <section class="mj-dialogue-bloc" aria-labelledby="mj-dlg-stats-titre">
+            <h3 id="mj-dlg-stats-titre" data-cle="tideworn.character.stats.title">Statistiques</h3>
+            <ul class="mj-stats mj-stats--dialogue" role="list">
+              <li class="mj-stat"><div class="mj-stat-ligne"><span class="mj-stat-libelle" data-cle="tideworn.stats.combat_points">Points de combat</span><span class="mj-stat-valeur">14</span></div></li>
+              <li class="mj-stat"><div class="mj-stat-ligne"><span class="mj-stat-libelle" data-cle="tideworn.stats.damage">Dégâts</span><span class="mj-stat-valeur">7</span></div></li>
+              <li class="mj-stat"><div class="mj-stat-ligne"><span class="mj-stat-libelle" data-cle="tideworn.stats.resistance">Résistance</span><span class="mj-stat-valeur">2</span></div></li>
+              <li class="mj-stat"><div class="mj-stat-ligne"><span class="mj-stat-libelle" data-cle="tideworn.stats.armor">Armure</span><span class="mj-stat-valeur">12</span></div></li>
+              <li class="mj-stat"><div class="mj-stat-ligne"><span class="mj-stat-libelle" data-cle="tideworn.stats.armor_points">Points d’armure</span><span class="mj-stat-valeur">4</span></div></li>
+            </ul>
+          </section>
+        </div>
+
+        <p class="mj-dialogue-apercu" id="mj-dialogue-apercu">
+          <span class="mj-badge mj-badge--info" data-cle="tideworn.character.stats.preview">Aperçu</span>
+          <span data-cle="tideworn.character.stats.preview_note">— les chiffres ci-dessous sont des exemples de démonstration.</span>
+        </p>
+        <p class="mj-dialogue-note mj-parchemin" id="mj-dialogue-note" data-cle="tideworn.inventory.demo_note" hidden>Aperçu de démonstration — écran simulé dans le prototype.</p>
+        <div class="mj-dialogue-actions">
+          <button type="button" class="mj-bouton" data-mj-dialogue-lien="competences" data-cle="tideworn.character.to_skills">Voir les compétences</button>
+          <button type="button" class="mj-bouton" data-mj-dialogue-lien="equipement" data-cle="tideworn.character.to_gear">Voir l’équipement</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
