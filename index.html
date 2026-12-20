@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Refonte HUD &amp; écrans — lot 1 Chrome — Tideworn</title>
+  <link rel="stylesheet" href="assets/css/hub.css">
+</head>
+<body>
+  <a class="hub-evitement tw-visuellement-cache" href="#hub-principal">Aller au contenu</a>
+
+  <div class="hub-page">
+    <header class="hub-entete">
+      <div>
+        <p class="hub-sur-titre">Tideworn · lot 1 Chrome · maquettes hors ligne</p>
+        <h1 class="hub-titre" data-cle="tideworn.hub.title">Refonte HUD &amp; écrans — lot 1 Chrome</h1>
+        <p class="hub-sous-titre">Validez chaque prototype avant tout portage Minecraft.</p>
+      </div>
+      <div class="hub-badges">
+        <span class="hub-badge hub-badge--cuivre">Proposition</span>
+        <span class="hub-badge">À valider</span>
+      </div>
+    </header>
+
+    <main id="hub-principal" class="hub-main">
+      <section class="hub-grille" aria-label="Les quatre prototypes du lot 1">
+
+        <article class="hub-carte" aria-labelledby="hub-carte-hud">
+          <div class="hub-carte-tete">
+            <span class="hub-carte-icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="8.4"/>
+                  <path d="M12 3.6v2.6M12 17.8v2.6M3.6 12h2.6M17.8 12h2.6"/>
+                  <path d="M15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3z" fill="currentColor" fill-opacity=".25"/>
+                </g>
+              </svg>
+            </span>
+            <span class="hub-carte-titres">
+              <span class="hub-carte-sur">HUD en jeu</span>
+              <h2 class="hub-carte-titre" id="hub-carte-hud">HUD</h2>
+            </span>
+          </div>
+          <p class="hub-carte-resume">
+            Le HUD refondu dans un canvas 1120&nbsp;×&nbsp;630&nbsp;: boussole 360° continue, vraie mini-carte, quête géolocalisée et avatar rond fixe.
+          </p>
+          <ul class="hub-carte-points" role="list">
+            <li>Ruban gradué 5° / 15° / 45° qui défile sans paliers ; glisser, molette, flèches, raccourcis R / T.</li>
+            <li>Mini-carte dessinée (mer, terres, quais, chemins, zone, phare, marqueur + distance, flèche joueur orientée).</li>
+            <li>Bascule de démo Mob / Zone et six états&nbsp;: Normal, Combat, Quête prête, Identité alternative, HUD masqué, Compact.</li>
+            <li>Avatar rond 46&nbsp;px strictement identique entre Normal et Identité alternative.</li>
+          </ul>
+          <a class="hub-carte-lien" href="hud/hud.html">
+            Ouvrir le prototype HUD
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </article>
+
+        <article class="hub-carte" aria-labelledby="hub-carte-menu">
+          <div class="hub-carte-tete">
+            <span class="hub-carte-icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4.4 7.6h15.2v11.8H4.4z" fill="currentColor" fill-opacity=".14"/>
+                  <path d="M4.4 11.2h15.2M9.6 7.6v11.8M14.4 7.6v11.8"/>
+                  <path d="M8 4.2h8"/>
+                </g>
+              </svg>
+            </span>
+            <span class="hub-carte-titres">
+              <span class="hub-carte-sur">Touche E</span>
+              <h2 class="hub-carte-titre" id="hub-carte-menu">Menu joueur — Écran E</h2>
+            </span>
+          </div>
+          <p class="hub-carte-resume">
+            L’écran qui s’ouvre à la touche E à la place de l’inventaire vanilla&nbsp;: inventaire en cases, sans fabrication, avec les 8 statistiques et l’accès Personnage.
+          </p>
+          <ul class="hub-carte-points" role="list">
+            <li>Grille 9 × 3 + barre d’action 9 cases, quantités et durabilités, sélection, détail et déplacement d’objet.</li>
+            <li>Aucune grille de fabrication, aucun livre de recettes, aucune mention de fabrication.</li>
+            <li>Bouton Personnage, panneau superposé, fermeture Échap et réouverture.</li>
+            <li>États Normal, Chargement, Vide et Erreur compris seuls.</li>
+          </ul>
+          <a class="hub-carte-lien" href="menu-joueur/menu-joueur.html">
+            Ouvrir le prototype Menu joueur
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </article>
+
+        <article class="hub-carte" aria-labelledby="hub-carte-competences">
+          <div class="hub-carte-tete">
+            <span class="hub-carte-icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="5.2" r="2.2"/>
+                  <circle cx="5.4" cy="17.8" r="2.2"/>
+                  <circle cx="18.6" cy="17.8" r="2.2"/>
+                  <path d="M12 7.4l-5.4 8.2M12 7.4l5.4 8.2M7.6 17.8h8.8"/>
+                </g>
+              </svg>
+            </span>
+            <span class="hub-carte-titres">
+              <span class="hub-carte-sur">Touche E3</span>
+              <h2 class="hub-carte-titre" id="hub-carte-competences">Compétences</h2>
+            </span>
+          </div>
+          <p class="hub-carte-resume">
+            Un onglet par catégorie ouvrant un arbre distinct&nbsp;: Combat, Défense, Endurance, Exploration et Artisanat, sans filtre «&nbsp;Toutes&nbsp;».
+          </p>
+          <ul class="hub-carte-points" role="list">
+            <li>Cinq arbres de formes différentes, nœuds réels, emplacements réservés «&nbsp;À venir&nbsp;» et prérequis transverses.</li>
+            <li>Panneau de détail, coût, prérequis, bouton Débloquer et confirmation.</li>
+            <li>Compteur de points 3 → 2, démo «&nbsp;0 point&nbsp;» et états Chargement / Vide / Erreur.</li>
+          </ul>
+          <a class="hub-carte-lien" href="competences/competences.html">
+            Ouvrir le prototype Compétences
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </article>
+
+        <article class="hub-carte" aria-labelledby="hub-carte-transitions">
+          <div class="hub-carte-tete">
+            <span class="hub-carte-icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3.4" y="5.4" width="8.4" height="13.2" rx="1.4" fill="currentColor" fill-opacity=".14"/>
+                  <path d="M14.8 12h5.4M17.2 9l3 3-3 3"/>
+                </g>
+              </svg>
+            </span>
+            <span class="hub-carte-titres">
+              <span class="hub-carte-sur">Navigation entre écrans</span>
+              <h2 class="hub-carte-titre" id="hub-carte-transitions">Transitions</h2>
+            </span>
+          </div>
+          <p class="hub-carte-resume">
+            La navigation /menu → E1 → E2, E3, E5, E6, E8 dans le même cadre, sans fermeture de page ni retour visible au jeu.
+          </p>
+          <ul class="hub-carte-points" role="list">
+            <li>Fondu / glissement court ≤ 300 ms, coque et scène continues, aucune page blanche.</li>
+            <li>Comparaison «&nbsp;Ancien comportement (fermeture / retour au jeu)&nbsp;» et chargement simulé.</li>
+            <li>Retour par Échap ou bouton Retour ; focus et annonce polie à chaque changement de vue.</li>
+          </ul>
+          <a class="hub-carte-lien" href="transitions/transitions.html">
+            Ouvrir le prototype Transitions
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </article>
+      </section>
+
+      <section class="hub-section" aria-labelledby="hub-methode-titre">
+        <h2 class="hub-section-titre" id="hub-methode-titre">Méthode de validation</h2>
+        <div class="hub-methode">
+          <article class="hub-encart">
+            <h3>Chrome d’abord</h3>
+            <p>
+              Chaque prototype s’ouvre directement dans Chrome en <span class="hub-mono">file://</span>, hors ligne, sans serveur ni dépendance externe.
+              Aucun code en jeu n’est modifié avant votre validation.
+            </p>
+          </article>
+          <article class="hub-encart">
+            <h3>Deux formats</h3>
+            <p>
+              Vérifiez chaque écran à <strong>1280&nbsp;×&nbsp;720</strong> puis à <strong>960&nbsp;×&nbsp;540</strong>.
+              Le HUD se met à l’échelle dans un cadre 16:9 (canvas 1120&nbsp;×&nbsp;630) et propose l’état «&nbsp;Compact 960&nbsp;×&nbsp;540&nbsp;».
+            </p>
+          </article>
+          <article class="hub-encart">
+            <h3>États et clavier</h3>
+            <p>
+              Chaque page expose une barre «&nbsp;États de démo&nbsp;» hors cadre (boutons <span class="hub-mono">aria-pressed</span>, raccourcis chiffrés, annonce polie).
+              Le clavier complet, le focus visible doré et la préférence de mouvement réduit sont respectés.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="hub-section" aria-labelledby="hub-donnees-titre">
+        <h2 class="hub-section-titre" id="hub-donnees-titre">Jeu de données de démo commun</h2>
+        <div class="hub-tableau-cadre">
+          <table class="hub-tableau">
+            <thead>
+              <tr>
+                <th scope="col">Donnée</th>
+                <th scope="col">Valeur</th>
+                <th scope="col">Usage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Personnage</td>
+                <td><strong>Testeur</strong></td>
+                <td>Nom affiché dans le HUD, l’écran E et les transitions</td>
+              </tr>
+              <tr>
+                <td>Niveau et rang</td>
+                <td>Niveau <strong>7</strong> · Matelot du quai</td>
+                <td>HUD (état Identité alternative&nbsp;: niveau 12 · Maître des quais)</td>
+              </tr>
+              <tr>
+                <td>Expérience</td>
+                <td><strong>640 / 900&nbsp;XP</strong> (jauge 71&nbsp;%)</td>
+                <td>Barre d’expérience et fiche de personnage</td>
+              </tr>
+              <tr>
+                <td>Vitales</td>
+                <td>Vie <strong>20 / 20</strong> · Endurance <strong>82 / 100</strong></td>
+                <td>État Combat&nbsp;: 6 / 20 et 41 / 100</td>
+              </tr>
+              <tr>
+                <td>Ressources</td>
+                <td><strong>1&nbsp;280</strong> pièces d’or · <strong>48</strong>&nbsp;Wornium · <strong>3</strong>&nbsp;points</td>
+                <td>HUD, écran E et écrans de navigation</td>
+              </tr>
+              <tr>
+                <td>Quête suivie (Mob)</td>
+                <td>La brume des quais · Principale · 2 / 4 · 100&nbsp;XP + 60&nbsp;pièces d’or</td>
+                <td>Cible Rodeur des quais, N&nbsp;43°, 144&nbsp;m</td>
+              </tr>
+              <tr>
+                <td>Quête suivie (Zone)</td>
+                <td>Les filets du quai · Secondaire · 2 / 5 · 40&nbsp;XP + 30&nbsp;pièces d’or</td>
+                <td>Cible Rade brumeuse, N&nbsp;306°, 112&nbsp;m</td>
+              </tr>
+              <tr>
+                <td>Quête prête</td>
+                <td>Le sel des mares · Principale · 2 / 2 · 50&nbsp;XP + 25&nbsp;pièces d’or</td>
+                <td>Bouton Réclamer puis Récompense réclamée</td>
+              </tr>
+              <tr>
+                <td>Position et météo</td>
+                <td>X 128 · Z −342 · cap 62° (NE) · Jour 2 · Brume</td>
+                <td>Boussole, mini-carte et panneau de quête</td>
+              </tr>
+              <tr>
+                <td>Statistiques (démo)</td>
+                <td>Points de combat 14 · Dégâts 7 · Résistance 2 · Armure 12 · Points d’armure 4</td>
+                <td>Valeurs de démonstration de l’écran E, en attente du serveur</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="hub-pied">
+      <span>Prototypes HTML/CSS/JS · texte UTF-8 · aucune ressource externe · visuels SVG/CSS en ligne</span>
+      <span>Tideworn · lot 1 Chrome · à valider avant tout portage en jeu</span>
+    </footer>
+  </div>
+</body>
+</html>
