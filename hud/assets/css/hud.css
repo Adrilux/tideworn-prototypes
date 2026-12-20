@@ -1,0 +1,2123 @@
+/* ==========================================================================
+   hud.css — HUD refondu (Tideworn, lot 1 Chrome)
+   --------------------------------------------------------------------------
+   Canvas 1120 × 630 mis à l’échelle par --hud-echelle (calculé en JS :
+   largeur du cadre / 1120). 100 % CSS, polices système, aucune image ni
+   ressource externe. Coordonnées exprimées dans le repère 1120 × 630.
+
+   Sommaire :
+     1. Cadre 16:9, canvas, scène
+     2. Animations de scène
+     3. Couche HUD (base, états de démo)
+     4. Boussole 360° continue
+     5. Panneau de quête suivie (+ bascule Mob/Zone, quête prête)
+     6. Notification de quête et bannière d’arrivée
+     7. Mini-carte dessinée
+     8. Vitales, identité et avatar
+     9. Expérience et barre d’action
+    10. Réticule, cible de combat, voile et dégâts
+    11. Barre des états de démo (hors canvas)
+    12. Mouvement réduit
+   ========================================================================== */
+
+/* 1. Cadre 16:9, canvas, scène ------------------------------------------ */
+.hud-cadre {
+  --hud-echelle: 1;
+  position: relative;
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #060f0e;
+  border: 1px solid rgba(201, 162, 74, 0.38);
+  box-shadow:
+    inset 0 0 0 1px rgba(12, 9, 6, 0.9),
+    0 14px 36px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(0, 0, 0, 0.6);
+}
+
+.hud-cadre::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  z-index: 6;
+  pointer-events: none;
+  border: 1px solid rgba(201, 162, 74, 0.22);
+  border-radius: 3px;
+}
+
+.hud-cadre[data-hud-etat="compact"] {
+  max-width: 960px;
+}
+
+.hud-cadre[data-hud-etat="masque"]::after {
+  content: "HUD masqué — scène seule";
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  z-index: 8;
+  padding: 3px 8px;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--or-clair);
+  background: rgba(11, 18, 16, 0.82);
+  border: 1px solid rgba(201, 162, 74, 0.4);
+  border-radius: 3px;
+}
+
+.hud-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1120px;
+  height: 630px;
+  transform-origin: 0 0;
+  transform: scale(var(--hud-echelle, 1));
+  overflow: hidden;
+  background: #060f0e;
+  font-family: var(--police-corps);
+  color: var(--texte);
+}
+
+.hud-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hud-scene > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hud-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 44%, transparent 50%, rgba(3, 7, 6, 0.52) 100%);
+}
+
+.hud-brume-css {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent 0%, rgba(169, 183, 174, 0.12) 32%, transparent 64%),
+    radial-gradient(60% 30% at 28% 64%, rgba(169, 183, 174, 0.15), transparent 70%),
+    radial-gradient(52% 26% at 76% 74%, rgba(169, 183, 174, 0.11), transparent 70%);
+  animation: hud-brume-css 30s ease-in-out infinite alternate;
+}
+
+/* 2. Animations de scène ------------------------------------------------ */
+.hud-etoile {
+  animation: hud-scintille 4.5s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -0.85s);
+}
+
+@keyframes hud-scintille {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 0.22;
+  }
+}
+
+.hud-houle--lente {
+  animation: hud-houle-lente 26s linear infinite;
+}
+
+.hud-houle--rapide {
+  animation: hud-houle-rapide 15s linear infinite;
+}
+
+@keyframes hud-houle-lente {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-180px);
+  }
+}
+
+@keyframes hud-houle-rapide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-210px);
+  }
+}
+
+.hud-phare-faisceau {
+  transform-origin: 0 0;
+  animation: hud-faisceau 7s ease-in-out infinite alternate;
+}
+
+@keyframes hud-faisceau {
+  from {
+    transform: rotate(-16deg);
+  }
+  to {
+    transform: rotate(16deg);
+  }
+}
+
+.hud-reflet-lune {
+  animation: hud-reflet 5s ease-in-out infinite alternate;
+}
+
+@keyframes hud-reflet {
+  from {
+    opacity: 0.72;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hud-brume-svg {
+  animation: hud-brume-svg 22s ease-in-out infinite alternate;
+}
+
+.hud-brume-svg:nth-child(2) {
+  animation-duration: 28s;
+  animation-direction: alternate-reverse;
+}
+
+.hud-brume-svg:nth-child(3) {
+  animation-duration: 25s;
+}
+
+@keyframes hud-brume-svg {
+  from {
+    transform: translateX(-36px);
+  }
+  to {
+    transform: translateX(36px);
+  }
+}
+
+@keyframes hud-brume-css {
+  from {
+    opacity: 0.6;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 0.95;
+    transform: translateX(18px);
+  }
+}
+
+/* 3. Couche HUD (base, états de démo) ----------------------------------- */
+.hud-couche {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.hud-cadre[data-hud-etat="masque"] .hud-couche {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.hud-cadre[data-hud-etat="quete"] .hud-quete-actif {
+  display: none;
+}
+
+.hud-quete-prete {
+  display: none;
+}
+
+.hud-cadre[data-hud-etat="quete"] .hud-quete-prete {
+  display: block;
+}
+
+/* 4. Boussole 360° continue --------------------------------------------- */
+.hud-boussole {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 372px;
+  margin-left: -186px;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+}
+
+.boussole-fenetre {
+  position: relative;
+  width: 372px;
+  height: 46px;
+  overflow: hidden;
+  border-radius: 5px;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  background: linear-gradient(180deg, rgba(13, 22, 19, 0.88), rgba(8, 14, 12, 0.74));
+  border: 1px solid rgba(201, 162, 74, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(242, 232, 210, 0.08),
+    inset 0 0 14px rgba(0, 0, 0, 0.5),
+    0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.boussole-fenetre:active {
+  cursor: grabbing;
+}
+
+.boussole-fenetre:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Ruban : origine au centre du fenêtrage ; la piste est à gauche 50 % */
+.boussole-piste {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0;
+  height: 100%;
+}
+
+.b-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100%;
+  will-change: transform;
+}
+
+.b-trait {
+  position: absolute;
+  top: 0;
+  left: -0.5px;
+  width: 1px;
+  height: 6px;
+  background: rgba(205, 191, 165, 0.42);
+}
+
+.b-trait--15 {
+  height: 9px;
+  background: rgba(201, 162, 74, 0.68);
+}
+
+.b-trait--45 {
+  left: -0.75px;
+  width: 1.5px;
+  height: 12px;
+  background: var(--or-clair);
+  box-shadow: 0 0 4px rgba(232, 206, 128, 0.5);
+}
+
+.b-mot {
+  position: absolute;
+  left: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  line-height: 1;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+
+/* Libellé le plus proche du cap courant (écart court ≤ 22,5°) : mis en
+   avant sans déplacer les autres libellés (transformation seule). */
+.b-mot.est-cap {
+  color: var(--or-clair);
+  transform: translateX(-50%) scale(1.1);
+  transform-origin: 50% 60%;
+  text-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.9),
+    0 0 6px rgba(232, 206, 128, 0.5);
+}
+
+.b-mot--cardinal {
+  top: 18px;
+  font-family: var(--police-titre);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--or-clair);
+}
+
+.b-mot--inter {
+  top: 19px;
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--texte-attenue);
+}
+
+.b-mot--deg {
+  top: 19px;
+  font-family: var(--police-mono);
+  font-size: 7.5px;
+  color: var(--brume);
+  opacity: 0.88;
+}
+
+.boussole-curseur {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  z-index: 3;
+  pointer-events: none;
+  background: var(--or-clair);
+  box-shadow: 0 0 6px rgba(232, 206, 128, 0.7);
+}
+
+.boussole-curseur::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  background: var(--or-clair);
+  transform: rotate(45deg);
+  box-shadow: 0 0 6px rgba(232, 206, 128, 0.65);
+}
+
+.boussole-repere {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  color: var(--or-clair);
+  transition: opacity 160ms ease;
+}
+
+.boussole-repere.est-mob {
+  color: #e08a72;
+}
+
+.repere-losange {
+  position: absolute;
+  top: 5px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  background: currentColor;
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 1px #2a1a0c, 0 0 7px rgba(232, 206, 128, 0.55);
+}
+
+.repere-chevron {
+  position: absolute;
+  top: 6px;
+  width: 6px;
+  height: 6px;
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+.repere-chevron--g {
+  left: -14px;
+  border-left: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.repere-chevron--d {
+  left: 7px;
+  border-right: 1.5px solid currentColor;
+  border-top: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.boussole-repere.est-bord-g .repere-chevron--g,
+.boussole-repere.est-bord-d .repere-chevron--d {
+  opacity: 1;
+}
+
+.boussole-repere.est-bord-g .repere-losange,
+.boussole-repere.est-bord-d .repere-losange {
+  opacity: 0.78;
+}
+
+.boussole-bord {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 38px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.boussole-bord--g {
+  left: 0;
+  background: linear-gradient(90deg, rgba(9, 15, 13, 0.98), rgba(9, 15, 13, 0));
+}
+
+.boussole-bord--d {
+  right: 0;
+  background: linear-gradient(270deg, rgba(9, 15, 13, 0.98), rgba(9, 15, 13, 0));
+}
+
+.boussole-cap {
+  margin-top: 1px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--texte);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+
+.boussole-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: var(--texte-attenue);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.boussole-meta-bloc {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.boussole-meta-bloc svg {
+  width: 12px;
+  height: 12px;
+  color: var(--or-clair);
+}
+
+.boussole-meta-bloc:last-child svg {
+  color: var(--brume);
+}
+
+.boussole-meta-point {
+  font-size: 7px;
+  line-height: 1;
+  color: var(--cuivre-clair);
+}
+
+/* 5. Panneau de quête suivie -------------------------------------------- */
+.hud-quete {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  width: 304px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, rgba(17, 26, 22, 0.9), rgba(9, 14, 12, 0.9));
+  border: 1px solid rgba(201, 162, 74, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(242, 232, 210, 0.07),
+    inset 0 0 0 1px rgba(12, 9, 6, 0.6),
+    0 8px 22px rgba(0, 0, 0, 0.45);
+}
+
+.hud-quete-tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hud-quete-sur {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--or-clair);
+}
+
+.hud-quete-type {
+  flex: none;
+  padding: 2px 6px;
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff4d6;
+  background: #6a4e16;
+  border: 1px solid #8f6b26;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.hud-quete-type.est-secondaire {
+  color: #e6efe8;
+  background: rgba(78, 107, 90, 0.42);
+  border-color: rgba(127, 160, 140, 0.6);
+}
+
+.hud-quete-titre {
+  margin-top: 4px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--texte);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hud-quete-progression {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.hud-quete-piste {
+  position: relative;
+  flex: 1;
+  height: 8px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #120d09;
+  border: 1px solid rgba(201, 162, 74, 0.28);
+}
+
+.hud-quete-piste::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent calc(25% - 1px),
+    rgba(8, 12, 10, 0.7) calc(25% - 1px),
+    rgba(8, 12, 10, 0.7) 25%
+  );
+}
+
+.hud-quete-piste i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--progression) 62%, #0e1a22),
+    var(--progression)
+  );
+  box-shadow: 0 0 8px rgba(127, 166, 191, 0.35);
+  transition: width 220ms ease;
+}
+
+.hud-quete-compte {
+  flex: none;
+  font-family: var(--police-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--or-clair);
+  white-space: nowrap;
+}
+
+.hud-quete-recompense {
+  display: flex;
+  align-items: center;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--texte-attenue);
+}
+
+.hud-quete-recompense > span[aria-hidden="true"] {
+  margin-inline: 5px;
+  color: var(--or);
+}
+
+.hud-quete-reperage {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  background: rgba(8, 14, 12, 0.62);
+  border: 1px solid rgba(201, 162, 74, 0.22);
+  font-size: 11px;
+}
+
+.hud-quete-reperage-icone {
+  position: relative;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-left: 2px;
+  background: var(--or-clair);
+  transform: rotate(45deg);
+  box-shadow: 0 0 4px rgba(232, 206, 128, 0.5);
+}
+
+.hud-quete-reperage.est-mob .hud-quete-reperage-icone {
+  width: 9px;
+  height: 9px;
+  border-radius: 50% 50% 50% 0;
+  background: #e08a72;
+  transform: rotate(-45deg);
+  box-shadow: 0 0 4px rgba(224, 138, 114, 0.55);
+}
+
+.hud-quete-reperage-nom {
+  min-width: 0;
+  flex: 1;
+  font-weight: 600;
+  color: var(--texte);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hud-quete-reperage-valeurs {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--police-mono);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--or-clair);
+  white-space: nowrap;
+}
+
+.hud-quete-reperage-valeurs > span[aria-hidden="true"] {
+  color: var(--cuivre-clair);
+}
+
+.hud-quete-pied {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 10px;
+}
+
+.hud-quete-suivie {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  letter-spacing: 0.04em;
+  color: #a9c4b0;
+}
+
+.hud-quete-suivie > span[aria-hidden="true"] {
+  color: var(--or-clair);
+  font-size: 9px;
+}
+
+.hud-quete-etat {
+  padding: 1px 6px;
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--or-clair);
+  background: rgba(201, 162, 74, 0.14);
+  border: 1px solid rgba(201, 162, 74, 0.32);
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.hud-quete-etat--prete {
+  color: #fff4d6;
+  background: #6a4e16;
+  border-color: #8f6b26;
+}
+
+.hud-quete-demo {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid rgba(201, 162, 74, 0.16);
+  font-size: 10px;
+  color: var(--brume);
+}
+
+.hud-quete-demo-titre {
+  margin-right: 2px;
+}
+
+.hud-quete-demo-bouton {
+  pointer-events: auto;
+  min-height: 24px;
+  padding: 3px 10px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--texte-attenue);
+  background: linear-gradient(180deg, rgba(34, 44, 39, 0.9), rgba(16, 25, 22, 0.92));
+  border: 1px solid rgba(201, 162, 74, 0.32);
+  border-radius: 3px;
+  cursor: pointer;
+  transition:
+    background var(--duree-survol) ease-out,
+    color var(--duree-survol) ease-out,
+    border-color var(--duree-survol) ease-out;
+}
+
+.hud-quete-demo-bouton:hover {
+  color: var(--texte);
+  border-color: rgba(232, 206, 128, 0.65);
+}
+
+.hud-quete-demo-bouton[aria-pressed="true"] {
+  color: #fff4d6;
+  background: #6a4e16;
+  border-color: #8f6b26;
+  box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.18);
+}
+
+.hud-quete-demo-bouton:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.hud-quete-demo-sep {
+  color: var(--cuivre-clair);
+}
+
+.hud-quete-pret-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.hud-quete-reclamer {
+  pointer-events: auto;
+  min-height: 30px;
+  padding: 6px 16px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #1a1208;
+  background: linear-gradient(180deg, #e8ce80, #a8822f);
+  border: 1px solid #f1dfa0;
+  border-radius: 4px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 230, 0.55),
+    0 2px 8px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  transition:
+    filter var(--duree-survol) ease-out,
+    transform var(--duree-survol) ease-out;
+}
+
+.hud-quete-reclamer:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.hud-quete-reclamer:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.hud-quete-reclamer:disabled {
+  color: #cdbfa5;
+  background: #31322e;
+  border-color: #4a4a44;
+  box-shadow: none;
+  cursor: default;
+  filter: none;
+  transform: none;
+}
+
+.hud-quete-pied--prete {
+  justify-content: flex-start;
+  margin-top: 10px;
+}
+
+/* 6. Notification de quête et bannière d’arrivée ------------------------- */
+.hud-toast {
+  position: absolute;
+  top: 252px;
+  right: 18px;
+  width: 256px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, rgba(22, 32, 27, 0.94), rgba(10, 16, 14, 0.94));
+  border: 1px solid rgba(201, 162, 74, 0.48);
+  box-shadow:
+    inset 0 1px 0 rgba(242, 232, 210, 0.08),
+    0 8px 20px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease,
+    visibility 0s linear 200ms;
+}
+
+.hud-cadre[data-hud-etat="quete"] .hud-toast {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease;
+}
+
+.hud-toast-icone {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: var(--or-clair);
+  background: radial-gradient(circle at 50% 35%, rgba(201, 162, 74, 0.26), rgba(11, 18, 16, 0.9) 72%);
+  border: 1px solid rgba(201, 162, 74, 0.42);
+}
+
+.hud-toast-icone svg {
+  width: 16px;
+  height: 16px;
+}
+
+.hud-toast-corps {
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+}
+
+.hud-toast-titre {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--or-clair);
+}
+
+.hud-toast-texte {
+  font-size: 10px;
+  color: var(--texte-attenue);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hud-banniere {
+  position: absolute;
+  top: 106px;
+  left: 0;
+  right: 0;
+  width: max-content;
+  max-width: 360px;
+  margin-inline: auto;
+  display: grid;
+  gap: 1px;
+  padding: 8px 34px;
+  text-align: center;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(9, 14, 12, 0.8) 16%,
+    rgba(9, 14, 12, 0.8) 84%,
+    transparent 100%
+  );
+  animation: hud-banniere-entree 1100ms ease-out both;
+}
+
+.hud-banniere::before,
+.hud-banniere::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 162, 74, 0.6), transparent);
+}
+
+.hud-banniere::before {
+  top: 0;
+}
+
+.hud-banniere::after {
+  bottom: 0;
+}
+
+@keyframes hud-banniere-entree {
+  from {
+    opacity: 0;
+    translate: 0 -10px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.hud-banniere-zone {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--brume);
+}
+
+.hud-banniere-lieu {
+  font-family: var(--police-titre);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--or-clair);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+}
+
+.hud-banniere-meta {
+  display: inline-flex;
+  justify-content: center;
+  gap: 5px;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--texte-attenue);
+}
+
+.hud-banniere-meta > span[aria-hidden="true"] {
+  color: var(--cuivre-clair);
+}
+
+/* 7. Mini-carte dessinée ------------------------------------------------- */
+.hud-minicarte {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 256px;
+  display: grid;
+  gap: 4px;
+  padding: 8px 8px 6px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, rgba(17, 26, 22, 0.92), rgba(9, 14, 12, 0.93));
+  border: 1px solid rgba(201, 162, 74, 0.4);
+  box-shadow:
+    inset 0 1px 0 rgba(242, 232, 210, 0.07),
+    inset 0 0 0 1px rgba(12, 9, 6, 0.6),
+    0 8px 22px rgba(0, 0, 0, 0.45);
+}
+
+.hud-minicarte-tete {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-inline: 2px;
+}
+
+.hud-minicarte-zone {
+  font-family: var(--police-titre);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--or-clair);
+}
+
+.hud-minicarte-jour {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brume);
+}
+
+.hud-minicarte-carte {
+  position: relative;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid #120d09;
+  background: #081d1a;
+}
+
+.hud-minicarte-carte svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 220 / 150;
+}
+
+.hud-minicarte-liseret {
+  position: absolute;
+  inset: 2px;
+  pointer-events: none;
+  border: 1px solid rgba(201, 162, 74, 0.24);
+  border-radius: 2px;
+}
+
+.hud-minicarte-pied {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-inline: 2px;
+}
+
+.hud-minicarte-coords {
+  font-family: var(--police-mono);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: var(--texte-attenue);
+  white-space: nowrap;
+}
+
+.hud-minicarte-legende {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--or-clair);
+  white-space: nowrap;
+}
+
+.hud-minicarte-legende i {
+  width: 6px;
+  height: 6px;
+  background: var(--or);
+  transform: rotate(45deg);
+}
+
+/* Marqueurs, itinéraires et étiquettes selon la cible active */
+.hud-route,
+.hud-etiquette {
+  transition: opacity 200ms ease;
+}
+
+.hud-route--zone,
+.hud-etiquette--zone {
+  opacity: 0;
+}
+
+.hud-minicarte[data-cible="zone"] .hud-route--zone,
+.hud-minicarte[data-cible="zone"] .hud-etiquette--zone {
+  opacity: 1;
+}
+
+.hud-minicarte[data-cible="zone"] .hud-route--mob,
+.hud-minicarte[data-cible="zone"] .hud-etiquette--mob {
+  opacity: 0;
+}
+
+.hud-carte-marqueur {
+  transition: opacity 200ms ease;
+}
+
+.hud-minicarte[data-cible="mob"] .hud-carte-marqueur--zone,
+.hud-minicarte[data-cible="zone"] .hud-carte-marqueur--mob {
+  opacity: 0.35;
+}
+
+.hud-minicarte[data-cible="mob"] .hud-carte-marqueur--zone .hud-carte-pulse,
+.hud-minicarte[data-cible="zone"] .hud-carte-marqueur--mob .hud-carte-pulse {
+  display: none;
+}
+
+.hud-carte-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hud-carte-pulse 2.2s ease-out infinite;
+}
+
+@keyframes hud-carte-pulse {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+.hud-carte-joueur-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hud-joueur-pulse 2.8s ease-out infinite;
+}
+
+@keyframes hud-joueur-pulse {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.45;
+  }
+  70% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+/* 8. Vitales, identité et avatar ---------------------------------------- */
+.hud-vitales {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  width: 288px;
+  display: grid;
+  gap: 7px;
+  padding: 10px 11px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, rgba(17, 26, 22, 0.9), rgba(9, 14, 12, 0.9));
+  border: 1px solid rgba(201, 162, 74, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(242, 232, 210, 0.07),
+    inset 0 0 0 1px rgba(12, 9, 6, 0.6),
+    0 8px 22px rgba(0, 0, 0, 0.45);
+}
+
+.hud-identite {
+  position: relative;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+}
+
+/* Avatar : toujours au même emplacement (left 0, top 0), identique à tous
+   les états ; anneau or/cuivre fixe. */
+.hud-avatar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #101b17;
+  border: 1.5px solid #c9a24a;
+  box-shadow:
+    0 0 0 2px #1a130e,
+    0 0 10px rgba(232, 206, 128, 0.28),
+    inset 0 0 6px rgba(0, 0, 0, 0.5);
+}
+
+.hud-avatar svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hud-identite-texte {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding-left: 56px;
+}
+
+.hud-identite-nom {
+  font-family: var(--police-titre);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--texte);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hud-identite-rang {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texte-attenue);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hud-vitales-jauges {
+  display: grid;
+  gap: 6px;
+}
+
+.hud-jauge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-jauge-icone {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid rgba(217, 123, 106, 0.5);
+  color: #e08a72;
+  background: radial-gradient(circle at 50% 35%, rgba(217, 123, 106, 0.3), rgba(11, 18, 16, 0.9) 72%);
+}
+
+.hud-jauge-icone--endurance {
+  border-color: rgba(127, 166, 191, 0.45);
+  color: #8fc0d8;
+  background: radial-gradient(circle at 50% 35%, rgba(127, 166, 191, 0.28), rgba(11, 18, 16, 0.9) 72%);
+}
+
+.hud-jauge-icone svg {
+  width: 12px;
+  height: 12px;
+}
+
+.hud-jauge-corps {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.hud-jauge-etiquettes {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hud-jauge-nom {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--texte-attenue);
+}
+
+.hud-jauge-valeur {
+  font-family: var(--police-mono);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--texte);
+  white-space: nowrap;
+}
+
+.hud-jauge-piste {
+  position: relative;
+  height: 7px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #120d09;
+  border: 1px solid rgba(201, 162, 74, 0.28);
+}
+
+.hud-jauge-piste::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent calc(10% - 1px),
+    rgba(8, 12, 10, 0.6) calc(10% - 1px),
+    rgba(8, 12, 10, 0.6) 10%
+  );
+}
+
+.hud-jauge-piste i {
+  display: block;
+  height: 100%;
+  transition: width 220ms ease;
+}
+
+[data-jauge="vie"] .hud-jauge-piste i {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--vie) 66%, #1c0806),
+    var(--vie)
+  );
+}
+
+[data-jauge="endurance"] .hud-jauge-piste i {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--endurance) 64%, #06130e),
+    var(--endurance)
+  );
+}
+
+/* État Combat : vie basse, teinte alerte et pulsation douce */
+.hud-cadre[data-hud-etat="combat"] [data-jauge="vie"] .hud-jauge-valeur {
+  color: #ffb39e;
+}
+
+.hud-cadre[data-hud-etat="combat"] [data-jauge="vie"] .hud-jauge-piste {
+  border-color: rgba(224, 138, 114, 0.6);
+}
+
+.hud-cadre[data-hud-etat="combat"] [data-jauge="vie"] .hud-jauge-piste i {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--vie) 72%, #240705),
+    color-mix(in srgb, var(--vie) 62%, #ffffff)
+  );
+  animation: hud-alerte-vie 1.2s ease-in-out infinite;
+}
+
+.hud-cadre[data-hud-etat="combat"] [data-jauge="vie"] .hud-jauge-icone {
+  border-color: rgba(255, 154, 126, 0.75);
+  animation: hud-alerte-icone 1.2s ease-in-out infinite;
+}
+
+@keyframes hud-alerte-vie {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.35);
+  }
+}
+
+@keyframes hud-alerte-icone {
+  0%,
+  100% {
+    box-shadow: 0 0 0 rgba(255, 154, 126, 0);
+  }
+  50% {
+    box-shadow: 0 0 8px rgba(255, 154, 126, 0.6);
+  }
+}
+
+.hud-vitales-ressources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(201, 162, 74, 0.16);
+  font-size: 10px;
+  color: var(--texte-attenue);
+}
+
+.hud-ressource {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.hud-ressource svg {
+  width: 14px;
+  height: 14px;
+  color: var(--or-clair);
+}
+
+.hud-ressource:nth-child(2) svg {
+  color: #9fc4d6;
+}
+
+.hud-ressource-valeur {
+  font-family: var(--police-mono);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--texte);
+}
+
+.hud-ressource-nom {
+  font-size: 9.5px;
+  color: var(--texte-attenue);
+}
+
+.hud-ressource-texte {
+  font-size: 10px;
+  color: var(--texte-attenue);
+}
+
+.hud-ressource-texte span {
+  font-family: var(--police-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--texte);
+}
+
+/* 9. Expérience et barre d’action --------------------------------------- */
+.hud-bas-centre {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  width: 440px;
+  margin-left: -220px;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+}
+
+.hud-xp {
+  width: 420px;
+  display: grid;
+  gap: 3px;
+}
+
+.hud-xp-tete {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+.hud-xp-nom {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--or-clair);
+}
+
+.hud-xp-niveau {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--texte);
+}
+
+.hud-xp-valeur {
+  font-family: var(--police-mono);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--texte-attenue);
+  white-space: nowrap;
+}
+
+.hud-xp-piste {
+  position: relative;
+  height: 7px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #120d09;
+  border: 1px solid rgba(201, 162, 74, 0.3);
+}
+
+.hud-xp-piste::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent calc(10% - 1px),
+    rgba(8, 12, 10, 0.65) calc(10% - 1px),
+    rgba(8, 12, 10, 0.65) 10%
+  );
+}
+
+.hud-xp-piste i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--xp) 62%, #1c1408),
+    var(--xp)
+  );
+  box-shadow: 0 0 8px rgba(216, 180, 90, 0.35);
+  transition: width 220ms ease;
+}
+
+.hud-action {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+
+.hud-action-objet {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 2px 9px;
+  font-size: 10px;
+  color: var(--texte);
+  background: rgba(11, 18, 16, 0.74);
+  border: 1px solid rgba(201, 162, 74, 0.2);
+  border-radius: 3px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.hud-action-objet-nom {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--or-clair);
+}
+
+.hud-action-objet-durabilite {
+  font-family: var(--police-mono);
+  font-size: 9.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--texte-attenue);
+}
+
+.hud-action-rail {
+  padding: 5px 6px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, rgba(26, 20, 15, 0.86), rgba(11, 16, 14, 0.9));
+  border: 1px solid rgba(201, 162, 74, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 200, 0.06),
+    0 8px 18px rgba(0, 0, 0, 0.45);
+}
+
+.hud-slots {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 4px;
+}
+
+.hud-slot {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #2a1f17, #17110d);
+  border: 1px solid #120d09;
+  box-shadow:
+    inset 0 0 0 1px rgba(201, 162, 74, 0.22),
+    inset 0 1px 0 rgba(242, 232, 210, 0.06);
+  color: var(--texte);
+}
+
+.hud-slot.est-actif {
+  background: linear-gradient(180deg, #3a2b1f, #20170f);
+  border-color: var(--or-clair);
+  box-shadow:
+    inset 0 0 0 1px rgba(232, 206, 128, 0.55),
+    0 0 10px rgba(232, 206, 128, 0.28);
+}
+
+.hud-slot.est-vide {
+  background: rgba(11, 16, 14, 0.55);
+  border-style: dashed;
+  border-color: rgba(201, 162, 74, 0.22);
+  box-shadow: none;
+}
+
+.hud-slot.est-verrouille {
+  color: #6f7c77;
+  background: linear-gradient(180deg, #1c1e1b, #12130f);
+  opacity: 0.92;
+}
+
+.hud-slot-num {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  font-family: var(--police-mono);
+  font-size: 7.5px;
+  line-height: 1;
+  color: rgba(205, 191, 165, 0.7);
+}
+
+.hud-slot-icone {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+.hud-slot:nth-child(1) .hud-slot-icone {
+  color: var(--or-clair);
+}
+
+.hud-slot:nth-child(2) .hud-slot-icone {
+  color: #f0d98a;
+}
+
+.hud-slot:nth-child(3) .hud-slot-icone {
+  color: #d8a86a;
+}
+
+.hud-slot:nth-child(4) .hud-slot-icone {
+  color: #f0c070;
+}
+
+.hud-slot:nth-child(5) .hud-slot-icone {
+  color: #cdbfa5;
+}
+
+.hud-slot:nth-child(6) .hud-slot-icone {
+  color: #b9c4c0;
+}
+
+.hud-slot:nth-child(7) .hud-slot-icone {
+  color: #a9b7ae;
+}
+
+.hud-slot:nth-child(8) .hud-slot-icone {
+  color: #d8c9a8;
+}
+
+.hud-slot-quantite {
+  position: absolute;
+  right: 3px;
+  bottom: 1px;
+  font-family: var(--police-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--texte);
+  text-shadow:
+    0 1px 2px #000,
+    0 0 3px #000;
+}
+
+.hud-slot-durabilite {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 3px;
+  height: 2.5px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: rgba(8, 10, 8, 0.85);
+}
+
+.hud-slot-durabilite i {
+  display: block;
+  height: 100%;
+  width: var(--d, 100%);
+  background: linear-gradient(90deg, #8fbe8f, #cfe8a8);
+}
+
+.hud-slot:nth-child(7) .hud-slot-durabilite i {
+  background: linear-gradient(90deg, #c9a24a, #e8ce80);
+}
+
+.hud-slot-bulle {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  padding: 3px 6px;
+  font-size: 9px;
+  white-space: nowrap;
+  color: var(--texte);
+  background: #0b1210;
+  border: 1px solid rgba(201, 162, 74, 0.4);
+  border-radius: 3px;
+  opacity: 0;
+  transition: opacity 120ms ease;
+  pointer-events: none;
+}
+
+.hud-slot:hover .hud-slot-bulle {
+  opacity: 1;
+}
+
+/* 10. Réticule, cible de combat, voile et dégâts ------------------------ */
+.hud-reticule {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  color: rgba(242, 232, 210, 0.82);
+}
+
+.hud-reticule-trait {
+  position: absolute;
+}
+
+.hud-reticule-trait--h {
+  left: -12px;
+  top: 0;
+  width: 24px;
+  height: 0;
+}
+
+.hud-reticule-trait--h::before,
+.hud-reticule-trait--h::after {
+  content: "";
+  position: absolute;
+  top: -0.5px;
+  width: 5px;
+  height: 1px;
+  background: currentColor;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.85);
+  opacity: 0.8;
+}
+
+.hud-reticule-trait--h::before {
+  left: 0;
+}
+
+.hud-reticule-trait--h::after {
+  right: 0;
+}
+
+.hud-reticule-trait--v {
+  top: -12px;
+  left: 0;
+  width: 0;
+  height: 24px;
+}
+
+.hud-reticule-trait--v::before,
+.hud-reticule-trait--v::after {
+  content: "";
+  position: absolute;
+  left: -0.5px;
+  width: 1px;
+  height: 5px;
+  background: currentColor;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.85);
+  opacity: 0.8;
+}
+
+.hud-reticule-trait--v::before {
+  top: 0;
+}
+
+.hud-reticule-trait--v::after {
+  bottom: 0;
+}
+
+.hud-reticule-point {
+  position: absolute;
+  left: -1.5px;
+  top: -1.5px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.85);
+}
+
+.hud-voile-combat {
+  position: absolute;
+  inset: 0;
+  display: none;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 52%, transparent 38%, rgba(120, 32, 24, 0.26) 100%),
+    linear-gradient(180deg, rgba(90, 22, 18, 0.16), transparent 30%, transparent 70%, rgba(90, 22, 18, 0.2));
+}
+
+.hud-cadre[data-hud-etat="combat"] .hud-voile-combat {
+  display: block;
+  animation: hud-voile-pouls 3s ease-in-out infinite alternate;
+}
+
+@keyframes hud-voile-pouls {
+  from {
+    opacity: 0.78;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hud-cible {
+  position: absolute;
+  left: calc(50% + 64px);
+  top: calc(50% - 36px);
+  width: 214px;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, rgba(30, 20, 16, 0.92), rgba(12, 14, 12, 0.92));
+  border: 1px solid rgba(224, 138, 114, 0.48);
+  box-shadow:
+    inset 0 1px 0 rgba(242, 232, 210, 0.07),
+    0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+.hud-cadre[data-hud-etat="combat"] .hud-cible {
+  display: flex;
+  animation: hud-cible-entree 260ms ease-out both;
+}
+
+@keyframes hud-cible-entree {
+  from {
+    opacity: 0;
+    translate: -8px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.hud-cible-medaillon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: #e08a72;
+  background: radial-gradient(circle at 50% 35%, rgba(224, 138, 114, 0.32), rgba(11, 18, 16, 0.92) 72%);
+  border: 1px solid rgba(224, 138, 114, 0.55);
+}
+
+.hud-cible-medaillon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.hud-cible-corps {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+}
+
+.hud-cible-sur {
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #ffb39e;
+}
+
+.hud-cible-nom {
+  font-family: var(--police-titre);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--texte);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hud-cible-vie {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.hud-cible-piste {
+  flex: 1;
+  height: 6px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: #120d09;
+  border: 1px solid rgba(224, 138, 114, 0.32);
+}
+
+.hud-cible-piste i {
+  display: block;
+  height: 100%;
+  width: var(--p, 60%);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--vie) 66%, #1c0806),
+    var(--vie)
+  );
+}
+
+.hud-cible-valeur {
+  font-family: var(--police-mono);
+  font-size: 9.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--texte);
+  white-space: nowrap;
+}
+
+.hud-cible-niveau {
+  align-self: flex-start;
+  flex: none;
+  padding: 2px 5px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texte-attenue);
+  border: 1px solid rgba(201, 162, 74, 0.3);
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.hud-degats {
+  position: absolute;
+  left: calc(50% + 24px);
+  top: calc(50% - 44px);
+  display: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffd2c2;
+  text-shadow:
+    0 1px 2px #1a0705,
+    0 0 6px rgba(0, 0, 0, 0.7);
+}
+
+.hud-cadre[data-hud-etat="combat"] .hud-degats {
+  display: block;
+  animation: hud-degats-flotte 1.8s ease-out infinite;
+}
+
+@keyframes hud-degats-flotte {
+  0% {
+    opacity: 0;
+    translate: 0 4px;
+  }
+  18% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  75% {
+    opacity: 1;
+    translate: 0 -10px;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 -14px;
+  }
+}
+
+/* 11. Barre des états de démo (hors canvas) ----------------------------- */
+.hud-barre-etats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid rgba(201, 162, 74, 0.2);
+  border-radius: 6px;
+  background: linear-gradient(180deg, rgba(26, 20, 15, 0.72), rgba(11, 16, 14, 0.84));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 200, 0.06),
+    0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.hud-barre-etats-titre {
+  margin-right: 6px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--or-clair);
+}
+
+.hud-etat-bouton {
+  position: relative;
+  min-height: 32px;
+  padding: 6px 12px;
+  font-family: var(--police-corps);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--texte);
+  background: linear-gradient(180deg, #2a1f17, #17110d);
+  border: 1px solid #120d09;
+  border-radius: 4px;
+  box-shadow:
+    inset 0 0 0 1px rgba(201, 162, 74, 0.22),
+    inset 0 1px 0 rgba(242, 232, 210, 0.06);
+  cursor: pointer;
+  transition:
+    background var(--duree-survol) ease-out,
+    border-color var(--duree-survol) ease-out,
+    transform var(--duree-survol) ease-out;
+}
+
+.hud-etat-bouton:hover {
+  border-color: rgba(232, 206, 128, 0.6);
+  transform: translateY(-1px);
+}
+
+.hud-etat-bouton:active {
+  transform: translateY(0);
+}
+
+.hud-etat-bouton[aria-pressed="true"] {
+  color: #fff4d6;
+  background: #6a4e16;
+  border-color: #8f6b26;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 200, 0.22),
+    0 0 10px rgba(232, 206, 128, 0.2);
+}
+
+.hud-etat-bouton:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.hud-barre-etats-aide {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-wrap: wrap;
+  font-size: 10px;
+  color: var(--brume);
+}
+
+.hud-barre-etats-aide kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  font-family: var(--police-mono);
+  font-size: 9.5px;
+  line-height: 1.4;
+  color: var(--or-clair);
+  background: rgba(11, 18, 16, 0.8);
+  border: 1px solid rgba(201, 162, 74, 0.35);
+  border-radius: 3px;
+}
+
+/* 12. Mouvement réduit --------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .hud-etoile,
+  .hud-houle--lente,
+  .hud-houle--rapide,
+  .hud-phare-faisceau,
+  .hud-reflet-lune,
+  .hud-brume-svg,
+  .hud-brume-css,
+  .hud-carte-pulse,
+  .hud-carte-joueur-pulse,
+  .hud-banniere,
+  .hud-cadre[data-hud-etat="combat"] .hud-cible,
+  .hud-cadre[data-hud-etat="combat"] .hud-degats,
+  .hud-cadre[data-hud-etat="combat"] .hud-voile-combat,
+  .hud-cadre[data-hud-etat="combat"] [data-jauge="vie"] .hud-jauge-piste i,
+  .hud-cadre[data-hud-etat="combat"] [data-jauge="vie"] .hud-jauge-icone {
+    animation: none !important;
+  }
+
+  .hud-carte-pulse,
+  .hud-carte-joueur-pulse {
+    opacity: 0 !important;
+  }
+
+  .hud-boussole-repere,
+  .hud-route,
+  .hud-etiquette,
+  .hud-carte-marqueur,
+  .hud-toast,
+  .hud-couche {
+    transition: none !important;
+  }
+}
