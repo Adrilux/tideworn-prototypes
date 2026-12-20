@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HUD en jeu — refonte 360° — Tideworn</title>
+  <link rel="stylesheet" href="assets/css/socle.css">
+  <link rel="stylesheet" href="assets/css/hud.css">
+  <script src="assets/js/hud.js" defer></script>
+</head>
+<body class="hud-page-corps">
+  <a class="hud-evitement tw-visuellement-cache" href="#hud-principal">Aller au prototype</a>
+
+  <!-- =====================================================================
+       SPRITE SVG LOCAL — icônes du HUD (aucune ressource externe)
+       ===================================================================== -->
+  <svg class="hud-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="hud-ic-epee" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 3.4L10.6 12.8l1.9 1.9L21.9 5.3z" fill="currentColor" fill-opacity=".2"/>
+          <path d="M20 3.4L10.6 12.8l1.9 1.9L21.9 5.3z"/>
+          <path d="M12.5 14.7l-2.1 2.1M6.4 15.5l2.1 2.1M4.2 17.7l2.1 2.1"/>
+          <path d="M4.2 17.7L2.4 21.6l3.9-1.8"/>
+        </g>
+      </symbol>
+      <symbol id="hud-ic-lanterne" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 4.2h6M12 2.2v2"/>
+          <path d="M8.4 7h7.2l1 12.4H7.4z" fill="currentColor" fill-opacity=".12"/>
+          <rect x="9.6" y="9.2" width="4.8" height="6.8" rx="1" fill="currentColor" fill-opacity=".38"/>
+          <path d="M7.4 19.4h9.2"/>
+          <circle cx="12" cy="12.6" r="1.7" fill="currentColor"/>
+        </g>
+      </symbol>
+      <symbol id="hud-ic-pain" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.2 14.4c0-4.2 3.4-7.4 7.8-7.4s7.8 3.2 7.8 7.4c0 2.2-1.6 3.8-3.8 3.8H8c-2.2 0-3.8-1.6-3.8-3.8z" fill="currentColor" fill-opacity=".18"/>
+          <path d="M8.2 8.8L6.9 12M12 7.6v4M15.8 8.8l1.3 3.2"/>
+        </g>
+      </symbol>
+      <symbol id="hud-ic-torche" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11.2 10.4L9.4 21h5.2l-1.8-10.6z" fill="currentColor" fill-opacity=".14"/>
+          <path d="M9.4 21h5.2"/>
+          <path d="M12 10.2c-2.9-2-3-5.2 0-8.2 3 3 2.9 6.2 0 8.2z" fill="currentColor" fill-opacity=".3"/>
+          <path d="M12 9.2c-1.3-1.5-1.2-3.1 0-4.8 1.2 1.7 1.3 3.3 0 4.8z" fill="currentColor"/>
+        </g>
+      </symbol>
+      <symbol id="hud-ic-corde" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="11.6" cy="7.4" rx="6.8" ry="3.2"/>
+          <path d="M4.8 7.4v6.4c0 1.8 3 3.2 6.8 3.2s6.8-1.4 6.8-3.2V7.4"/>
+          <path d="M4.8 10.6c0 1.8 3 3.2 6.8 3.2s6.8-1.4 6.8-3.2"/>
+          <path d="M18.4 9.2c1.7.9 2 3.4.4 4.6"/>
+          <path d="M18.8 13.8l-1.5 2.4 2.6.2"/>
+        </g>
+      </symbol>
+      <symbol id="hud-ic-crochet" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3.4v10.8"/>
+          <path d="M12 14.2c0 3.2 2.6 5.6 5.6 5.6"/>
+          <path d="M12 14.2c0 3.2-2.6 5.6-5.6 5.6"/>
+          <path d="M12 3.4L9.2 6.2M12 3.4l2.8 2.8"/>
+          <circle cx="12" cy="3.6" r="1.4" fill="currentColor" stroke="none"/>
+        </g>
+      </symbol>
+      <symbol id="hud-ic-canne" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3.6 20.4L18.6 4.4"/>
+          <path d="M18.6 4.4c2.4 3.2 1.8 7.4-1.2 10.4"/>
+          <path d="M17.4 14.8v3.6"/>
+          <path d="M17.4 18.4l-1.8 2.2M17.4 18.4l1.8 2.2"/>
+          <circle cx="17.4" cy="21.4" r=".9" fill="currentColor" stroke="none"/>
+        </g>
+      </symbol>
+      <symbol id="hud-ic-carte" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3.4 6.4l5.8-2 5.6 2 5.8-2v13.2l-5.8 2-5.6-2-5.8 2z" fill="currentColor" fill-opacity=".14"/>
+          <path d="M9.2 4.4v13.2M14.8 6.4v13.2"/>
+          <path d="M5.8 9.2l2 2 2-1.2"/>
+          <circle cx="17.4" cy="9.4" r="1.4" fill="currentColor" stroke="none"/>
+        </g>
+      </symbol>
+      <symbol id="hud-ic-verrou" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5.4" y="10.6" width="13.2" height="9.4" rx="2" fill="currentColor" fill-opacity=".12"/>
+          <path d="M8.2 10.6V8a3.8 3.8 0 0 1 7.6 0v2.6"/>
+          <circle cx="12" cy="15.2" r="1.3" fill="currentColor" stroke="none"/>
+        </g>
+      </symbol>
+      <symbol id="hud-ic-coeur" viewBox="0 0 24 24">
+        <path d="M12 20.2S3.8 15.4 3.8 9.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8.2 2.6c0 5.8-8.2 10.6-8.2 10.6z" fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="hud-ic-souffle" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3.4 8.6c3.4-3 6.8-3 10.2 0s6.8 3 10.2 0" opacity=".55"/>
+          <path d="M3.4 13c3.4-3 6.8-3 10.2 0s6.8 3 10.2 0"/>
+          <path d="M3.4 17.4c3.4-3 6.8-3 10.2 0s6.8 3 10.2 0" opacity=".55"/>
+        </g>
+      </symbol>
+      <symbol id="hud-ic-etoile" viewBox="0 0 24 24">
+        <path d="M12 2.8l2.5 6.7L21.2 12l-6.7 2.5L12 21.2l-2.5-6.7L2.8 12l6.7-2.5z" fill="currentColor" fill-opacity=".24" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="hud-ic-piece" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.4">
+          <circle cx="12" cy="12" r="8.4" fill="currentColor" fill-opacity=".14"/>
+          <circle cx="12" cy="12" r="6" stroke-dasharray="1.6 2.4" opacity=".6"/>
+          <path d="M12 7.2l1.5 3.3 3.3 1.5-3.3 1.5L12 16.8l-1.5-3.3L7.2 12l3.3-1.5z" fill="currentColor" stroke="none"/>
+        </g>
+      </symbol>
+      <symbol id="hud-ic-wornium" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 16c1.4-4.6 4.4-7.2 8-7.2s6.6 2.6 8 7.2c-2.4 2.2-5.1 3.3-8 3.3s-5.6-1.1-8-3.3z" fill="currentColor" fill-opacity=".14"/>
+          <path d="M7 16.4c1-2.8 2.8-4.6 5-4.6s4 1.8 5 4.6" opacity=".7"/>
+          <circle cx="12" cy="10" r="3.6" fill="currentColor" fill-opacity=".3"/>
+          <path d="M10.4 9c.6-.6 1.3-.9 2.1-1"/>
+        </g>
+      </symbol>
+      <symbol id="hud-ic-lune" viewBox="0 0 24 24">
+        <path d="M15.8 3.6a8.4 8.4 0 1 0 4.6 11.2 7 7 0 0 1-4.6-11.2z" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="hud-ic-brume" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M3.4 9.2h17.2" opacity=".55"/>
+          <path d="M5.4 13h13.2"/>
+          <path d="M3.4 16.8h17.2" opacity=".55"/>
+        </g>
+      </symbol>
+      <symbol id="hud-ic-coche" viewBox="0 0 24 24">
+        <path d="M4.6 12.8l4.8 4.8L19.4 7.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="hud-ic-rouleau" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 4.4h11.4a2.6 2.6 0 0 1 0 5.2H8.4a2.6 2.6 0 0 0 0 5.2H18" fill="currentColor" fill-opacity=".1"/>
+          <path d="M6 4.4v12.2"/>
+          <path d="M6 16.6c0 1.8 1.2 3 3 3h9"/>
+        </g>
+      </symbol>
+      <symbol id="hud-ic-rodeur" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3.2c3.6 0 6 2.8 6.6 6.8.4 2.6.2 5.4-.8 8.2-1.8 1.6-3.8 2.4-5.8 2.4s-4-.8-5.8-2.4c-1-2.8-1.2-5.6-.8-8.2.6-4 3-6.8 6.6-6.8z" fill="currentColor" fill-opacity=".16"/>
+          <path d="M8.8 21.4c.4-1.8 1.4-3 3.2-3s2.8 1.2 3.2 3"/>
+          <path d="M9.2 11.6h2.2M12.6 11.6h2.2" stroke-width="1.8"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ============================== EN-TÊTE ============================== -->
+  <header class="hud-entete">
+    <div class="hud-entete-titres">
+      <p class="hud-sur-titre">Tideworn · refonte HUD &amp; écrans · lot 1 Chrome</p>
+      <h1 class="hud-titre">HUD en jeu <em>boussole 360°, mini-carte &amp; quête suivie</em></h1>
+      <p class="hud-sous-titre">
+        Canvas 1120&nbsp;×&nbsp;630 à l’échelle du jeu&nbsp;: ruban 360° continu, mini-carte dessinée, quête
+        géolocalisée (mob ou zone), avatar rond fixe et états de démonstration.
+      </p>
+    </div>
+    <div class="hud-entete-meta">
+      <span class="hud-badge hud-badge--cuivre">Proposition</span>
+      <span class="hud-badge">À valider</span>
+    </div>
+  </header>
+
+  <main id="hud-principal" class="hud-main">
+    <section class="hud-presentation" aria-labelledby="hud-titre-apercu" data-hud-presentation>
+      <h2 id="hud-titre-apercu" class="tw-visuellement-cache">Aperçu du HUD en jeu</h2>
+
+      <div class="hud-legende">
+        <p>Aperçu de jeu · 16:9 · 1120&nbsp;×&nbsp;630</p>
+        <p>Valeurs de démo — <strong>Testeur</strong>, niveau 7</p>
+      </div>
+
+      <!-- ====================== VIEWPORT DE JEU 16:9 ====================== -->
+      <div class="hud-cadre" data-hud-etat="normal" role="group" aria-label="Aperçu du HUD en jeu">
+        <div class="hud-canvas" data-hud-canvas>
+
+          <!-- ------------------------- SCÈNE PORT ENGLOUTI ------------------------- -->
+          <div class="hud-scene" aria-hidden="true">
+            <svg viewBox="0 0 1120 630" preserveAspectRatio="xMidYMid slice" focusable="false">
+              <defs>
+                <linearGradient id="hud-ciel" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#060f0e"/>
+                  <stop offset=".34" stop-color="#0f211f"/>
+                  <stop offset=".62" stop-color="#243b34"/>
+                  <stop offset=".79" stop-color="#665541"/>
+                  <stop offset=".9" stop-color="#a47850"/>
+                  <stop offset="1" stop-color="#c79a66"/>
+                </linearGradient>
+                <linearGradient id="hud-mer" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#1b3a35"/>
+                  <stop offset=".32" stop-color="#102a26"/>
+                  <stop offset="1" stop-color="#040d0b"/>
+                </linearGradient>
+                <radialGradient id="hud-lune-halo" cx=".5" cy=".5" r=".5">
+                  <stop offset="0" stop-color="#f4ecd8" stop-opacity=".5"/>
+                  <stop offset=".4" stop-color="#e8ce80" stop-opacity=".16"/>
+                  <stop offset="1" stop-color="#e8ce80" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="hud-horizon" cx=".5" cy=".5" r=".5">
+                  <stop offset="0" stop-color="#f0c88a" stop-opacity=".34"/>
+                  <stop offset=".55" stop-color="#c99a63" stop-opacity=".12"/>
+                  <stop offset="1" stop-color="#c99a63" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="hud-faisceau" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#ffe7a8" stop-opacity=".34"/>
+                  <stop offset=".55" stop-color="#ffe7a8" stop-opacity=".1"/>
+                  <stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/>
+                </linearGradient>
+                <filter id="hud-flou" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="12"/>
+                </filter>
+                <filter id="hud-grain" x="0" y="0" width="100%" height="100%">
+                  <feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="2" stitchTiles="stitch"/>
+                  <feColorMatrix type="saturate" values="0"/>
+                  <feComponentTransfer>
+                    <feFuncA type="linear" slope=".055"/>
+                  </feComponentTransfer>
+                </filter>
+              </defs>
+
+              <!-- Ciel et étoiles -->
+              <rect width="1120" height="630" fill="url(#hud-ciel)"/>
+              <g fill="#f2e8d2">
+                <circle class="hud-etoile" style="--i:0" cx="64" cy="58" r="1.2" opacity=".7"/>
+                <circle class="hud-etoile" style="--i:1" cx="142" cy="104" r=".9" opacity=".45"/>
+                <circle class="hud-etoile" style="--i:2" cx="214" cy="48" r="1.4" opacity=".8"/>
+                <circle class="hud-etoile" style="--i:3" cx="286" cy="126" r=".8" opacity=".4"/>
+                <circle class="hud-etoile" style="--i:4" cx="352" cy="72" r="1.1" opacity=".65"/>
+                <circle class="hud-etoile" style="--i:5" cx="428" cy="38" r="1.5" opacity=".75"/>
+                <circle class="hud-etoile" style="--i:6" cx="502" cy="112" r=".9" opacity=".5"/>
+                <circle class="hud-etoile" style="--i:7" cx="576" cy="64" r="1.2" opacity=".6"/>
+                <circle class="hud-etoile" style="--i:8" cx="648" cy="146" r=".8" opacity=".35"/>
+                <circle class="hud-etoile" style="--i:9" cx="702" cy="42" r="1.3" opacity=".7"/>
+                <circle class="hud-etoile" style="--i:10" cx="868" cy="52" r="1.1" opacity=".6"/>
+                <circle class="hud-etoile" style="--i:11" cx="934" cy="118" r=".9" opacity=".45"/>
+                <circle class="hud-etoile" style="--i:12" cx="1012" cy="46" r="1.5" opacity=".8"/>
+                <circle class="hud-etoile" style="--i:13" cx="1080" cy="138" r="1" opacity=".5"/>
+                <circle class="hud-etoile" style="--i:14" cx="248" cy="186" r=".8" opacity=".3"/>
+                <circle class="hud-etoile" style="--i:15" cx="452" cy="196" r="1" opacity=".35"/>
+                <circle class="hud-etoile" style="--i:16" cx="626" cy="214" r=".7" opacity=".28"/>
+                <circle class="hud-etoile" style="--i:17" cx="1044" cy="212" r=".9" opacity=".3"/>
+              </g>
+
+              <!-- Lune -->
+              <circle cx="800" cy="112" r="78" fill="url(#hud-lune-halo)"/>
+              <circle cx="800" cy="112" r="27" fill="#f4ecd8"/>
+              <circle cx="790" cy="104" r="5.4" fill="#d9cdb0" opacity=".55"/>
+              <circle cx="810" cy="118" r="7" fill="#d9cdb0" opacity=".4"/>
+              <circle cx="797" cy="124" r="3.4" fill="#d9cdb0" opacity=".5"/>
+
+              <!-- Nuages hauts -->
+              <g fill="#a9b7ae" opacity=".09" filter="url(#hud-flou)">
+                <ellipse cx="238" cy="176" rx="150" ry="16"/>
+                <ellipse cx="430" cy="142" rx="120" ry="12"/>
+                <ellipse cx="904" cy="190" rx="170" ry="17"/>
+                <ellipse cx="640" cy="228" rx="210" ry="20"/>
+              </g>
+
+              <!-- Ville et mâts à l'horizon -->
+              <g fill="#07100e" opacity=".92">
+                <rect x="0" y="326" width="38" height="26"/>
+                <rect x="42" y="334" width="30" height="18"/>
+                <rect x="76" y="318" width="26" height="34"/>
+                <rect x="108" y="330" width="42" height="22"/>
+                <rect x="154" y="322" width="20" height="30"/>
+                <rect x="178" y="336" width="52" height="16"/>
+                <rect x="236" y="326" width="34" height="26"/>
+                <rect x="274" y="338" width="46" height="14"/>
+                <rect x="324" y="318" width="24" height="34"/>
+                <rect x="352" y="332" width="58" height="20"/>
+                <rect x="414" y="324" width="28" height="28"/>
+                <rect x="446" y="338" width="62" height="14"/>
+                <rect x="512" y="320" width="22" height="32"/>
+                <rect x="538" y="330" width="46" height="22"/>
+                <rect x="588" y="340" width="52" height="12"/>
+                <rect x="644" y="322" width="30" height="30"/>
+                <rect x="678" y="334" width="44" height="18"/>
+                <rect x="726" y="326" width="24" height="26"/>
+                <rect x="754" y="338" width="58" height="14"/>
+                <rect x="816" y="324" width="30" height="28"/>
+                <rect x="850" y="334" width="38" height="18"/>
+                <rect x="892" y="320" width="22" height="32"/>
+                <rect x="918" y="332" width="52" height="20"/>
+                <rect x="974" y="326" width="28" height="26"/>
+                <rect x="1006" y="338" width="46" height="14"/>
+                <rect x="1056" y="330" width="64" height="22"/>
+              </g>
+              <g stroke="#07100e" stroke-width="2" stroke-linecap="round" opacity=".9">
+                <path d="M118 326V292M108 300h20M118 306l-8 8M118 312l8 8"/>
+                <path d="M260 326V286M248 298h24M260 304l-9 9M260 312l9 9"/>
+                <path d="M706 326V290M694 302h24M706 310l-8 8"/>
+                <path d="M860 326V294M852 302h16"/>
+              </g>
+
+              <!-- Falaise et phare -->
+              <path d="M872 352c14-20 34-32 58-36l52-6 60 10 78 32z" fill="#07120f"/>
+              <g class="hud-phare">
+                <path d="M964 342l6-82h18l6 82z" fill="#b9a98a" stroke="#191410" stroke-width="1.4"/>
+                <path d="M968 302h24M969 286h22" stroke="#8a5a34" stroke-width="6" opacity=".85"/>
+                <path d="M966 264h26l-2 8h-22z" fill="#241a12"/>
+                <rect x="970" y="252" width="18" height="12" fill="#f0d98a"/>
+                <path d="M967 252l12-12 12 12z" fill="#17110d"/>
+                <path d="M972 264v78M986 264v78" stroke="#191410" stroke-width=".8" opacity=".45"/>
+                <path d="M961 268h36" stroke="#191410" stroke-width="1.4"/>
+                <circle cx="979" cy="258" r="24" fill="#f0d98a" opacity=".14"/>
+                <circle cx="979" cy="258" r="5" fill="#fff0b8"/>
+                <g transform="translate(979 258)">
+                  <g class="hud-phare-faisceau" style="transform-origin:0 0">
+                    <path d="M0 0L-330-52L-330 52z" fill="url(#hud-faisceau)"/>
+                    <path d="M0 0L-260-20L-260 20z" fill="#ffe7a8" opacity=".08"/>
+                  </g>
+                </g>
+              </g>
+
+              <!-- Mer -->
+              <rect y="352" width="1120" height="278" fill="url(#hud-mer)"/>
+              <ellipse cx="620" cy="354" rx="520" ry="22" fill="url(#hud-horizon)"/>
+              <path d="M0 352h1120" stroke="#d8ad72" stroke-width="1" opacity=".32"/>
+
+              <!-- Houle lointaine -->
+              <g class="hud-houle hud-houle--lente" fill="none" stroke="#8fb0a0" stroke-linecap="round" opacity=".2">
+                <path d="M-40 368c60-5 120-5 180 0s120 5 180 0 120-5 180 0 120 5 180 0 120-5 180 0 120 5 180 0 120-5 180 0 120 5 180 0" stroke-width="1.4"/>
+                <path d="M-40 382c60-6 120-6 180 0s120 6 180 0 120-6 180 0 120 6 180 0 120-6 180 0 120 6 180 0 120-6 180 0 120 6 180 0" stroke-width="1.1"/>
+                <path d="M-40 398c60-6 120-6 180 0s120 6 180 0 120-6 180 0 120 6 180 0 120-6 180 0 120 6 180 0 120-6 180 0 120 6 180 0" stroke-width=".9" opacity=".7"/>
+              </g>
+
+              <!-- Reflet de lune -->
+              <g class="hud-reflet-lune" stroke="#f0d98a" stroke-linecap="round">
+                <path d="M776 372h48" stroke-width="2" opacity=".55"/>
+                <path d="M766 384h68" stroke-width="1.8" opacity=".42"/>
+                <path d="M774 398h52" stroke-width="1.6" opacity=".34"/>
+                <path d="M758 414h84" stroke-width="1.4" opacity=".28"/>
+                <path d="M772 432h56" stroke-width="1.2" opacity=".24"/>
+                <path d="M748 454h104" stroke-width="1.1" opacity=".2"/>
+                <path d="M770 478h60" stroke-width="1" opacity=".16"/>
+              </g>
+
+              <!-- Reflet du phare -->
+              <g stroke="#f0d98a" stroke-linecap="round" opacity=".22">
+                <path d="M966 366h26" stroke-width="1.6"/>
+                <path d="M960 382h38" stroke-width="1.3" opacity=".8"/>
+                <path d="M968 402h22" stroke-width="1.1" opacity=".7"/>
+                <path d="M958 428h42" stroke-width="1" opacity=".55"/>
+              </g>
+
+              <!-- Houle proche -->
+              <g class="hud-houle hud-houle--rapide" fill="none" stroke="#7fa08c" stroke-linecap="round" opacity=".26">
+                <path d="M-30 446c70-8 140-8 210 0s140 8 210 0 140-8 210 0 140 8 210 0 140-8 210 0 140 8 210 0 140-8 210 0" stroke-width="1.6"/>
+                <path d="M-30 480c70-9 140-9 210 0s140 9 210 0 140-9 210 0 140 9 210 0 140-9 210 0 140 9 210 0 140-9 210 0" stroke-width="1.3" opacity=".8"/>
+                <path d="M-30 520c70-9 140-9 210 0s140 9 210 0 140-9 210 0 140 9 210 0 140-9 210 0 140 9 210 0 140-9 210 0" stroke-width="1.1" opacity=".6"/>
+                <path d="M-30 566c70-9 140-9 210 0s140 9 210 0 140-9 210 0 140 9 210 0 140-9 210 0 140 9 210 0 140-9 210 0" stroke-width=".9" opacity=".45"/>
+              </g>
+
+              <!-- Quai de gauche -->
+              <g class="hud-quai">
+                <path d="M0 492l340-56 84 16-38 26L0 534z" fill="#21160e" stroke="#0b0704" stroke-width="1.2"/>
+                <path d="M0 534l386-56 38 0-36 24L0 566z" fill="#140d08" stroke="#0b0704" stroke-width="1"/>
+                <path d="M22 500l320-52M18 514l330-54M14 528l340-56" stroke="#3a2a1b" stroke-width="1" opacity=".55"/>
+                <g fill="#120c08" stroke="#0b0704" stroke-width="1">
+                  <rect x="62" y="470" width="9" height="86"/>
+                  <rect x="158" y="454" width="9" height="86"/>
+                  <rect x="254" y="438" width="9" height="86"/>
+                  <rect x="344" y="424" width="9" height="82"/>
+                </g>
+                <g>
+                  <circle cx="66" cy="466" r="2.4" fill="#f0d98a"/>
+                  <circle cx="66" cy="466" r="11" fill="#f0d98a" opacity=".12"/>
+                  <circle cx="162" cy="450" r="2.4" fill="#f0d98a"/>
+                  <circle cx="162" cy="450" r="11" fill="#f0d98a" opacity=".12"/>
+                  <circle cx="258" cy="434" r="2.4" fill="#f0d98a"/>
+                  <circle cx="258" cy="434" r="11" fill="#f0d98a" opacity=".12"/>
+                </g>
+              </g>
+
+              <!-- Barque amarrée -->
+              <g class="hud-bateau">
+                <path d="M300 470c50 22 120 22 180 2l-18 34c-52 16-106 12-146-4z" fill="#0a1310" stroke="#050a08" stroke-width="1.2"/>
+                <path d="M390 468V368" stroke="#0a1310" stroke-width="4" stroke-linecap="round"/>
+                <path d="M390 374l58 66h-58z" fill="#0d1814" opacity=".92"/>
+                <path d="M390 380l-46 60h46z" fill="#091310"/>
+                <path d="M390 374v96M390 374l58 66M390 374l-46 60" stroke="#1e2c26" stroke-width=".8" opacity=".55"/>
+                <circle cx="330" cy="488" r="2.2" fill="#f0d98a"/>
+                <circle cx="330" cy="488" r="9" fill="#f0d98a" opacity=".12"/>
+              </g>
+
+              <!-- Barque lointaine -->
+              <g fill="#08110e" opacity=".85">
+                <path d="M700 486c30 12 64 12 94 0l-10 18c-26 8-50 6-72-2z"/>
+                <path d="M746 486V416" stroke="#08110e" stroke-width="2.4"/>
+                <path d="M746 420l34 44h-34z" opacity=".8"/>
+                <circle cx="716" cy="492" r="1.4" fill="#e8ce80" opacity=".8"/>
+              </g>
+
+              <!-- Avant-plan : bitte d'amarrage et cordages -->
+              <g fill="#080604">
+                <ellipse cx="82" cy="602" rx="34" ry="11"/>
+                <path d="M62 602c0-22 6-40 20-40s20 18 20 40z"/>
+              </g>
+              <g fill="none" stroke="#3a2a1b" stroke-width="2" stroke-linecap="round" opacity=".8">
+                <path d="M66 596c-22-8-30-22-28-38"/>
+                <path d="M96 594c30-4 46-18 50-36"/>
+              </g>
+              <g stroke="#0a1512" stroke-width="2" stroke-linecap="round" opacity=".8">
+                <path d="M1058 630c-6-30-2-56 10-78M1072 630c4-26 12-48 28-64M1086 630c2-20 8-36 20-48"/>
+              </g>
+
+              <!-- Brume au ras de l'eau -->
+              <g fill="#a9b7ae" filter="url(#hud-flou)" opacity=".16">
+                <ellipse class="hud-brume-svg" cx="280" cy="386" rx="240" ry="26"/>
+                <ellipse class="hud-brume-svg" cx="700" cy="404" rx="300" ry="30"/>
+                <ellipse class="hud-brume-svg" cx="980" cy="380" rx="200" ry="24"/>
+              </g>
+
+              <!-- Grain -->
+              <rect width="1120" height="630" filter="url(#hud-grain)" opacity=".55"/>
+            </svg>
+            <span class="hud-vignette"></span>
+            <span class="hud-brume-css"></span>
+          </div>
+
+          <!-- ============================ COUCHE HUD ============================ -->
+          <div class="hud-couche" data-hud-couche>
+
+            <!-- Boussole 360° continue + cap + jour/météo -->
+            <div class="hud-boussole" aria-label="Boussole">
+              <div class="boussole-fenetre" role="slider" tabindex="0" aria-label="Boussole"
+                   aria-valuemin="0" aria-valuemax="359" aria-valuenow="62"
+                   aria-valuetext="62 degrés, nord-est" aria-describedby="boussole-aide" data-boussole>
+                <div class="boussole-piste" data-ruban-piste aria-hidden="true"></div>
+                <span class="boussole-curseur" aria-hidden="true"></span>
+                <span class="boussole-repere" data-repere-cible aria-hidden="true">
+                  <span class="repere-chevron repere-chevron--g"></span>
+                  <span class="repere-losange"></span>
+                  <span class="repere-chevron repere-chevron--d"></span>
+                </span>
+                <span class="boussole-bord boussole-bord--g" aria-hidden="true"></span>
+                <span class="boussole-bord boussole-bord--d" aria-hidden="true"></span>
+              </div>
+              <p class="boussole-cap">
+                <span data-cap-visible data-cle="tideworn.hud.compass.cap">Cap&nbsp;62° · NE</span>
+              </p>
+              <p class="boussole-meta">
+                <span class="boussole-meta-bloc">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#hud-ic-lune"></use></svg>
+                  <span data-cle="tideworn.hud.compass.day">Jour 2</span>
+                </span>
+                <span class="boussole-meta-point" aria-hidden="true">◆</span>
+                <span class="boussole-meta-bloc">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#hud-ic-brume"></use></svg>
+                  <span data-cle="tideworn.hud.weather.fog">Brume</span>
+                </span>
+              </p>
+              <p class="tw-visuellement-cache" id="boussole-aide">
+                Glissez le ruban ou utilisez la molette. Flèches gauche et droite&nbsp;: 1 degré par appui,
+                12 degrés par seconde en maintien, Maj pour 15 degrés. Origine&nbsp;: retour au cap 62 degrés.
+                Raccourcis R et T hors champ.
+              </p>
+              <p class="tw-visuellement-cache" data-cap-resume>Cap&nbsp;62 degrés, nord-est.</p>
+            </div>
+
+            <!-- Quête suivie (active : mob ou zone) -->
+            <aside class="hud-quete" aria-label="Quête suivie">
+              <div class="hud-quete-actif" data-quete-active>
+                <header class="hud-quete-tete">
+                  <span class="hud-quete-sur" data-cle="tideworn.hud.quest.title">Quête en cours</span>
+                  <span class="hud-quete-type" data-quete-type data-cle="tideworn.quest.type.main">Principale</span>
+                </header>
+                <h3 class="hud-quete-titre" data-quete-titre data-cle="tideworn.quest.la_brume_des_quais.title">La brume des quais</h3>
+                <div class="hud-quete-progression">
+                  <span class="hud-quete-piste" role="progressbar" aria-label="Progression de la quête"
+                        aria-valuemin="0" aria-valuemax="4" aria-valuenow="2" data-quete-piste>
+                    <i data-quete-jauge style="width: 50%"></i>
+                  </span>
+                  <span class="hud-quete-compte" data-quete-compte data-cle="tideworn.hud.quest.progress">2 / 4</span>
+                </div>
+                <p class="hud-quete-recompense" data-quete-recompense>
+                  <span data-quete-xp>100&nbsp;XP</span><span aria-hidden="true">·</span><span data-quete-pieces>60&nbsp;pièces d’or</span>
+                </p>
+                <div class="hud-quete-reperage" data-quete-reperage data-cle="tideworn.hud.quest.target">
+                  <span class="hud-quete-reperage-icone" aria-hidden="true"></span>
+                  <span class="hud-quete-reperage-nom" data-quete-cible>Rodeur des quais</span>
+                  <span class="hud-quete-reperage-valeurs">
+                    <span data-quete-direction data-cle="tideworn.hud.quest.bearing">N&nbsp;43°</span>
+                    <span aria-hidden="true">·</span>
+                    <span data-quete-distance data-cle="tideworn.hud.quest.distance_m">144&nbsp;m</span>
+                  </span>
+                </div>
+                <footer class="hud-quete-pied">
+                  <span class="hud-quete-suivie"><span aria-hidden="true">✓</span> <span data-cle="tideworn.hud.quest.tracked">Suivie</span></span>
+                  <span class="hud-quete-etat" data-quete-etat data-cle="tideworn.quest.state.active">En cours</span>
+                </footer>
+                <div class="hud-quete-demo" role="group" aria-label="Cible de démo">
+                  <span class="hud-quete-demo-titre" data-cle="tideworn.hud.quest.demo_target">Cible de démo :</span>
+                  <button type="button" class="hud-quete-demo-bouton" data-cible-bouton="mob" aria-pressed="true" data-cle="tideworn.hud.quest.demo_mob">Mob</button>
+                  <span class="hud-quete-demo-sep" aria-hidden="true">·</span>
+                  <button type="button" class="hud-quete-demo-bouton" data-cible-bouton="zone" aria-pressed="false" data-cle="tideworn.hud.quest.demo_zone">Zone</button>
+                </div>
+              </div>
+
+              <div class="hud-quete-prete" data-quete-prete>
+                <header class="hud-quete-tete">
+                  <span class="hud-quete-sur" data-cle="tideworn.hud.quest.title">Quête en cours</span>
+                  <span class="hud-quete-type" data-cle="tideworn.quest.type.main">Principale</span>
+                </header>
+                <h3 class="hud-quete-titre" data-cle="tideworn.quest.le_sel_des_mares.title">Le sel des mares</h3>
+                <div class="hud-quete-progression">
+                  <span class="hud-quete-piste" role="progressbar" aria-label="Progression de la quête"
+                        aria-valuemin="0" aria-valuemax="2" aria-valuenow="2">
+                    <i style="width: 100%"></i>
+                  </span>
+                  <span class="hud-quete-compte" data-cle="tideworn.hud.quest.progress">2 / 2</span>
+                </div>
+                <p class="hud-quete-recompense">
+                  <span>50&nbsp;XP</span><span aria-hidden="true">·</span><span>25&nbsp;pièces d’or</span>
+                </p>
+                <div class="hud-quete-pret-actions">
+                  <button type="button" class="hud-quete-reclamer" data-reclamer data-cle="tideworn.quests.claim">Réclamer</button>
+                  <span class="hud-quete-etat hud-quete-etat--prete" data-quete-prete-etat data-cle="tideworn.quests.to_claim">À réclamer</span>
+                </div>
+                <footer class="hud-quete-pied hud-quete-pied--prete">
+                  <span class="hud-quete-suivie"><span aria-hidden="true">◆</span> <span data-cle="tideworn.hud.quest.tracked">Suivie</span></span>
+                </footer>
+              </div>
+            </aside>
+
+            <!-- Notification de quête terminée -->
+            <div class="hud-toast" role="status">
+              <span class="hud-toast-icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><use href="#hud-ic-rouleau"></use></svg>
+              </span>
+              <span class="hud-toast-corps">
+                <span class="hud-toast-titre" data-cle="tideworn.hud.quest.completed">Quête terminée</span>
+                <span class="hud-toast-texte" data-cle="tideworn.quest.le_sel_des_mares.title">Le sel des mares</span>
+              </span>
+            </div>
+
+            <!-- Mini-carte complète -->
+            <aside class="hud-minicarte" aria-label="Mini-carte&nbsp;: Les quais" data-mini data-cible="mob">
+              <header class="hud-minicarte-tete">
+                <span class="hud-minicarte-zone" data-cle="tideworn.hud.zone.les_quais">Les quais</span>
+                <span class="hud-minicarte-jour" data-cle="tideworn.hud.compass.day">Jour 2</span>
+              </header>
+              <div class="hud-minicarte-carte">
+                <svg viewBox="0 0 220 150" preserveAspectRatio="xMidYMid meet" focusable="false" aria-hidden="true" data-carte>
+                  <defs>
+                    <linearGradient id="map-mer" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#17443f"/>
+                      <stop offset=".55" stop-color="#0f302c"/>
+                      <stop offset="1" stop-color="#081d1a"/>
+                    </linearGradient>
+                    <linearGradient id="map-terre" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#3a2b1f"/>
+                      <stop offset="1" stop-color="#21170f"/>
+                    </linearGradient>
+                    <radialGradient id="map-halo" cx=".5" cy=".5" r=".5">
+                      <stop offset="0" stop-color="#e8ce80" stop-opacity=".38"/>
+                      <stop offset="1" stop-color="#e8ce80" stop-opacity="0"/>
+                    </radialGradient>
+                    <radialGradient id="map-chaud" cx=".5" cy=".5" r=".5">
+                      <stop offset="0" stop-color="#c9a24a" stop-opacity=".22"/>
+                      <stop offset="1" stop-color="#c9a24a" stop-opacity="0"/>
+                    </radialGradient>
+                    <clipPath id="map-clip"><rect width="220" height="150"/></clipPath>
+                  </defs>
+
+                  <g clip-path="url(#map-clip)">
+                    <!-- 1. Mer -->
+                    <rect width="220" height="150" fill="url(#map-mer)"/>
+                    <g stroke="#7fa08c" stroke-width=".4" opacity=".08">
+                      <path d="M20 0v150M40 0v150M60 0v150M80 0v150M100 0v150M120 0v150M140 0v150M160 0v150M180 0v150M200 0v150"/>
+                      <path d="M0 20h220M0 40h220M0 60h220M0 80h220M0 100h220M0 120h220M0 140h220"/>
+                    </g>
+                    <g fill="none" stroke="#7fa08c" stroke-width=".7" stroke-linecap="round" opacity=".3">
+                      <path d="M36 118c8-4 16-4 24 0s16 4 24 0"/>
+                      <path d="M58 132c8-4 16-4 24 0s16 4 24 0"/>
+                      <path d="M140 122c8-4 16-4 24 0s16 4 24 0"/>
+                      <path d="M118 54c8-4 16-4 24 0s16 4 24 0"/>
+                      <path d="M158 136c6-3 12-3 18 0s12 3 18 0"/>
+                      <path d="M126 88c6-3 12-3 18 0s12 3 18 0" opacity=".6"/>
+                    </g>
+
+                    <!-- 2. Terres -->
+                    <path d="M0 0h62c-5 17-20 29-40 35L0 39z" fill="url(#map-terre)" stroke="#120d09" stroke-width=".7"/>
+                    <path d="M220 0h-58c6 15 19 25 36 29l22 2z" fill="url(#map-terre)" stroke="#120d09" stroke-width=".7"/>
+                    <path d="M0 150h38c-3-12-12-21-26-25L0 122z" fill="url(#map-terre)" stroke="#120d09" stroke-width=".7" opacity=".9"/>
+                    <path d="M0 39c22-5 38-16 45-32" fill="none" stroke="#6f7c77" stroke-width=".7" opacity=".4"/>
+
+                    <!-- 3. Ville, quais et phare -->
+                    <g fill="#120d09" opacity=".9">
+                      <rect x="10" y="12" width="9" height="7"/>
+                      <rect x="22" y="8" width="7" height="11"/>
+                      <rect x="32" y="14" width="11" height="6"/>
+                      <rect x="178" y="10" width="8" height="7"/>
+                      <rect x="190" y="7" width="10" height="10"/>
+                    </g>
+                    <ellipse cx="82" cy="98" rx="64" ry="26" fill="url(#map-chaud)"/>
+                    <g fill="#5a4028" stroke="#2a1c10" stroke-width=".6">
+                      <path d="M16 78h94l15 8-13 8H16z"/>
+                      <path d="M48 94h10v28H48z"/>
+                      <path d="M94 94h10v24H94z"/>
+                      <path d="M128 86h10v18h-10z"/>
+                      <path d="M30 58h10v20H30z"/>
+                    </g>
+                    <g stroke="#8a6a45" stroke-width=".5" opacity=".65">
+                      <path d="M20 82h84M20 86h80M20 90h72M52 96v24M98 96v20"/>
+                    </g>
+                    <g transform="translate(190 34)">
+                      <circle r="8" fill="url(#map-halo)"/>
+                      <path d="M-4 8L-2-7h4L4 8z" fill="#e8ce80" stroke="#2a1a0c" stroke-width=".5"/>
+                      <path d="M-2-7h4M-3-2h6" stroke="#2a1a0c" stroke-width=".5" opacity=".6"/>
+                      <path d="M2-5l16-8M2-3l16 3" stroke="#ffe7a8" stroke-width="1" opacity=".45"/>
+                    </g>
+
+                    <!-- 4. Chemins -->
+                    <g fill="none" stroke="#d89a5e" stroke-width=".9" stroke-dasharray="1.6 2" opacity=".58" stroke-linecap="round">
+                      <path d="M34 74c18-8 38-12 60-18"/>
+                      <path d="M58 62c34-4 68-10 104-22"/>
+                      <path d="M150 98c12-18 22-34 34-46"/>
+                    </g>
+
+                    <!-- 5. Zones -->
+                    <path d="M48 86c-3-13 9-23 24-24 14-1 27 4 29 15 2 13-9 24-24 26-15 1-26-6-29-17z" fill="#4e6b5a" opacity=".32"/>
+                    <path d="M48 86c-3-13 9-23 24-24 14-1 27 4 29 15 2 13-9 24-24 26-15 1-26-6-29-17z" fill="none" stroke="#a9b7ae" stroke-width=".7" stroke-dasharray="2 2" opacity=".55"/>
+                    <text x="72" y="61" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="6.4" fill="#a9b7ae" opacity=".9">Rade brumeuse</text>
+
+                    <!-- 6. Points d'intérêt -->
+                    <g transform="translate(34 62)" opacity=".85">
+                      <circle r="6.5" fill="#0b1512" opacity=".55"/>
+                      <g fill="none" stroke="#cdbfa5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M-4 1.5c0-2.4 1.8-4 4-4s4 1.6 4 4"/>
+                        <path d="M-5 1.5h10v2h-10zM-4 3.5v3.6h8V3.5"/>
+                      </g>
+                    </g>
+                    <g transform="translate(158 98)" opacity=".85">
+                      <circle r="6.5" fill="#0b1512" opacity=".55"/>
+                      <g fill="none" stroke="#cdbfa5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M-2.4-3.4h4.8M0-5v1.6"/>
+                        <path d="M-3.4-3.4h6.8l.8 6.8h-8.4z" fill="#cdbfa5" fill-opacity=".2"/>
+                        <circle cy=".6" r="1.2" fill="#e8ce80" stroke="none"/>
+                      </g>
+                    </g>
+
+                    <!-- 7. Itinéraires -->
+                    <path class="hud-route hud-route--mob" d="M104 108Q120 84 137 73" fill="none" stroke="#e8ce80" stroke-width="1.2" stroke-dasharray="2 3" opacity=".65" stroke-linecap="round"/>
+                    <path class="hud-route hud-route--zone" d="M104 108Q88 92 74 86" fill="none" stroke="#e8ce80" stroke-width="1.2" stroke-dasharray="2 3" opacity=".65" stroke-linecap="round"/>
+
+                    <!-- 8. Marqueurs de quête -->
+                    <g class="hud-carte-marqueur hud-carte-marqueur--mob" transform="translate(137 73)">
+                      <circle r="12" fill="url(#map-halo)"/>
+                      <circle class="hud-carte-pulse" r="8" fill="none" stroke="#e08a72" stroke-width="1" opacity=".55"/>
+                      <circle r="6" fill="none" stroke="#e08a72" stroke-width="1" opacity=".85"/>
+                      <circle r="3.4" fill="#e08a72" stroke="#2a0e0a" stroke-width=".8"/>
+                    </g>
+                    <g class="hud-etiquette hud-etiquette--mob" transform="translate(146 61)">
+                      <rect width="27" height="13" rx="3" fill="#0b1210" fill-opacity=".88" stroke="#c9a24a" stroke-opacity=".55" stroke-width=".5"/>
+                      <text x="13.5" y="9.2" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="8.4" font-weight="600" fill="#e8ce80">144&#160;m</text>
+                    </g>
+                    <g class="hud-carte-marqueur hud-carte-marqueur--zone" transform="translate(74 86)">
+                      <circle r="12" fill="url(#map-halo)"/>
+                      <circle class="hud-carte-pulse" r="8" fill="none" stroke="#a9b7ae" stroke-width="1" opacity=".6"/>
+                      <path d="M0-6l6 6-6 6-6-6z" fill="#e8ce80" stroke="#2a1a0c" stroke-width=".7"/>
+                      <path d="M0-2.4l2.4 2.4-2.4 2.4-2.4-2.4z" fill="#2a1a0c" opacity=".7"/>
+                    </g>
+                    <g class="hud-etiquette hud-etiquette--zone" transform="translate(48 100)">
+                      <rect width="27" height="13" rx="3" fill="#0b1210" fill-opacity=".88" stroke="#c9a24a" stroke-opacity=".55" stroke-width=".5"/>
+                      <text x="13.5" y="9.2" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="8.4" font-weight="600" fill="#e8ce80">112&#160;m</text>
+                    </g>
+
+                    <!-- 9. Joueur -->
+                    <g class="hud-carte-joueur" data-joueur transform="translate(104 108) rotate(62)">
+                      <circle class="hud-carte-joueur-pulse" r="10" fill="none" stroke="#f2e8d2" stroke-width="1" opacity=".4"/>
+                      <circle r="7" fill="#0b1512" opacity=".65"/>
+                      <path d="M0-6.4l5.2 10-5.2-3.2-5.2 3.2z" fill="#f2e8d2" stroke="#17110d" stroke-width="1"/>
+                    </g>
+
+                    <!-- 10. Rose des vents (nord en haut) -->
+                    <g text-anchor="middle">
+                      <path d="M110 1.6l2.4 4.4h-4.8z" fill="#e8ce80"/>
+                      <text x="110" y="15" font-family="Georgia, 'Times New Roman', serif" font-size="9" font-weight="700" fill="#e8ce80">N</text>
+                      <g font-family="Georgia, 'Times New Roman', serif" font-size="7" fill="#cdbfa5" opacity=".7">
+                        <text x="211" y="78">E</text>
+                        <text x="110" y="146">S</text>
+                        <text x="10" y="78">O</text>
+                      </g>
+                    </g>
+                  </g>
+                  <rect width="220" height="150" fill="none" stroke="#120d09" stroke-width="1"/>
+                </svg>
+                <span class="hud-minicarte-liseret" aria-hidden="true"></span>
+              </div>
+              <footer class="hud-minicarte-pied">
+                <span class="hud-minicarte-coords" data-mini-coords>X&nbsp;128 · Z&nbsp;−342</span>
+                <span class="hud-minicarte-legende"><i aria-hidden="true"></i><span data-cle="tideworn.hud.minimap.quest">Quête</span></span>
+              </footer>
+              <p class="tw-visuellement-cache" data-mini-resume>
+                Mini-carte&nbsp;: Les quais, Jour 2. Coordonnées X 128, Z −342. Votre position au sud des quais,
+                cap 62 degrés, nord-est. Quête suivie&nbsp;: La brume des quais. Cible Rodeur des quais,
+                direction nord 43 degrés, 144 mètres.
+              </p>
+            </aside>
+
+            <!-- Voile de combat (discret, état Combat uniquement) -->
+            <span class="hud-voile-combat" aria-hidden="true"></span>
+
+            <!-- Bannière d'arrivée de zone (haut centre, sous la boussole) -->
+            <div class="hud-banniere" data-banniere>
+              <span class="hud-banniere-zone" data-cle="tideworn.hud.zone.port_englouti">Port englouti</span>
+              <span class="hud-banniere-lieu" data-cle="tideworn.hud.zone.les_quais">Les quais</span>
+              <span class="hud-banniere-meta">
+                <span data-cle="tideworn.hud.compass.day">Jour 2</span>
+                <span aria-hidden="true">·</span>
+                <span data-cle="tideworn.hud.weather.fog">Brume</span>
+              </span>
+            </div>
+
+            <!-- Vitales et identité (bas gauche) -->
+            <section class="hud-vitales" aria-label="Vitales et progression">
+              <header class="hud-identite">
+                <span class="hud-avatar" aria-hidden="true">
+                  <svg viewBox="0 0 46 46" focusable="false">
+                    <defs>
+                      <radialGradient id="av-fond" cx=".5" cy=".3" r=".8">
+                        <stop offset="0" stop-color="#4e6b5a"/>
+                        <stop offset=".62" stop-color="#22352c"/>
+                        <stop offset="1" stop-color="#101b17"/>
+                      </radialGradient>
+                      <linearGradient id="av-capuche" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#5a4028"/>
+                        <stop offset="1" stop-color="#2a1c10"/>
+                      </linearGradient>
+                      <linearGradient id="av-peau" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#e9bd92"/>
+                        <stop offset="1" stop-color="#b98058"/>
+                      </linearGradient>
+                    </defs>
+                    <rect width="46" height="46" fill="url(#av-fond)"/>
+                    <g fill="none" stroke="#a9b7ae" stroke-width="1" stroke-linecap="round" opacity=".3">
+                      <path d="M2 39c4-3 8-3 12 0s8 3 12 0"/>
+                      <path d="M0 43c5-3 10-3 15 0s10 3 15 0 10-3 15 0"/>
+                    </g>
+                    <circle cx="37" cy="12" r="9" fill="#e8ce80" opacity=".18"/>
+                    <rect x="33.6" y="7.4" width="6.8" height="9" rx="1.6" fill="#e8ce80" opacity=".85"/>
+                    <path d="M36 7.4v-2.2h2v2.2M33.6 12.4h6.8" fill="none" stroke="#3a2b1f" stroke-width="1"/>
+                    <path d="M3.4 46c.8-8.4 5.4-13.6 12.2-16.2h13.8C36.2 32.4 40.8 37.6 41.6 46z" fill="url(#av-capuche)"/>
+                    <path d="M3.4 46c.8-8.4 5.4-13.6 12.2-16.2h13.8C36.2 32.4 40.8 37.6 41.6 46z" fill="none" stroke="#120d09" stroke-width="1"/>
+                    <path d="M10.6 25.6C10.2 15.8 15.4 9.6 22.6 9.6s12.4 6.2 12 16c-.2 3.2-1.6 6-4.2 8.2H14.8c-2.6-2.2-4-5-4.2-8.2z" fill="#3a2b1f" stroke="#120d09" stroke-width="1"/>
+                    <path d="M12.6 24.8C12.6 16.8 16.8 11.8 22.6 11.8s10 5 10 13" fill="none" stroke="#b87333" stroke-width="1" opacity=".55"/>
+                    <ellipse cx="22.6" cy="25.4" rx="8" ry="9" fill="url(#av-peau)"/>
+                    <path d="M14.6 20.6c2.6-4.4 13.4-4.4 16 0-2.2-2-13.8-2-16 0z" fill="#2a1c10" opacity=".55"/>
+                    <path d="M17.6 23.6h3.2M24.4 23.6h3.2" stroke="#3a2515" stroke-width="1.1" stroke-linecap="round" opacity=".8"/>
+                    <path d="M18.2 26.4h2.2M24.8 26.4h2.2" stroke="#17110d" stroke-width="1.2" stroke-linecap="round"/>
+                    <path d="M22.6 26.2v3.2" stroke="#8f5f3f" stroke-width="1" stroke-linecap="round" opacity=".7"/>
+                    <path d="M20.2 31.8c1.6.9 3.2.9 4.8 0" fill="none" stroke="#6d3f2a" stroke-width="1" stroke-linecap="round" opacity=".85"/>
+                    <path d="M15.8 29.4c1.2 4.6 4 6.6 6.8 6.6s5.6-2 6.8-6.6c-1.6 2-4 3.2-6.8 3.2s-5.2-1.2-6.8-3.2z" fill="#2a1c10" opacity=".75"/>
+                    <path d="M12.6 33.4c2.8 2.8 6.1 4.2 10 4.2s7.2-1.4 10-4.2l2.4 4.2c-3.4 3.4-7.6 5.2-12.4 5.2s-9-1.8-12.4-5.2z" fill="#b87333" stroke="#120d09" stroke-width=".8"/>
+                    <path d="M14 21c1.6-4.6 5-7 8.6-7" fill="none" stroke="#e8ce80" stroke-width=".8" stroke-linecap="round" opacity=".45"/>
+                  </svg>
+                </span>
+                <span class="hud-identite-texte">
+                  <span class="hud-identite-nom" data-identite-nom>Testeur</span>
+                  <span class="hud-identite-rang" data-identite-rang title="Niveau 7 · Matelot du quai">Niveau 7 · Matelot du quai</span>
+                </span>
+              </header>
+
+              <div class="hud-vitales-jauges">
+                <div class="hud-jauge" data-jauge="vie">
+                  <span class="hud-jauge-icone hud-jauge-icone--vie" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false"><use href="#hud-ic-coeur"></use></svg>
+                  </span>
+                  <span class="hud-jauge-corps">
+                    <span class="hud-jauge-etiquettes">
+                      <span class="hud-jauge-nom" data-cle="tideworn.hud.bar.health">Vie</span>
+                      <span class="hud-jauge-valeur" data-vie-valeur data-cle="tideworn.hud.bar.value">20 / 20</span>
+                    </span>
+                    <span class="hud-jauge-piste" role="progressbar" aria-label="Vie" aria-valuemin="0" aria-valuemax="20" aria-valuenow="20" data-vie-piste>
+                      <i data-vie-jauge style="width: 100%"></i>
+                    </span>
+                  </span>
+                </div>
+                <div class="hud-jauge" data-jauge="endurance">
+                  <span class="hud-jauge-icone hud-jauge-icone--endurance" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false"><use href="#hud-ic-souffle"></use></svg>
+                  </span>
+                  <span class="hud-jauge-corps">
+                    <span class="hud-jauge-etiquettes">
+                      <span class="hud-jauge-nom" data-cle="tideworn.hud.bar.endurance">Endurance</span>
+                      <span class="hud-jauge-valeur" data-endurance-valeur data-cle="tideworn.hud.bar.value">82 / 100</span>
+                    </span>
+                    <span class="hud-jauge-piste" role="progressbar" aria-label="Endurance" aria-valuemin="0" aria-valuemax="100" aria-valuenow="82" data-endurance-piste>
+                      <i data-endurance-jauge style="width: 82%"></i>
+                    </span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="hud-vitales-ressources">
+                <span class="hud-ressource">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#hud-ic-piece"></use></svg>
+                  <span class="hud-ressource-valeur" data-or-valeur>1&nbsp;280</span>
+                  <span class="hud-ressource-nom" data-cle="tideworn.currency.coins">pièces d’or</span>
+                </span>
+                <span class="hud-ressource">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#hud-ic-wornium"></use></svg>
+                  <span class="hud-ressource-valeur">48</span>
+                  <span class="hud-ressource-nom" data-cle="tideworn.currency.wornium">Wornium</span>
+                </span>
+                <span class="hud-ressource hud-ressource--points">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#hud-ic-etoile"></use></svg>
+                  <span class="hud-ressource-texte" data-cle="tideworn.hud.skill_points">Points&nbsp;: <span data-points-valeur>3</span></span>
+                </span>
+              </div>
+            </section>
+
+            <!-- Expérience + barre d'action (bas centre) -->
+            <div class="hud-bas-centre">
+              <div class="hud-xp" role="group" aria-label="Expérience">
+                <div class="hud-xp-tete">
+                  <span class="hud-xp-nom" data-cle="tideworn.hud.xp">Expérience</span>
+                  <span class="hud-xp-niveau" data-xp-niveau data-cle="tideworn.hud.level">Niveau 7</span>
+                  <span class="hud-xp-valeur" data-xp-valeur data-cle="tideworn.hud.xp.value">640 / 900&nbsp;XP</span>
+                </div>
+                <span class="hud-xp-piste" role="progressbar" aria-label="Expérience" aria-valuemin="0" aria-valuemax="900" aria-valuenow="640" data-xp-piste>
+                  <i data-xp-jauge style="width: 71.111%"></i>
+                </span>
+              </div>
+
+              <section class="hud-action" aria-label="Barre d’action — dix emplacements">
+                <p class="hud-action-objet" aria-hidden="true">
+                  <span class="hud-action-objet-nom" data-cle="tideworn.gear.item.iron_sword">Épée en fer</span>
+                  <span class="hud-action-objet-durabilite">183 / 250</span>
+                </p>
+                <div class="hud-action-rail">
+                  <ol class="hud-slots">
+                    <li class="hud-slot est-actif" aria-label="Emplacement 1&nbsp;: Épée en fer, durabilité 183 sur 250">
+                      <span class="hud-slot-num" aria-hidden="true">1</span>
+                      <svg class="hud-slot-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#hud-ic-epee"></use></svg>
+                      <span class="hud-slot-durabilite" aria-hidden="true"><i style="--d:73%"></i></span>
+                      <span class="hud-slot-bulle" aria-hidden="true">Épée en fer · 183 / 250</span>
+                    </li>
+                    <li class="hud-slot" aria-label="Emplacement 2&nbsp;: Lanterne, durabilité 64 sur 64">
+                      <span class="hud-slot-num" aria-hidden="true">2</span>
+                      <svg class="hud-slot-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#hud-ic-lanterne"></use></svg>
+                      <span class="hud-slot-durabilite" aria-hidden="true"><i style="--d:100%"></i></span>
+                      <span class="hud-slot-bulle" aria-hidden="true">Lanterne · 64 / 64</span>
+                    </li>
+                    <li class="hud-slot" aria-label="Emplacement 3&nbsp;: Pain, quantité 2">
+                      <span class="hud-slot-num" aria-hidden="true">3</span>
+                      <svg class="hud-slot-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#hud-ic-pain"></use></svg>
+                      <span class="hud-slot-quantite" aria-hidden="true">2</span>
+                      <span class="hud-slot-bulle" aria-hidden="true">Pain ×2</span>
+                    </li>
+                    <li class="hud-slot" aria-label="Emplacement 4&nbsp;: Torche, quantité 6">
+                      <span class="hud-slot-num" aria-hidden="true">4</span>
+                      <svg class="hud-slot-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#hud-ic-torche"></use></svg>
+                      <span class="hud-slot-quantite" aria-hidden="true">6</span>
+                      <span class="hud-slot-bulle" aria-hidden="true">Torche ×6</span>
+                    </li>
+                    <li class="hud-slot" aria-label="Emplacement 5&nbsp;: Corde et sangle">
+                      <span class="hud-slot-num" aria-hidden="true">5</span>
+                      <svg class="hud-slot-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#hud-ic-corde"></use></svg>
+                      <span class="hud-slot-bulle" aria-hidden="true">Corde et sangle</span>
+                    </li>
+                    <li class="hud-slot" aria-label="Emplacement 6&nbsp;: Crochet de quai">
+                      <span class="hud-slot-num" aria-hidden="true">6</span>
+                      <svg class="hud-slot-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#hud-ic-crochet"></use></svg>
+                      <span class="hud-slot-bulle" aria-hidden="true">Crochet de quai</span>
+                    </li>
+                    <li class="hud-slot" aria-label="Emplacement 7&nbsp;: Canne à pêche, durabilité 32 sur 64">
+                      <span class="hud-slot-num" aria-hidden="true">7</span>
+                      <svg class="hud-slot-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#hud-ic-canne"></use></svg>
+                      <span class="hud-slot-durabilite" aria-hidden="true"><i style="--d:50%"></i></span>
+                      <span class="hud-slot-bulle" aria-hidden="true">Canne à pêche · 32 / 64</span>
+                    </li>
+                    <li class="hud-slot" aria-label="Emplacement 8&nbsp;: Carte des marées">
+                      <span class="hud-slot-num" aria-hidden="true">8</span>
+                      <svg class="hud-slot-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#hud-ic-carte"></use></svg>
+                      <span class="hud-slot-bulle" aria-hidden="true">Carte des marées</span>
+                    </li>
+                    <li class="hud-slot est-vide" aria-label="Emplacement 9&nbsp;: vide">
+                      <span class="hud-slot-num" aria-hidden="true">9</span>
+                      <span class="hud-slot-bulle" aria-hidden="true">Emplacement vide</span>
+                    </li>
+                    <li class="hud-slot est-verrouille" aria-label="Emplacement 10&nbsp;: verrouillé">
+                      <span class="hud-slot-num" aria-hidden="true">10</span>
+                      <svg class="hud-slot-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#hud-ic-verrou"></use></svg>
+                      <span class="hud-slot-bulle" aria-hidden="true">Emplacement verrouillé</span>
+                    </li>
+                  </ol>
+                </div>
+              </section>
+            </div>
+
+            <!-- Réticule fin discret -->
+            <div class="hud-reticule" aria-hidden="true">
+              <span class="hud-reticule-trait hud-reticule-trait--h"></span>
+              <span class="hud-reticule-trait hud-reticule-trait--v"></span>
+              <span class="hud-reticule-point"></span>
+            </div>
+
+            <!-- Carte de cible (état Combat) -->
+            <div class="hud-cible" role="group" aria-label="Cible&nbsp;: Rodeur des quais, niveau 3, vie 18 sur 30">
+              <span class="hud-cible-medaillon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><use href="#hud-ic-rodeur"></use></svg>
+              </span>
+              <span class="hud-cible-corps">
+                <span class="hud-cible-sur" data-cle="tideworn.hud.target.title">Cible</span>
+                <span class="hud-cible-nom" data-cle="tideworn.entity.rodeur_des_quais">Rodeur des quais</span>
+                <span class="hud-cible-vie">
+                  <span class="hud-cible-piste" aria-hidden="true"><i style="--p:60%"></i></span>
+                  <span class="hud-cible-valeur">18 / 30</span>
+                </span>
+              </span>
+              <span class="hud-cible-niveau" data-cle="tideworn.hud.target.level">Niv. 3</span>
+            </div>
+            <span class="hud-degats" aria-hidden="true">−6</span>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ======================= BARRE DES ÉTATS DE DÉMO ======================= -->
+      <div class="hud-barre-etats" role="group" aria-label="États de démo du HUD">
+        <span class="hud-barre-etats-titre">États de démo</span>
+        <button type="button" class="hud-etat-bouton" data-hud-etat-bouton="normal" aria-pressed="true">Normal</button>
+        <button type="button" class="hud-etat-bouton" data-hud-etat-bouton="combat" aria-pressed="false">Combat</button>
+        <button type="button" class="hud-etat-bouton" data-hud-etat-bouton="quete" aria-pressed="false">Quête prête</button>
+        <button type="button" class="hud-etat-bouton" data-hud-etat-bouton="identite" aria-pressed="false">Identité alternative</button>
+        <button type="button" class="hud-etat-bouton" data-hud-etat-bouton="masque" aria-pressed="false">HUD masqué</button>
+        <button type="button" class="hud-etat-bouton" data-hud-etat-bouton="compact" aria-pressed="false">Compact 960&nbsp;×&nbsp;540</button>
+        <span class="hud-barre-etats-aide"><kbd>1</kbd>–<kbd>6</kbd> états · <kbd>Tab</kbd> navigation · <kbd>←</kbd><kbd>→</kbd> choix</span>
+        <p class="tw-visuellement-cache" aria-live="polite" data-hud-annonce></p>
+        <p class="tw-visuellement-cache" aria-live="polite" data-hud-annonce-action></p>
+      </div>
+    </section>
+
+    <!-- ============================== NOTES ============================== -->
+    <section class="hud-notes" aria-label="Notes de validation">
+      <article class="hud-note">
+        <h2>Ce que montre le prototype</h2>
+        <p>
+          Boussole 360° continue graduée (5°, 15°, 45°) avec cardinaux et intercardinaux, cap lu en degrés ;
+          mini-carte entièrement dessinée (mer, terres, quais, chemins, zone, phare, points d’intérêt, marqueur
+          de quête et distance, flèche joueur orientée, nord en haut) ; quête suivie reliée à la boussole et à
+          la carte pour une cible mob et une cible zone ; avatar rond 46&nbsp;px fixe et identité alignée ;
+          barre d’action à dix alvéoles reprise de l’existant.
+        </p>
+      </article>
+      <article class="hud-note">
+        <h2>Commandes de démonstration</h2>
+        <p>
+          Glissez le ruban à la souris ou au doigt, utilisez la molette ou, la boussole ayant le focus,
+          les flèches ←/→ (maintenues&nbsp;: 12°/s ; Maj&nbsp;: ±15° ; Origine&nbsp;: retour à 62°). Raccourcis R/T hors champ.
+          Bascule de démo «&nbsp;Cible&nbsp;: Mob · Zone » dans le panneau de quête. Boutons d’état ou touches
+          1–6&nbsp;: Normal, Combat, Quête prête (bouton Réclamer), Identité alternative, HUD masqué, Compact 960&nbsp;×&nbsp;540.
+        </p>
+      </article>
+      <article class="hud-note">
+        <h2>Points à valider</h2>
+        <p>
+          Lecture du cap «&nbsp;Cap&nbsp;62° · NE&nbsp;», carte nord-en-haut avec flèche joueur qui tourne, une seule
+          cible suivie à la fois, ligne «&nbsp;Rodeur des quais · N&nbsp;43° · 144&nbsp;m&nbsp;» (ou «&nbsp;Rade brumeuse · N&nbsp;306° · 112&nbsp;m&nbsp;»)
+          et portrait de démo du marin du port. En état HUD masqué, la touche de masquage est simulée ici ;
+          les valeurs de démo seront remplacées par les données du serveur au portage.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="hud-pied">
+    <span>Prototype HTML · aucune ressource externe · ouvert en <span class="hud-mono">file://</span></span>
+    <span class="hud-pied-note">Tideworn · refonte HUD &amp; écrans · à valider avant tout portage en jeu</span>
+  </footer>
+
+  <noscript>
+    <p class="hud-noscript">Activez JavaScript pour la boussole 360°, la bascule Mob/Zone et les états de démo.</p>
+  </noscript>
+</body>
+</html>
