@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="fr" data-etat="normal" data-vue="jeu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transitions fluides entre écrans — Tideworn</title>
+  <link rel="stylesheet" href="assets/css/transitions.css">
+  <script src="assets/js/transitions.js" defer></script>
+</head>
+<body>
+  <a class="tr-evitement" href="#tr-zone-cadre">Aller au cadre de l’écran</a>
+
+  <!-- ====================== SCÈNE « PORT ENGLOUTI » (JEU EN ARRIÈRE-PLAN) ====================== -->
+  <div class="tr-scene" aria-hidden="true">
+    <svg class="tr-scene-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+      <defs>
+        <linearGradient id="tr-ciel" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0a100e"/>
+          <stop offset="0.36" stop-color="#141f1c"/>
+          <stop offset="0.6" stop-color="#2a2a20"/>
+          <stop offset="0.78" stop-color="#3a2b1f"/>
+          <stop offset="1" stop-color="#20170f"/>
+        </linearGradient>
+        <linearGradient id="tr-mer" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1c3a34"/>
+          <stop offset="0.35" stop-color="#102824"/>
+          <stop offset="1" stop-color="#081512"/>
+        </linearGradient>
+        <radialGradient id="tr-lueur-lune" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#f2e8d2" stop-opacity="0.34"/>
+          <stop offset="0.55" stop-color="#e8ce80" stop-opacity="0.1"/>
+          <stop offset="1" stop-color="#e8ce80" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="tr-lueur-phare" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#ffe08a" stop-opacity="0.85"/>
+          <stop offset="0.5" stop-color="#e8ce80" stop-opacity="0.25"/>
+          <stop offset="1" stop-color="#e8ce80" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="tr-faisceau" x1="0" y1="0.5" x2="1" y2="0.5">
+          <stop offset="0" stop-color="#ffe08a" stop-opacity="0.24"/>
+          <stop offset="1" stop-color="#ffe08a" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="tr-terre" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2b2a20"/>
+          <stop offset="1" stop-color="#14110c"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Ciel -->
+      <rect x="0" y="0" width="1600" height="900" fill="url(#tr-ciel)"/>
+      <!-- Lune et halo -->
+      <circle cx="1210" cy="220" r="190" fill="url(#tr-lueur-lune)"/>
+      <circle cx="1210" cy="220" r="34" fill="#f2e8d2" opacity="0.5"/>
+      <circle cx="1222" cy="212" r="30" fill="#141f1c" opacity="0.55"/>
+
+      <!-- Terres lointaines -->
+      <path d="M0 470 C 150 420 330 418 500 458 C 420 492 190 500 0 498 Z" fill="#18211d"/>
+      <path d="M1600 436 C 1450 398 1280 410 1110 462 C 1280 492 1470 498 1600 484 Z" fill="#19221e"/>
+      <path d="M0 500 C 180 474 340 478 500 500 L 500 520 L 0 520 Z" fill="url(#tr-terre)" opacity="0.85"/>
+
+      <!-- Ville du port (silhouettes) -->
+      <g fill="#17120d">
+        <rect x="90" y="430" width="70" height="78"/>
+        <path d="M84 430 L125 398 L166 430 Z" fill="#231a12"/>
+        <rect x="180" y="448" width="54" height="60"/>
+        <path d="M174 448 L207 424 L240 448 Z" fill="#231a12"/>
+        <rect x="255" y="436" width="44" height="72"/>
+        <rect x="312" y="458" width="86" height="50"/>
+        <path d="M306 458 L355 436 L404 458 Z" fill="#231a12"/>
+        <rect x="420" y="442" width="52" height="66"/>
+        <rect x="142" y="452" width="10" height="12" fill="#e8ce80" opacity="0.55"/>
+        <rect x="198" y="466" width="9" height="11" fill="#e8ce80" opacity="0.45"/>
+        <rect x="270" y="454" width="9" height="11" fill="#e8ce80" opacity="0.5"/>
+        <rect x="336" y="474" width="9" height="11" fill="#e8ce80" opacity="0.4"/>
+        <rect x="438" y="458" width="9" height="11" fill="#e8ce80" opacity="0.5"/>
+      </g>
+
+      <!-- Phare -->
+      <g>
+        <path d="M1236 448 L1250 322 L1284 322 L1296 448 Z" fill="#2a1f17"/>
+        <path d="M1244 392 L1290 392 L1292 410 L1242 410 Z" fill="#c9a24a" opacity="0.55"/>
+        <path d="M1248 344 L1286 344 L1288 362 L1246 362 Z" fill="#c9a24a" opacity="0.55"/>
+        <rect x="1246" y="300" width="42" height="24" rx="3" fill="#1c1610"/>
+        <rect x="1254" y="305" width="26" height="14" fill="#ffe08a" opacity="0.85"/>
+        <path d="M1243 300 L1267 284 L1291 300 Z" fill="#231a12"/>
+        <circle cx="1267" cy="312" r="86" fill="url(#tr-lueur-phare)" class="tr-phare-halo"/>
+        <polygon points="1288,304 1600,236 1600,352 1288,320" fill="url(#tr-faisceau)" class="tr-phare-faisceau"/>
+        <path d="M1208 448 L1324 448 L1350 470 L1182 470 Z" fill="#2f2a22"/>
+      </g>
+
+      <!-- Mer -->
+      <rect x="0" y="498" width="1600" height="402" fill="url(#tr-mer)"/>
+      <g fill="none" stroke="#7fa08c" stroke-width="1.4" opacity="0.28">
+        <path d="M0 548 C 160 540 300 556 460 548 S 780 538 940 548 S 1260 558 1420 548 S 1560 540 1600 544"/>
+        <path d="M0 602 C 180 592 330 610 520 600 S 860 590 1040 602 S 1360 612 1600 600"/>
+        <path d="M0 670 C 200 658 380 680 580 668 S 940 656 1140 670 S 1440 682 1600 668"/>
+        <path d="M0 764 C 220 750 420 776 640 762 S 1020 748 1240 766 S 1500 778 1600 764"/>
+        <path d="M0 852 C 260 838 480 864 740 850 S 1180 838 1420 856 S 1560 862 1600 852"/>
+      </g>
+      <!-- Reflet de lune sur l’eau -->
+      <g fill="#e8ce80" opacity="0.12">
+        <ellipse cx="1210" cy="556" rx="66" ry="5"/>
+        <ellipse cx="1210" cy="592" rx="46" ry="4"/>
+        <ellipse cx="1212" cy="628" rx="28" ry="3"/>
+      </g>
+
+      <!-- Quais et pontons -->
+      <g>
+        <rect x="0" y="516" width="520" height="12" fill="#3a2b1f"/>
+        <rect x="0" y="528" width="520" height="5" fill="#1c140d"/>
+        <g fill="#231a12">
+          <rect x="40" y="522" width="12" height="70"/>
+          <rect x="150" y="522" width="12" height="70"/>
+          <rect x="270" y="522" width="12" height="70"/>
+          <rect x="390" y="522" width="12" height="70"/>
+          <rect x="480" y="522" width="12" height="70"/>
+        </g>
+        <rect x="330" y="548" width="32" height="10" fill="#5a4028"/>
+        <rect x="340" y="524" width="8" height="26" fill="#2a1c10"/>
+        <path d="M1020 640 L1420 640 L1440 654 L1000 654 Z" fill="#5a4028"/>
+        <path d="M1000 654 L1440 654 L1440 660 L1000 660 Z" fill="#2a1c10"/>
+        <g fill="#2a1c10">
+          <rect x="1040" y="658" width="12" height="52"/>
+          <rect x="1160" y="658" width="12" height="52"/>
+          <rect x="1290" y="658" width="12" height="52"/>
+          <rect x="1400" y="658" width="12" height="52"/>
+        </g>
+        <rect x="1110" y="600" width="58" height="40" fill="#231a12"/>
+        <path d="M1104 600 L1139 580 L1174 600 Z" fill="#33261a"/>
+        <rect x="1180" y="612" width="46" height="28" fill="#231a12"/>
+        <rect x="1330" y="598" width="52" height="42" fill="#231a12"/>
+        <path d="M1324 598 L1356 578 L1388 598 Z" fill="#33261a"/>
+        <rect x="1120" y="612" width="8" height="10" fill="#e8ce80" opacity="0.55"/>
+        <rect x="1194" y="622" width="8" height="9" fill="#e8ce80" opacity="0.45"/>
+        <rect x="1346" y="610" width="8" height="10" fill="#e8ce80" opacity="0.5"/>
+      </g>
+
+      <!-- Brume sur l’eau -->
+      <g class="tr-scene-brume-svg" fill="#a9b7ae" opacity="0.1">
+        <ellipse cx="360" cy="560" rx="420" ry="34"/>
+        <ellipse cx="1120" cy="600" rx="520" ry="42"/>
+        <ellipse cx="760" cy="700" rx="680" ry="48"/>
+        <ellipse cx="1320" cy="760" rx="460" ry="40"/>
+      </g>
+
+      <!-- Avant-plan sombre -->
+      <path d="M0 900 L0 790 C 200 770 360 800 560 820 C 760 840 900 816 1080 814 C 1280 812 1460 834 1600 812 L 1600 900 Z" fill="#070d0b"/>
+    </svg>
+    <div class="tr-scene-voile" aria-hidden="true"></div>
+    <div class="tr-scene-grain" aria-hidden="true"></div>
+  </div>
+
+  <!-- ====================== SPRITE D’ICÔNES SVG INLINE ====================== -->
+  <svg class="tr-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="tr-ic-avatar" viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r="23" fill="#2a1f17"/>
+        <path d="M24 9c-6.5 0-11 5-11 12 0 2.6.7 5 1.9 7C13 31.5 11 35 11 39h26c0-4-2-7.5-3.9-11 1.2-2 1.9-4.4 1.9-7 0-7-4.5-12-11-12z" fill="#3f4a46"/>
+        <path d="M15.5 40c2.6-4 5.4-6 8.5-6s5.9 2 8.5 6" fill="#4e6b5a"/>
+        <ellipse cx="24" cy="24" rx="7.2" ry="8.2" fill="#d5be90"/>
+        <path d="M16 20c1.5-5 5-7.5 8-7.5s6.5 2.5 8 7.5c-2.5-2-5-3-8-3s-5.5 1-8 3z" fill="#b87333"/>
+        <circle cx="21" cy="24" r="1.2" fill="#2a1e13"/>
+        <circle cx="27" cy="24" r="1.2" fill="#2a1e13"/>
+        <path d="M21.5 28.5c1.6 1.2 3.4 1.2 5 0" stroke="#2a1e13" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        <circle cx="24" cy="24" r="23" fill="none" stroke="#c9a24a" stroke-width="2"/>
+      </symbol>
+      <symbol id="tr-ic-perso" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="3.6" fill="currentColor" fill-opacity=".18"/>
+          <path d="M5 20c.8-4 3.4-6 7-6s6.2 2 7 6" fill="currentColor" fill-opacity=".12"/>
+          <path d="M8.5 20.2h7"/>
+        </g>
+      </symbol>
+      <symbol id="tr-ic-competences" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l2.3 5.2 5.7.6-4.2 3.9 1.2 5.6L12 15.5 7 18.3l1.2-5.6L4 8.8l5.7-.6z" fill="currentColor" fill-opacity=".16"/>
+          <circle cx="12" cy="10.8" r="1.5" fill="currentColor" stroke="none"/>
+        </g>
+      </symbol>
+      <symbol id="tr-ic-quetes" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 4h9l3 3v13H6z" fill="currentColor" fill-opacity=".12"/>
+          <path d="M15 4v3h3"/>
+          <path d="M9 10h6M9 13.4h6M9 16.8h4"/>
+        </g>
+      </symbol>
+      <symbol id="tr-ic-equipement" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l2 2.2V11h-4V5.2z" fill="currentColor" fill-opacity=".16"/>
+          <path d="M7.5 12h9M12 12v6.5"/>
+          <circle cx="12" cy="20" r="1.2"/>
+        </g>
+      </symbol>
+      <symbol id="tr-ic-coffres" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 10h16v9H4z" fill="currentColor" fill-opacity=".14"/>
+          <path d="M4 10c0-2.6 2-4.4 4.4-4.4h7.2C18 5.6 20 7.4 20 10"/>
+          <path d="M4 13.4h16M10.6 12.4h2.8v2.4h-2.8z" fill="currentColor" fill-opacity=".3"/>
+        </g>
+      </symbol>
+      <symbol id="tr-ic-epee" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2l2.2 2.4V12h-4.4V4.4z" fill="currentColor" fill-opacity=".18"/>
+          <path d="M7 13h10M12 13v6"/>
+          <circle cx="12" cy="20" r="1.3"/>
+        </g>
+      </symbol>
+      <symbol id="tr-ic-lanterne" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 7h6l1 3v8a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-8z"/>
+          <path d="M12 3v4M8.5 7h7M7 20h10"/>
+          <path d="M12 10.5l1.3 2.2 2.2 1.3-2.2 1.3L12 17.5l-1.3-2.2L8.5 14l2.2-1.3z" fill="currentColor" stroke="none"/>
+        </g>
+      </symbol>
+      <symbol id="tr-ic-canne" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 20L18 5"/>
+          <path d="M18 5c-.5 5-2 9-5 11"/>
+          <path d="M13 16c.8 1 .2 2.5-1 3"/>
+          <path d="M5 20l3-1"/>
+        </g>
+      </symbol>
+      <symbol id="tr-ic-carte" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 7l5-2 6 2 5-2v12l-5 2-6-2-5 2z"/>
+          <path d="M9 5v12M15 7v12"/>
+          <path d="M12 9.2l.9 1.9 1.9.9-1.9.9-.9 1.9-.9-1.9-1.9-.9 1.9-.9z" fill="currentColor" stroke="none"/>
+        </g>
+      </symbol>
+      <symbol id="tr-ic-torche" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21v-9"/>
+          <path d="M9.2 12h5.6l-.9-3.2H10.1z" fill="currentColor" fill-opacity=".22"/>
+          <path d="M12 3.5c2 1.8 2.7 3.6 1.6 5.3-.7 1.1-1.6 1.1-2.3 0-1-1.5-.8-3.5.7-5.3z" fill="currentColor" fill-opacity=".35"/>
+        </g>
+      </symbol>
+      <symbol id="tr-ic-pain" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.5 12c0-3 2-5.2 5-5.2h5c3 0 5 2.2 5 5.2 0 2-1.5 3.2-3.2 3.2H7.7c-1.7 0-3.2-1.2-3.2-3.2z" fill="currentColor" fill-opacity=".14"/>
+          <path d="M8.5 10l1.1 3.2M12 9.4l1 3.8M15.6 10l1 3.2"/>
+        </g>
+      </symbol>
+      <symbol id="tr-ic-corde" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="12" cy="8" rx="5" ry="3.4"/>
+          <path d="M12 11.4V19M9.5 19h5M8 16.8h8" opacity=".85"/>
+          <path d="M8.6 7.2c1.8 1.4 5 1.4 6.8 0" opacity=".6"/>
+        </g>
+      </symbol>
+      <symbol id="tr-ic-crochet" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 20L12 9V5.5a3 3 0 0 1 6 0v1.8a3 3 0 0 1-2.6 3"/>
+          <path d="M4.5 20.5h4"/>
+          <circle cx="6" cy="20" r="1.1" fill="currentColor" stroke="none"/>
+        </g>
+      </symbol>
+      <symbol id="tr-ic-piece" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="8" fill="currentColor" fill-opacity=".18"/>
+          <circle cx="12" cy="12" r="4.8" opacity=".7"/>
+          <path d="M12 8.6v6.8M10 10.4h4M10 13.6h4" opacity=".8"/>
+        </g>
+      </symbol>
+      <symbol id="tr-ic-wornium" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l5.4 5.2L12 21 6.6 8.2z" fill="currentColor" fill-opacity=".18"/>
+          <path d="M6.6 8.2h10.8M12 3v18M9.6 8.2L12 21l2.4-12.8"/>
+        </g>
+      </symbol>
+      <symbol id="tr-ic-caisse" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 8l8-4 8 4v8l-8 4-8-4z" fill="currentColor" fill-opacity=".14"/>
+          <path d="M4 8l8 4 8-4M12 12v8"/>
+        </g>
+      </symbol>
+      <symbol id="tr-ic-diamant" viewBox="0 0 24 24">
+        <path d="M12 3.5l5 6.5-5 10.5L7 10z" fill="currentColor" fill-opacity=".24" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ====================== PAGE ====================== -->
+  <div class="tr-page">
+    <header class="tr-entete">
+      <p class="tr-entete-marque"><span class="tr-entete-logo" aria-hidden="true">◈</span> Tideworn · Port englouti</p>
+      <p class="tr-entete-titre">Transitions fluides entre écrans</p>
+      <p class="tr-entete-note">Maquette Chrome — le contenu change dans le même cadre, sans retour au jeu.</p>
+    </header>
+
+    <!-- ====================== BARRE DE SCÉNARIO (HORS CADRE) ====================== -->
+    <section class="tr-barre tr-barre-scenario" aria-labelledby="tr-scenario-titre">
+      <p class="tr-barre-titre" id="tr-scenario-titre" data-cle="tideworn.transitions.demo.title">Scénario de démo</p>
+      <div class="tr-barre-groupe" role="group" aria-label="Navigation du scénario">
+        <button type="button" class="tr-btn tr-btn--or" data-vers="e1" data-cle="tideworn.transitions.open_menu">Ouvrir /menu</button>
+        <span class="tr-barre-sep" aria-hidden="true"></span>
+        <button type="button" class="tr-btn tr-btn--cmd" data-vers="e2" aria-label="Écran Personnage, commande /personnage"><code>/personnage</code></button>
+        <button type="button" class="tr-btn tr-btn--cmd" data-vers="e3" aria-label="Écran Compétences, commande /competences"><code>/competences</code></button>
+        <button type="button" class="tr-btn tr-btn--cmd" data-vers="e5" aria-label="Écran Quêtes, commande /quetes"><code>/quetes</code></button>
+        <button type="button" class="tr-btn tr-btn--cmd" data-vers="e6" aria-label="Écran Équipement, commande /equipement"><code>/equipement</code></button>
+        <button type="button" class="tr-btn tr-btn--cmd" data-vers="e8" aria-label="Écran Caisses, commande /coffres"><code>/coffres</code></button>
+        <button type="button" class="tr-btn" id="tr-btn-retour-scenario" data-action="retour"><span data-cle="tideworn.common.back">Retour</span> <kbd>Échap</kbd></button>
+      </div>
+      <div class="tr-barre-groupe tr-barre-options">
+        <button type="button" class="tr-btn tr-bascule-ancien" id="tr-bascule-ancien" aria-pressed="false" data-cle="tideworn.transitions.old">Ancien comportement (fermeture / retour au jeu)</button>
+        <label class="tr-case" for="tr-opt-chargement">
+          <input type="checkbox" id="tr-opt-chargement">
+          <span data-cle="tideworn.transitions.slow">Chargement simulé (600 ms)</span>
+        </label>
+        <span class="tr-bandeau-ancien" id="tr-bandeau-ancien" data-cle="tideworn.transitions.old_note">Comparaison&nbsp;: ancien comportement</span>
+      </div>
+    </section>
+
+    <!-- ====================== ZONE DU CADRE D’ÉCRAN ====================== -->
+    <main class="tr-zone" id="tr-zone-cadre" tabindex="-1">
+      <!-- État Jeu : scène visible, aucun écran ouvert -->
+      <div class="tr-jeu" id="tr-jeu">
+        <div class="tr-jeu-renfort">
+          <p class="tr-jeu-sur-titre" data-cle="tideworn.hud.zone.port_englouti">Port englouti</p>
+          <h1 class="tr-jeu-titre" id="tr-titre-jeu" tabindex="-1" data-cle="tideworn.transitions.game">En jeu</h1>
+          <p class="tr-jeu-aide" data-cle="tideworn.transitions.game_hint">En jeu — appuyez sur <code>/menu</code> pour ouvrir le menu.</p>
+          <p class="tr-jeu-rappel" id="tr-jeu-rappel" hidden>
+            <strong data-cle="tideworn.menu.closed.title">Menu fermé</strong>
+            <span data-cle="tideworn.menu.closed.hint">Appuyez sur Échap ou cliquez pour rouvrir.</span>
+            <span class="tr-jeu-rappel-cle" data-cle="tideworn.transitions.reopen">Rouvrir /menu</span>
+          </p>
+          <p class="tr-chargement tr-chargement--jeu" id="tr-chargement-jeu" role="status" aria-live="polite" hidden>
+            <span aria-hidden="true" data-cle="tideworn.book.loading">Chargement…</span>
+            <span class="tr-visuellement-cache" data-cle="tideworn.transitions.loading">Chargement de l’écran…</span>
+          </p>
+          <button type="button" class="tr-btn tr-btn--or tr-btn--large" id="tr-jeu-ouvrir" data-vers="e1"><span id="tr-jeu-ouvrir-texte" data-cle="tideworn.transitions.open_menu">Ouvrir /menu</span></button>
+        </div>
+        <div class="tr-jeu-hud" aria-hidden="true">
+          <div class="tr-jeu-hud-bloc">
+            <span class="tr-jeu-hud-cap">62° · NE</span>
+            <span class="tr-jeu-hud-sous">Jour 2 · Brume</span>
+          </div>
+          <div class="tr-jeu-hud-bloc">
+            <span class="tr-jeu-hud-quete">La brume des quais</span>
+            <span class="tr-jeu-hud-sous">2 / 4 · N&nbsp;43° · 144&nbsp;m</span>
+          </div>
+          <div class="tr-jeu-hud-bloc">
+            <span class="tr-jeu-hud-quete">Testeur · Niveau 7</span>
+            <span class="tr-jeu-hud-sous">Vie 20 / 20 · Endurance 82 / 100</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bandeau de comparaison : brève réapparition de la scène (ancien comportement) -->
+      <div class="tr-jeu-flash" id="tr-jeu-flash" hidden>
+        <p class="tr-jeu-flash-titre" data-cle="tideworn.transitions.old_flash">Ancien comportement — retour au jeu</p>
+        <p class="tr-jeu-flash-note" data-cle="tideworn.transitions.old_flash_note">Comparaison&nbsp;: fermeture de l’écran puis réouverture.</p>
+      </div>
+
+      <!-- Cadre d’écran 16:9 (coque stable) -->
+      <div class="tr-cadre" id="tr-cadre" hidden aria-label="Cadre d’écran Tideworn">
+        <div class="tr-cadre-coque">
+          <header class="tr-cadre-entete">
+            <div class="tr-cadre-marque">
+              <span class="tr-cadre-logo" aria-hidden="true">◈</span>
+              <span class="tr-cadre-nom">Tideworn</span>
+              <span class="tr-cadre-point" aria-hidden="true">·</span>
+              <span class="tr-cadre-zone" data-cle="tideworn.hud.zone.port_englouti">Port englouti</span>
+            </div>
+            <div class="tr-cadre-outils">
+              <span class="tr-chargement" id="tr-chargement" role="status" aria-live="polite" hidden>
+                <span class="tr-chargement-texte" aria-hidden="true" data-cle="tideworn.book.loading">Chargement…</span>
+                <span class="tr-visuellement-cache" data-cle="tideworn.transitions.loading">Chargement de l’écran…</span>
+              </span>
+              <span class="tr-cadre-commande" id="tr-commande" title="Commande de l’écran affiché">/menu</span>
+              <button type="button" class="tr-btn tr-btn--discret" id="tr-retour-haut" data-action="retour"><span data-cle="tideworn.common.back">Retour</span> <kbd>Échap</kbd></button>
+            </div>
+          </header>
+          <span class="tr-chargement-barre" id="tr-chargement-barre" aria-hidden="true" hidden></span>
+          <p class="tr-info-ancien" id="tr-info-ancien" data-cle="tideworn.transitions.old_reduced" hidden>Ancien comportement&nbsp;: fermeture puis réouverture (simulé, sans mouvement).</p>
+          <div class="tr-pile" id="tr-pile">
+            <!-- E1 — /menu -->
+            <section class="tr-vue" data-vue="e1" aria-labelledby="tr-titre-e1">
+              <header class="tr-vue-entete">
+                <div class="tr-vue-titres">
+                  <p class="tr-sur-titre"><span data-cle="tideworn.menu.title">Menu</span> · E1</p>
+                  <h1 class="tr-vue-titre" id="tr-titre-e1" tabindex="-1" data-cle="tideworn.menu.title">Menu</h1>
+                </div>
+                <p class="tr-vue-commande" data-cle="tideworn.menu.command.hint">Commande&nbsp;: <code>/menu</code></p>
+              </header>
+              <div class="tr-e1-grille">
+                <aside class="tr-fiche" aria-labelledby="tr-fiche-nom">
+                  <div class="tr-fiche-tete">
+                    <span class="tr-avatar" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><use href="#tr-ic-avatar"></use></svg></span>
+                    <div class="tr-fiche-ident">
+                      <p class="tr-fiche-nom" id="tr-fiche-nom">Testeur</p>
+                      <p class="tr-fiche-rang"><span data-cle="tideworn.hud.level">Niveau 7</span> · <span data-cle="tideworn.menu.ranks.matelot_du_quai.label">Matelot du quai</span></p>
+                    </div>
+                  </div>
+                  <div class="tr-jauges">
+                    <div class="tr-jauge tr-jauge--vie">
+                      <div class="tr-jauge-tete"><span data-cle="tideworn.hud.bar.health">Vie</span><span class="tr-jauge-val" data-cle="tideworn.hud.bar.value">20 / 20</span></div>
+                      <span class="tr-jauge-piste" aria-hidden="true"><span class="tr-jauge-remplissage" style="width:100%"></span></span>
+                    </div>
+                    <div class="tr-jauge tr-jauge--endurance">
+                      <div class="tr-jauge-tete"><span data-cle="tideworn.hud.bar.endurance">Endurance</span><span class="tr-jauge-val" data-cle="tideworn.hud.bar.value">82 / 100</span></div>
+                      <span class="tr-jauge-piste" aria-hidden="true"><span class="tr-jauge-remplissage" style="width:82%"></span></span>
+                    </div>
+                    <div class="tr-jauge tr-jauge--xp">
+                      <div class="tr-jauge-tete"><span data-cle="tideworn.hud.xp">Expérience</span><span class="tr-jauge-val" data-cle="tideworn.hud.xp.value">640 / 900 XP</span></div>
+                      <span class="tr-jauge-piste" aria-hidden="true"><span class="tr-jauge-remplissage" style="width:71%"></span></span>
+                    </div>
+                  </div>
+                  <ul class="tr-ressources" aria-label="Ressources">
+                    <li>
+                      <svg class="tr-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#tr-ic-piece"></use></svg>
+                      <strong>1&nbsp;280</strong> <span data-cle="tideworn.currency.coins">pièces d’or</span>
+                    </li>
+                    <li>
+                      <svg class="tr-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#tr-ic-wornium"></use></svg>
+                      <strong>48</strong> <span data-cle="tideworn.currency.wornium">Wornium</span>
+                    </li>
+                    <li>
+                      <svg class="tr-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#tr-ic-diamant"></use></svg>
+                      <span data-cle="tideworn.hud.skill_points">Points&nbsp;: 3</span>
+                    </li>
+                  </ul>
+                </aside>
+                <nav class="tr-tuiles" aria-label="Écrans du menu">
+                  <button type="button" class="tr-tuile" data-vers="e2">
+                    <span class="tr-tuile-icone" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#tr-ic-perso"></use></svg></span>
+                    <span class="tr-tuile-texte">
+                      <span class="tr-tuile-titre" data-cle="tideworn.book.tab.character">Personnage</span>
+                      <span class="tr-tuile-desc" data-cle="tideworn.transitions.hub.character_desc">Identité, rang et statistiques.</span>
+                    </span>
+                    <code class="tr-tuile-cmd">/personnage</code>
+                  </button>
+                  <button type="button" class="tr-tuile" data-vers="e3">
+                    <span class="tr-tuile-icone" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#tr-ic-competences"></use></svg></span>
+                    <span class="tr-tuile-texte">
+                      <span class="tr-tuile-titre" data-cle="tideworn.book.tab.skills">Compétences</span>
+                      <span class="tr-tuile-desc" data-cle="tideworn.transitions.hub.skills_desc">Arbres par catégorie et points.</span>
+                    </span>
+                    <code class="tr-tuile-cmd">/competences</code>
+                  </button>
+                  <button type="button" class="tr-tuile" data-vers="e5">
+                    <span class="tr-tuile-icone" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#tr-ic-quetes"></use></svg></span>
+                    <span class="tr-tuile-texte">
+                      <span class="tr-tuile-titre" data-cle="tideworn.book.tab.quests">Quêtes</span>
+                      <span class="tr-tuile-desc" data-cle="tideworn.transitions.hub.quests_desc">Journal, suivi et récompenses.</span>
+                    </span>
+                    <code class="tr-tuile-cmd">/quetes</code>
+                  </button>
+                  <button type="button" class="tr-tuile" data-vers="e6">
+                    <span class="tr-tuile-icone" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#tr-ic-equipement"></use></svg></span>
+                    <span class="tr-tuile-texte">
+                      <span class="tr-tuile-titre" data-cle="tideworn.book.tab.gear">Équipement</span>
+                      <span class="tr-tuile-desc" data-cle="tideworn.transitions.hub.gear_desc">Objets portés et inventaire.</span>
+                    </span>
+                    <code class="tr-tuile-cmd">/equipement</code>
+                  </button>
+                  <button type="button" class="tr-tuile" data-vers="e8">
+                    <span class="tr-tuile-icone" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#tr-ic-coffres"></use></svg></span>
+                    <span class="tr-tuile-texte">
+                      <span class="tr-tuile-titre" data-cle="tideworn.menu.title.crates">Caisses</span>
+                      <span class="tr-tuile-desc" data-cle="tideworn.transitions.hub.crates_desc">Caisses de démo et solde Wornium.</span>
+                    </span>
+                    <code class="tr-tuile-cmd">/coffres</code>
+                  </button>
+                </nav>
+              </div>
+            </section>
+            <!-- E2 — /personnage -->
+            <section class="tr-vue" data-vue="e2" aria-labelledby="tr-titre-e2" hidden>
+              <header class="tr-vue-entete">
+                <div class="tr-vue-titres">
+                  <p class="tr-sur-titre" data-cle="tideworn.character.eyebrow">Fiche de personnage · E2</p>
+                  <h1 class="tr-vue-titre" id="tr-titre-e2" tabindex="-1" data-cle="tideworn.book.tab.character">Personnage</h1>
+                </div>
+                <p class="tr-vue-commande" data-cle="tideworn.menu.command.hint">Commande&nbsp;: <code>/personnage</code></p>
+              </header>
+              <div class="tr-e2-grille">
+                <aside class="tr-fiche" aria-label="Identité et état du personnage">
+                  <div class="tr-fiche-tete">
+                    <span class="tr-avatar" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><use href="#tr-ic-avatar"></use></svg></span>
+                    <div class="tr-fiche-ident">
+                      <p class="tr-fiche-nom">Testeur</p>
+                      <p class="tr-fiche-rang"><span data-cle="tideworn.hud.level">Niveau 7</span> · <span data-cle="tideworn.menu.ranks.matelot_du_quai.label">Matelot du quai</span></p>
+                    </div>
+                  </div>
+                  <h2 class="tr-sous-titre-section" data-cle="tideworn.character.vitals.title">État du personnage</h2>
+                  <div class="tr-jauges">
+                    <div class="tr-jauge tr-jauge--vie">
+                      <div class="tr-jauge-tete"><span data-cle="tideworn.hud.bar.health">Vie</span><span class="tr-jauge-val" data-cle="tideworn.hud.bar.value">20 / 20</span></div>
+                      <span class="tr-jauge-piste" aria-hidden="true"><span class="tr-jauge-remplissage" style="width:100%"></span></span>
+                    </div>
+                    <div class="tr-jauge tr-jauge--endurance">
+                      <div class="tr-jauge-tete"><span data-cle="tideworn.hud.bar.endurance">Endurance</span><span class="tr-jauge-val" data-cle="tideworn.hud.bar.value">82 / 100</span></div>
+                      <span class="tr-jauge-piste" aria-hidden="true"><span class="tr-jauge-remplissage" style="width:82%"></span></span>
+                    </div>
+                    <div class="tr-jauge tr-jauge--xp">
+                      <div class="tr-jauge-tete"><span data-cle="tideworn.hud.xp">Expérience</span><span class="tr-jauge-val" data-cle="tideworn.hud.xp.value">640 / 900 XP</span></div>
+                      <span class="tr-jauge-piste" aria-hidden="true"><span class="tr-jauge-remplissage" style="width:71%"></span></span>
+                    </div>
+                  </div>
+                </aside>
+                <section class="tr-stats" aria-labelledby="tr-e2-stats-titre">
+                  <div class="tr-section-entete">
+                    <h2 id="tr-e2-stats-titre" data-cle="tideworn.character.stats.title">Statistiques</h2>
+                    <span class="tr-badge tr-badge--or" data-cle="tideworn.character.stats.preview">Aperçu</span>
+                  </div>
+                  <p class="tr-note" data-cle="tideworn.character.stats.preview_note">— les chiffres ci-dessous sont des exemples de démonstration.</p>
+                  <dl class="tr-stats-liste">
+                    <div><dt data-cle="tideworn.book.character.health">Vie</dt><dd>20 / 20</dd></div>
+                    <div><dt data-cle="tideworn.book.character.endurance">Endurance</dt><dd>82 / 100</dd></div>
+                    <div><dt data-cle="tideworn.stats.combat_points">Points de combat</dt><dd>14</dd></div>
+                    <div><dt data-cle="tideworn.stats.damage">Dégâts</dt><dd>7</dd></div>
+                    <div><dt data-cle="tideworn.stats.resistance">Résistance</dt><dd>2</dd></div>
+                    <div><dt data-cle="tideworn.stats.armor">Armure</dt><dd>12</dd></div>
+                    <div><dt data-cle="tideworn.stats.armor_points">Points d’armure</dt><dd>4</dd></div>
+                    <div><dt data-cle="tideworn.book.character.xp">Expérience</dt><dd>640 / 900</dd></div>
+                  </dl>
+                </section>
+              </div>
+              <div class="tr-actions">
+                <button type="button" class="tr-btn" data-vers="e3" data-cle="tideworn.character.to_skills">Voir les compétences</button>
+                <button type="button" class="tr-btn" data-vers="e6" data-cle="tideworn.character.to_gear">Voir l’équipement</button>
+                <button type="button" class="tr-btn tr-btn--discret" data-action="retour"><span data-cle="tideworn.common.back">Retour</span> <kbd>Échap</kbd></button>
+              </div>
+            </section>
+
+            <!-- E3 — /competences -->
+            <section class="tr-vue" data-vue="e3" aria-labelledby="tr-titre-e3" hidden>
+              <header class="tr-vue-entete">
+                <div class="tr-vue-titres">
+                  <p class="tr-sur-titre" data-cle="tideworn.skills.eyebrow">Compétences · E3</p>
+                  <h1 class="tr-vue-titre" id="tr-titre-e3" tabindex="-1" data-cle="tideworn.book.tab.skills">Compétences</h1>
+                </div>
+                <p class="tr-vue-commande" data-cle="tideworn.menu.command.hint">Commande&nbsp;: <code>/competences</code></p>
+              </header>
+              <p class="tr-sous-titre" data-cle="tideworn.skills.subtitle">Dépensez vos points dans les savoirs du port.</p>
+              <div class="tr-e3-bandeau">
+                <span class="tr-points"><svg class="tr-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#tr-ic-diamant"></use></svg><span data-cle="tideworn.book.skills.points">Points disponibles&nbsp;: 3</span></span>
+                <ul class="tr-cats" aria-label="Catégories de compétences (aperçu)">
+                  <li class="tr-cat est-active" aria-current="true"><span data-cle="tideworn.skills.category.combat">Combat</span> <span class="tr-cat-compte">0/4</span></li>
+                  <li class="tr-cat"><span data-cle="tideworn.skills.category.defense">Défense</span> <span class="tr-cat-compte">1/4</span></li>
+                  <li class="tr-cat"><span data-cle="tideworn.skills.category.endurance">Endurance</span> <span class="tr-cat-compte">0/2</span></li>
+                  <li class="tr-cat"><span data-cle="tideworn.skills.category.exploration">Exploration</span> <span class="tr-cat-compte">0/3</span></li>
+                  <li class="tr-cat"><span data-cle="tideworn.skills.category.artisanat">Artisanat</span> <span class="tr-cat-compte">0/3</span></li>
+                </ul>
+              </div>
+              <div class="tr-arbre-apercu" role="group" aria-label="Aperçu de l’arbre Combat">
+                <p class="tr-sur-titre">Aperçu — arbre Combat</p>
+                <div class="tr-arbre-rangee">
+                  <div class="tr-noeud tr-noeud--disponible">
+                    <span class="tr-noeud-nom" data-cle="tideworn.menu.skills.manier_hache.label">Manier la hache</span>
+                    <span class="tr-noeud-meta"><span class="tr-badge tr-badge--cuivre" data-cle="tideworn.skills.state.available">Disponible</span> · 1 pt</span>
+                  </div>
+                  <span class="tr-lien" aria-hidden="true"></span>
+                  <div class="tr-noeud tr-noeud--reserve">
+                    <span class="tr-noeud-nom" data-cle="tideworn.skills.placeholder.label">Emplacement réservé</span>
+                    <span class="tr-noeud-meta"><span class="tr-badge" data-cle="tideworn.skills.placeholder.short">À venir</span></span>
+                  </div>
+                  <span class="tr-lien tr-lien--pointille" aria-hidden="true"></span>
+                  <div class="tr-noeud tr-noeud--reserve">
+                    <span class="tr-noeud-nom" data-cle="tideworn.skills.placeholder.label">Emplacement réservé</span>
+                    <span class="tr-noeud-meta"><span class="tr-badge" data-cle="tideworn.skills.placeholder.short">À venir</span></span>
+                  </div>
+                </div>
+                <p class="tr-note">Défense&nbsp;: <span data-cle="tideworn.menu.skills.robustesse.label">Robustesse</span> <span class="tr-badge tr-badge--ok" data-cle="tideworn.skills.state.unlocked">Débloquée</span></p>
+              </div>
+              <div class="tr-actions">
+                <button type="button" class="tr-btn" data-vers="e2" data-cle="tideworn.skills.to_character">Fiche du personnage</button>
+                <button type="button" class="tr-btn tr-btn--discret" data-action="retour"><span data-cle="tideworn.common.back">Retour</span> <kbd>Échap</kbd></button>
+              </div>
+            </section>
+            <!-- E5 — /quetes -->
+            <section class="tr-vue" data-vue="e5" aria-labelledby="tr-titre-e5" hidden>
+              <header class="tr-vue-entete">
+                <div class="tr-vue-titres">
+                  <p class="tr-sur-titre" data-cle="tideworn.quests.eyebrow">Journal de quêtes · E5</p>
+                  <h1 class="tr-vue-titre" id="tr-titre-e5" tabindex="-1" data-cle="tideworn.book.tab.quests">Quêtes</h1>
+                </div>
+                <p class="tr-vue-commande" data-cle="tideworn.menu.command.hint">Commande&nbsp;: <code>/quetes</code></p>
+              </header>
+              <ul class="tr-quetes" aria-label="Quêtes de démonstration">
+                <li class="tr-quete tr-quete--prete" data-quete="le_sel_des_mares">
+                  <div class="tr-quete-tete">
+                    <h2 class="tr-quete-titre" data-cle="tideworn.quest.le_sel_des_mares.title">Le sel des mares</h2>
+                    <span class="tr-badge tr-badge--or" data-cle="tideworn.quest.type.main">Principale</span>
+                    <span class="tr-badge tr-badge--ok" data-cle="tideworn.quest.state.completed">Terminée</span>
+                  </div>
+                  <p class="tr-quete-desc" data-cle="tideworn.quest.le_sel_des_mares.description">Les mares salées attirent les rodeurs des quais&nbsp;; abattez-en deux pour sécuriser les abords de la ville inondée.</p>
+                  <div class="tr-quete-pied">
+                    <span class="tr-quete-progression">2 / 2</span>
+                    <span class="tr-quete-recompense">50 XP · 25 <span data-cle="tideworn.currency.coins">pièces d’or</span></span>
+                    <span class="tr-badge tr-badge--or" data-etat-reclamation data-cle="tideworn.quests.to_claim">À réclamer</span>
+                    <button type="button" class="tr-btn tr-btn--or tr-btn--petit" data-reclamer="le_sel_des_mares" data-cle="tideworn.quests.claim">Réclamer</button>
+                  </div>
+                </li>
+                <li class="tr-quete" data-quete="la_brume_des_quais">
+                  <div class="tr-quete-tete">
+                    <h2 class="tr-quete-titre" data-cle="tideworn.quest.la_brume_des_quais.title">La brume des quais</h2>
+                    <span class="tr-badge tr-badge--or" data-cle="tideworn.quest.type.main">Principale</span>
+                    <span class="tr-badge tr-badge--info" data-cle="tideworn.quest.state.active">En cours</span>
+                    <span class="tr-badge tr-badge--algue" data-cle="tideworn.hud.quest.tracked">Suivie</span>
+                  </div>
+                  <p class="tr-quete-desc" data-cle="tideworn.quest.la_brume_des_quais.description">La brume monte sur les quais déserts et les rodeurs s’y multiplient&nbsp;; chassez-en quatre avant qu’elle ne se referme sur le port.</p>
+                  <div class="tr-quete-pied">
+                    <span class="tr-quete-progression">2 / 4</span>
+                    <span class="tr-quete-recompense">100 XP · 60 <span data-cle="tideworn.currency.coins">pièces d’or</span></span>
+                    <span class="tr-quete-cible">Rodeur des quais · N&nbsp;43° · 144&nbsp;m</span>
+                  </div>
+                </li>
+                <li class="tr-quete" data-quete="les_filets_du_quai">
+                  <div class="tr-quete-tete">
+                    <h2 class="tr-quete-titre" data-cle="tideworn.quest.les_filets_du_quai.title">Les filets du quai</h2>
+                    <span class="tr-badge tr-badge--info" data-cle="tideworn.quest.type.side">Secondaire</span>
+                    <span class="tr-badge tr-badge--info" data-cle="tideworn.quest.state.active">En cours</span>
+                  </div>
+                  <div class="tr-quete-pied">
+                    <span class="tr-quete-progression">2 / 5</span>
+                    <span class="tr-quete-recompense">40 XP · 30 <span data-cle="tideworn.currency.coins">pièces d’or</span></span>
+                  </div>
+                </li>
+                <li class="tr-quete" data-quete="le_gardien_du_phare">
+                  <div class="tr-quete-tete">
+                    <h2 class="tr-quete-titre" data-cle="tideworn.quest.le_gardien_du_phare.title">Le gardien du phare</h2>
+                    <span class="tr-badge tr-badge--or" data-cle="tideworn.quest.type.main">Principale</span>
+                    <span class="tr-badge" data-cle="tideworn.quests.upcoming">À venir</span>
+                  </div>
+                  <div class="tr-quete-pied">
+                    <span class="tr-quete-progression">0 / 6</span>
+                    <span class="tr-quete-recompense">200 XP · 150 <span data-cle="tideworn.currency.coins">pièces d’or</span></span>
+                  </div>
+                </li>
+              </ul>
+              <div class="tr-actions">
+                <button type="button" class="tr-btn tr-btn--discret" data-action="retour"><span data-cle="tideworn.common.back">Retour</span> <kbd>Échap</kbd></button>
+              </div>
+            </section>
+
+            <!-- E6 — /equipement -->
+            <section class="tr-vue" data-vue="e6" aria-labelledby="tr-titre-e6" hidden>
+              <header class="tr-vue-entete">
+                <div class="tr-vue-titres">
+                  <p class="tr-sur-titre" data-cle="tideworn.gear.eyebrow">Inventaire &amp; équipement · E6</p>
+                  <h1 class="tr-vue-titre" id="tr-titre-e6" tabindex="-1" data-cle="tideworn.book.tab.gear">Équipement</h1>
+                </div>
+                <p class="tr-vue-commande" data-cle="tideworn.menu.command.hint">Commande&nbsp;: <code>/equipement</code></p>
+              </header>
+              <div class="tr-e6-grille">
+                <section class="tr-e6-porte" aria-labelledby="tr-e6-porte-titre">
+                  <h2 class="tr-sous-titre-section" id="tr-e6-porte-titre" data-cle="tideworn.gear.slots.title">Équipement porté</h2>
+                  <ul class="tr-liste-objets">
+                    <li><svg class="tr-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#tr-ic-epee"></use></svg><span class="tr-objet-nom" data-cle="tideworn.gear.item.iron_sword">Épée en fer</span><span class="tr-objet-val">183 / 250</span></li>
+                    <li><svg class="tr-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#tr-ic-lanterne"></use></svg><span class="tr-objet-nom" data-cle="tideworn.gear.item.lantern">Lanterne</span><span class="tr-objet-val">64 / 64</span></li>
+                    <li><svg class="tr-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#tr-ic-corde"></use></svg><span class="tr-objet-nom" data-cle="tideworn.gear.item.rope">Corde et sangle</span><span class="tr-objet-val">—</span></li>
+                    <li><svg class="tr-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#tr-ic-canne"></use></svg><span class="tr-objet-nom" data-cle="tideworn.gear.item.fishing_rod">Canne à pêche</span><span class="tr-objet-val">32 / 64</span></li>
+                    <li><svg class="tr-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#tr-ic-carte"></use></svg><span class="tr-objet-nom" data-cle="tideworn.gear.item.tide_map">Carte des marées</span><span class="tr-objet-val">—</span></li>
+                  </ul>
+                </section>
+                <section class="tr-e6-sac" aria-labelledby="tr-e6-sac-titre">
+                  <h2 class="tr-sous-titre-section" id="tr-e6-sac-titre" data-cle="tideworn.transitions.gear.grid_title">Grille simplifiée</h2>
+                  <ul class="tr-grille-objets" aria-label="Objets de démonstration">
+                    <li class="tr-case-objet" title="Épée en fer, durabilité 183 sur 250">
+                      <svg class="tr-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#tr-ic-epee"></use></svg>
+                      <span class="tr-visuellement-cache">Épée en fer, durabilité 183 sur 250</span>
+                      <span class="tr-case-dura" aria-hidden="true"><span style="width:73%"></span></span>
+                    </li>
+                    <li class="tr-case-objet" title="Lanterne, durabilité 64 sur 64">
+                      <svg class="tr-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#tr-ic-lanterne"></use></svg>
+                      <span class="tr-visuellement-cache">Lanterne, durabilité 64 sur 64</span>
+                    </li>
+                    <li class="tr-case-objet" title="Corde et sangle">
+                      <svg class="tr-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#tr-ic-corde"></use></svg>
+                      <span class="tr-visuellement-cache">Corde et sangle</span>
+                    </li>
+                    <li class="tr-case-objet" title="Canne à pêche, durabilité 32 sur 64">
+                      <svg class="tr-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#tr-ic-canne"></use></svg>
+                      <span class="tr-visuellement-cache">Canne à pêche, durabilité 32 sur 64</span>
+                      <span class="tr-case-dura tr-case-dura--bas" aria-hidden="true"><span style="width:50%"></span></span>
+                    </li>
+                    <li class="tr-case-objet" title="Carte des marées">
+                      <svg class="tr-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#tr-ic-carte"></use></svg>
+                      <span class="tr-visuellement-cache">Carte des marées</span>
+                    </li>
+                    <li class="tr-case-objet" title="Torche ×6">
+                      <svg class="tr-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#tr-ic-torche"></use></svg>
+                      <span class="tr-case-qte" aria-hidden="true">6</span>
+                      <span class="tr-visuellement-cache">Torche, quantité 6</span>
+                    </li>
+                    <li class="tr-case-objet" title="Pain ×2">
+                      <svg class="tr-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#tr-ic-pain"></use></svg>
+                      <span class="tr-case-qte" aria-hidden="true">2</span>
+                      <span class="tr-visuellement-cache">Pain, quantité 2</span>
+                    </li>
+                    <li class="tr-case-objet" title="Crochet de quai">
+                      <svg class="tr-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#tr-ic-crochet"></use></svg>
+                      <span class="tr-visuellement-cache">Crochet de quai</span>
+                    </li>
+                    <li class="tr-case-objet tr-case-objet--vide" title="Emplacement vide">
+                      <span class="tr-visuellement-cache">Emplacement vide</span>
+                    </li>
+                  </ul>
+                  <p class="tr-note" data-cle="tideworn.transitions.gear.grid_note">Aperçu de démonstration — grille simplifiée, aucun déplacement dans cet écran.</p>
+                </section>
+              </div>
+              <div class="tr-actions">
+                <button type="button" class="tr-btn" data-vers="e2" data-cle="tideworn.skills.to_character">Fiche du personnage</button>
+                <button type="button" class="tr-btn tr-btn--discret" data-action="retour"><span data-cle="tideworn.common.back">Retour</span> <kbd>Échap</kbd></button>
+              </div>
+            </section>
+
+            <!-- E8 — /coffres -->
+            <section class="tr-vue" data-vue="e8" aria-labelledby="tr-titre-e8" hidden>
+              <header class="tr-vue-entete">
+                <div class="tr-vue-titres">
+                  <p class="tr-sur-titre"><span data-cle="tideworn.menu.title.crates">Caisses</span> · E8</p>
+                  <h1 class="tr-vue-titre" id="tr-titre-e8" tabindex="-1" data-cle="tideworn.menu.title.crates">Caisses</h1>
+                </div>
+                <p class="tr-vue-commande" data-cle="tideworn.menu.command.hint">Commande&nbsp;: <code>/coffres</code></p>
+              </header>
+              <p class="tr-solde"><svg class="tr-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#tr-ic-wornium"></use></svg><span data-cle="tideworn.hud.balance">Solde&nbsp;: 48 Wornium</span></p>
+              <div class="tr-caisses">
+                <article class="tr-caisse" data-caisse="caisse_maree_basse">
+                  <span class="tr-caisse-icone" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#tr-ic-caisse"></use></svg></span>
+                  <h2 class="tr-caisse-titre" data-cle="tideworn.menu.crates.caisse_maree_basse.label">Caisse de marée basse</h2>
+                  <p class="tr-caisse-desc" data-cle="tideworn.menu.crates.caisse_maree_basse.description">Une caisse de butin ramassée à pied sec quand la mer se retire.</p>
+                  <button type="button" class="tr-btn" data-ouvrir-caisse="caisse_maree_basse" data-cle="tideworn.menu.action.roll">Ouvrir la caisse</button>
+                  <p class="tr-caisse-statut" data-statut-caisse></p>
+                </article>
+                <article class="tr-caisse" data-caisse="caisse_engloutie">
+                  <span class="tr-caisse-icone" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#tr-ic-caisse"></use></svg></span>
+                  <h2 class="tr-caisse-titre" data-cle="tideworn.menu.crates.caisse_engloutie.label">Caisse engloutie</h2>
+                  <p class="tr-caisse-desc" data-cle="tideworn.menu.crates.caisse_engloutie.description">Une caisse remontée des profondeurs, lourde de trésors rares.</p>
+                  <button type="button" class="tr-btn" data-ouvrir-caisse="caisse_engloutie" data-cle="tideworn.menu.action.roll">Ouvrir la caisse</button>
+                  <p class="tr-caisse-statut" data-statut-caisse></p>
+                </article>
+              </div>
+              <p class="tr-note" data-cle="tideworn.transitions.crates.note">Aperçu de démonstration — aucun achat réel.</p>
+              <div class="tr-actions">
+                <button type="button" class="tr-btn tr-btn--discret" data-action="retour"><span data-cle="tideworn.common.back">Retour</span> <kbd>Échap</kbd></button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ====================== BARRE « ÉTATS DE DÉMO » (HORS CADRE) ====================== -->
+    <section class="tr-barre tr-barre-demo" aria-labelledby="tr-demo-titre">
+      <p class="tr-barre-titre" id="tr-demo-titre">États de démo</p>
+      <div class="tr-demo-boutons" role="toolbar" aria-label="États de démo" id="tr-demo-toolbar">
+        <button type="button" class="tr-etat-btn" data-etat-cible="normal" aria-pressed="true" tabindex="0"><span data-cle="tideworn.transitions.new">Navigation fluide</span> <kbd>1</kbd></button>
+        <button type="button" class="tr-etat-btn" data-etat-cible="chargement" aria-pressed="false" tabindex="-1"><span data-cle="tideworn.transitions.slow">Chargement simulé (600 ms)</span> <kbd>2</kbd></button>
+        <button type="button" class="tr-etat-btn" data-etat-cible="ancien" aria-pressed="false" tabindex="-1"><span data-cle="tideworn.transitions.old">Ancien comportement (fermeture / retour au jeu)</span> <kbd>3</kbd></button>
+        <button type="button" class="tr-etat-btn" data-etat-cible="reduit" aria-pressed="false" tabindex="-1"><span data-cle="tideworn.transitions.reduced">Mouvement réduit</span> <kbd>4</kbd></button>
+      </div>
+      <p class="tr-demo-aide" id="tr-demo-aide">Raccourcis <kbd>1</kbd>–<kbd>4</kbd> · flèches dans la barre. <span id="tr-demo-info"></span></p>
+    </section>
+  </div>
+
+  <!-- ====================== ANNONCES POLIES ====================== -->
+  <p class="tr-visuellement-cache" id="tr-annonces" role="status" aria-live="polite" aria-atomic="true"></p>
+  <p class="tr-visuellement-cache" id="tr-annonces-demo" aria-live="polite" aria-atomic="true"></p>
+  <p class="tr-visuellement-cache" id="tr-annonces-actions" aria-live="polite" aria-atomic="true"></p>
+</body>
+</html>
