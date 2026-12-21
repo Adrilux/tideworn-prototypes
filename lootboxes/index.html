@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Galerie publique du chantier lootbox-design-animation de Tideworn : 4 coffres HD, écran E8 /coffres, roulette d’ouverture et révélations par rareté, avec un essai de tirage interactif (démonstration).">
+<title>Tideworn &mdash; coffres à butin et roulette (galerie)</title>
+<style>
+:root {
+  --abysse: #0B1210;
+  --carte: #121C18;
+  --carte-bord: #27362F;
+  --or: #C9A24A;
+  --or-clair: #E8CE80;
+  --cuivre: #B87333;
+  --texte: #EAF2F7;
+  --texte-doux: #C3D0CA;
+  --bordure: #2A3A34;
+  --rare-common: #C3D0CA;
+  --rare-uncommon: #6FCF97;
+  --rare-rare: #5DADE2;
+  --rare-epic: #B07CF0;
+  --rare-legendary: #F0C04A;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--abysse);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.page { max-width: 1120px; margin: 0 auto; padding: 14px 14px 36px; }
+a { color: var(--or-clair); }
+a:hover, a:focus { color: #FFFFFF; }
+.retour { font-size: 0.95rem; margin: 0 0 10px; }
+header h1 { font-size: 1.6rem; line-height: 1.25; margin: 0.3rem 0 0.5rem; color: var(--or-clair); }
+.sous-titre { margin: 0 0 0.5rem; color: var(--texte); font-size: 1.02rem; }
+.date { margin: 0 0 0.7rem; color: var(--texte-doux); font-size: 0.88rem; }
+.intro { margin: 0 0 1rem; color: var(--texte-doux); }
+.fiche {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-left: 3px solid var(--or);
+  border-radius: 10px;
+  padding: 10px 14px 12px;
+  margin: 0 0 1.2rem;
+  font-size: 0.9rem;
+}
+.fiche h2 { margin: 0 0 6px; font-size: 1rem; border: none; padding: 0; }
+.fiche ul { margin: 0; padding-left: 1.15rem; }
+.fiche li { margin: 0 0 4px; color: var(--texte-doux); }
+.fiche strong { color: var(--texte); }
+.sommaire, .liens {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  padding: 10px 14px 12px;
+  margin: 0 0 1.2rem;
+}
+.sommaire h2, .liens h2 { margin: 0 0 6px; font-size: 1rem; border: none; padding: 0; }
+.sommaire ul, .liens ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.sommaire a, .liens a { text-decoration: none; border-bottom: 1px dotted var(--or); }
+.sommaire .compte { color: var(--texte-doux); font-size: 0.85rem; }
+h2 {
+  font-size: 1.22rem;
+  margin: 2rem 0 0.4rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--bordure);
+  color: var(--or-clair);
+}
+.section-desc { margin: 0 0 0.9rem; color: var(--texte-doux); font-size: 0.92rem; }
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+figure {
+  margin: 0;
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  overflow: hidden;
+}
+figure a { display: block; background: #0A0F0D; }
+img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+figcaption {
+  padding: 10px 13px;
+  font-size: 0.9rem;
+  color: var(--texte);
+  border-top: 1px solid var(--carte-bord);
+  overflow-wrap: anywhere;
+}
+figcaption .num { display: inline-block; min-width: 1.6em; color: var(--or-clair); font-weight: 700; }
+figcaption .titre { font-weight: 600; }
+figcaption .legende { display: block; margin-top: 4px; }
+figcaption .meta { display: block; margin-top: 4px; font-size: 0.8rem; color: var(--texte-doux); }
+figcaption .fichier { display: block; margin-top: 4px; font-size: 0.74rem; color: var(--texte-doux); }
+code {
+  background: #0F1A16;
+  border: 1px solid var(--bordure);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+.note { color: var(--texte-doux); font-size: 0.86rem; }
+.retour-bas { margin: 26px 0 0; font-size: 0.95rem; }
+footer {
+  margin-top: 2.2rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--bordure);
+  color: var(--texte-doux);
+  font-size: 0.84rem;
+}
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.rarete-common { --rarete-couleur: var(--rare-common); }
+.rarete-uncommon { --rarete-couleur: var(--rare-uncommon); }
+.rarete-rare { --rarete-couleur: var(--rare-rare); }
+.rarete-epic { --rarete-couleur: var(--rare-epic); }
+.rarete-legendary { --rarete-couleur: var(--rare-legendary); }
+
+/* --- Essai de tirage (démonstration) --- */
+.demo-cadre {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-left: 3px solid var(--or);
+  border-radius: 10px;
+  padding: 12px 14px 16px;
+  margin: 0.4rem 0 1rem;
+}
+.demo-avertissement {
+  background: #1A1409;
+  border: 1px solid var(--or);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 0 0 12px;
+  color: var(--texte);
+  font-size: 0.88rem;
+}
+.demo-avertissement strong { color: var(--or-clair); }
+.demo-sans-js { margin: 0; color: var(--texte-doux); font-size: 0.92rem; }
+.demo-variantes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+.demo-variante, .demo-bouton, .demo-bouton-secondaire {
+  font: inherit;
+  color: var(--texte);
+  background: #0F1A16;
+  border: 1px solid var(--carte-bord);
+  border-radius: 8px;
+  padding: 10px 16px;
+  min-height: 44px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.demo-variante { min-width: 84px; font-weight: 600; }
+.demo-variante:hover { border-color: var(--or); }
+.demo-variante[aria-pressed="true"] {
+  border-color: var(--or-clair);
+  color: var(--or-clair);
+  background: #1A241D;
+  box-shadow: inset 0 0 0 1px var(--or-clair);
+}
+.demo-variante:disabled { opacity: 0.55; cursor: default; }
+.demo-variante:focus-visible,
+.demo-bouton:focus-visible,
+.demo-bouton-secondaire:focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: 2px;
+}
+.demo-detail {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  color: var(--texte-doux);
+}
+.demo-detail strong { color: var(--or-clair); }
+.demo-detail .demo-detail-rareté {
+  display: inline-block;
+  border: 1px solid var(--rarete-couleur, var(--carte-bord));
+  color: var(--rarete-couleur, var(--texte));
+  border-radius: 999px;
+  padding: 0 8px;
+  font-size: 0.74rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.demo-liste {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  max-width: 560px;
+  font-size: 0.86rem;
+}
+.demo-liste li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  border-bottom: 1px dotted var(--bordure);
+  padding: 3px 0;
+  color: var(--texte-doux);
+}
+.demo-liste li::before {
+  content: "";
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--rarete-couleur, var(--texte-doux));
+  align-self: center;
+}
+.demo-liste li > span:first-child { color: var(--texte); flex: 1; }
+.demo-liste-droite { display: inline-flex; gap: 8px; align-items: baseline; white-space: nowrap; }
+.demo-liste-rarete { color: var(--rarete-couleur, var(--texte-doux)); font-size: 0.76rem; }
+.demo-liste-chance { color: var(--texte); font-variant-numeric: tabular-nums; min-width: 3.2em; text-align: right; }
+.demo-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 12px; }
+.demo-bouton {
+  background: linear-gradient(#E8CE80, #C9A24A);
+  color: #1A1206;
+  border-color: #E8CE80;
+  font-weight: 700;
+  padding: 12px 22px;
+  min-height: 48px;
+}
+.demo-bouton:hover { filter: brightness(1.06); }
+.demo-bouton-secondaire { font-size: 0.86rem; padding: 8px 14px; min-height: 40px; }
+.demo-bouton-secondaire[aria-pressed="true"] {
+  border-color: var(--or-clair);
+  color: var(--or-clair);
+  background: #1A241D;
+}
+.demo-roulette-vue {
+  position: relative;
+  overflow: hidden;
+  height: 100px;
+  margin: 0 0 12px;
+  background: #0A0F0D;
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  contain: layout paint;
+  user-select: none;
+}
+.demo-roulette-vue::before,
+.demo-roulette-vue::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 44px;
+  z-index: 2;
+  pointer-events: none;
+}
+.demo-roulette-vue::before { left: 0; background: linear-gradient(90deg, #0A0F0D 10%, rgba(10,15,13,0)); }
+.demo-roulette-vue::after { right: 0; background: linear-gradient(270deg, #0A0F0D 10%, rgba(10,15,13,0)); }
+.demo-piste {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  height: 100%;
+  width: max-content;
+  will-change: transform;
+}
+.demo-case {
+  flex: 0 0 148px;
+  width: 148px;
+  height: 82px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 8px;
+  text-align: center;
+  background: #101A16;
+  border: 1px solid var(--carte-bord);
+  border-top: 2px solid var(--rarete-couleur, var(--carte-bord));
+  border-radius: 8px;
+  overflow: hidden;
+}
+.demo-case-nom {
+  display: block;
+  max-width: 100%;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--texte);
+  overflow-wrap: anywhere;
+}
+.demo-case-rarete {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--rarete-couleur, var(--texte-doux));
+  text-transform: uppercase;
+}
+.demo-case.est-gagnant {
+  border-color: var(--or-clair);
+  box-shadow: 0 0 0 2px rgba(232,206,128,0.55), 0 0 22px rgba(232,206,128,0.45);
+  background: #1A241D;
+  z-index: 1;
+}
+.demo-curseur {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(232,206,128,0), var(--or-clair) 18%, var(--or-clair) 82%, rgba(232,206,128,0));
+  box-shadow: 0 0 8px rgba(232,206,128,0.7);
+}
+.demo-curseur::before,
+.demo-curseur::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: translateX(-50%);
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+}
+.demo-curseur::before { top: 0; border-top: 8px solid var(--or-clair); }
+.demo-curseur::after { bottom: 0; border-bottom: 8px solid var(--or-clair); }
+.demo-tick {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  margin-left: -6px;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse at center, rgba(232,206,128,0.55), rgba(232,206,128,0) 70%);
+}
+.demo-revelation {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 12px;
+  padding: 16px 14px 14px;
+  text-align: center;
+  border: 1px solid var(--rarete-couleur, var(--carte-bord));
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 50% 26%, var(--rarete-halo, rgba(195,208,202,0.2)), rgba(18,28,24,0) 68%),
+    var(--carte);
+  animation: demo-fondu 120ms ease-out;
+}
+.demo-revelation[data-rarete="common"] { --rarete-couleur: var(--rare-common); --rarete-halo: rgba(195,208,202,0.24); }
+.demo-revelation[data-rarete="uncommon"] { --rarete-couleur: var(--rare-uncommon); --rarete-halo: rgba(111,207,151,0.28); }
+.demo-revelation[data-rarete="rare"] { --rarete-couleur: var(--rare-rare); --rarete-halo: rgba(93,173,226,0.3); }
+.demo-revelation[data-rarete="epic"] { --rarete-couleur: var(--rare-epic); --rarete-halo: rgba(176,124,240,0.36); }
+.demo-revelation[data-rarete="legendary"] { --rarete-couleur: var(--rare-legendary); --rarete-halo: rgba(240,192,74,0.42); }
+.demo-scene {
+  position: relative;
+  width: 180px;
+  max-width: 58vw;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.demo-halo {
+  position: absolute;
+  inset: -22%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--rarete-halo, rgba(195,208,202,0.24)) 0%, rgba(0,0,0,0) 66%);
+  pointer-events: none;
+}
+.demo-scene img { position: relative; z-index: 1; width: 100%; height: auto; filter: drop-shadow(0 8px 18px rgba(0,0,0,0.55)); }
+.demo-badge {
+  display: inline-block;
+  border: 1px solid var(--rarete-couleur, var(--carte-bord));
+  color: var(--rarete-couleur, var(--texte));
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.demo-revelation h3 {
+  margin: 6px 0 4px;
+  font-size: 1.35rem;
+  color: var(--or-clair);
+}
+.demo-qte {
+  display: inline-block;
+  background: rgba(201,162,74,0.16);
+  border: 1px solid var(--or);
+  color: var(--or-clair);
+  border-radius: 6px;
+  padding: 1px 8px;
+  font-weight: 700;
+  font-size: 0.86rem;
+}
+.demo-desc {
+  max-width: 60ch;
+  margin: 8px auto 4px;
+  color: var(--texte-doux);
+  font-size: 0.92rem;
+}
+.demo-gain { margin: 4px 0 0; color: var(--or-clair); font-weight: 700; }
+.demo-note-demo { margin: 10px 0 0; color: var(--texte-doux); font-size: 0.8rem; font-style: italic; }
+@keyframes demo-fondu {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (max-width: 520px) {
+  .demo-case { flex-basis: 118px; width: 118px; height: 76px; }
+  .demo-roulette-vue { height: 92px; }
+  .demo-actions { flex-direction: column; align-items: stretch; }
+  .demo-bouton, .demo-bouton-secondaire { width: 100%; }
+}
+@media (max-width: 480px) {
+  .page { padding: 10px 10px 28px; }
+  header h1 { font-size: 1.35rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .demo-roulette-vue { display: none !important; }
+  .demo-piste, .demo-curseur, .demo-tick, .demo-case, .demo-halo { animation: none !important; transition: none !important; }
+  .demo-piste { transform: none !important; }
+  .demo-revelation { animation: demo-fondu 120ms linear; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<nav class="retour"><a href="../">&larr; Retour aux prototypes</a></nav>
+
+<header>
+  <h1>Tideworn &mdash; coffres à butin et roulette d’ouverture</h1>
+  <p class="sous-titre">Galerie du chantier <code>lootbox-design-animation</code> : les 4 coffres HD « Port englouti », l’écran E8 <code>/coffres</code>, la roulette horizontale et les révélations par rareté.</p>
+  <p class="date">Preuves hors-ligne du prototype (pont simulé) &middot; 21/12/2026 &middot; 16 captures &middot; écran E8 et modale 1280&times;860, coffres HD 512&times;512</p>
+  <p class="intro">Cette galerie présente les <strong>résultats visuels du chantier lootbox</strong> de Tideworn : 16 captures issues du harnais de preuves hors-ligne (vraie page E8 <code>coffres.html</code>, vrais styles, vrai module de roulette, vrai adaptateur et vrais PNG de coffres, avec le pont <code>window.tw</code> simulé et une horloge virtuelle). <strong>Ce ne sont pas des captures du serveur de jeu ni du client Minecraft</strong> : les visuels sont des preuves hors-ligne du prototype. Chaque légende décrit ce que montre réellement l’image et indique le nom de fichier d’origine. Touchez une image pour l’ouvrir en plein écran. Vous pouvez aussi <a href="#demo">essayer un tirage (démonstration)</a> plus bas.</p>
+</header>
+
+<div class="fiche">
+  <h2>Sources, contenu et limites</h2>
+  <ul>
+    <li><strong>Guide de référence</strong> : <code>docs/guides/coffres-lootbox-animation.md</code> (variantes, butins, timings, raretés, clés de libellés). <strong>Preuves</strong> : <code>docs/rapports/lootbox-design-animation-preuves.md</code> (14 scénarios, 1 317 contrôles, 0 échec) et les captures sources de <code>docs/rapports/captures/lootbox-design-animation/</code>.</li>
+    <li><strong>16 figures</strong> : 4 coffres HD 512&times;512 + planche de contrôle, écran E8 au repos et variante Noire sélectionnée, 4 frames de la roulette (départ, croisière, ralentissement, arrêt exact), 4 révélations (commune, épique, légendaire, quantité <code>×2</code>) et le mode <code>prefers-reduced-motion</code>.</li>
+    <li><strong>Limite des preuves</strong> : exécution Chrome headless hors-ligne, pont <code>window.tw</code> simulé à partir des vrais JSON de lootboxes et du vrai <code>fr_fr.json</code>, horloge virtuelle, icônes d’objets en repli SVG ; le serveur Java, le pont WebGUI réel et le client Minecraft ne sont pas traversés. Les événements <code>resize</code> / <code>visibilitychange</code> sont neutralisés dans le harnais.</li>
+    <li><strong>Essai de tirage</strong> : la démonstration ci-dessous est un <strong>tirage fictif côté navigateur</strong>, sans autorité serveur ; ce n’est pas le serveur de jeu. Les probabilités affichées reprennent celles du catalogue mais restent non contractuelles en démo.</li>
+  </ul>
+</div>
+
+<nav class="liens" aria-label="Galeries liées">
+  <h2>Galeries liées</h2>
+  <ul>
+    <li><a href="../">Hub des prototypes</a></li>
+    <li><a href="../resultat-final/">Résultat final &mdash; 36 captures</a></li>
+    <li><a href="../refonte-hud-ecrans/">Refonte HUD et écrans &mdash; 86 captures</a></li>
+    <li><a href="../hud-final/">HUD final &amp; Mana &mdash; 44 captures</a></li>
+    <li><a href="../armes-custom/">Armes custom &mdash; 10 armes et 16 captures</a></li>
+  </ul>
+</nav>
+
+<nav class="sommaire" aria-label="Sommaire">
+  <h2>Sommaire</h2>
+  <ul>
+    <li><a href="#coffres">Les 4 coffres HD et la planche de contrôle</a> <span class="compte">(5)</span></li>
+    <li><a href="#ecran-e8">L’écran E8 /coffres</a> <span class="compte">(2)</span></li>
+    <li><a href="#roulette">La roulette en action</a> <span class="compte">(4)</span></li>
+    <li><a href="#revelations">Les révélations par rareté</a> <span class="compte">(5)</span></li>
+    <li><a href="#demo">Essayer un tirage (démonstration)</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section id="coffres">
+    <h2>Les 4 coffres HD et la planche de contrôle</h2>
+    <p class="section-desc">Illustrations HD 512&times;512 RGBA à fond transparent des 4 variantes « Port englouti » (même modèle de coffre fermé décliné en 4 thèmes, même cadrage, même échelle, même ligne de base) et planche contact de contrôle (HD 512&times;512, aperçus 96&times;96, textures pixel art 48&times;40).</p>
+    <div class="grille">
+      <figure id="cap-01">
+        <a href="./coffres-ecume.png"><img src="./coffres-ecume.png" width="512" height="512" alt="Coffre d’écume — illustration HD 512×512 : coffre fermé en bois clair cerclé de vert-de-gris, lianes et éclats d’écume, serrure à médaillon bleu clair." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">01</span> <span class="titre">Coffre d’écume &mdash; illustration HD</span>
+          <span class="legende">Illustration HD 512×512 du coffre d’écume : coffre fermé en bois clair, cerclage vert-de-gris, lianes et éclats d’écume, poignées annulaires et serrure à médaillon bleu clair. Coffre commun, prix 10 Wornium.</span>
+          <span class="meta">Visuel HD &middot; 512&times;512 RGBA &middot; variante <code>ecume</code></span>
+          <span class="fichier">coffres-ecume.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-02">
+        <a href="./coffres-quais.png"><img src="./coffres-quais.png" width="512" height="512" alt="Coffre des quais — illustration HD 512×512 : coffre fermé en bois brun cerclé de laiton doré, cordages, crochets et lanterne chaude sur la face avant." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">02</span> <span class="titre">Coffre des quais &mdash; illustration HD</span>
+          <span class="legende">Illustration HD 512×512 du coffre des quais : coffre fermé en bois brun, cerclage et coins en laiton doré, cordages et crochets de docker, lanterne chaude sur la face avant, serrure ronde dorée. Coffre peu commun, prix 20 Wornium.</span>
+          <span class="meta">Visuel HD &middot; 512&times;512 RGBA &middot; variante <code>quais</code></span>
+          <span class="fichier">coffres-quais.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-03">
+        <a href="./coffres-abysses.png"><img src="./coffres-abysses.png" width="512" height="512" alt="Coffre des abysses — illustration HD 512×512 : coffre fermé en bois bleu profond cerclé de cuivre, coraux et lueur violette, serrure à médaillon turquoise." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">03</span> <span class="titre">Coffre des abysses &mdash; illustration HD</span>
+          <span class="legende">Illustration HD 512×512 du coffre des abysses : coffre fermé en bois bleu profond, cerclage cuivré, coraux et lueur violette, poignées annulaires et serrure à médaillon turquoise. Coffre épique, prix 40 Wornium.</span>
+          <span class="meta">Visuel HD &middot; 512&times;512 RGBA &middot; variante <code>abysses</code></span>
+          <span class="fichier">coffres-abysses.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-04">
+        <a href="./coffres-noire.png"><img src="./coffres-noire.png" width="512" height="512" alt="Coffre de la marée noire — illustration HD 512×512 : coffre fermé en bois noir, cerclage et serrure dorés, éclats et runes dorées." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">04</span> <span class="titre">Coffre de la marée noire &mdash; illustration HD</span>
+          <span class="legende">Illustration HD 512×512 du coffre de la marée noire : coffre fermé en bois noir, cerclage et serrure dorés, éclats et runes dorées sur les panneaux. Coffre légendaire, prix 60 Wornium.</span>
+          <span class="meta">Visuel HD &middot; 512&times;512 RGBA &middot; variante <code>noire</code></span>
+          <span class="fichier">coffres-noire.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-05">
+        <a href="./coffres-planche.png"><img src="./coffres-planche.png" width="1200" height="676" alt="Planche de contrôle des 4 coffres : illustrations HD Écume, Quais, Abysses et Noire sur une ligne, leurs aperçus 96×96 et leurs textures pixel art 48×40." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">05</span> <span class="titre">Planche de contrôle des 4 coffres</span>
+          <span class="legende">Planche contact de contrôle « Coffres à butin Port englouti » : les 4 illustrations HD 512×512 (Écume, Quais, Abysses, Noire) alignées, leurs aperçus 96×96 et les 4 textures pixel art 48×40 (×5). Sert à vérifier le cadrage, l’échelle et la ligne de base communs.</span>
+          <span class="meta">Planche de contrôle &middot; 1200&times;676 &middot; étape 2a</span>
+          <span class="fichier">coffres-planche.png</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="ecran-e8">
+    <h2>L’écran E8 /coffres</h2>
+    <p class="section-desc">Écran E8 « Coffres à butin » (<code>/coffres</code>) du prototype : 4 cartes de variantes avec illustrations HD, raretés, aperçus de butins, prix et boutons « Ouvrir » ; panneau de détail « Contenu du coffre » pour la variante Noire sélectionnée et journal des ouvertures vide. Captures Chrome headless hors-ligne avec pont simulé.</p>
+    <div class="grille">
+      <figure id="cap-06">
+        <a href="./e8-coffres.png"><img src="./e8-coffres.png" width="1280" height="860" alt="Écran E8 Coffres à butin au repos : en-tête, solde Wornium 48 et 1 280 pièces d’or, 4 cartes de coffres avec illustrations HD, raretés, prix 10/20/40/60 Wornium et boutons Ouvrir." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">06</span> <span class="titre">Écran E8 /coffres au repos</span>
+          <span class="legende">Écran E8 « Coffres à butin » au repos : en-tête, solde Wornium 48 et 1 280 pièces d’or ; 4 cartes (Écume, Quais, Abysses, Marée noire) avec illustrations HD, raretés, aperçus de butins, prix 10 / 20 / 40 / 60 Wornium, boutons « Ouvrir » et 4<sup>e</sup> carte verrouillée « Wornium insuffisant ».</span>
+          <span class="meta">Écran : E8 &middot; prototype, pont simulé (1280&times;860)</span>
+          <span class="fichier">e8-coffres.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-07">
+        <a href="./e8-coffres-detail.png"><img src="./e8-coffres-detail.png" width="1280" height="1600" alt="Écran E8, variante Coffre de la marée noire sélectionnée : panneau Contenu du coffre avec médaillon HD, badge Légendaire, prix 60 Wornium, tableau des 5 butins et journal des ouvertures vide." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">07</span> <span class="titre">Écran E8 &mdash; variante Noire sélectionnée</span>
+          <span class="legende">Variante « Coffre de la marée noire » sélectionnée (bordure dorée, losange) : panneau « Contenu du coffre » avec médaillon HD 512×512, badge Légendaire, prix 60 Wornium, tableau des 5 butins (objet, rareté, chance, description) et panneau « Journal des ouvertures » vide à droite.</span>
+          <span class="meta">Écran : E8 &middot; variante <code>noire</code> &middot; pont simulé (1280&times;1600)</span>
+          <span class="fichier">e8-coffres-detail.png</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="roulette">
+    <h2>La roulette en action</h2>
+    <p class="section-desc">Modale de révélation en étape roulette pour le coffre de la marée noire (butin imposé <code>epee_marees</code>) : bande horizontale de 56 cases, curseur central doré, ticks visuels, boutons « Passer » et « Ticks sonores ». Le déroulement dure 5 300 ms (élan 0–400 ms, croisière 400–1 400 ms, freinage 1 400–5 300 ms) puis s’arrête exactement sur la case gagnante.</p>
+    <div class="grille">
+      <figure id="cap-08">
+        <a href="./animation-depart.png"><img src="./animation-depart.png" width="1280" height="860" alt="Roulette de l’écran E8 à t = 300 ms, phase d’élan : bande horizontale de cases (Épée des marées, Wornium bonus, Carte au trésor, Caisse engloutie), curseur central doré, boutons Passer et Ticks sonores." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">08</span> <span class="titre">Roulette &mdash; départ (élan, t = 300 ms)</span>
+          <span class="legende">Modale en étape roulette (titre « Coffre de la marée noire · Coffre ouvert ») : bande de cases avec raretés (Épée des marées, Wornium bonus, Carte au trésor, Caisse engloutie…), curseur central doré, boutons « Passer » et « Ticks sonores » ; t = 300 ms (phase d’élan). Scène, butin et solde encore masqués.</span>
+          <span class="meta">Roulette &middot; <code>roulette-depart</code> &middot; t = 300 ms</span>
+          <span class="fichier">animation-depart.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-09">
+        <a href="./animation-milieu.png"><img src="./animation-milieu.png" width="1280" height="860" alt="Roulette de l’écran E8 à t = 1100 ms, phase de croisière : la bande de cases a défilé sous le curseur central, boutons Passer et Ticks sonores visibles." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">09</span> <span class="titre">Roulette &mdash; croisière (t = 1100 ms)</span>
+          <span class="legende">Même roulette à t = 1100 ms (phase de croisière) : la bande a défilé sous le curseur central (autre case sous le curseur qu’au départ), même cadre de modale, curseur, boutons « Passer » et « Ticks sonores » visibles ; aucune case gagnante marquée.</span>
+          <span class="meta">Roulette &middot; <code>roulette-milieu</code> &middot; t = 1100 ms &middot; case sous curseur 23</span>
+          <span class="fichier">animation-milieu.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-10">
+        <a href="./animation-ralenti.png"><img src="./animation-ralenti.png" width="1280" height="860" alt="Roulette de l’écran E8 à t = 4500 ms, phase de freinage : la case Épée des marées légendaire approche du curseur central, sans marquage gagnant ni révélation." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">10</span> <span class="titre">Roulette &mdash; ralentissement (t = 4500 ms)</span>
+          <span class="legende">Même roulette à t = 4500 ms (phase de freinage) : la bande est presque arrêtée et la case « Épée des marées » (Légendaire) approche du curseur central ; pas encore de marquage gagnant ni de révélation.</span>
+          <span class="meta">Roulette &middot; <code>roulette-ralenti</code> &middot; t = 4500 ms</span>
+          <span class="fichier">animation-ralenti.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-11">
+        <a href="./animation-arret.png"><img src="./animation-arret.png" width="1280" height="860" alt="Roulette de l’écran E8 à t = 5300 ms, arrêt exact : case gagnante Épée des marées légendaire centrée sous le curseur central, entourée du contour doré est-gagnant, curseur éclairé." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">11</span> <span class="titre">Roulette &mdash; arrêt exact (t = 5300 ms)</span>
+          <span class="legende">Arrêt exact à t = 5300 ms : case gagnante « Épée des marées » (Légendaire) centrée sous le curseur central (écart centre gagnant / curseur 0,09 px) et entourée du contour doré <code>.est-gagnant</code>, curseur éclairé (tick à pleine intensité) ; boutons « Passer » et « Ticks sonores » encore présents, révélation pas encore affichée.</span>
+          <span class="meta">Roulette &middot; <code>roulette-arret</code> &middot; L = 148 px, P = 156 px, C = 332,5 px, g = 44, K = 32, D = 4 992 px, txFinal = −6605,5 px</span>
+          <span class="fichier">animation-arret.png</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="revelations">
+    <h2>Les révélations par rareté</h2>
+    <p class="section-desc">Étape révélation de la modale : coffre HD, halo et effets selon la rareté (étincelles, confettis, onde, secousse, reflet balayant), nom du butin, badge de quantité <code>×N</code> toujours affiché, description, solde Wornium restant, mention « Tirage réalisé par le serveur » et bouton « Récupérer ». La quantité <code>×2</code> (Pain) et le mode mouvement réduit sont également couverts.</p>
+    <div class="grille">
+      <figure id="cap-12">
+        <a href="./animation-revelation-commune.png"><img src="./animation-revelation-commune.png" width="1280" height="860" alt="Révélation commune : coffre d’écume HD avec halo doux, badge Commun, nom Lampe à huile, badge de quantité ×1, description, solde Wornium restant 38 Wornium, bouton Récupérer, sans confetti ni étincelle." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">12</span> <span class="titre">Révélation &mdash; Commun (Lampe à huile)</span>
+          <span class="legende">Révélation commune (coffre d’écume → <code>lampe_huile</code>) : coffre d’écume HD 512×512 avec halo doux, badge Commun, nom « Lampe à huile », badge de quantité <code>×1</code>, description, solde « Wornium restant : 38 Wornium », mention « Tirage réalisé par le serveur », bouton « Récupérer » ; aucun confetti ni étincelle.</span>
+          <span class="meta">Révélation &middot; <code>revelation-commune</code> &middot; 0 étincelle / 0 confetti &middot; solde 38</span>
+          <span class="fichier">animation-revelation-commune.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-13">
+        <a href="./animation-revelation-epique.png"><img src="./animation-revelation-epique.png" width="1280" height="860" alt="Révélation épique : coffre des abysses HD avec halo renforcé, étincelles et confettis, reflet balayant, badge Épique, nom Caisse engloutie, quantité ×1, solde 8 Wornium, bouton Récupérer." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">13</span> <span class="titre">Révélation &mdash; Épique (Caisse engloutie)</span>
+          <span class="legende">Révélation épique (coffre des abysses → <code>caisse_engloutie</code>) : coffre des abysses HD avec halo renforcé, 16 étincelles et 14 confettis visibles, reflet balayant, badge Épique, nom « Caisse engloutie », quantité <code>×1</code>, description, solde 8 Wornium, bouton « Récupérer ».</span>
+          <span class="meta">Révélation &middot; <code>revelation-epique</code> &middot; 16 étincelles / 14 confettis &middot; solde 8</span>
+          <span class="fichier">animation-revelation-epique.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-14">
+        <a href="./animation-revelation-legendaire.png"><img src="./animation-revelation-legendaire.png" width="1280" height="860" alt="Révélation légendaire : coffre de la marée noire HD doré avec halo et rayons, 20 étincelles et 28 confettis, badge Légendaire, nom Épée des marées, quantité ×1, solde 60 Wornium, bouton Récupérer." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">14</span> <span class="titre">Révélation &mdash; Légendaire (Épée des marées)</span>
+          <span class="legende">Révélation légendaire (coffre de la marée noire → <code>epee_marees</code>) : coffre de la marée noire HD doré avec halo et rayons, 20 étincelles et 28 confettis visibles, badge Légendaire, nom « Épée des marées », quantité <code>×1</code>, description « Une lame forgée dans le cuivre des épaves ; elle chante quand la marée monte. », solde 60 Wornium, bouton « Récupérer ».</span>
+          <span class="meta">Révélation &middot; <code>revelation-legendaire</code> &middot; 20 étincelles / 28 confettis &middot; solde 60</span>
+          <span class="fichier">animation-revelation-legendaire.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-15">
+        <a href="./animation-revelation-quantite.png"><img src="./animation-revelation-quantite.png" width="1280" height="860" alt="Révélation avec quantité : coffre d’écume HD, badge Commun, nom Pain, badge de quantité ×2 visible sous le nom et au-dessus de la description, solde Wornium restant 38 Wornium, bouton Récupérer." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">15</span> <span class="titre">Révélation &mdash; quantité ×2 (Pain)</span>
+          <span class="legende">Révélation avec quantité (coffre d’écume → <code>pain</code>, <code>count = 2</code>) : coffre d’écume HD 512×512, badge Commun, nom « Pain », badge de quantité <code>×2</code> bien visible sous le nom et au-dessus de la description « Une miche encore tiède, à partager avant de reprendre la mer. », solde « Wornium restant : 38 Wornium », bouton « Récupérer » (correctif <code>1a17021</code>, annonce « Pain ×2 »).</span>
+          <span class="meta">Révélation &middot; <code>revelation-quantite</code> &middot; badge <code>×2</code> &middot; solde 38</span>
+          <span class="fichier">animation-revelation-quantite.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-16">
+        <a href="./animation-reduced-motion.png"><img src="./animation-reduced-motion.png" width="1280" height="860" alt="Mode prefers-reduced-motion : révélation directe du coffre d’écume avec Lampe à huile, badge ×1 et solde 38 Wornium, sans roulette, sans confetti ni étincelle." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">16</span> <span class="titre">Mouvement réduit &mdash; révélation directe</span>
+          <span class="legende">Mode <code>prefers-reduced-motion: reduce</code> : pas de roulette (piste vide, aucun confetti ni étincelle), la révélation (coffre d’écume → <code>lampe_huile</code>, quantité <code>×1</code>, solde 38 Wornium) s’affiche directement avec un fondu court de 120 ms, focus et annonce identiques au scénario commune.</span>
+          <span class="meta">Révélation &middot; <code>reduced-motion</code> &middot; résultat immédiat</span>
+          <span class="fichier">animation-reduced-motion.png</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="demo">
+    <h2>Essayer un tirage (démonstration)</h2>
+    <p class="section-desc">Rejoue l’animation de roulette horizontale et tire un butin <strong>fictif</strong> côté navigateur à partir des butins réels des 4 coffres. <strong>Démo, tirage fictif, ce n’est pas le serveur de jeu</strong> : les probabilités affichées reprennent celles du catalogue mais restent non contractuelles en démo.</p>
+    <div class="demo-cadre">
+      <p class="demo-avertissement"><strong>Démo, tirage fictif, ce n’est pas le serveur de jeu.</strong> Aucun échange réseau, aucun stockage : le tirage est aléatoire côté navigateur et les probabilités ne sont pas contractuelles en démo.</p>
+      <p class="demo-sans-js" id="demo-sans-js">La démonstration interactive nécessite JavaScript. Activez-le pour essayer un tirage fictif ; la galerie d’images ci-dessus reste entièrement visible.</p>
+      <div id="demo-app" hidden>
+        <div class="demo-variantes" role="group" aria-label="Variante du coffre">
+          <button type="button" class="demo-variante" data-variante="ecume" aria-pressed="true" aria-label="Coffre d’écume (Commun)">Écume</button>
+          <button type="button" class="demo-variante" data-variante="quais" aria-pressed="false" aria-label="Coffre des quais (Peu commun)">Quais</button>
+          <button type="button" class="demo-variante" data-variante="abysses" aria-pressed="false" aria-label="Coffre des abysses (Épique)">Abysses</button>
+          <button type="button" class="demo-variante" data-variante="noire" aria-pressed="false" aria-label="Coffre de la marée noire (Légendaire)">Noire</button>
+        </div>
+        <p class="demo-detail" id="demo-detail">
+          <strong id="demo-detail-nom">Coffre d’écume</strong> <span id="demo-detail-rareté" class="demo-detail-rareté rarete-common">Commun</span> &middot; <span id="demo-detail-prix">10 Wornium</span>
+          <span id="demo-detail-desc" style="display:block;margin-top:4px;">Un coffre léger déposé par l’écume sur les marches du quai : de quoi tenir une journée au port.</span>
+        </p>
+        <ul class="demo-liste" id="demo-liste-butins" aria-label="Butins du coffre sélectionné (démonstration)"></ul>
+        <div class="demo-actions">
+          <button type="button" id="demo-ouvrir" class="demo-bouton">Ouvrir un coffre</button>
+          <button type="button" id="demo-passer" class="demo-bouton" hidden>Passer</button>
+          <button type="button" id="demo-rejouer" class="demo-bouton" hidden>Rejouer</button>
+          <button type="button" id="demo-son" class="demo-bouton-secondaire" aria-pressed="false" hidden>Ticks sonores</button>
+        </div>
+        <div class="demo-roulette-vue" id="demo-vue" aria-hidden="true" hidden>
+          <div class="demo-piste" id="demo-piste"></div>
+          <div class="demo-curseur"></div>
+          <div class="demo-tick" id="demo-tick"></div>
+        </div>
+        <div class="demo-revelation" id="demo-revelation" hidden>
+          <div class="demo-scene">
+            <div class="demo-halo" aria-hidden="true"></div>
+            <img id="demo-coffre-img" src="./coffres-ecume.png" width="512" height="512" alt="Coffre d’écume (illustration HD, démonstration)" loading="lazy" decoding="async">
+          </div>
+          <span class="demo-badge" id="demo-rarete">Commun</span>
+          <h3 id="demo-nom">Lampe à huile</h3>
+          <div><span class="demo-qte" id="demo-qte">×1</span></div>
+          <p class="demo-desc" id="demo-desc">Une lanterne à huile pour éclairer les ruelles noyées.</p>
+          <p class="demo-gain" id="demo-gain" hidden></p>
+          <p class="demo-note-demo">Démonstration : tirage fictif côté navigateur, ce n’est pas le serveur de jeu.</p>
+        </div>
+        <p id="demo-statut" class="visuellement-cache" role="status" aria-live="polite" aria-atomic="true"></p>
+      </div>
+    </div>
+    <p class="note">Accessibilité : boutons natifs au clavier, variante avec <code>aria-pressed</code>, annonce dans une région <code>aria-live="polite"</code>, résultat immédiat si <code>prefers-reduced-motion: reduce</code>. Le son est coupé par défaut (ticks WebAudio synthétisés uniquement après clic sur « Ticks sonores »). Sans JavaScript, la galerie reste visible et ce bloc affiche le message ci-dessus.</p>
+  </section>
+
+  <p class="note">Limites connues : les visuels de la galerie sont des preuves hors-ligne du prototype (pont simulé, horloge virtuelle, icônes d’objets en repli SVG) et non des captures du serveur de jeu ou du client Minecraft ; la démonstration de tirage est un tirage fictif côté navigateur, sans autorité serveur et aux probabilités non contractuelles en démo. Aucun secret ni chemin local dans cette page ; aucune image de diagnostic ou capture du sous-dossier <code>harnais/</code> n’est publiée.</p>
+
+  <nav class="liens" aria-label="Galeries liées (bas de page)">
+    <h2>Galeries liées</h2>
+    <ul>
+      <li><a href="../">Hub des prototypes</a></li>
+      <li><a href="../resultat-final/">Résultat final</a></li>
+      <li><a href="../refonte-hud-ecrans/">Refonte HUD et écrans</a></li>
+      <li><a href="../hud-final/">HUD final &amp; Mana</a></li>
+      <li><a href="../armes-custom/">Armes custom</a></li>
+    </ul>
+  </nav>
+
+  <p class="retour-bas"><a href="#demo">&uarr; Essayer un tirage (démonstration)</a> &middot; <a href="#">&uarr; Haut de page</a></p>
+</main>
+
+<footer>
+  <p>Tideworn &mdash; galerie du chantier <code>lootbox-design-animation</code> (écran E8 <code>/coffres</code>, coffres HD, roulette, révélations) &middot; 21/12/2026 &middot; 16 captures &middot; preuves hors-ligne du prototype avec pont simulé, pas une capture du serveur de jeu &middot; essai de tirage : démo fictive côté navigateur.</p>
+</footer>
+
+</div>
+<script>
+(function () {
+  'use strict';
+
+  var COFFRES = {
+    ecume: {
+      id: 'ecume', nom: 'Coffre d’écume', rarete: 'common', rareteLabel: 'Commun', prix: 10,
+      desc: 'Un coffre léger déposé par l’écume sur les marches du quai\u202F: de quoi tenir une journée au port.',
+      image: './coffres-ecume.png',
+      butins: [
+        { cle: 'lampe_huile', nom: 'Lampe à huile', rarete: 'common', rareteLabel: 'Commun', chance: 30, count: 1, desc: 'Une lanterne à huile pour éclairer les ruelles noyées.' },
+        { cle: 'corde_chanvre', nom: 'Corde de chanvre', rarete: 'common', rareteLabel: 'Commun', chance: 25, count: 1, desc: 'Une corde solide pour attacher ou remorquer ce que la mer rejette.' },
+        { cle: 'crochet_quai', nom: 'Crochet de quai', rarete: 'common', rareteLabel: 'Commun', chance: 20, count: 1, desc: 'Un crochet de pêche pour ramener ce que cachent les eaux du port.' },
+        { cle: 'pain', nom: 'Pain', rarete: 'common', rareteLabel: 'Commun', chance: 15, count: 2, desc: 'Une miche encore tiède, à partager avant de reprendre la mer.' },
+        { cle: 'torche', nom: 'Torche', rarete: 'common', rareteLabel: 'Commun', chance: 10, count: 3, desc: 'Une torche de chanvre goudronné qui brûle même sous la bruine.' }
+      ]
+    },
+    quais: {
+      id: 'quais', nom: 'Coffre des quais', rarete: 'uncommon', rareteLabel: 'Peu commun', prix: 20,
+      desc: 'Un coffre de docker bardé de fer et de cordages, chargé du matériel des quais.',
+      image: './coffres-quais.png',
+      butins: [
+        { cle: 'carte_tresor', nom: 'Carte au trésor', rarete: 'rare', rareteLabel: 'Rare', chance: 12, count: 1, desc: 'Une carte tachée d’embruns qui mène aux richesses englouties du quai.' },
+        { cle: 'lanterne', nom: 'Lanterne', rarete: 'uncommon', rareteLabel: 'Peu commun', chance: 28, count: 1, desc: 'Une lanterne de veilleur, protégée du vent et du sel.' },
+        { cle: 'epee_fer', nom: 'Épée en fer', rarete: 'uncommon', rareteLabel: 'Peu commun', chance: 25, count: 1, desc: 'Une lame simple mais fiable, encore marquée par le sel des quais.' },
+        { cle: 'torche', nom: 'Torche', rarete: 'common', rareteLabel: 'Commun', chance: 35, count: 6, desc: 'Une torche de chanvre goudronné qui brûle même sous la bruine.' }
+      ]
+    },
+    abysses: {
+      id: 'abysses', nom: 'Coffre des abysses', rarete: 'epic', rareteLabel: 'Épique', prix: 40,
+      desc: 'Remonté des profondeurs, il luit d’une lueur violette et garde des trésors rares.',
+      image: './coffres-abysses.png',
+      butins: [
+        { cle: 'caisse_engloutie', nom: 'Caisse engloutie', rarete: 'epic', rareteLabel: 'Épique', chance: 8, count: 1, desc: 'Une caisse remontée des profondeurs, lourde de trésors rares.' },
+        { cle: 'carte_marees', nom: 'Carte des marées', rarete: 'rare', rareteLabel: 'Rare', chance: 22, count: 1, desc: 'Une carte des courants et des bancs de sable, précieuse pour les pêcheurs nocturnes.' },
+        { cle: 'wornium_bonus', nom: 'Wornium bonus', rarete: 'rare', rareteLabel: 'Rare', chance: 20, count: 1, worniumGain: 5, desc: 'Un lot de Wornium remonté des profondeurs\u202F: crédité aussitôt sur votre solde.' },
+        { cle: 'epee_fer', nom: 'Épée en fer', rarete: 'uncommon', rareteLabel: 'Peu commun', chance: 25, count: 1, desc: 'Une lame simple mais fiable, encore marquée par le sel des quais.' },
+        { cle: 'lanterne', nom: 'Lanterne', rarete: 'uncommon', rareteLabel: 'Peu commun', chance: 25, count: 1, desc: 'Une lanterne de veilleur, protégée du vent et du sel.' }
+      ]
+    },
+    noire: {
+      id: 'noire', nom: 'Coffre de la marée noire', rarete: 'legendary', rareteLabel: 'Légendaire', prix: 60,
+      desc: 'Le coffre légendaire du port englouti\u202F: noir comme la marée, cerclé d’or et de légendes.',
+      image: './coffres-noire.png',
+      butins: [
+        { cle: 'epee_marees', nom: 'Épée des marées', rarete: 'legendary', rareteLabel: 'Légendaire', chance: 10, count: 1, desc: 'Une lame forgée dans le cuivre des épaves\u00A0; elle chante quand la marée monte.' },
+        { cle: 'lanterne_phare', nom: 'Lanterne du phare', rarete: 'legendary', rareteLabel: 'Légendaire', chance: 15, count: 1, desc: 'La lanterne du vieux phare, dont la flamme ne craint ni la brume ni les abysses.' },
+        { cle: 'carte_tresor', nom: 'Carte au trésor', rarete: 'rare', rareteLabel: 'Rare', chance: 20, count: 1, desc: 'Une carte tachée d’embruns qui mène aux richesses englouties du quai.' },
+        { cle: 'caisse_engloutie', nom: 'Caisse engloutie', rarete: 'epic', rareteLabel: 'Épique', chance: 30, count: 1, desc: 'Une caisse remontée des profondeurs, lourde de trésors rares.' },
+        { cle: 'wornium_bonus', nom: 'Wornium bonus', rarete: 'epic', rareteLabel: 'Épique', chance: 25, count: 1, worniumGain: 10, desc: 'Un lot de Wornium remonté des profondeurs\u202F: crédité aussitôt sur votre solde.' }
+      ]
+    }
+  };
+
+  var DUREE_MS = 5300;
+  var T_ELAN = 400;
+  var T_CROISIERE = 1400;
+  var TOTAL_CASES = 56;
+
+  var racine = document.getElementById('demo-app');
+  if (!racine) { return; }
+  var msgSansJs = document.getElementById('demo-sans-js');
+  if (msgSansJs) { msgSansJs.hidden = true; }
+  racine.hidden = false;
+
+  var els = {
+    variantes: Array.prototype.slice.call(racine.querySelectorAll('.demo-variante')),
+    detailNom: document.getElementById('demo-detail-nom'),
+    detailRarete: document.getElementById('demo-detail-rareté'),
+    detailPrix: document.getElementById('demo-detail-prix'),
+    detailDesc: document.getElementById('demo-detail-desc'),
+    liste: document.getElementById('demo-liste-butins'),
+    ouvrir: document.getElementById('demo-ouvrir'),
+    passer: document.getElementById('demo-passer'),
+    rejouer: document.getElementById('demo-rejouer'),
+    son: document.getElementById('demo-son'),
+    vue: document.getElementById('demo-vue'),
+    piste: document.getElementById('demo-piste'),
+    tick: document.getElementById('demo-tick'),
+    revelation: document.getElementById('demo-revelation'),
+    coffreImg: document.getElementById('demo-coffre-img'),
+    rarete: document.getElementById('demo-rarete'),
+    nom: document.getElementById('demo-nom'),
+    qte: document.getElementById('demo-qte'),
+    desc: document.getElementById('demo-desc'),
+    gain: document.getElementById('demo-gain'),
+    statut: document.getElementById('demo-statut')
+  };
+
+  var etat = {
+    variante: 'ecume',
+    phase: 'pret',
+    animationId: 0,
+    intervalId: 0,
+    boucleActive: false,
+    debutPerf: 0,
+    timerPause: 0,
+    timerAnnonce: 0,
+    resultat: null,
+    geometrie: null,
+    dernierFrontiere: null,
+    dernierTick: -1000,
+    sonActif: false,
+    audio: null
+  };
+
+  var requeteMouvement = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function mouvementReduit() {
+    return !!(requeteMouvement && requeteMouvement.matches);
+  }
+
+  function annoncer(texte) {
+    if (!els.statut) { return; }
+    els.statut.textContent = '';
+    window.clearTimeout(etat.timerAnnonce);
+    etat.timerAnnonce = window.setTimeout(function () {
+      els.statut.textContent = texte;
+    }, 30);
+  }
+
+  function contexteAudio() {
+    if (etat.audio) { return etat.audio; }
+    var Ctor = window.AudioContext || window.webkitAudioContext;
+    if (!Ctor) { return null; }
+    try {
+      etat.audio = new Ctor();
+    } catch (e) {
+      etat.audio = null;
+    }
+    return etat.audio;
+  }
+
+  function jouerTick(frequence, gain, duree) {
+    if (!etat.sonActif) { return; }
+    var ctx = contexteAudio();
+    if (!ctx) { return; }
+    try {
+      if (ctx.state === 'suspended' && ctx.resume) { ctx.resume(); }
+      var osc = ctx.createOscillator();
+      var g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = frequence;
+      g.gain.value = gain;
+      osc.connect(g);
+      g.connect(ctx.destination);
+      var maintenant = ctx.currentTime;
+      osc.start(maintenant);
+      g.gain.setValueAtTime(gain, maintenant);
+      g.gain.exponentialRampToValueAtTime(0.0001, maintenant + duree / 1000);
+      osc.stop(maintenant + duree / 1000);
+    } catch (e) { /* silencieux */ }
+  }
+
+  function suspendreAudio() {
+    if (etat.audio && etat.audio.state === 'running' && etat.audio.suspend) {
+      try { etat.audio.suspend(); } catch (e) { /* silencieux */ }
+    }
+  }
+
+  function majVariante() {
+    var coffre = COFFRES[etat.variante];
+    els.variantes.forEach(function (b) {
+      var actif = b.getAttribute('data-variante') === etat.variante;
+      b.setAttribute('aria-pressed', actif ? 'true' : 'false');
+    });
+    els.detailNom.textContent = coffre.nom;
+    els.detailRarete.textContent = coffre.rareteLabel;
+    els.detailRarete.className = 'demo-detail-rareté rarete-' + coffre.rarete;
+    els.detailPrix.textContent = String(coffre.prix) + ' Wornium';
+    els.detailDesc.textContent = coffre.desc;
+    els.liste.textContent = '';
+    coffre.butins.forEach(function (b) {
+      var li = document.createElement('li');
+      li.className = 'rarete-' + b.rarete;
+      var gauche = document.createElement('span');
+      gauche.textContent = b.nom + ' ×' + b.count + (b.worniumGain ? ' (+' + b.worniumGain + ' Wornium)' : '');
+      var droite = document.createElement('span');
+      droite.className = 'demo-liste-droite';
+      var rar = document.createElement('span');
+      rar.className = 'demo-liste-rarete';
+      rar.textContent = b.rareteLabel;
+      var chance = document.createElement('span');
+      chance.className = 'demo-liste-chance';
+      chance.textContent = String(b.chance).replace('.', ',') + ' %';
+      droite.appendChild(rar);
+      droite.appendChild(chance);
+      li.appendChild(gauche);
+      li.appendChild(droite);
+      els.liste.appendChild(li);
+    });
+  }
+
+  function majBoutons() {
+    var phase = etat.phase;
+    els.ouvrir.hidden = phase !== 'pret';
+    els.passer.hidden = phase !== 'roulette';
+    els.rejouer.hidden = phase !== 'revelation';
+    els.son.hidden = phase !== 'roulette';
+    els.vue.hidden = phase !== 'roulette';
+    els.variantes.forEach(function (b) { b.disabled = phase === 'roulette'; });
+  }
+
+  function progression(t) {
+    if (t <= 0) { return 0; }
+    if (t >= DUREE_MS) { return 1; }
+    if (t <= T_ELAN) {
+      var u = t / T_ELAN;
+      return 0.08 * u * u;
+    }
+    if (t <= T_CROISIERE) {
+      return 0.08 + 0.40 * (t - T_ELAN) / 1000;
+    }
+    var v = (t - T_CROISIERE) / (DUREE_MS - T_CROISIERE);
+    return 0.48 + 0.52 * (1 - Math.pow(1 - v, 3));
+  }
+
+  function tirerButin(coffre) {
+    var r = Math.random() * 100;
+    var cumul = 0;
+    for (var i = 0; i < coffre.butins.length; i++) {
+      cumul += coffre.butins[i].chance;
+      if (r < cumul) { return coffre.butins[i]; }
+    }
+    return coffre.butins[coffre.butins.length - 1];
+  }
+
+  function creerCase(butin) {
+    var c = document.createElement('div');
+    c.className = 'demo-case rarete-' + butin.rarete;
+    var n = document.createElement('span');
+    n.className = 'demo-case-nom';
+    n.textContent = butin.nom;
+    var r = document.createElement('span');
+    r.className = 'demo-case-rarete';
+    r.textContent = butin.rareteLabel;
+    c.appendChild(n);
+    c.appendChild(r);
+    return c;
+  }
+
+  function arreterBoucle() {
+    etat.boucleActive = false;
+    if (etat.animationId) {
+      cancelAnimationFrame(etat.animationId);
+      etat.animationId = 0;
+    }
+    if (etat.intervalId) {
+      window.clearInterval(etat.intervalId);
+      etat.intervalId = 0;
+    }
+  }
+
+  function annulerAnimation() {
+    arreterBoucle();
+    if (etat.timerPause) {
+      window.clearTimeout(etat.timerPause);
+      etat.timerPause = 0;
+    }
+  }
+
+  function afficherRevelation(resultat) {
+    var coffre = resultat.coffre || COFFRES[etat.variante];
+    var butin = resultat.butin;
+    annulerAnimation();
+    etat.phase = 'revelation';
+    etat.resultat = resultat;
+    els.revelation.hidden = false;
+    els.revelation.setAttribute('data-rarete', butin.rarete);
+    els.coffreImg.src = coffre.image;
+    els.coffreImg.alt = coffre.nom + ' (illustration HD, démonstration)';
+    els.rarete.textContent = butin.rareteLabel;
+    els.rarete.className = 'demo-badge rarete-' + butin.rarete;
+    els.nom.textContent = butin.nom;
+    els.qte.textContent = '×' + butin.count;
+    els.desc.textContent = butin.desc;
+    if (butin.worniumGain) {
+      els.gain.textContent = 'Bonus\u202F: +' + butin.worniumGain + ' Wornium';
+      els.gain.hidden = false;
+    } else {
+      els.gain.textContent = '';
+      els.gain.hidden = true;
+    }
+    majBoutons();
+    suspendreAudio();
+    var texte = coffre.nom + ' ouvert\u202F: ' + butin.nom + (butin.count > 1 ? ' ×' + butin.count : '') + ' (' + butin.rareteLabel + ').';
+    annoncer(texte);
+    try { els.rejouer.focus({ preventScroll: true }); } catch (e) { /* silencieux */ }
+  }
+
+  function terminerRoulette() {
+    var geo = etat.geometrie;
+    arreterBoucle();
+    if (!geo) {
+      if (etat.resultat) { afficherRevelation(etat.resultat); }
+      return;
+    }
+    els.piste.style.transform = 'translate3d(' + geo.txFinal + 'px, 0px, 0px)';
+    var gagnant = els.piste.children[geo.g];
+    if (gagnant) { gagnant.classList.add('est-gagnant'); }
+    els.tick.style.opacity = '1';
+    jouerTick(1500, 0.09, 60);
+    window.clearTimeout(etat.timerPause);
+    etat.timerPause = window.setTimeout(function () {
+      etat.timerPause = 0;
+      if (etat.phase === 'roulette' && etat.resultat) {
+        afficherRevelation(etat.resultat);
+      }
+    }, 120);
+  }
+
+  function ouvrirDemo() {
+    if (etat.phase === 'roulette') { return; }
+    var coffre = COFFRES[etat.variante];
+    var butin = tirerButin(coffre);
+    var resultat = { coffre: coffre, butin: butin };
+    annulerAnimation();
+    etat.resultat = resultat;
+    els.revelation.hidden = true;
+    els.piste.textContent = '';
+    els.tick.style.opacity = '0';
+    etat.dernierFrontiere = null;
+    etat.dernierTick = -1000;
+    if (mouvementReduit()) {
+      afficherRevelation(resultat);
+      return;
+    }
+    etat.phase = 'roulette';
+    majBoutons();
+    annoncer('Ouverture du coffre…');
+    try { els.passer.focus({ preventScroll: true }); } catch (e) { /* silencieux */ }
+
+    var g = 44 + Math.floor(Math.random() * 8);
+    var K = 28 + Math.floor(Math.random() * 8);
+    var cases = [];
+    for (var i = 0; i < TOTAL_CASES; i++) {
+      cases.push(coffre.butins[Math.floor(Math.random() * coffre.butins.length)]);
+    }
+    cases[g] = butin;
+    for (var j = 0; j < cases.length; j++) {
+      var el = creerCase(cases[j]);
+      if (j === g) { el.setAttribute('data-gagnant', '1'); }
+      els.piste.appendChild(el);
+    }
+
+    var premier = els.piste.firstElementChild;
+    var L = premier ? premier.getBoundingClientRect().width : 148;
+    if (!L || L <= 0) { L = 148; }
+    var stylePiste = window.getComputedStyle(els.piste);
+    var gap = parseFloat(stylePiste.columnGap || stylePiste.gap) || 8;
+    var P = L + gap;
+    var C = els.vue.clientWidth / 2;
+    if (!C || C <= 0) { C = 332.5; }
+    var txFinal = C - g * P - L / 2;
+    var D = K * P;
+    var txInitial = txFinal + D;
+    etat.geometrie = { L: L, gap: gap, P: P, C: C, g: g, K: K, txFinal: txFinal, D: D, txInitial: txInitial };
+    els.piste.style.transform = 'translate3d(' + txInitial + 'px, 0px, 0px)';
+
+    // Horloge monotone (performance.now) : la boucle est pilotée par requestAnimationFrame
+    // et doublée par un intervalle court, pour rester fiable si rAF est ralenti (onglet
+    // en arrière-plan, rendu headless) tout en gardant un défilement fluide à l'écran.
+    etat.debutPerf = (window.performance && window.performance.now) ? window.performance.now() : Date.now();
+    etat.boucleActive = true;
+    function tempsEcoule() {
+      var maintenant = (window.performance && window.performance.now) ? window.performance.now() : Date.now();
+      return maintenant - etat.debutPerf;
+    }
+    function trame() {
+      if (!etat.boucleActive || etat.phase !== 'roulette') { return; }
+      var t = tempsEcoule();
+      if (t >= DUREE_MS) {
+        terminerRoulette();
+        return;
+      }
+      var tx = txFinal + D * (1 - progression(t));
+      els.piste.style.transform = 'translate3d(' + tx.toFixed(2) + 'px, 0px, 0px)';
+      var frontiere = Math.floor((C - tx) / P);
+      if (etat.dernierFrontiere === null) { etat.dernierFrontiere = frontiere; }
+      if (frontiere !== etat.dernierFrontiere) {
+        etat.dernierFrontiere = frontiere;
+        etat.dernierTick = t;
+        jouerTick(1100, 0.07, 30);
+      }
+      var opacite = 1 - (t - etat.dernierTick) / 90;
+      if (opacite < 0) { opacite = 0; }
+      if (opacite > 1) { opacite = 1; }
+      els.tick.style.opacity = String(opacite);
+    }
+    function trameRaf() {
+      if (!etat.boucleActive || etat.phase !== 'roulette') { return; }
+      trame();
+      if (etat.boucleActive && etat.phase === 'roulette') {
+        etat.animationId = requestAnimationFrame(trameRaf);
+      }
+    }
+    etat.animationId = requestAnimationFrame(trameRaf);
+    etat.intervalId = window.setInterval(trame, 16);
+  }
+
+  function passerRoulette() {
+    if (etat.phase !== 'roulette') { return; }
+    annulerAnimation();
+    var geo = etat.geometrie;
+    if (geo) {
+      els.piste.style.transform = 'translate3d(' + geo.txFinal + 'px, 0px, 0px)';
+      var gagnant = els.piste.children[geo.g];
+      if (gagnant) { gagnant.classList.add('est-gagnant'); }
+      els.tick.style.opacity = '1';
+    }
+    if (etat.resultat) { afficherRevelation(etat.resultat); }
+  }
+
+  els.ouvrir.addEventListener('click', function () { ouvrirDemo(); });
+  els.rejouer.addEventListener('click', function () { ouvrirDemo(); });
+  els.passer.addEventListener('click', passerRoulette);
+  els.variantes.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (etat.phase === 'roulette') { return; }
+      var id = b.getAttribute('data-variante');
+      if (!COFFRES[id]) { return; }
+      annulerAnimation();
+      etat.variante = id;
+      etat.phase = 'pret';
+      etat.resultat = null;
+      els.revelation.hidden = true;
+      suspendreAudio();
+      majVariante();
+      majBoutons();
+    });
+  });
+  els.son.addEventListener('click', function () {
+    if (!etat.sonActif) {
+      var ctx = contexteAudio();
+      if (!ctx) {
+        els.son.setAttribute('aria-pressed', 'false');
+        return;
+      }
+      etat.sonActif = true;
+      els.son.setAttribute('aria-pressed', 'true');
+      jouerTick(1100, 0.07, 30);
+    } else {
+      etat.sonActif = false;
+      els.son.setAttribute('aria-pressed', 'false');
+      suspendreAudio();
+    }
+  });
+  window.addEventListener('pagehide', function () {
+    annulerAnimation();
+    suspendreAudio();
+  });
+
+  majVariante();
+  etat.phase = 'pret';
+  majBoutons();
+})();
+</script>
+</body>
+</html>
