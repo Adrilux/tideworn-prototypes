@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Galerie publique du résultat final Tideworn : captures réelles du re-test en jeu de la convergence finale du 21/12/2026 (JAR cumulé build 12).">
+<title>Tideworn &mdash; résultat final</title>
+<style>
+:root {
+  --abysse: #0B1210;
+  --carte: #121C18;
+  --carte-bord: #27362F;
+  --or: #C9A24A;
+  --or-clair: #E8CE80;
+  --cuivre: #B87333;
+  --texte: #EAF2F7;
+  --texte-doux: #C3D0CA;
+  --bordure: #2A3A34;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--abysse);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.page { max-width: 1120px; margin: 0 auto; padding: 14px 14px 36px; }
+a { color: var(--or-clair); }
+a:hover, a:focus { color: #FFFFFF; }
+.retour { font-size: 0.95rem; margin: 0 0 10px; }
+header h1 { font-size: 1.6rem; line-height: 1.25; margin: 0.3rem 0 0.5rem; color: var(--or-clair); }
+.sous-titre { margin: 0 0 0.5rem; color: var(--texte); font-size: 1.02rem; }
+.date { margin: 0 0 0.7rem; color: var(--texte-doux); font-size: 0.88rem; }
+.intro { margin: 0 0 1rem; color: var(--texte-doux); }
+.fiche {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-left: 3px solid var(--or);
+  border-radius: 10px;
+  padding: 10px 14px 12px;
+  margin: 0 0 1.2rem;
+  font-size: 0.9rem;
+}
+.fiche h2 { margin: 0 0 6px; font-size: 1rem; border: none; padding: 0; }
+.fiche ul { margin: 0; padding-left: 1.15rem; }
+.fiche li { margin: 0 0 4px; color: var(--texte-doux); }
+.fiche strong { color: var(--texte); }
+.sommaire, .liens {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  padding: 10px 14px 12px;
+  margin: 0 0 1.2rem;
+}
+.sommaire h2, .liens h2 { margin: 0 0 6px; font-size: 1rem; border: none; padding: 0; }
+.sommaire ul, .liens ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.sommaire a, .liens a { text-decoration: none; border-bottom: 1px dotted var(--or); }
+.sommaire .compte { color: var(--texte-doux); font-size: 0.85rem; }
+h2 {
+  font-size: 1.22rem;
+  margin: 2rem 0 0.4rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--bordure);
+  color: var(--or-clair);
+}
+.section-desc { margin: 0 0 0.9rem; color: var(--texte-doux); font-size: 0.92rem; }
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+figure {
+  margin: 0;
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  overflow: hidden;
+}
+figure a { display: block; background: #0A0F0D; }
+img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+figcaption {
+  padding: 10px 13px;
+  font-size: 0.9rem;
+  color: var(--texte);
+  border-top: 1px solid var(--carte-bord);
+  overflow-wrap: anywhere;
+}
+figcaption .num { display: inline-block; min-width: 1.6em; color: var(--or-clair); font-weight: 700; }
+figcaption .titre { font-weight: 600; }
+figcaption .legende { display: block; margin-top: 4px; }
+figcaption .meta { display: block; margin-top: 4px; font-size: 0.8rem; color: var(--texte-doux); }
+figcaption .fichier { display: block; margin-top: 4px; font-size: 0.74rem; color: var(--texte-doux); }
+code {
+  background: #0F1A16;
+  border: 1px solid var(--bordure);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+.note { color: var(--texte-doux); font-size: 0.86rem; }
+.retour-bas { margin: 26px 0 0; font-size: 0.95rem; }
+footer {
+  margin-top: 2.2rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--bordure);
+  color: var(--texte-doux);
+  font-size: 0.84rem;
+}
+@media (max-width: 480px) {
+  .page { padding: 10px 10px 28px; }
+  header h1 { font-size: 1.35rem; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<nav class="retour"><a href="../">&larr; Retour aux prototypes</a></nav>
+
+<header>
+  <h1>Tideworn &mdash; résultat final</h1>
+  <p class="sous-titre">Convergence finale du 21/12/2026 : HUD refondu et mana, écran E et transitions, items animés et attaques spéciales, armures custom, créatures et IA, monde plat, zones et quêtes.</p>
+  <p class="date">Captures réelles du re-test en jeu caché &middot; 21/12/2026 &middot; 36 captures &middot; 1280&times;720</p>
+  <p class="intro">Cette galerie présente le <strong>résultat final</strong> de Tideworn sur le JAR cumulé build 12 : 36 captures issues du re-test en jeu cumulé du 21/12/2026 (serveur de test local isolé, monde plat, port 25579 ; captures internes Minecraft sans vol de focus, bureau virtuel dédié). Chaque légende décrit ce que montre réellement l&rsquo;image et indique le nom de fichier d&rsquo;origine. Touchez une image pour l&rsquo;ouvrir en plein écran. Les images de diagnostic et d&rsquo;état intermédiaire ne sont pas publiées.</p>
+</header>
+
+<div class="fiche">
+  <h2>Version livrée et vérifications</h2>
+  <ul>
+    <li>JAR cumulé <strong>build 12</strong> : <code>tideworn-0.1.0.jar</code>, <strong>17 091 345 o</strong>, SHA-256 <code>db80539a8f9c686aadc56fb24c504fd029a53f2485f288c32026505303905714</code>, identique octet pour octet dans <code>mod/build/libs</code>, <code>dist/tideworn/mods</code> et <code>run/test-server/mods</code> ; manifeste launcher build 12 signé et vérifié.</li>
+    <li><code>:mod:build</code> : <strong>1 471 tests verts</strong> (0 échec, 0 ignoré) ; <code>check-lang</code> : 0 violation ; gardes HUD, WebGUI et inventaire vertes.</li>
+    <li>Re-test en jeu caché : <strong>28 critères vérifiés</strong>, <strong>2 non testables</strong> (Compact 960&times;540 ; animations de sorts M2 en observation directe), <strong>0 échec bloquant</strong>.</li>
+    <li>Renvois vers les rapports versionnés : <code>docs/rapports/convergence-finale-test-en-jeu-2026-12-21.md</code> (déroulé, verdicts par critère, preuves, limites) et <code>docs/rapports/convergence-finale-build12-2026-12-21.md</code> (JAR, tests, manifeste launcher build 12).</li>
+  </ul>
+</div>
+
+<nav class="liens" aria-label="Galeries liées">
+  <h2>Galeries liées</h2>
+  <ul>
+    <li><a href="../refonte-hud-ecrans/">Refonte HUD et écrans &mdash; 86 captures</a></li>
+    <li><a href="../hud-final/">HUD final &amp; Mana &mdash; 44 captures</a></li>
+    <li><a href="../armes-custom/">Armes custom &mdash; 10 armes et 16 captures</a></li>
+  </ul>
+</nav>
+
+<nav class="sommaire" aria-label="Sommaire">
+  <h2>Sommaire</h2>
+  <ul>
+    <li><a href="#hud-final">HUD final et mana</a> <span class="compte">(13)</span></li>
+    <li><a href="#minimap">Mini-carte et quêtes</a> <span class="compte">(4)</span></li>
+    <li><a href="#ecran-e">Écran E et transitions</a> <span class="compte">(9)</span></li>
+    <li><a href="#items">Items animés et attaque spéciale</a> <span class="compte">(4)</span></li>
+    <li><a href="#armures">Armures custom</a> <span class="compte">(3)</span></li>
+    <li><a href="#w3">Créatures et IA (W3)</a> <span class="compte">(1)</span></li>
+    <li><a href="#f1">HUD masqué (F1)</a> <span class="compte">(2)</span></li>
+  </ul>
+</nav>
+
+<main>
+  <section id="hud-final">
+    <h2>HUD final et mana</h2>
+    <p class="section-desc">HUD complet à la connexion avec la jauge <strong>MANA</strong> à la place de l&rsquo;endurance, boussole 360&deg; continue (5 caps), bannière d&rsquo;arrivée repositionnée sous la boussole, carte de cible centre-droit, indicateur de dégâts flottant &laquo;&nbsp;&minus;4&nbsp;&raquo; (U+2212), quête ZONE prête puis réclamée et quête KILL prête puis réclamée.</p>
+    <div class="grille">
+      <figure id="cap-01">
+        <a href="./01-hud-normal.png"><img src="./01-hud-normal.png" width="1280" height="720" alt="Capture 01 - HUD normal : HUD complet à la connexion : panneau « Aucune quête suivie », boussole Cap 180° · S (Jour 3 · Dégagé), mini-carte Les quais / JOUR 3 (X -9 · Z 4), TesteurConv · Niveau 1 · Matelot du quai, VIE 20 / 20, jauge MANA 100 / 100, 0 pièce d&#39;or, 48 Wornium, Points : 0, Expérience Niveau 1 · 0 / 100 XP, barre d&#39;action à 10 alvéoles, réticule et aides clavier (M Carte, Échap Menu)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">01</span> <span class="titre">HUD normal et mana</span>
+          <span class="legende">HUD complet à la connexion : panneau « Aucune quête suivie », boussole Cap 180° · S (Jour 3 · Dégagé), mini-carte Les quais / JOUR 3 (X -9 · Z 4), TesteurConv · Niveau 1 · Matelot du quai, VIE 20 / 20, jauge MANA 100 / 100, 0 pièce d'or, 48 Wornium, Points : 0, Expérience Niveau 1 · 0 / 100 XP, barre d'action à 10 alvéoles, réticule et aides clavier (M Carte, Échap Menu).</span>
+          <span class="meta">État : Normal &middot; HUD en jeu (1280&times;720)</span>
+          <span class="fichier">01-hud-normal.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-02">
+        <a href="./02-cap-000-N.png"><img src="./02-cap-000-N.png" width="1280" height="720" alt="Capture 02 - Boussole — cap 0° (N) : Boussole à 0° : ligne « Cap 0° · N », ruban gradué continu et curseur central fixe ; méta « Jour 3 · Dégagé », mini-carte Les quais / JOUR 3 (X -9 · Z 4), VIE 20 / 20, MANA 100 / 100." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">02</span> <span class="titre">Boussole &mdash; cap 0&deg; (N)</span>
+          <span class="legende">Boussole à 0° : ligne « Cap 0° · N », ruban gradué continu et curseur central fixe ; méta « Jour 3 · Dégagé », mini-carte Les quais / JOUR 3 (X -9 · Z 4), VIE 20 / 20, MANA 100 / 100.</span>
+          <span class="meta">État : Normal &middot; HUD en jeu &mdash; boussole</span>
+          <span class="fichier">02-cap-000-N.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-03">
+        <a href="./03-cap-045-NE.png"><img src="./03-cap-045-NE.png" width="1280" height="720" alt="Capture 03 - Boussole — cap 45° (NE) : Boussole à 45° : cap « Cap 45° · NE », intercardinal NE correct sur la ligne de cap et le ruban gradué ; mêmes blocs HUD (VIE 20 / 20, MANA 100 / 100, Niveau 1)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">03</span> <span class="titre">Boussole &mdash; cap 45&deg; (NE)</span>
+          <span class="legende">Boussole à 45° : cap « Cap 45° · NE », intercardinal NE correct sur la ligne de cap et le ruban gradué ; mêmes blocs HUD (VIE 20 / 20, MANA 100 / 100, Niveau 1).</span>
+          <span class="meta">État : Normal &middot; HUD en jeu &mdash; boussole</span>
+          <span class="fichier">03-cap-045-NE.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-04">
+        <a href="./04-cap-090-E.png"><img src="./04-cap-090-E.png" width="1280" height="720" alt="Capture 04 - Boussole — cap 90° (E) : Boussole à 90° : cap « Cap 90° · E », cardinal E correct ; ruban gradué continu, curseur central fixe." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">04</span> <span class="titre">Boussole &mdash; cap 90&deg; (E)</span>
+          <span class="legende">Boussole à 90° : cap « Cap 90° · E », cardinal E correct ; ruban gradué continu, curseur central fixe.</span>
+          <span class="meta">État : Normal &middot; HUD en jeu &mdash; boussole</span>
+          <span class="fichier">04-cap-090-E.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-05">
+        <a href="./05-cap-270-O.png"><img src="./05-cap-270-O.png" width="1280" height="720" alt="Capture 05 - Boussole — cap 270° (O) : Boussole à 270° : cap « Cap 270° · O », cardinal O correct ; ruban gradué continu, créatures visibles à l&#39;horizon du monde plat." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">05</span> <span class="titre">Boussole &mdash; cap 270&deg; (O)</span>
+          <span class="legende">Boussole à 270° : cap « Cap 270° · O », cardinal O correct ; ruban gradué continu, créatures visibles à l'horizon du monde plat.</span>
+          <span class="meta">État : Normal &middot; HUD en jeu &mdash; boussole</span>
+          <span class="fichier">05-cap-270-O.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-06">
+        <a href="./06-cap-180-S.png"><img src="./06-cap-180-S.png" width="1280" height="720" alt="Capture 06 - Boussole — cap 180° (S) : Boussole à 180° : cap « Cap 180° · S », cardinal S correct ; ruban gradué continu, curseur central fixe." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">06</span> <span class="titre">Boussole &mdash; cap 180&deg; (S)</span>
+          <span class="legende">Boussole à 180° : cap « Cap 180° · S », cardinal S correct ; ruban gradué continu, curseur central fixe.</span>
+          <span class="meta">État : Normal &middot; HUD en jeu &mdash; boussole</span>
+          <span class="fichier">06-cap-180-S.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-08">
+        <a href="./08-banniere-zone.png"><img src="./08-banniere-zone.png" width="1280" height="720" alt="Capture 08 - Bannière d&#39;arrivée repositionnée : Bannière d&#39;arrivée de zone centrée sous la boussole : « PORT ENGLOUTI / Les quais / Jour 5 · Dégagé », sans recouvrir la boussole ni la ligne de cap ; quête « Le sel des mares » PRINCIPALE 2 / 2 « RÉCOMPENSE RÉCUPÉRÉE » (50 XP · 25 pièces d&#39;or) ; Niveau 2, VIE 20 / 20, MANA 100 / 100, 50 pièces d&#39;or, 48 Wornium, Points : 0, 45 / 150 XP ; bandeau hors-ligne « Impossible de vérifier les messages » du client de dev en haut à droite (non produit)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">08</span> <span class="titre">Bannière d&rsquo;arrivée repositionnée</span>
+          <span class="legende">Bannière d'arrivée de zone centrée sous la boussole : « PORT ENGLOUTI / Les quais / Jour 5 · Dégagé », sans recouvrir la boussole ni la ligne de cap ; quête « Le sel des mares » PRINCIPALE 2 / 2 « RÉCOMPENSE RÉCUPÉRÉE » (50 XP · 25 pièces d'or) ; Niveau 2, VIE 20 / 20, MANA 100 / 100, 50 pièces d'or, 48 Wornium, Points : 0, 45 / 150 XP ; bandeau hors-ligne « Impossible de vérifier les messages » du client de dev en haut à droite (non produit).</span>
+          <span class="meta">État : Bannière de zone &middot; HUD en jeu</span>
+          <span class="fichier">08-banniere-zone.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-09">
+        <a href="./09-hud-quete-zone-prete.png"><img src="./09-hud-quete-zone-prete.png" width="1280" height="720" alt="Capture 09 - Quête ZONE prête à réclamer : Quête ZONE « Le guet des quais » (SECONDAIRE) : progression 30 / 30, badge doré « À RÉCLAMER », 45 XP · 25 pièces d&#39;or, Suivie ; Niveau 1, VIE 20 / 20, MANA 100 / 100, 0 pièce d&#39;or, 48 Wornium, Points : 0, 0 / 100 XP ; mini-carte Les quais / JOUR 4 (X 111 · Z 196) ; toast vanilla « Nouvelle(s) recette(s) » en haut à droite." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">09</span> <span class="titre">Quête ZONE prête à réclamer</span>
+          <span class="legende">Quête ZONE « Le guet des quais » (SECONDAIRE) : progression 30 / 30, badge doré « À RÉCLAMER », 45 XP · 25 pièces d'or, Suivie ; Niveau 1, VIE 20 / 20, MANA 100 / 100, 0 pièce d'or, 48 Wornium, Points : 0, 0 / 100 XP ; mini-carte Les quais / JOUR 4 (X 111 · Z 196) ; toast vanilla « Nouvelle(s) recette(s) » en haut à droite.</span>
+          <span class="meta">État : Quête prête &middot; HUD en jeu</span>
+          <span class="fichier">09-hud-quete-zone-prete.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-10">
+        <a href="./10-hud-quete-zone-reclamee.png"><img src="./10-hud-quete-zone-reclamee.png" width="1280" height="720" alt="Capture 10 - Quête ZONE réclamée : Après réclamation de la quête ZONE : 25 pièces d&#39;or et 45 / 100 XP ; nouvelle quête suivie « Le sel des mares » (PRINCIPALE) 0 / 2, ligne de repérage « Zone N 315° · 1 m » (EN COURS) ; mini-carte Les quais / JOUR 4 (X 111 · Z 196) avec marqueur « 1 m » et légende Zone ; VIE 20 / 20, MANA 100 / 100." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">10</span> <span class="titre">Quête ZONE réclamée</span>
+          <span class="legende">Après réclamation de la quête ZONE : 25 pièces d'or et 45 / 100 XP ; nouvelle quête suivie « Le sel des mares » (PRINCIPALE) 0 / 2, ligne de repérage « Zone N 315° · 1 m » (EN COURS) ; mini-carte Les quais / JOUR 4 (X 111 · Z 196) avec marqueur « 1 m » et légende Zone ; VIE 20 / 20, MANA 100 / 100.</span>
+          <span class="meta">État : Quête réclamée &middot; HUD en jeu</span>
+          <span class="fichier">10-hud-quete-zone-reclamee.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-15">
+        <a href="./15-hud-quete-kill-prete.png"><img src="./15-hud-quete-kill-prete.png" width="1280" height="720" alt="Capture 15 - Quête KILL prête à réclamer : Quête KILL « Le sel des mares » (PRINCIPALE) : progression 2 / 2, badge « À RÉCLAMER », 50 XP · 25 pièces d&#39;or, Suivie ; Niveau 1, 95 / 100 XP, 25 pièces d&#39;or, 48 Wornium, Points : 0 ; mini-carte Les quais / JOUR 4 (X 122 · Z 95) ; Chair putréfiée en main (butin ramassé), VIE 20 / 20, MANA 100 / 100." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">15</span> <span class="titre">Quête KILL prête à réclamer</span>
+          <span class="legende">Quête KILL « Le sel des mares » (PRINCIPALE) : progression 2 / 2, badge « À RÉCLAMER », 50 XP · 25 pièces d'or, Suivie ; Niveau 1, 95 / 100 XP, 25 pièces d'or, 48 Wornium, Points : 0 ; mini-carte Les quais / JOUR 4 (X 122 · Z 95) ; Chair putréfiée en main (butin ramassé), VIE 20 / 20, MANA 100 / 100.</span>
+          <span class="meta">État : Quête prête &middot; HUD en jeu</span>
+          <span class="fichier">15-hud-quete-kill-prete.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-16">
+        <a href="./16-hud-quete-kill-reclamee.png"><img src="./16-hud-quete-kill-reclamee.png" width="1280" height="720" alt="Capture 16 - Quête KILL réclamée et niveau 2 : Après réclamation de la quête KILL : niveau 2, 45 / 150 XP, 50 pièces d&#39;or, 48 Wornium, Points : 1, toast « Information / Niveau 2 atteint ! », quête « Le sel des mares » 2 / 2 « RÉCOMPENSE RÉCUPÉRÉE », VIE 20 / 20, MANA 100 / 100 ; mini-carte Les quais / JOUR 4 (X 122 · Z 95) ; Chair putréfiée en main (butin ramassé automatiquement)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">16</span> <span class="titre">Quête KILL réclamée et niveau 2</span>
+          <span class="legende">Après réclamation de la quête KILL : niveau 2, 45 / 150 XP, 50 pièces d'or, 48 Wornium, Points : 1, toast « Information / Niveau 2 atteint ! », quête « Le sel des mares » 2 / 2 « RÉCOMPENSE RÉCUPÉRÉE », VIE 20 / 20, MANA 100 / 100 ; mini-carte Les quais / JOUR 4 (X 122 · Z 95) ; Chair putréfiée en main (butin ramassé automatiquement).</span>
+          <span class="meta">État : Quête prête / niveau 2 &middot; HUD en jeu</span>
+          <span class="fichier">16-hud-quete-kill-reclamee.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-17">
+        <a href="./17-hud-combat-cible.png"><img src="./17-hud-combat-cible.png" width="1280" height="720" alt="Capture 17 - Cible de combat centre-droit : Carte de cible centre-droit (50 % + 64 px, sans chevauchement de la boussole ni du cap) : « CIBLE / Rodeur des quais / 24 / 24 » ; boussole Cap 0° · N, Jour 4 · Dégagé, mini-carte Les quais / JOUR 4 (X 120 · Z 95) ; Niveau 2, VIE 20 / 20, MANA 100 / 100, 45 / 150 XP, 50 pièces d&#39;or, Points : 1." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">17</span> <span class="titre">Cible de combat centre-droit</span>
+          <span class="legende">Carte de cible centre-droit (50 % + 64 px, sans chevauchement de la boussole ni du cap) : « CIBLE / Rodeur des quais / 24 / 24 » ; boussole Cap 0° · N, Jour 4 · Dégagé, mini-carte Les quais / JOUR 4 (X 120 · Z 95) ; Niveau 2, VIE 20 / 20, MANA 100 / 100, 45 / 150 XP, 50 pièces d'or, Points : 1.</span>
+          <span class="meta">État : Combat &middot; HUD en jeu</span>
+          <span class="fichier">17-hud-combat-cible.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-18">
+        <a href="./18-indicateur-degats.png"><img src="./18-indicateur-degats.png" width="1280" height="720" alt="Capture 18 - Indicateur de dégâts −n : Carte de cible « CIBLE / Rodeur des quais / 16 / 24 » après un dégât réel, avec l&#39;indicateur flottant « −4 » (signe moins typographique U+2212, fenêtre 1,8 s) à gauche de la carte ; boussole Cap 0° · N et méta Jour 4 · Dégagé lisibles, mini-carte Les quais / JOUR 4 (X 116 · Z 103) ; VIE 20 / 20, MANA 100 / 100, 50 pièces d&#39;or, Points : 1, 45 / 150 XP." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">18</span> <span class="titre">Indicateur de dégâts &minus;n</span>
+          <span class="legende">Carte de cible « CIBLE / Rodeur des quais / 16 / 24 » après un dégât réel, avec l'indicateur flottant « −4 » (signe moins typographique U+2212, fenêtre 1,8 s) à gauche de la carte ; boussole Cap 0° · N et méta Jour 4 · Dégagé lisibles, mini-carte Les quais / JOUR 4 (X 116 · Z 103) ; VIE 20 / 20, MANA 100 / 100, 50 pièces d'or, Points : 1, 45 / 150 XP.</span>
+          <span class="meta">État : Combat &middot; HUD en jeu &mdash; indicateur de dégâts</span>
+          <span class="fichier">18-indicateur-degats.png</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="minimap">
+    <h2>Mini-carte et quêtes</h2>
+    <p class="section-desc">Mini-carte ancrée au monde (nord en haut, joueur centré, grille qui suit le joueur) et quête géolocalisée « Le sel des mares » : points A, B et C puis marche continue, avec direction, distance et marqueur.</p>
+    <div class="grille">
+      <figure id="cap-11">
+        <a href="./11-minimap-A-110-105.png"><img src="./11-minimap-A-110-105.png" width="1280" height="720" alt="Capture 11 - Mini-carte — point A : « Le sel des mares » 0 / 2, ligne « Zone N 0° · 0 m », marqueur à 0 m centré sur le joueur, mini-carte Les quais / JOUR 4 (X 110 · Z 105), légende Zone ; Cap 0° · N, Niveau 1, VIE 20 / 20, MANA 100 / 100, 45 / 100 XP, 25 pièces d&#39;or." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">11</span> <span class="titre">Mini-carte &mdash; point A (110 ; 105)</span>
+          <span class="legende">« Le sel des mares » 0 / 2, ligne « Zone N 0° · 0 m », marqueur à 0 m centré sur le joueur, mini-carte Les quais / JOUR 4 (X 110 · Z 105), légende Zone ; Cap 0° · N, Niveau 1, VIE 20 / 20, MANA 100 / 100, 45 / 100 XP, 25 pièces d'or.</span>
+          <span class="meta">État : Quête suivie &middot; HUD en jeu &mdash; mini-carte</span>
+          <span class="fichier">11-minimap-A-110-105.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-12">
+        <a href="./12-minimap-B-110-95.png"><img src="./12-minimap-B-110-95.png" width="1280" height="720" alt="Capture 12 - Mini-carte — point B : Point B : « Zone N 180° · 10 m », marqueur décalé au sud du joueur à 10 m (affiché « 10 m ») ; mini-carte Les quais / JOUR 4 (X 110 · Z 95), grille ancrée au monde, joueur centré, nord en haut ; VIE 20 / 20, MANA 100 / 100, 45 / 100 XP, 25 pièces d&#39;or." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">12</span> <span class="titre">Mini-carte &mdash; point B (110 ; 95)</span>
+          <span class="legende">Point B : « Zone N 180° · 10 m », marqueur décalé au sud du joueur à 10 m (affiché « 10 m ») ; mini-carte Les quais / JOUR 4 (X 110 · Z 95), grille ancrée au monde, joueur centré, nord en haut ; VIE 20 / 20, MANA 100 / 100, 45 / 100 XP, 25 pièces d'or.</span>
+          <span class="meta">État : Quête suivie &middot; HUD en jeu &mdash; mini-carte</span>
+          <span class="fichier">12-minimap-B-110-95.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-13">
+        <a href="./13-minimap-C-120-95.png"><img src="./13-minimap-C-120-95.png" width="1280" height="720" alt="Capture 13 - Mini-carte — point C : Point C : « Zone N 225° · 14 m », marqueur au sud-ouest à 14 m (affiché « 14 m ») ; mini-carte Les quais / JOUR 4 (X 120 · Z 95), origine de grille décalée avec le joueur ; VIE 20 / 20, MANA 100 / 100, 45 / 100 XP, 25 pièces d&#39;or." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">13</span> <span class="titre">Mini-carte &mdash; point C (120 ; 95)</span>
+          <span class="legende">Point C : « Zone N 225° · 14 m », marqueur au sud-ouest à 14 m (affiché « 14 m ») ; mini-carte Les quais / JOUR 4 (X 120 · Z 95), origine de grille décalée avec le joueur ; VIE 20 / 20, MANA 100 / 100, 45 / 100 XP, 25 pièces d'or.</span>
+          <span class="meta">État : Quête suivie &middot; HUD en jeu &mdash; mini-carte</span>
+          <span class="fichier">13-minimap-C-120-95.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-14">
+        <a href="./14-minimap-marche-x125.png"><img src="./14-minimap-marche-x125.png" width="1280" height="720" alt="Capture 14 - Mini-carte — marche continue : Marche continue jusqu&#39;en X 125 · Z 95 : « Zone N 236° · 18 m » (marqueur « 18 m » au sud-ouest), quête « Le sel des mares » 0 / 2 EN COURS, Niveau 1, 45 / 100 XP, 25 pièces d&#39;or, VIE 20 / 20, MANA 100 / 100." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">14</span> <span class="titre">Mini-carte &mdash; marche continue (X 125)</span>
+          <span class="legende">Marche continue jusqu'en X 125 · Z 95 : « Zone N 236° · 18 m » (marqueur « 18 m » au sud-ouest), quête « Le sel des mares » 0 / 2 EN COURS, Niveau 1, 45 / 100 XP, 25 pièces d'or, VIE 20 / 20, MANA 100 / 100.</span>
+          <span class="meta">État : Quête suivie &middot; HUD en jeu &mdash; mini-carte</span>
+          <span class="fichier">14-minimap-marche-x125.png</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="ecran-e">
+    <h2>Écran E et transitions</h2>
+    <p class="section-desc">Écran E survie sans fabrication (8 statistiques, bouton Personnage), déplacement réel d&rsquo;objet, transitions E1 &harr; E2 &harr; E3, E3 à 5 arbres avec déblocage sans reconnexion, écran E5 Quêtes, inventaire créatif vanilla laissé accessible par le correctif du mixin, et retour E survie.</p>
+    <div class="grille">
+      <figure id="cap-07">
+        <a href="./07-ecran-quetes.png"><img src="./07-ecran-quetes.png" width="1280" height="720" alt="Capture 07 - Écran E5 — Quêtes : Écran E5 Quêtes : onglet « Toutes 16 » (Principales 4, Secondaires 10, Secrètes 2, Événement à venir), compteurs 7 ACTIVE / 0 À RÉCLAMER / 9 À VENIR, onglets Active 7 / Terminée 0 / À venir 9 ; journal de 7 quêtes, « Le sel des mares » (PRINCIPALE, EN COURS, 0 / 2) sélectionnée, objectif Éliminer 0 / 2, récompenses 50 XP et 25 pièces d&#39;or, bouton Suivre." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">07</span> <span class="titre">Écran E5 &mdash; Quêtes</span>
+          <span class="legende">Écran E5 Quêtes : onglet « Toutes 16 » (Principales 4, Secondaires 10, Secrètes 2, Événement à venir), compteurs 7 ACTIVE / 0 À RÉCLAMER / 9 À VENIR, onglets Active 7 / Terminée 0 / À venir 9 ; journal de 7 quêtes, « Le sel des mares » (PRINCIPALE, EN COURS, 0 / 2) sélectionnée, objectif Éliminer 0 / 2, récompenses 50 XP et 25 pièces d'or, bouton Suivre.</span>
+          <span class="meta">Écran : E5 &mdash; Quêtes</span>
+          <span class="fichier">07-ecran-quetes.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-19">
+        <a href="./19-ecran-E-survie.png"><img src="./19-ecran-E-survie.png" width="1280" height="720" alt="Capture 19 - Écran E survie : Écran E survie « INVENTAIRE · ÉCRAN E » sans grille de fabrication : inventaire, barre d&#39;action, détail de « Roche » (quantité 10, barre d&#39;action emplacement 1) ; panneau « État du personnage » à 8 statistiques (Vie 20 / 20, Mana 100 / 100, Points de combat 1, Dégâts 1, Résistance 0, Armure 0, Points d&#39;armure 0, Expérience 45 / 150 XP), bouton « Personnage », 50 pièces d&#39;or, 48 Wornium, 1 point de compétence." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">19</span> <span class="titre">Écran E survie</span>
+          <span class="legende">Écran E survie « INVENTAIRE · ÉCRAN E » sans grille de fabrication : inventaire, barre d'action, détail de « Roche » (quantité 10, barre d'action emplacement 1) ; panneau « État du personnage » à 8 statistiques (Vie 20 / 20, Mana 100 / 100, Points de combat 1, Dégâts 1, Résistance 0, Armure 0, Points d'armure 0, Expérience 45 / 150 XP), bouton « Personnage », 50 pièces d'or, 48 Wornium, 1 point de compétence.</span>
+          <span class="meta">Écran : E survie &middot; WebGUI</span>
+          <span class="fichier">19-ecran-E-survie.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-20">
+        <a href="./20-ecran-E-deplacement.png"><img src="./20-ecran-E-deplacement.png" width="1280" height="720" alt="Capture 20 - Écran E — déplacement réel : Après déplacement réel (action serveur inventory.move) : la pile de Roche (10) est passée dans la grille d&#39;inventaire (emplacement 1) et la barre d&#39;action est vide ; détail « Emplacement vide » ; mêmes 8 statistiques et bouton Personnage." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">20</span> <span class="titre">Écran E &mdash; déplacement réel</span>
+          <span class="legende">Après déplacement réel (action serveur inventory.move) : la pile de Roche (10) est passée dans la grille d'inventaire (emplacement 1) et la barre d'action est vide ; détail « Emplacement vide » ; mêmes 8 statistiques et bouton Personnage.</span>
+          <span class="meta">Écran : E survie &middot; WebGUI</span>
+          <span class="fichier">20-ecran-E-deplacement.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-21">
+        <a href="./21-ecran-E2-personnage.png"><img src="./21-ecran-E2-personnage.png" width="1280" height="720" alt="Capture 21 - Écran E2 — Personnage : Écran E2 Personnage : TesteurConv Niveau 2 · Matelot du quai, VIE 20 / 20, MANA 100 / 100, bloc Statistiques « Statistiques détaillées bientôt disponibles » (4 indicateurs à —), Compétences 1 point, Équipement 0 objet (casque, plastron, jambières, bottes vides), 50 pièces d&#39;or, 48 Wornium, 45 / 150 XP." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">21</span> <span class="titre">Écran E2 &mdash; Personnage</span>
+          <span class="legende">Écran E2 Personnage : TesteurConv Niveau 2 · Matelot du quai, VIE 20 / 20, MANA 100 / 100, bloc Statistiques « Statistiques détaillées bientôt disponibles » (4 indicateurs à —), Compétences 1 point, Équipement 0 objet (casque, plastron, jambières, bottes vides), 50 pièces d'or, 48 Wornium, 45 / 150 XP.</span>
+          <span class="meta">Écran : E2 &mdash; Personnage</span>
+          <span class="fichier">21-ecran-E2-personnage.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-22">
+        <a href="./22-ecran-E3-competences.png"><img src="./22-ecran-E3-competences.png" width="1280" height="720" alt="Capture 22 - Écran E3 — 5 arbres de compétences : Écran E3 Compétences : 5 branches d&#39;arbres (Combat 0 / 7, Défense 0 / 7, Endurance 0 / 7, Exploration 0 / 7, Artisanat 0 / 7), « Points disponibles : 1 » ; nœud « Manier la hache » Disponible (1 pt, Dégâts de hache + 10 %, coût 1, prérequis Aucun, niveau 0, bouton Débloquer) ; emplacements réservés « À venir » ; légende Débloquée / Disponible / Verrouillée / À venir." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">22</span> <span class="titre">Écran E3 &mdash; 5 arbres de compétences</span>
+          <span class="legende">Écran E3 Compétences : 5 branches d'arbres (Combat 0 / 7, Défense 0 / 7, Endurance 0 / 7, Exploration 0 / 7, Artisanat 0 / 7), « Points disponibles : 1 » ; nœud « Manier la hache » Disponible (1 pt, Dégâts de hache + 10 %, coût 1, prérequis Aucun, niveau 0, bouton Débloquer) ; emplacements réservés « À venir » ; légende Débloquée / Disponible / Verrouillée / À venir.</span>
+          <span class="meta">Écran : E3 &mdash; Compétences</span>
+          <span class="fichier">22-ecran-E3-competences.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-23">
+        <a href="./23-ecran-E3-deblocage.png"><img src="./23-ecran-E3-deblocage.png" width="1280" height="720" alt="Capture 23 - Écran E3 — déblocage sans reconnexion : Écran E3 après déblocage de « Manier la hache » : Combat 1 / 7, « Points disponibles : 0 », bandeau « Aucun point de compétence disponible », nœud Débloquée (niveau 1, « Compétence déjà débloquée. ») — même session, sans reconnexion." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">23</span> <span class="titre">Écran E3 &mdash; déblocage sans reconnexion</span>
+          <span class="legende">Écran E3 après déblocage de « Manier la hache » : Combat 1 / 7, « Points disponibles : 0 », bandeau « Aucun point de compétence disponible », nœud Débloquée (niveau 1, « Compétence déjà débloquée. ») — même session, sans reconnexion.</span>
+          <span class="meta">Écran : E3 &mdash; Compétences</span>
+          <span class="fichier">23-ecran-E3-deblocage.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-24">
+        <a href="./24-ecran-E1-menu.png"><img src="./24-ecran-E1-menu.png" width="1280" height="720" alt="Capture 24 - Écran E1 — Menu : Écran E1 Menu (« HUB PRINCIPAL · E1 ») : carte d&#39;identité TesteurConv Niveau 2 · Éveillé (VIE 20 / 20, MANA 100 / 100, Solde 50 pièces d&#39;or, Wornium 48, Points : 0), 7 portails (Personnage, Compétences, Argent, Quêtes, Équipement, Coffres à butin, Réglages) et commandes associées, 45 / 150 XP." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">24</span> <span class="titre">Écran E1 &mdash; Menu</span>
+          <span class="legende">Écran E1 Menu (« HUB PRINCIPAL · E1 ») : carte d'identité TesteurConv Niveau 2 · Éveillé (VIE 20 / 20, MANA 100 / 100, Solde 50 pièces d'or, Wornium 48, Points : 0), 7 portails (Personnage, Compétences, Argent, Quêtes, Équipement, Coffres à butin, Réglages) et commandes associées, 45 / 150 XP.</span>
+          <span class="meta">Écran : E1 &mdash; Menu</span>
+          <span class="fichier">24-ecran-E1-menu.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-25">
+        <a href="./25-creatif-vanilla.png"><img src="./25-creatif-vanilla.png" width="1280" height="720" alt="Capture 25 - Inventaire créatif vanilla : Inventaire créatif vanilla (CreativeModeInventoryScreen) ouvert en mode créatif : onglets, recherche, « Blocs de construction », grille d&#39;objets et barre rapide, aucun élément du HUD Tideworn par-dessus ; effets vanilla « Résistance V » et « Régénération V » affichés à droite." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">25</span> <span class="titre">Inventaire créatif vanilla</span>
+          <span class="legende">Inventaire créatif vanilla (CreativeModeInventoryScreen) ouvert en mode créatif : onglets, recherche, « Blocs de construction », grille d'objets et barre rapide, aucun élément du HUD Tideworn par-dessus ; effets vanilla « Résistance V » et « Régénération V » affichés à droite.</span>
+          <span class="meta">Écran vanilla &middot; correction du mixin E (créatif laissé accessible)</span>
+          <span class="fichier">25-creatif-vanilla.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-26">
+        <a href="./26-ecran-E-apres-creatif.png"><img src="./26-ecran-E-apres-creatif.png" width="1280" height="720" alt="Capture 26 - Retour E survie après le créatif : Retour en survie : la touche E rouvre l&#39;écran E WebGUI « INVENTAIRE · ÉCRAN E » (mêmes 8 statistiques, bouton Personnage, inventaire avec Roche ×10, barre d&#39;action vide, 0 point de compétence), non-régression du comportement E survie après le test créatif." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">26</span> <span class="titre">Retour E survie après le créatif</span>
+          <span class="legende">Retour en survie : la touche E rouvre l'écran E WebGUI « INVENTAIRE · ÉCRAN E » (mêmes 8 statistiques, bouton Personnage, inventaire avec Roche ×10, barre d'action vide, 0 point de compétence), non-régression du comportement E survie après le test créatif.</span>
+          <span class="meta">Écran : E survie &middot; WebGUI</span>
+          <span class="fichier">26-ecran-E-apres-creatif.png</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="items">
+    <h2>Items animés et attaque spéciale</h2>
+    <p class="section-desc">Modèle 3D GeckoLib en main, 13 items et leurs icônes 2D réelles dans l&rsquo;inventaire, attaque spéciale du Couteau de quai avec mana consommée puis seconde utilisation après recharge.</p>
+    <div class="grille">
+      <figure id="cap-27">
+        <a href="./27-hud-baton-maree-noire-3d.png"><img src="./27-hud-baton-maree-noire-3d.png" width="1280" height="720" alt="Capture 27 - Item animé — main 3D : Bâton de la marée noire tenu en main en 3D (modèle GeckoLib texturé), étiquette « Bâton de la marée noire 2 150 / 2 150 » ; barre d&#39;action avec icônes réelles (bâton et couteau) ; quête « Le sel des mares » 2 / 2 RÉCOMPENSE RÉCUPÉRÉE ; Niveau 2, VIE 20 / 20, MANA 100 / 100, 45 / 150 XP, 50 pièces d&#39;or ; mini-carte X 500 · Z 500." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">27</span> <span class="titre">Item animé &mdash; main 3D</span>
+          <span class="legende">Bâton de la marée noire tenu en main en 3D (modèle GeckoLib texturé), étiquette « Bâton de la marée noire 2 150 / 2 150 » ; barre d'action avec icônes réelles (bâton et couteau) ; quête « Le sel des mares » 2 / 2 RÉCOMPENSE RÉCUPÉRÉE ; Niveau 2, VIE 20 / 20, MANA 100 / 100, 45 / 150 XP, 50 pièces d'or ; mini-carte X 500 · Z 500.</span>
+          <span class="meta">HUD en jeu &middot; W2a items animés</span>
+          <span class="fichier">27-hud-baton-maree-noire-3d.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-28">
+        <a href="./28-ecran-E-items-13.png"><img src="./28-ecran-E-items-13.png" width="1280" height="720" alt="Capture 28 - 13 items et icônes 2D réelles : Écran E Inventaire avec les 13 items aux icônes 2D réelles (11 dans la grille d&#39;inventaire et 2 dans la barre d&#39;action, dont les 3 nouveaux items Orbe des marées, Focalisateur du phare, Relique du roi noyé) ; détail « Bâton de la marée noire » (durabilité 2 150 / 2 150) ; 8 statistiques, bouton Personnage." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">28</span> <span class="titre">13 items et icônes 2D réelles</span>
+          <span class="legende">Écran E Inventaire avec les 13 items aux icônes 2D réelles (11 dans la grille d'inventaire et 2 dans la barre d'action, dont les 3 nouveaux items Orbe des marées, Focalisateur du phare, Relique du roi noyé) ; détail « Bâton de la marée noire » (durabilité 2 150 / 2 150) ; 8 statistiques, bouton Personnage.</span>
+          <span class="meta">Écran : E survie &middot; WebGUI &mdash; W2a items animés</span>
+          <span class="fichier">28-ecran-E-items-13.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-29">
+        <a href="./29-attaque-speciale-mana.png"><img src="./29-attaque-speciale-mana.png" width="1280" height="720" alt="Capture 29 - Attaque spéciale — mana consommée : Attaque spéciale du Couteau de quai déclenchée sur le vide : jauge MANA à 91 / 100 (100 → 90,4 ; coût 10), ruée vers l&#39;avant confirmée par le flux SSE (z 500 → 497,5 → 495) ; étiquette « Couteau de quai 180 / 180 », icônes réelles en barre d&#39;action ; quête 2 / 2 RÉCOMPENSE RÉCUPÉRÉE, Niveau 2, 45 / 150 XP, 50 pièces d&#39;or." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">29</span> <span class="titre">Attaque spéciale &mdash; mana consommée</span>
+          <span class="legende">Attaque spéciale du Couteau de quai déclenchée sur le vide : jauge MANA à 91 / 100 (100 → 90,4 ; coût 10), ruée vers l'avant confirmée par le flux SSE (z 500 → 497,5 → 495) ; étiquette « Couteau de quai 180 / 180 », icônes réelles en barre d'action ; quête 2 / 2 RÉCOMPENSE RÉCUPÉRÉE, Niveau 2, 45 / 150 XP, 50 pièces d'or.</span>
+          <span class="meta">HUD en jeu &middot; W2a attaque spéciale</span>
+          <span class="fichier">29-attaque-speciale-mana.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-30">
+        <a href="./30-attaque-recharge.png"><img src="./30-attaque-recharge.png" width="1280" height="720" alt="Capture 30 - Attaque spéciale — après recharge : Seconde utilisation du Couteau de quai après expiration de la recharge : MANA à nouveau consommée (100 → 91 / 100) et ruée (mini-carte X 500 · Z 495) ; le refus pendant la recharge est couvert par les tests JUnit (AttaqueCooldownsTest / AttaqueSpecialesTest) ; étiquette « Couteau de quai 180 / 180 »." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">30</span> <span class="titre">Attaque spéciale &mdash; après recharge</span>
+          <span class="legende">Seconde utilisation du Couteau de quai après expiration de la recharge : MANA à nouveau consommée (100 → 91 / 100) et ruée (mini-carte X 500 · Z 495) ; le refus pendant la recharge est couvert par les tests JUnit (AttaqueCooldownsTest / AttaqueSpecialesTest) ; étiquette « Couteau de quai 180 / 180 ».</span>
+          <span class="meta">HUD en jeu &middot; W2a attaque spéciale</span>
+          <span class="fichier">30-attaque-recharge.png</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="armures">
+    <h2>Armures custom</h2>
+    <p class="section-desc">Set « Roi noyé » : écran E6 Équipement avec les 12 pièces et leurs icônes réelles, écran E2 Personnage avec l&rsquo;équipement porté, et rendu porté en 3<sup>e</sup> personne face.</p>
+    <div class="grille">
+      <figure id="cap-31">
+        <a href="./31-armures-E6-equipement.png"><img src="./31-armures-E6-equipement.png" width="1280" height="720" alt="Capture 31 - Écran E6 — équipement et 12 armures : Écran E6 Équipement : set « Roi noyé » équipé (Casque, Plastron, Jambières, Bottes — 4 / 6 portés), inventaire local 27 cases avec 12 armures et leurs 12 icônes réelles (« 12 objets rangés sur 27 cases »), détail « Plastron du roi noyé » (durabilité 672 / 672), infobulle en jeu." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">31</span> <span class="titre">Écran E6 &mdash; équipement et 12 armures</span>
+          <span class="legende">Écran E6 Équipement : set « Roi noyé » équipé (Casque, Plastron, Jambières, Bottes — 4 / 6 portés), inventaire local 27 cases avec 12 armures et leurs 12 icônes réelles (« 12 objets rangés sur 27 cases »), détail « Plastron du roi noyé » (durabilité 672 / 672), infobulle en jeu.</span>
+          <span class="meta">Écran : E6 &mdash; Équipement &middot; W2b armures</span>
+          <span class="fichier">31-armures-E6-equipement.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-32">
+        <a href="./32-armures-E2-personnage.png"><img src="./32-armures-E2-personnage.png" width="1280" height="720" alt="Capture 32 - Écran E2 — armure équipée : Écran E2 Personnage avec l&#39;équipement Roi noyé : VIE 28 / 28, MANA 100 / 100, Compétences 0 point, Équipement 4 objets (Casque, Plastron, Jambières, Bottes du roi noyé) ; attributs du set vérifiés par commandes /attribute et snapshot (armure 24, robustesse 13, résistance au recul 0,45, vie max 28)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">32</span> <span class="titre">Écran E2 &mdash; armure équipée</span>
+          <span class="legende">Écran E2 Personnage avec l'équipement Roi noyé : VIE 28 / 28, MANA 100 / 100, Compétences 0 point, Équipement 4 objets (Casque, Plastron, Jambières, Bottes du roi noyé) ; attributs du set vérifiés par commandes /attribute et snapshot (armure 24, robustesse 13, résistance au recul 0,45, vie max 28).</span>
+          <span class="meta">Écran : E2 &mdash; Personnage &middot; W2b armures</span>
+          <span class="fichier">32-armures-E2-personnage.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-33">
+        <a href="./33-armures-rendu-porte.png"><img src="./33-armures-rendu-porte.png" width="1280" height="720" alt="Capture 33 - Rendu porté — 3ᵉ personne : Rendu porté en 3ᵉ personne face : TesteurConv équipé de l&#39;armure « Roi noyé » texturée (casque, plastron, jambières, bottes), sans damier ni texture manquante ; HUD VIE 28 / 28, MANA 100 / 100, Niveau 2, 45 / 150 XP, 50 pièces d&#39;or, quête 2 / 2 RÉCOMPENSE RÉCUPÉRÉE ; mini-carte Les quais / JOUR 5 (X 500 · Z 500)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">33</span> <span class="titre">Rendu porté &mdash; 3<sup>e</sup> personne</span>
+          <span class="legende">Rendu porté en 3ᵉ personne face : TesteurConv équipé de l'armure « Roi noyé » texturée (casque, plastron, jambières, bottes), sans damier ni texture manquante ; HUD VIE 28 / 28, MANA 100 / 100, Niveau 2, 45 / 150 XP, 50 pièces d'or, quête 2 / 2 RÉCOMPENSE RÉCUPÉRÉE ; mini-carte Les quais / JOUR 5 (X 500 · Z 500).</span>
+          <span class="meta">HUD en jeu &middot; W2b armures</span>
+          <span class="fichier">33-armures-rendu-porte.png</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="w3">
+    <h2>Créatures et IA (W3)</h2>
+    <p class="section-desc">Reconfirmation sur le JAR build 12 du chantier créatures et IA type WoW : patrouille observée le long d&rsquo;une route du monde plat ; les autres critères W3 (dégâts à distance B1, retour sur ancre, <code>/kill</code> en ÉVADE/RETOUR, ratio <code>ATTACK_DAMAGE</code>) sont couverts par des preuves serveur du rapport de test, sans capture dédiée.</p>
+    <div class="grille">
+      <figure id="cap-37">
+        <a href="./37-patrouille-crabier.png"><img src="./37-patrouille-crabier.png" width="1280" height="720" alt="Capture 37 - Patrouille de crabiers : Crabiers en patrouille sur le monde plat : deux crabiers visibles devant le joueur, relevé serveur du crabier de (-65,04 ; 61,04) à (-55,52 ; 62,52) le long de la route ronde_crabiers_vieux_port, sans aggro (joueur à ~21–35 blocs) ; boussole Cap 225° · SO, mini-carte Les quais / JOUR 5 (X -50 · Z 50), VIE 20 / 20, MANA 100 / 100." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">37</span> <span class="titre">Patrouille de crabiers</span>
+          <span class="legende">Crabiers en patrouille sur le monde plat : deux crabiers visibles devant le joueur, relevé serveur du crabier de (-65,04 ; 61,04) à (-55,52 ; 62,52) le long de la route ronde_crabiers_vieux_port, sans aggro (joueur à ~21–35 blocs) ; boussole Cap 225° · SO, mini-carte Les quais / JOUR 5 (X -50 · Z 50), VIE 20 / 20, MANA 100 / 100.</span>
+          <span class="meta">HUD en jeu &middot; W3 créatures et IA</span>
+          <span class="fichier">37-patrouille-crabier.png</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="f1">
+    <h2>HUD masqué (F1)</h2>
+    <p class="section-desc">Masquage complet du HUD par la touche F1 (même méthode <code>Hud.toggle()</code>) puis rétablissement au second appui, sans décalage ni valeur perdue.</p>
+    <div class="grille">
+      <figure id="cap-34">
+        <a href="./34-hud-masque-f1.png"><img src="./34-hud-masque-f1.png" width="1280" height="720" alt="Capture 34 - HUD masqué par F1 : HUD masqué par F1 (Hud.toggle()) : plus aucun élément du HUD Tideworn ni barre d&#39;action vanilla, le monde plat seul reste visible (ciel, sable, nuages)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">34</span> <span class="titre">HUD masqué par F1</span>
+          <span class="legende">HUD masqué par F1 (Hud.toggle()) : plus aucun élément du HUD Tideworn ni barre d'action vanilla, le monde plat seul reste visible (ciel, sable, nuages).</span>
+          <span class="meta">État : HUD masqué &middot; HUD en jeu (F1)</span>
+          <span class="fichier">34-hud-masque-f1.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-35">
+        <a href="./35-hud-retour-f1.png"><img src="./35-hud-retour-f1.png" width="1280" height="720" alt="Capture 35 - Retour du HUD après F1 : Retour du HUD après second appui F1 : HUD complet rétabli sans décalage (quête « Le sel des mares » 2 / 2 RÉCOMPENSE RÉCUPÉRÉE, VIE 28 / 28, MANA 100 / 100, Niveau 2, 45 / 150 XP, 50 pièces d&#39;or, 48 Wornium, Points : 0, boussole Cap 0° · N, mini-carte Les quais / JOUR 5 X 500 · Z 500, barre d&#39;action à 10 alvéoles) ; légère annonce de chat vanilla derrière le bloc vitales." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">35</span> <span class="titre">Retour du HUD après F1</span>
+          <span class="legende">Retour du HUD après second appui F1 : HUD complet rétabli sans décalage (quête « Le sel des mares » 2 / 2 RÉCOMPENSE RÉCUPÉRÉE, VIE 28 / 28, MANA 100 / 100, Niveau 2, 45 / 150 XP, 50 pièces d'or, 48 Wornium, Points : 0, boussole Cap 0° · N, mini-carte Les quais / JOUR 5 X 500 · Z 500, barre d'action à 10 alvéoles) ; légère annonce de chat vanilla derrière le bloc vitales.</span>
+          <span class="meta">État : HUD rétabli &middot; HUD en jeu (F1, retour)</span>
+          <span class="fichier">35-hud-retour-f1.png</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <p class="note">Limites connues : le mode Compact 960&times;540 n&rsquo;a pas été capturé en jeu (session unique 1280&times;720 ; couvert par les tests <code>HudHubLayoutTest</code> et le layout compact du flux HUD) et les animations de sorts des créatures (M2) ne sont pas observables en observation directe sans outil vidéo (couvertes par le code et les tests). Les transitions d&rsquo;écran sont capturées après stabilisation, sans vol de focus. Aucun secret ni chemin local dans cette page ; aucune image de diagnostic ou d&rsquo;état intermédiaire n&rsquo;est publiée.</p>
+
+  <nav class="liens" aria-label="Galeries liées (bas de page)">
+    <h2>Galeries liées</h2>
+    <ul>
+      <li><a href="../refonte-hud-ecrans/">Refonte HUD et écrans</a></li>
+      <li><a href="../hud-final/">HUD final &amp; Mana</a></li>
+      <li><a href="../armes-custom/">Armes custom</a></li>
+    </ul>
+  </nav>
+
+  <p class="retour-bas"><a href="../">&larr; Retour aux prototypes</a></p>
+</main>
+
+<footer>
+  <p>Tideworn &mdash; galerie du résultat final, convergence finale du 21/12/2026 &middot; JAR cumulé build 12 (17 091 345 o, SHA-256 <code>db80539a8f9c686aadc56fb24c504fd029a53f2485f288c32026505303905714</code>) &middot; 36 captures du re-test en jeu caché, 28 critères vérifiés / 2 non testables / 0 échec bloquant.</p>
+</footer>
+
+</div>
+</body>
+</html>
