@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Galerie des captures du re-test en jeu du HUD Tideworn final et de la barre de mana (chantier mana-hud).">
+<title>Tideworn &mdash; HUD final &amp; Mana</title>
+<style>
+:root {
+  --abysse: #0B1210;
+  --carte: #121C18;
+  --carte-bord: #27362F;
+  --or: #C9A24A;
+  --or-clair: #E8CE80;
+  --cuivre: #B87333;
+  --texte: #EAF2F7;
+  --texte-doux: #C3D0CA;
+  --bordure: #2A3A34;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--abysse);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.page { max-width: 1120px; margin: 0 auto; padding: 14px 14px 36px; }
+a { color: var(--or-clair); }
+a:hover, a:focus { color: #FFFFFF; }
+.retour { font-size: 0.95rem; margin: 0 0 10px; }
+.retour-bas { margin: 26px 0 0; }
+header h1 { font-size: 1.6rem; line-height: 1.25; margin: 0.3rem 0 0.5rem; color: var(--or-clair); }
+.sous-titre { margin: 0 0 0.5rem; color: var(--texte); font-size: 1.02rem; }
+.date { margin: 0 0 0.7rem; color: var(--texte-doux); font-size: 0.88rem; }
+.intro { margin: 0 0 1rem; color: var(--texte-doux); }
+.sommaire {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  padding: 10px 14px 12px;
+  margin: 0 0 1.4rem;
+}
+.sommaire h2 { margin: 0 0 6px; font-size: 1rem; border: none; padding: 0; }
+.sommaire ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.sommaire a { text-decoration: none; border-bottom: 1px dotted var(--or); }
+.sommaire .compte { color: var(--texte-doux); font-size: 0.85rem; }
+h2 {
+  font-size: 1.22rem;
+  margin: 2rem 0 0.4rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--bordure);
+  color: var(--or-clair);
+}
+.section-desc { margin: 0 0 0.9rem; color: var(--texte-doux); font-size: 0.92rem; }
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+figure {
+  margin: 0;
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  overflow: hidden;
+}
+figure a { display: block; background: #0A0F0D; }
+img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+figcaption {
+  padding: 10px 13px;
+  font-size: 0.9rem;
+  color: var(--texte);
+  border-top: 1px solid var(--carte-bord);
+  overflow-wrap: anywhere;
+}
+figcaption .num { display: inline-block; min-width: 1.6em; color: var(--or-clair); font-weight: 700; }
+figcaption .titre { font-weight: 600; }
+figcaption .legende { display: block; margin-top: 4px; }
+figcaption .meta { display: block; margin-top: 4px; font-size: 0.8rem; color: var(--texte-doux); }
+figcaption .ids { display: block; margin-top: 4px; font-size: 0.78rem; color: var(--or-clair); }
+figcaption .fichier { display: block; margin-top: 4px; font-size: 0.74rem; color: var(--texte-doux); }
+.badge-cond {
+  display: inline-block;
+  margin-left: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  border: 1px solid var(--cuivre);
+  color: var(--or-clair);
+  border-radius: 999px;
+  padding: 0 6px;
+  vertical-align: middle;
+}
+code {
+  background: #0F1A16;
+  border: 1px solid var(--bordure);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+footer {
+  margin-top: 2.2rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--bordure);
+  color: var(--texte-doux);
+  font-size: 0.84rem;
+}
+@media (max-width: 480px) {
+  .page { padding: 10px 10px 28px; }
+  header h1 { font-size: 1.35rem; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<nav class="retour"><a href="../">&larr; Retour aux prototypes</a></nav>
+
+<header>
+  <h1>Tideworn &mdash; HUD final &amp; Mana</h1>
+  <p class="sous-titre">Barre de mana &agrave; la place de l&rsquo;endurance, HUD refondu complet et analyse par captures.</p>
+  <p class="date">Captures du re-test en jeu &middot; page g&eacute;n&eacute;r&eacute;e le 21/12/2026 &middot; 44 captures</p>
+  <p class="intro">Cette galerie regroupe les captures du re-test en jeu du HUD Tideworn final : la jauge <strong>Mana</strong> remplace l&rsquo;endurance au m&ecirc;me emplacement et tous les blocs, &eacute;tats et &eacute;crans du HUD refondu sont couverts (boussole 360&deg;, qu&ecirc;te suivie, mini-carte, vitales, barre d&rsquo;action &agrave; 10 alv&eacute;oles, exp&eacute;rience, combat, mode compact 960&times;540, HUD masqu&eacute; par F1, &eacute;crans vanilla, &eacute;crans Tideworn E1&ndash;E8 et menu joueur). Chaque l&eacute;gende indique les identifiants de la grille d&rsquo;analyse couverts. Touchez une image pour l&rsquo;ouvrir en plein &eacute;cran.</p>
+</header>
+
+<nav class="sommaire" aria-label="Sommaire">
+  <h2>Sommaire</h2>
+  <ul>
+    <li><a href="#hud-nominal">HUD nominal</a> <span class="compte">(20)</span></li>
+    <li><a href="#etats">États du HUD</a> <span class="compte">(5)</span></li>
+    <li><a href="#compact">Mode compact 960×540</a> <span class="compte">(3)</span></li>
+    <li><a href="#f1-vanilla">HUD masqué (F1) et écrans vanilla</a> <span class="compte">(4)</span></li>
+    <li><a href="#ecrans-tideworn">Écrans Tideworn E1–E8, menu joueur et variantes E5</a> <span class="compte">(12)</span></li>
+  </ul>
+</nav>
+
+<main>
+  <section id="hud-nominal">
+    <h2>HUD nominal</h2>
+    <p class="section-desc">HUD complet en 1280×720 à la connexion et ses blocs : boussole 360° (8 caps + repère de quête), panneau de quête suivi et quête prête, mini-carte, identité et vitales avec la jauge Mana, ligne de ressources, barre d&#39;action à 10 alvéoles, expérience et aides clavier.</p>
+    <div class="grille">
+      <figure id="cap-01">
+        <a href="01-hud-initial-normal.png"><img src="01-hud-initial-normal.png" width="1280" height="720" alt="Capture 01 - HUD initial — connexion : HUD complet en 1280×720 à la connexion : panneau « Aucune quête suivie », boussole Cap 180° · S (Jour 1 · Dégagé), mini-carte Les quais / JOUR 1, identité TesteurMana · Niveau 1 · Matelot du quai, Vie 20 / 20, jauge Mana 100 / 100, 0 pièce d&#39;or, 48 Wornium, Points : 0, Expérience Niveau 1 · 0 / 100 XP, barre d&#39;action à 10 alvéoles, réticule et aides clavier, sans bannière, toast ni cible." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">01</span> <span class="titre">HUD initial — connexion</span>
+          <span class="legende">HUD complet en 1280×720 à la connexion : panneau « Aucune quête suivie », boussole Cap 180° · S (Jour 1 · Dégagé), mini-carte Les quais / JOUR 1, identité TesteurMana · Niveau 1 · Matelot du quai, Vie 20 / 20, jauge Mana 100 / 100, 0 pièce d&#39;or, 48 Wornium, Points : 0, Expérience Niveau 1 · 0 / 100 XP, barre d&#39;action à 10 alvéoles, réticule et aides clavier, sans bannière, toast ni cible.</span>
+          <span class="meta">&Eacute;tat : Normal &middot; &Eacute;cran : HUD en jeu</span>
+          <span class="ids">IDs couverts : HUD-01, HUD-02, HUD-03, HUD-04, HUD-06, HUD-07, HUD-08, HUD-11, HUD-12, HUD-13, HUD-14, HUD-16, HUD-17, HUD-18, HUD-20, HUD-21, HUD-22, HUD-23, HUD-24, HUD-29, HUD-30, HUD-31, HUD-32, HUD-33, HUD-34, HUD-35, ETAT-01, TR-03, TR-07, TR-10, TR-11</span>
+          <span class="fichier">01-hud-initial-normal.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-02">
+        <a href="02-boussole-cap-000-n.png"><img src="02-boussole-cap-000-n.png" width="1280" height="720" alt="Capture 02 - Boussole — cap 0° (N) : Boussole à 0° : ligne « Cap 0° · N », ruban gradué continu couvrant 360° et curseur central fixe." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">02</span> <span class="titre">Boussole — cap 0° (N)</span>
+          <span class="legende">Boussole à 0° : ligne « Cap 0° · N », ruban gradué continu couvrant 360° et curseur central fixe.</span>
+          <span class="meta">&Eacute;tat : Normal &middot; &Eacute;cran : HUD en jeu — boussole</span>
+          <span class="ids">IDs couverts : HUD-02, HUD-03</span>
+          <span class="fichier">02-boussole-cap-000-n.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-03">
+        <a href="03-boussole-cap-045-ne.png"><img src="03-boussole-cap-045-ne.png" width="1280" height="720" alt="Capture 03 - Boussole — cap 45° (NE) : Cap 45° : intercardinal NE correct sur la ligne de cap et le ruban gradué." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">03</span> <span class="titre">Boussole — cap 45° (NE)</span>
+          <span class="legende">Cap 45° : intercardinal NE correct sur la ligne de cap et le ruban gradué.</span>
+          <span class="meta">&Eacute;tat : Normal &middot; &Eacute;cran : HUD en jeu — boussole</span>
+          <span class="ids">IDs couverts : HUD-03</span>
+          <span class="fichier">03-boussole-cap-045-ne.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-04">
+        <a href="04-boussole-cap-090-e.png"><img src="04-boussole-cap-090-e.png" width="1280" height="720" alt="Capture 04 - Boussole — cap 90° (E) : Cap 90° : cardinal E correct (piège historique corrigé)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">04</span> <span class="titre">Boussole — cap 90° (E)</span>
+          <span class="legende">Cap 90° : cardinal E correct (piège historique corrigé).</span>
+          <span class="meta">&Eacute;tat : Normal &middot; &Eacute;cran : HUD en jeu — boussole</span>
+          <span class="ids">IDs couverts : HUD-03</span>
+          <span class="fichier">04-boussole-cap-090-e.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-05">
+        <a href="05-boussole-cap-135-se.png"><img src="05-boussole-cap-135-se.png" width="1280" height="720" alt="Capture 05 - Boussole — cap 135° (SE) : Cap 135° : intercardinal SE correct." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">05</span> <span class="titre">Boussole — cap 135° (SE)</span>
+          <span class="legende">Cap 135° : intercardinal SE correct.</span>
+          <span class="meta">&Eacute;tat : Normal &middot; &Eacute;cran : HUD en jeu — boussole</span>
+          <span class="ids">IDs couverts : HUD-03</span>
+          <span class="fichier">05-boussole-cap-135-se.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-06">
+        <a href="06-boussole-cap-180-s.png"><img src="06-boussole-cap-180-s.png" width="1280" height="720" alt="Capture 06 - Boussole — cap 180° (S) : Cap 180° : cardinal S correct." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">06</span> <span class="titre">Boussole — cap 180° (S)</span>
+          <span class="legende">Cap 180° : cardinal S correct.</span>
+          <span class="meta">&Eacute;tat : Normal &middot; &Eacute;cran : HUD en jeu — boussole</span>
+          <span class="ids">IDs couverts : HUD-03</span>
+          <span class="fichier">06-boussole-cap-180-s.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-07">
+        <a href="07-boussole-cap-225-so.png"><img src="07-boussole-cap-225-so.png" width="1280" height="720" alt="Capture 07 - Boussole — cap 225° (SO) : Cap 225° : intercardinal SO correct." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">07</span> <span class="titre">Boussole — cap 225° (SO)</span>
+          <span class="legende">Cap 225° : intercardinal SO correct.</span>
+          <span class="meta">&Eacute;tat : Normal &middot; &Eacute;cran : HUD en jeu — boussole</span>
+          <span class="ids">IDs couverts : HUD-03</span>
+          <span class="fichier">07-boussole-cap-225-so.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-08">
+        <a href="08-boussole-cap-270-o.png"><img src="08-boussole-cap-270-o.png" width="1280" height="720" alt="Capture 08 - Boussole — cap 270° (O) : Cap 270° : cardinal O correct." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">08</span> <span class="titre">Boussole — cap 270° (O)</span>
+          <span class="legende">Cap 270° : cardinal O correct.</span>
+          <span class="meta">&Eacute;tat : Normal &middot; &Eacute;cran : HUD en jeu — boussole</span>
+          <span class="ids">IDs couverts : HUD-03</span>
+          <span class="fichier">08-boussole-cap-270-o.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-09">
+        <a href="09-boussole-cap-315-no.png"><img src="09-boussole-cap-315-no.png" width="1280" height="720" alt="Capture 09 - Boussole — cap 315° (NO) : Cap 315° : intercardinal NO correct." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">09</span> <span class="titre">Boussole — cap 315° (NO)</span>
+          <span class="legende">Cap 315° : intercardinal NO correct.</span>
+          <span class="meta">&Eacute;tat : Normal &middot; &Eacute;cran : HUD en jeu — boussole</span>
+          <span class="ids">IDs couverts : HUD-03</span>
+          <span class="fichier">09-boussole-cap-315-no.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-10">
+        <a href="10-boussole-repere-quete.png"><img src="10-boussole-repere-quete.png" width="1280" height="720" alt="Capture 10 - Boussole — repère de quête : Repère de quête (losange corail) épinglé sur le ruban de la boussole entre 180° et 210°, curseur central doré ; ligne Cap 180° · S et méta Jour 1 · Dégagé ; panneau de quête La lanterne perdue (0 / 1) avec ligne de repérage Rodeur des quais · N 191° · 9 m, Suivie, EN COURS ; mini-carte avec marqueur de cible et distance 9 m." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">10</span> <span class="titre">Boussole — repère de quête</span>
+          <span class="legende">Repère de quête (losange corail) épinglé sur le ruban de la boussole entre 180° et 210°, curseur central doré ; ligne Cap 180° · S et méta Jour 1 · Dégagé ; panneau de quête La lanterne perdue (0 / 1) avec ligne de repérage Rodeur des quais · N 191° · 9 m, Suivie, EN COURS ; mini-carte avec marqueur de cible et distance 9 m.</span>
+          <span class="meta">&Eacute;tat : Normal &middot; &Eacute;cran : HUD en jeu — boussole</span>
+          <span class="ids">IDs couverts : HUD-02, HUD-03, HUD-04, HUD-05, HUD-14</span>
+          <span class="fichier">10-boussole-repere-quete.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-11">
+        <a href="11-quete-mob.png"><img src="11-quete-mob.png" width="1280" height="720" alt="Capture 11 - Quête suivie — cible mob : Panneau de quête suivi : sur-titre Quête en cours, badge Secondaire, titre La lanterne perdue, progression 0 / 1, récompense 35 XP · 20 pièces d&#39;or, ligne de repérage N 191° · 9 m vers Rodeur des quais, pied Suivie · En cours et marqueur sur la mini-carte." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">11</span> <span class="titre">Quête suivie — cible mob</span>
+          <span class="legende">Panneau de quête suivi : sur-titre Quête en cours, badge Secondaire, titre La lanterne perdue, progression 0 / 1, récompense 35 XP · 20 pièces d&#39;or, ligne de repérage N 191° · 9 m vers Rodeur des quais, pied Suivie · En cours et marqueur sur la mini-carte.</span>
+          <span class="meta">&Eacute;tat : Normal &middot; &Eacute;cran : HUD en jeu — quête suivie</span>
+          <span class="ids">IDs couverts : HUD-05, HUD-06, HUD-07, HUD-08, HUD-11, HUD-13, HUD-34</span>
+          <span class="fichier">11-quete-mob.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-14">
+        <a href="14-quete-prete.png"><img src="14-quete-prete.png" width="1280" height="720" alt="Capture 14 - Quête prête à réclamer : Panneau de quête prêt à réclamer (badge doré « À RÉCLAMER », mention Suivie) : La lanterne perdue, progression 1 / 1, récompense 35 XP · 20 pièces d&#39;or, sans ligne de repérage ni bouton ; boussole sans repère de quête et mini-carte sans marqueur de cible ; XP Niveau 1 · 25 / 100 XP, 0 pièce d&#39;or, 48 Wornium, Points : 0." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">14</span> <span class="titre">Quête prête à réclamer</span>
+          <span class="legende">Panneau de quête prêt à réclamer (badge doré « À RÉCLAMER », mention Suivie) : La lanterne perdue, progression 1 / 1, récompense 35 XP · 20 pièces d&#39;or, sans ligne de repérage ni bouton ; boussole sans repère de quête et mini-carte sans marqueur de cible ; XP Niveau 1 · 25 / 100 XP, 0 pièce d&#39;or, 48 Wornium, Points : 0.</span>
+          <span class="meta">&Eacute;tat : Quête prête &middot; &Eacute;cran : HUD en jeu — panneau de quête</span>
+          <span class="ids">IDs couverts : HUD-05, HUD-09, HUD-13, HUD-14, ETAT-03</span>
+          <span class="fichier">14-quete-prete.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-16">
+        <a href="16-minimap-detail.png"><img src="16-minimap-detail.png" width="1280" height="720" alt="Capture 16 - Mini-carte détaillée : Mini-carte : cadre ~256 px, nord en haut, repères N/E/S/O, terrain et quais, en-tête Les quais / JOUR 1, légende Rodeur des quais, flèche joueur orientée, marqueur de cible à 9 m ; panneau de quête La lanterne perdue (0 / 1) avec ligne de repérage N 191° · 9 m et boussole Cap 180° · S." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">16</span> <span class="titre">Mini-carte détaillée</span>
+          <span class="legende">Mini-carte : cadre ~256 px, nord en haut, repères N/E/S/O, terrain et quais, en-tête Les quais / JOUR 1, légende Rodeur des quais, flèche joueur orientée, marqueur de cible à 9 m ; panneau de quête La lanterne perdue (0 / 1) avec ligne de repérage N 191° · 9 m et boussole Cap 180° · S.</span>
+          <span class="meta">&Eacute;tat : Normal &middot; &Eacute;cran : HUD en jeu — mini-carte</span>
+          <span class="ids">IDs couverts : HUD-11, HUD-12, HUD-13, HUD-14</span>
+          <span class="fichier">16-minimap-detail.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-18">
+        <a href="18-vitals-identite-jauges.png"><img src="18-vitals-identite-jauges.png" width="1280" height="720" alt="Capture 18 - Vitales — identité, vie et mana : Bloc vitales bas gauche : avatar rond, TesteurMana · Niveau 1 · Matelot du quai, jauge Vie 20 / 20, jauge Mana 100 / 100 libellée « MANA » avec icône dédiée ; 0 pièce d&#39;or, 48 Wornium, Points : 0 ; aucune mention d&#39;endurance visible (annonces de captures du chat vanilla derrière le bloc)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">18</span> <span class="titre">Vitales — identité, vie et mana</span>
+          <span class="legende">Bloc vitales bas gauche : avatar rond, TesteurMana · Niveau 1 · Matelot du quai, jauge Vie 20 / 20, jauge Mana 100 / 100 libellée « MANA » avec icône dédiée ; 0 pièce d&#39;or, 48 Wornium, Points : 0 ; aucune mention d&#39;endurance visible (annonces de captures du chat vanilla derrière le bloc).</span>
+          <span class="meta">&Eacute;tat : Mana fonctionnelle &middot; &Eacute;cran : HUD en jeu — bloc vitales</span>
+          <span class="ids">IDs couverts : HUD-16, HUD-17, HUD-18, HUD-34, ETAT-09, TR-01</span>
+          <span class="fichier">18-vitals-identite-jauges.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-22">
+        <a href="22-vitals-ressources.png"><img src="22-vitals-ressources.png" width="1280" height="720" alt="Capture 22 - Ligne de ressources : Sous les jauges : 0 pièce d&#39;or, 48 Wornium et Points : 0 avec leurs icônes réelles (état avant réclamation ; le 48 Wornium est la valeur réelle servie par le serveur) ; Vie 20 / 20 et Mana 100 / 100 inchangées ; annonces de captures du chat vanilla derrière le bloc." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">22</span> <span class="titre">Ligne de ressources</span>
+          <span class="legende">Sous les jauges : 0 pièce d&#39;or, 48 Wornium et Points : 0 avec leurs icônes réelles (état avant réclamation ; le 48 Wornium est la valeur réelle servie par le serveur) ; Vie 20 / 20 et Mana 100 / 100 inchangées ; annonces de captures du chat vanilla derrière le bloc.</span>
+          <span class="meta">&Eacute;tat : Normal &middot; &Eacute;cran : HUD en jeu — bloc vitales</span>
+          <span class="ids">IDs couverts : HUD-20, HUD-34</span>
+          <span class="fichier">22-vitals-ressources.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-23">
+        <a href="23-hotbar-icones-reelles.png"><img src="23-hotbar-icones-reelles.png" width="1280" height="720" alt="Capture 23 - Barre d&#39;action — icônes réelles : Barre d&#39;action à 10 alvéoles (9 réelles et 1 verrouillée) : icônes réelles (pioche en fer, poissons 12, planches de chêne 32, pain 5), alvéole active mise en évidence et étiquette Planches de chêne, état vide distinct et cadenas sur l&#39;alvéole 10." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">23</span> <span class="titre">Barre d&#39;action — icônes réelles</span>
+          <span class="legende">Barre d&#39;action à 10 alvéoles (9 réelles et 1 verrouillée) : icônes réelles (pioche en fer, poissons 12, planches de chêne 32, pain 5), alvéole active mise en évidence et étiquette Planches de chêne, état vide distinct et cadenas sur l&#39;alvéole 10.</span>
+          <span class="meta">&Eacute;tat : Normal &middot; &Eacute;cran : HUD en jeu — barre d&#39;action</span>
+          <span class="ids">IDs couverts : HUD-21, HUD-22, HUD-33</span>
+          <span class="fichier">23-hotbar-icones-reelles.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-24">
+        <a href="24-hotbar-durabilite-quantite.png"><img src="24-hotbar-durabilite-quantite.png" width="1280" height="720" alt="Capture 24 - Barre d&#39;action — quantités et durabilité : Quantités de piles (12, 32, 5), barre et valeur de durabilité, étiquette de l&#39;objet sélectionné « Pioche en fer 210 / 250 » (alvéole 1 active)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">24</span> <span class="titre">Barre d&#39;action — quantités et durabilité</span>
+          <span class="legende">Quantités de piles (12, 32, 5), barre et valeur de durabilité, étiquette de l&#39;objet sélectionné « Pioche en fer 210 / 250 » (alvéole 1 active).</span>
+          <span class="meta">&Eacute;tat : Normal &middot; &Eacute;cran : HUD en jeu — barre d&#39;action</span>
+          <span class="ids">IDs couverts : HUD-21, HUD-22</span>
+          <span class="fichier">24-hotbar-durabilite-quantite.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-25">
+        <a href="25-xp-niveau.png"><img src="25-xp-niveau.png" width="1280" height="720" alt="Capture 25 - Expérience — niveau et barre XP : Tête de ligne Expérience : Niveau 1, 0 / 100 XP et barre XP vide (valeurs réelles de la capture)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">25</span> <span class="titre">Expérience — niveau et barre XP</span>
+          <span class="legende">Tête de ligne Expérience : Niveau 1, 0 / 100 XP et barre XP vide (valeurs réelles de la capture).</span>
+          <span class="meta">&Eacute;tat : Normal &middot; &Eacute;cran : HUD en jeu — expérience</span>
+          <span class="ids">IDs couverts : HUD-23, HUD-34</span>
+          <span class="fichier">25-xp-niveau.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-30">
+        <a href="30-hints.png"><img src="30-hints.png" width="1280" height="720" alt="Capture 30 - Aides clavier : Aides clavier bas droite : M Carte et Échap Menu, sobres et lisibles ; masquées en Combat et en mode compact." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">30</span> <span class="titre">Aides clavier</span>
+          <span class="legende">Aides clavier bas droite : M Carte et Échap Menu, sobres et lisibles ; masquées en Combat et en mode compact.</span>
+          <span class="meta">&Eacute;tat : Normal &middot; &Eacute;cran : HUD en jeu — aides clavier</span>
+          <span class="ids">IDs couverts : HUD-29</span>
+          <span class="fichier">30-hints.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-62">
+        <a href="14-quete-prete-bis.png"><img src="14-quete-prete-bis.png" width="1280" height="720" alt="Capture 62 - Quête prête — panneau seul (variante 14 bis) : Variante bis (capture de 07:44:47, initialement prévue pour le toast et requalifiée) : même panneau quête prête (badge « À RÉCLAMER », La lanterne perdue 1 / 1, 35 XP · 20 pièces d&#39;or), sans toast ni repérage ; identité Niveau 1, XP Niveau 1 · 25 / 100 XP, 0 pièce d&#39;or, 48 Wornium, Points : 0 ; annonces de captures du chat vanilla visibles derrière le bloc vitales." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">62</span> <span class="titre">Quête prête — panneau seul (variante 14 bis)</span> <span class="badge-cond">conditionnel</span>
+          <span class="legende">Variante bis (capture de 07:44:47, initialement prévue pour le toast et requalifiée) : même panneau quête prête (badge « À RÉCLAMER », La lanterne perdue 1 / 1, 35 XP · 20 pièces d&#39;or), sans toast ni repérage ; identité Niveau 1, XP Niveau 1 · 25 / 100 XP, 0 pièce d&#39;or, 48 Wornium, Points : 0 ; annonces de captures du chat vanilla visibles derrière le bloc vitales.</span>
+          <span class="meta">&Eacute;tat : Quête prête &middot; &Eacute;cran : HUD en jeu — panneau de quête</span>
+          <span class="ids">IDs couverts : HUD-05, HUD-09, HUD-13, HUD-14, ETAT-03</span>
+          <span class="fichier">14-quete-prete-bis.png</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="etats">
+    <h2>États du HUD</h2>
+    <p class="section-desc">Combat et carte de cible, bannière d&#39;arrivée de zone, toast réel de montée de niveau et faible vie (alerte discrète, mana inchangée).</p>
+    <div class="grille">
+      <figure id="cap-26">
+        <a href="26-etat-combat.png"><img src="26-etat-combat.png" width="1280" height="720" alt="Capture 26 - État Combat : Combat : carte de cible sous la boussole (CIBLE · Rodeur des quais · 24 / 24), panneau de quête et aides clavier masqués, jauge Mana 100 / 100 inchangée, Vie 20 / 20, 0 pièce d&#39;or, 48 Wornium, Points : 0, XP Niveau 1 · 25 / 100 XP, réticule fin." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">26</span> <span class="titre">État Combat</span>
+          <span class="legende">Combat : carte de cible sous la boussole (CIBLE · Rodeur des quais · 24 / 24), panneau de quête et aides clavier masqués, jauge Mana 100 / 100 inchangée, Vie 20 / 20, 0 pièce d&#39;or, 48 Wornium, Points : 0, XP Niveau 1 · 25 / 100 XP, réticule fin.</span>
+          <span class="meta">&Eacute;tat : Combat &middot; &Eacute;cran : HUD en jeu — combat</span>
+          <span class="ids">IDs couverts : ETAT-02, HUD-10, HUD-24, HUD-25, HUD-26, HUD-29, HUD-32</span>
+          <span class="fichier">26-etat-combat.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-27">
+        <a href="27-cible-degats.png"><img src="27-cible-degats.png" width="1280" height="720" alt="Capture 27 - Cible et dégâts : Carte de cible CIBLE · Rodeur des quais · vie 16 / 24 après un dégât réel ; aucun indicateur de dégâts flottant n&#39;est visible à l&#39;écran (écart HUD-26 documenté au rapport de test : élément absent de l&#39;overlay livré)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">27</span> <span class="titre">Cible et dégâts</span> <span class="badge-cond">conditionnel</span>
+          <span class="legende">Carte de cible CIBLE · Rodeur des quais · vie 16 / 24 après un dégât réel ; aucun indicateur de dégâts flottant n&#39;est visible à l&#39;écran (écart HUD-26 documenté au rapport de test : élément absent de l&#39;overlay livré).</span>
+          <span class="meta">&Eacute;tat : Combat &middot; &Eacute;cran : HUD en jeu — combat</span>
+          <span class="ids">IDs couverts : HUD-25, HUD-26</span>
+          <span class="fichier">27-cible-degats.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-28">
+        <a href="28-banniere-zone.png"><img src="28-banniere-zone.png" width="1280" height="720" alt="Capture 28 - Bannière d&#39;arrivée de zone : Bannière centrée : PORT ENGLOUTI · Les quais · Jour 3 · Dégagé ; panneau de quête La lanterne perdue (RÉCOMPENSE RÉCUPÉRÉE, 1 / 1), Pioche en fer 210 / 250, XP Niveau 2 · 10 / 150 XP, sans recouvrement conflictuel." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">28</span> <span class="titre">Bannière d&#39;arrivée de zone</span>
+          <span class="legende">Bannière centrée : PORT ENGLOUTI · Les quais · Jour 3 · Dégagé ; panneau de quête La lanterne perdue (RÉCOMPENSE RÉCUPÉRÉE, 1 / 1), Pioche en fer 210 / 250, XP Niveau 2 · 10 / 150 XP, sans recouvrement conflictuel.</span>
+          <span class="meta">&Eacute;tat : Toasts et bannières &middot; &Eacute;cran : HUD en jeu — bannière de zone</span>
+          <span class="ids">IDs couverts : HUD-27, ETAT-12</span>
+          <span class="fichier">28-banniere-zone.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-29">
+        <a href="29-toast-niveau.png"><img src="29-toast-niveau.png" width="1280" height="720" alt="Capture 29 - Toast — montée de niveau : Toast réel de montée de niveau : titre « Information », texte « Niveau 2 atteint ! », icône d&#39;information, dans sa zone dédiée ; panneau de quête Suivie / RÉCOMPENSE RÉCUPÉRÉE (1 / 1) et XP Niveau 2 · 10 / 150 XP ; un seul toast à la fois." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">29</span> <span class="titre">Toast — montée de niveau</span>
+          <span class="legende">Toast réel de montée de niveau : titre « Information », texte « Niveau 2 atteint ! », icône d&#39;information, dans sa zone dédiée ; panneau de quête Suivie / RÉCOMPENSE RÉCUPÉRÉE (1 / 1) et XP Niveau 2 · 10 / 150 XP ; un seul toast à la fois.</span>
+          <span class="meta">&Eacute;tat : Toasts et bannières &middot; &Eacute;cran : HUD en jeu — toast</span>
+          <span class="ids">IDs couverts : HUD-28, ETAT-03, ETAT-12</span>
+          <span class="fichier">29-toast-niveau.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-32">
+        <a href="32-faible-vie.png"><img src="32-faible-vie.png" width="1280" height="720" alt="Capture 32 - Faible vie — alerte : Vie basse : jauge Vie 4 / 20 (valeur non masquée, remplissage rouge pâle), jauge Mana 100 / 100 inchangée, 20 pièces d&#39;or, 48 Wornium, Points : 1 ; alerte discrète, autres blocs stables." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">32</span> <span class="titre">Faible vie — alerte</span> <span class="badge-cond">conditionnel</span>
+          <span class="legende">Vie basse : jauge Vie 4 / 20 (valeur non masquée, remplissage rouge pâle), jauge Mana 100 / 100 inchangée, 20 pièces d&#39;or, 48 Wornium, Points : 1 ; alerte discrète, autres blocs stables.</span>
+          <span class="meta">&Eacute;tat : Faible vie / alerte &middot; &Eacute;cran : HUD en jeu — bloc vitales</span>
+          <span class="ids">IDs couverts : ETAT-10, HUD-17, HUD-19</span>
+          <span class="fichier">32-faible-vie.png</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="compact">
+    <h2>Mode compact 960×540</h2>
+    <p class="section-desc">HUD en fenêtre 960×540 : échelle réduite, avatar 40 px, aides clavier masquées, blocs repositionnés sans chevauchement ni rognage.</p>
+    <div class="grille">
+      <figure id="cap-33">
+        <a href="33-compact-normal-960x540.png"><img src="33-compact-normal-960x540.png" width="960" height="540" alt="Capture 33 - Compact 960×540 — normal : Mode compact en 960×540 : avatar 40 px, échelle réduite, aides clavier masquées, blocs repositionnés sans chevauchement ni rognage ; TesteurMana Niveau 2, Vie 20 / 20, Mana 100 / 100, quête La lanterne perdue RÉCOMPENSE RÉCUPÉRÉE, Pioche en fer 210 / 250, XP Niveau 2 · 10 / 150 XP, 20 pièces d&#39;or, 48 Wornium, Points : 1." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">33</span> <span class="titre">Compact 960×540 — normal</span>
+          <span class="legende">Mode compact en 960×540 : avatar 40 px, échelle réduite, aides clavier masquées, blocs repositionnés sans chevauchement ni rognage ; TesteurMana Niveau 2, Vie 20 / 20, Mana 100 / 100, quête La lanterne perdue RÉCOMPENSE RÉCUPÉRÉE, Pioche en fer 210 / 250, XP Niveau 2 · 10 / 150 XP, 20 pièces d&#39;or, 48 Wornium, Points : 1.</span>
+          <span class="meta">&Eacute;tat : Compact 960×540 &middot; &Eacute;cran : HUD en jeu — compact</span>
+          <span class="ids">IDs couverts : ETAT-06, HUD-16, HUD-29, HUD-30, HUD-31, HUD-32, TR-07</span>
+          <span class="fichier">33-compact-normal-960x540.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-34">
+        <a href="34-compact-combat-960x540.png"><img src="34-compact-combat-960x540.png" width="960" height="540" alt="Capture 34 - Compact 960×540 — combat : Mode compact en Combat : carte de cible Rodeur des quais 20 / 24, panneau de quête et aides clavier masqués, Mana 100 / 100 inchangée, XP Niveau 2 · 10 / 150 XP, sans chevauchement ni rognage." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">34</span> <span class="titre">Compact 960×540 — combat</span>
+          <span class="legende">Mode compact en Combat : carte de cible Rodeur des quais 20 / 24, panneau de quête et aides clavier masqués, Mana 100 / 100 inchangée, XP Niveau 2 · 10 / 150 XP, sans chevauchement ni rognage.</span>
+          <span class="meta">&Eacute;tat : Compact 960×540 · Combat &middot; &Eacute;cran : HUD en jeu — compact</span>
+          <span class="ids">IDs couverts : ETAT-06, ETAT-02, HUD-25</span>
+          <span class="fichier">34-compact-combat-960x540.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-35">
+        <a href="35-compact-quete-prete-960x540.png"><img src="35-compact-quete-prete-960x540.png" width="960" height="540" alt="Capture 35 - Compact 960×540 — quête prête : Mode compact avec quête prête : panneau doré « À réclamer » (Les filets du quai, 5 / 5, Suivie), sans ligne de repérage ni marqueurs, Mana 100 / 100 inchangée, XP Niveau 2 · 60 / 150 XP." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">35</span> <span class="titre">Compact 960×540 — quête prête</span> <span class="badge-cond">conditionnel</span>
+          <span class="legende">Mode compact avec quête prête : panneau doré « À réclamer » (Les filets du quai, 5 / 5, Suivie), sans ligne de repérage ni marqueurs, Mana 100 / 100 inchangée, XP Niveau 2 · 60 / 150 XP.</span>
+          <span class="meta">&Eacute;tat : Compact 960×540 · Quête prête &middot; &Eacute;cran : HUD en jeu — compact</span>
+          <span class="ids">IDs couverts : ETAT-06, ETAT-03, HUD-09, HUD-12</span>
+          <span class="fichier">35-compact-quete-prete-960x540.png</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="f1-vanilla">
+    <h2>HUD masqué (F1) et écrans vanilla</h2>
+    <p class="section-desc">Touche F1 (masquage puis rétablissement) et écrans vanilla pause (Échap) et chat (T) : overlay web entièrement masqué, HUD vanilla normal. L&#39;inventaire vanilla (E) n&#39;est pas atteignable : la touche E ouvre l&#39;écran Tideworn E (capture 57).</p>
+    <div class="grille">
+      <figure id="cap-36">
+        <a href="36-hud-masque-f1.png"><img src="36-hud-masque-f1.png" width="1280" height="720" alt="Capture 36 - HUD masqué par F1 : Premier appui sur F1 : tout le HUD est masqué, le monde seul reste visible." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">36</span> <span class="titre">HUD masqué par F1</span>
+          <span class="legende">Premier appui sur F1 : tout le HUD est masqué, le monde seul reste visible.</span>
+          <span class="meta">&Eacute;tat : HUD masqué &middot; &Eacute;cran : HUD en jeu (F1)</span>
+          <span class="ids">IDs couverts : ETAT-05, ECRAN-10</span>
+          <span class="fichier">36-hud-masque-f1.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-37">
+        <a href="37-hud-f1-relache.png"><img src="37-hud-f1-relache.png" width="1280" height="720" alt="Capture 37 - Retour du HUD après F1 : Second appui sur F1 : HUD complet rétabli à l&#39;identique (quête La lanterne perdue RÉCOMPENSE RÉCUPÉRÉE, Pioche en fer 210 / 250, XP Niveau 2 · 10 / 150 XP, Vie 20 / 20, Mana 100 / 100, mini-carte, boussole et aides clavier), sans décalage ni valeur perdue ; annonces de captures du chat vanilla derrière le bloc vitales." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">37</span> <span class="titre">Retour du HUD après F1</span>
+          <span class="legende">Second appui sur F1 : HUD complet rétabli à l&#39;identique (quête La lanterne perdue RÉCOMPENSE RÉCUPÉRÉE, Pioche en fer 210 / 250, XP Niveau 2 · 10 / 150 XP, Vie 20 / 20, Mana 100 / 100, mini-carte, boussole et aides clavier), sans décalage ni valeur perdue ; annonces de captures du chat vanilla derrière le bloc vitales.</span>
+          <span class="meta">&Eacute;tat : HUD masqué &middot; &Eacute;cran : HUD en jeu (F1, retour)</span>
+          <span class="ids">IDs couverts : ETAT-05, ECRAN-10</span>
+          <span class="fichier">37-hud-f1-relache.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-40">
+        <a href="40-vanilla-pause-echap.png"><img src="40-vanilla-pause-echap.png" width="1280" height="720" alt="Capture 40 - Menu pause (Échap) : Menu pause vanilla « Menu du jeu » (Reprendre la partie, Progrès, Statistiques, Options, Options du monde, Déconnexion) : aucun élément du HUD web dans le fond flouté." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">40</span> <span class="titre">Menu pause (Échap)</span>
+          <span class="legende">Menu pause vanilla « Menu du jeu » (Reprendre la partie, Progrès, Statistiques, Options, Options du monde, Déconnexion) : aucun élément du HUD web dans le fond flouté.</span>
+          <span class="meta">&Eacute;tat : Écrans vanilla &middot; &Eacute;cran : Menu pause (Échap)</span>
+          <span class="ids">IDs couverts : ETAT-07, ECRAN-13</span>
+          <span class="fichier">40-vanilla-pause-echap.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-41">
+        <a href="41-vanilla-chat-t.png"><img src="41-vanilla-chat-t.png" width="1280" height="720" alt="Capture 41 - Chat ouvert (T) : Chat vanilla ouvert (T) : overlay HUD web entièrement masqué, HUD vanilla seul ; l&#39;historique du chat affiche les messages Minecraft de capture d&#39;écran horodatés (noms de fichiers seuls, sans chemin ni secret)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">41</span> <span class="titre">Chat ouvert (T)</span> <span class="badge-cond">conditionnel</span>
+          <span class="legende">Chat vanilla ouvert (T) : overlay HUD web entièrement masqué, HUD vanilla seul ; l&#39;historique du chat affiche les messages Minecraft de capture d&#39;écran horodatés (noms de fichiers seuls, sans chemin ni secret).</span>
+          <span class="meta">&Eacute;tat : Écrans vanilla &middot; &Eacute;cran : Chat (T)</span>
+          <span class="ids">IDs couverts : ETAT-07, ECRAN-13</span>
+          <span class="fichier">41-vanilla-chat-t.png</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="ecrans-tideworn">
+    <h2>Écrans Tideworn E1–E8, menu joueur et variantes E5</h2>
+    <p class="section-desc">Écrans Tideworn E1 à E8 et menu joueur (écran E), avec la jauge Mana à la place de l&#39;endurance, plus les variantes 14c et 14b de l&#39;écran E5 Quêtes (avant et après réclamation réelle).</p>
+    <div class="grille">
+      <figure id="cap-44">
+        <a href="44-e1-menu.png"><img src="44-e1-menu.png" width="1280" height="720" alt="Capture 44 - Écran E1 — Menu : Écran E1 Menu plein cadre : carte d&#39;identité TesteurMana (Niveau 2, Éveillé, Vie 20 / 20, Mana 100 / 100, 20 pièces d&#39;or, 48 Wornium, Points : 1) et 7 portails (Personnage, Compétences, Argent, Quêtes, Équipement, Coffres à butin, Réglages) avec leurs commandes ; libellés français, aucun texte de démo." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">44</span> <span class="titre">Écran E1 — Menu</span>
+          <span class="legende">Écran E1 Menu plein cadre : carte d&#39;identité TesteurMana (Niveau 2, Éveillé, Vie 20 / 20, Mana 100 / 100, 20 pièces d&#39;or, 48 Wornium, Points : 1) et 7 portails (Personnage, Compétences, Argent, Quêtes, Équipement, Coffres à butin, Réglages) avec leurs commandes ; libellés français, aucun texte de démo.</span>
+          <span class="meta">&Eacute;tat : Écrans Tideworn E1–E8 &middot; &Eacute;cran : E1 — Menu</span>
+          <span class="ids">IDs couverts : ECRAN-01, ECRAN-12</span>
+          <span class="fichier">44-e1-menu.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-45">
+        <a href="45-e1-retour-hud.png"><img src="45-e1-retour-hud.png" width="1280" height="720" alt="Capture 45 - Retour au HUD après E1 : Fermeture de E1 par Échap : HUD complet et mini-carte rétablis (quête La lanterne perdue RÉCOMPENSE RÉCUPÉRÉE, Pioche en fer 210 / 250, XP Niveau 2 · 10 / 150 XP, 20 pièces d&#39;or, 48 Wornium, Points : 1)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">45</span> <span class="titre">Retour au HUD après E1</span>
+          <span class="legende">Fermeture de E1 par Échap : HUD complet et mini-carte rétablis (quête La lanterne perdue RÉCOMPENSE RÉCUPÉRÉE, Pioche en fer 210 / 250, XP Niveau 2 · 10 / 150 XP, 20 pièces d&#39;or, 48 Wornium, Points : 1).</span>
+          <span class="meta">&Eacute;tat : Écrans Tideworn E1–E8 &middot; &Eacute;cran : E1 — Menu (retour au HUD)</span>
+          <span class="ids">IDs couverts : ECRAN-01, ECRAN-11, ETAT-08</span>
+          <span class="fichier">45-e1-retour-hud.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-46">
+        <a href="46-e2-personnage.png"><img src="46-e2-personnage.png" width="1280" height="720" alt="Capture 46 - Écran E2 — Personnage : Écran E2 Personnage : identité TesteurMana (Niveau 2, Matelot du quai), État du personnage avec Vie 20 / 20 et Mana 100 / 100, bloc Statistiques (« Statistiques détaillées bientôt disponibles », 4 indicateurs à —), Compétences (1 point), Équipement (1 objet) ; aucune occurrence « Endurance »." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">46</span> <span class="titre">Écran E2 — Personnage</span>
+          <span class="legende">Écran E2 Personnage : identité TesteurMana (Niveau 2, Matelot du quai), État du personnage avec Vie 20 / 20 et Mana 100 / 100, bloc Statistiques (« Statistiques détaillées bientôt disponibles », 4 indicateurs à —), Compétences (1 point), Équipement (1 objet) ; aucune occurrence « Endurance ».</span>
+          <span class="meta">&Eacute;tat : Écrans Tideworn E1–E8 &middot; &Eacute;cran : E2 — Personnage</span>
+          <span class="ids">IDs couverts : ECRAN-02, ECRAN-12, TR-01, TR-10, TR-11</span>
+          <span class="fichier">46-e2-personnage.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-51">
+        <a href="51-e3-competences.png"><img src="51-e3-competences.png" width="1280" height="720" alt="Capture 51 - Écran E3 — Compétences : Écran E3 Arbre de compétences : 5 branches Combat, Défense, Endurance (seule occurrence tolérée du mot), Exploration et Artisanat, chacune 0 / 7 ; Points disponibles : 1 ; nœud Manier la hache (Disponible, 1 pt, Dégâts de hache + 10 %, coût 1 point, prérequis Aucun, bouton Débloquer) ; légende Débloquée / Disponible / Verrouillée / À venir et aide clavier." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">51</span> <span class="titre">Écran E3 — Compétences</span>
+          <span class="legende">Écran E3 Arbre de compétences : 5 branches Combat, Défense, Endurance (seule occurrence tolérée du mot), Exploration et Artisanat, chacune 0 / 7 ; Points disponibles : 1 ; nœud Manier la hache (Disponible, 1 pt, Dégâts de hache + 10 %, coût 1 point, prérequis Aucun, bouton Débloquer) ; légende Débloquée / Disponible / Verrouillée / À venir et aide clavier.</span>
+          <span class="meta">&Eacute;tat : Écrans Tideworn E1–E8 &middot; &Eacute;cran : E3 — Compétences</span>
+          <span class="ids">IDs couverts : ECRAN-03, ECRAN-12, TR-01</span>
+          <span class="fichier">51-e3-competences.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-52">
+        <a href="52-e4-argent.png"><img src="52-e4-argent.png" width="1280" height="720" alt="Capture 52 - Écran E4 — Argent : Écran E4 Argent : solde disponible 20 PIÈCES D&#39;OR, 48 Wornium, Entrées du mois 0, Dépenses du mois 0, Historique 0 TRANSACTION (« Aucune transaction »), filtres Tout / Revenus / Dépenses, libellés français." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">52</span> <span class="titre">Écran E4 — Argent</span>
+          <span class="legende">Écran E4 Argent : solde disponible 20 PIÈCES D&#39;OR, 48 Wornium, Entrées du mois 0, Dépenses du mois 0, Historique 0 TRANSACTION (« Aucune transaction »), filtres Tout / Revenus / Dépenses, libellés français.</span>
+          <span class="meta">&Eacute;tat : Écrans Tideworn E1–E8 &middot; &Eacute;cran : E4 — Argent</span>
+          <span class="ids">IDs couverts : ECRAN-04, ECRAN-12</span>
+          <span class="fichier">52-e4-argent.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-53">
+        <a href="53-e5-quetes.png"><img src="53-e5-quetes.png" width="1280" height="720" alt="Capture 53 - Écran E5 — Quêtes : Écran E5 Quêtes (état initial) : compteurs 4 ACTIVE | 0 À RÉCLAMER | 4 À VENIR, onglet Active 4 sélectionné, journal de 4 quêtes ; détail La lanterne perdue (Secondaire, En cours, Suivie, objectif Éliminer non validé, récompenses 35 XP et 20 pièces d&#39;or), bouton Suivi ✓ et mention « La quête suivie s&#39;affiche dans le HUD »." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">53</span> <span class="titre">Écran E5 — Quêtes</span>
+          <span class="legende">Écran E5 Quêtes (état initial) : compteurs 4 ACTIVE | 0 À RÉCLAMER | 4 À VENIR, onglet Active 4 sélectionné, journal de 4 quêtes ; détail La lanterne perdue (Secondaire, En cours, Suivie, objectif Éliminer non validé, récompenses 35 XP et 20 pièces d&#39;or), bouton Suivi ✓ et mention « La quête suivie s&#39;affiche dans le HUD ».</span>
+          <span class="meta">&Eacute;tat : Écrans Tideworn E1–E8 &middot; &Eacute;cran : E5 — Quêtes</span>
+          <span class="ids">IDs couverts : ECRAN-05, ECRAN-12</span>
+          <span class="fichier">53-e5-quetes.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-54">
+        <a href="54-e6-equipement.png"><img src="54-e6-equipement.png" width="1280" height="720" alt="Capture 54 - Écran E6 — Équipement : Écran E6 Équipement : équipement porté 1 / 6 (Pioche en fer en main principale), inventaire local 27 cases (0 objet rangé), détail de l&#39;objet Pioche en fer (durabilité 210 / 250, quantité 1), onglets Inventaire / Sac, icônes réelles." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">54</span> <span class="titre">Écran E6 — Équipement</span>
+          <span class="legende">Écran E6 Équipement : équipement porté 1 / 6 (Pioche en fer en main principale), inventaire local 27 cases (0 objet rangé), détail de l&#39;objet Pioche en fer (durabilité 210 / 250, quantité 1), onglets Inventaire / Sac, icônes réelles.</span>
+          <span class="meta">&Eacute;tat : Écrans Tideworn E1–E8 &middot; &Eacute;cran : E6 — Équipement</span>
+          <span class="ids">IDs couverts : ECRAN-06, ECRAN-12, HUD-33</span>
+          <span class="fichier">54-e6-equipement.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-55">
+        <a href="55-e7-options.png"><img src="55-e7-options.png" width="1280" height="720" alt="Capture 55 - Écran E7 — Réglages : Écran E7 Réglages : section Affichage du HUD (Afficher le HUD Tideworn, Carte de personnage, Suivi de quête, Barres de vie et de mana, Masquer la barre de vie vanilla, Masquer la barre d&#39;expérience vanilla, Échelle du HUD 1,0x), aperçu du HUD (TesteurMana Niveau 2, VIE, MANA, suivi de quête La lanterne perdue 1 / 1, « Aperçu indicatif »), Son, Réinitialiser, options avancées, langue FRANÇAIS ; aucune valeur de démo ni « Endurance »." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">55</span> <span class="titre">Écran E7 — Réglages</span>
+          <span class="legende">Écran E7 Réglages : section Affichage du HUD (Afficher le HUD Tideworn, Carte de personnage, Suivi de quête, Barres de vie et de mana, Masquer la barre de vie vanilla, Masquer la barre d&#39;expérience vanilla, Échelle du HUD 1,0x), aperçu du HUD (TesteurMana Niveau 2, VIE, MANA, suivi de quête La lanterne perdue 1 / 1, « Aperçu indicatif »), Son, Réinitialiser, options avancées, langue FRANÇAIS ; aucune valeur de démo ni « Endurance ».</span>
+          <span class="meta">&Eacute;tat : Écrans Tideworn E1–E8 &middot; &Eacute;cran : E7 — Réglages (options)</span>
+          <span class="ids">IDs couverts : ECRAN-07, ECRAN-12, HUD-18, HUD-34, TR-01</span>
+          <span class="fichier">55-e7-options.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-56">
+        <a href="56-e8-coffres.png"><img src="56-e8-coffres.png" width="1280" height="720" alt="Capture 56 - Écran E8 — Coffres à butin : Écran E8 Coffres à butin : 4 variantes réelles (Coffre d&#39;écume 10 Wornium, Coffre des quais 20, Coffre des abysses 40, Coffre de la marée noire 60 « Wornium insuffisant »), solde 48 Wornium et 20 pièces d&#39;or, journal 0 ouverture, libellés français, icônes réelles." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">56</span> <span class="titre">Écran E8 — Coffres à butin</span>
+          <span class="legende">Écran E8 Coffres à butin : 4 variantes réelles (Coffre d&#39;écume 10 Wornium, Coffre des quais 20, Coffre des abysses 40, Coffre de la marée noire 60 « Wornium insuffisant »), solde 48 Wornium et 20 pièces d&#39;or, journal 0 ouverture, libellés français, icônes réelles.</span>
+          <span class="meta">&Eacute;tat : Écrans Tideworn E1–E8 &middot; &Eacute;cran : E8 — Coffres à butin</span>
+          <span class="ids">IDs couverts : ECRAN-08, ECRAN-12</span>
+          <span class="fichier">56-e8-coffres.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-57">
+        <a href="57-menu-joueur.png"><img src="57-menu-joueur.png" width="1280" height="720" alt="Capture 57 - Menu joueur (écran E) : Menu joueur (écran E, « Inventaire ») : inventaire 9×3 + barre d&#39;action 9 (pioche, 12 poissons, 32 planches, 5 pains), détail Pioche en fer (210 / 250, Barre d&#39;action · emplacement 1), état du personnage avec 8 statistiques dans l&#39;ordre dont Mana 100 / 100 (Vie 20 / 20, Points de combat 1, Dégâts 1, Résistance 0, Armure 0, Points d&#39;armure 0, Expérience 10 / 150 XP), 20 pièces d&#39;or, 48 Wornium, 1 Points de compétence, bouton Personnage ; aucune occurrence « Endurance »." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">57</span> <span class="titre">Menu joueur (écran E)</span>
+          <span class="legende">Menu joueur (écran E, « Inventaire ») : inventaire 9×3 + barre d&#39;action 9 (pioche, 12 poissons, 32 planches, 5 pains), détail Pioche en fer (210 / 250, Barre d&#39;action · emplacement 1), état du personnage avec 8 statistiques dans l&#39;ordre dont Mana 100 / 100 (Vie 20 / 20, Points de combat 1, Dégâts 1, Résistance 0, Armure 0, Points d&#39;armure 0, Expérience 10 / 150 XP), 20 pièces d&#39;or, 48 Wornium, 1 Points de compétence, bouton Personnage ; aucune occurrence « Endurance ».</span>
+          <span class="meta">&Eacute;tat : Écrans Tideworn E1–E8 &middot; &Eacute;cran : Écran E — Menu joueur</span>
+          <span class="ids">IDs couverts : ECRAN-09, ECRAN-12, TR-01, TR-09</span>
+          <span class="fichier">57-menu-joueur.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-60">
+        <a href="14c-e5-quete-a-reclamer.png"><img src="14c-e5-quete-a-reclamer.png" width="1280" height="720" alt="Capture 60 - Écran E5 — quête à réclamer (variante 14c) : Écran E5 Quêtes, onglet Terminée sélectionné : compteurs 3 ACTIVE | 1 À RÉCLAMER | 4 À VENIR, quête La lanterne perdue (Secondaire, Terminée, À réclamer, Suivie, progression 1 / 1), détail avec objectif Éliminer validé, récompenses 35 XP et 20 pièces d&#39;or, bouton Réclamer actif mis en focus (anneau blanc)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">60</span> <span class="titre">Écran E5 — quête à réclamer (variante 14c)</span> <span class="badge-cond">conditionnel</span>
+          <span class="legende">Écran E5 Quêtes, onglet Terminée sélectionné : compteurs 3 ACTIVE | 1 À RÉCLAMER | 4 À VENIR, quête La lanterne perdue (Secondaire, Terminée, À réclamer, Suivie, progression 1 / 1), détail avec objectif Éliminer validé, récompenses 35 XP et 20 pièces d&#39;or, bouton Réclamer actif mis en focus (anneau blanc).</span>
+          <span class="meta">&Eacute;tat : Écrans Tideworn E1–E8 &middot; &Eacute;cran : E5 — Quêtes (avant réclamation)</span>
+          <span class="ids">IDs couverts : ECRAN-05, ECRAN-12, TR-09</span>
+          <span class="fichier">14c-e5-quete-a-reclamer.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-61">
+        <a href="14b-e5-quete-reclamee.png"><img src="14b-e5-quete-reclamee.png" width="1280" height="720" alt="Capture 61 - Écran E5 — récompense récupérée (variante 14b) : Écran E5 Quêtes après réclamation réelle : compteurs 3 ACTIVE | 0 À RÉCLAMER | 4 À VENIR, badge RÉCOMPENSE RÉCUPÉRÉE, bouton inactif « Récompense réclamée » et message « Récompense réclamée : 35 XP et 20 pièces d&#39;or », quête neutralisée ; aucun toast sur la page E5 opaque." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">61</span> <span class="titre">Écran E5 — récompense récupérée (variante 14b)</span> <span class="badge-cond">conditionnel</span>
+          <span class="legende">Écran E5 Quêtes après réclamation réelle : compteurs 3 ACTIVE | 0 À RÉCLAMER | 4 À VENIR, badge RÉCOMPENSE RÉCUPÉRÉE, bouton inactif « Récompense réclamée » et message « Récompense réclamée : 35 XP et 20 pièces d&#39;or », quête neutralisée ; aucun toast sur la page E5 opaque.</span>
+          <span class="meta">&Eacute;tat : Écrans Tideworn E1–E8 &middot; &Eacute;cran : E5 — Quêtes (après réclamation)</span>
+          <span class="ids">IDs couverts : ECRAN-05, ECRAN-12</span>
+          <span class="fichier">14b-e5-quete-reclamee.png</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+</main>
+
+<nav class="retour retour-bas"><a href="../">&larr; Retour aux prototypes</a></nav>
+
+<footer>
+  <p>Galerie statique mobile-friendly (HTML5 et CSS embarqu&eacute;s, sans JavaScript, sans URL externe ni police externe) publi&eacute;e dans le d&eacute;p&ocirc;t public <code>Adrilux/tideworn-prototypes</code>, sous-dossier <code>hud-final/</code>. Captures du re-test en jeu du chantier <code>mana-hud</code> (barre de mana &agrave; la place de l&rsquo;endurance, HUD refondu complet, analyse par captures). Aucun secret.</p>
+</footer>
+
+</div>
+</body>
+</html>
