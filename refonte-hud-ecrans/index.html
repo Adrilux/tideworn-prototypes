@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tideworn — Refonte HUD &amp; écrans, résultat en jeu</title>
+<style>
+:root {
+  --abysse: #0B1210;
+  --carte: #121C18;
+  --carte-bord: #27362F;
+  --or: #C9A24A;
+  --or-clair: #E8CE80;
+  --cuivre: #B87333;
+  --texte: #EAF2F7;
+  --texte-doux: #C3D0CA;
+  --bordure: #2A3A34;
+  --ok: #7FD49B;
+  --attention: #F0C36A;
+  --limite: #B7C4D6;
+  --echec: #F29A8A;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--abysse);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.page { max-width: 1080px; margin: 0 auto; padding: 14px 14px 36px; }
+a { color: var(--or-clair); }
+a:hover, a:focus { color: #FFFFFF; }
+.retour { font-size: 0.95rem; margin: 0 0 10px; }
+.retour-bas { margin: 26px 0 0; }
+h1 { font-size: 1.55rem; line-height: 1.25; margin: 0.3rem 0 0.6rem; color: var(--or-clair); }
+h2 {
+  font-size: 1.18rem;
+  margin: 2rem 0 0.8rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--bordure);
+  color: var(--or-clair);
+}
+h3 { font-size: 1.02rem; margin: 1.4rem 0 0.6rem; color: var(--or-clair); }
+.intro { margin: 0 0 1rem; color: var(--texte-doux); }
+code {
+  background: #0F1A16;
+  border: 1px solid var(--bordure);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+.note { font-size: 0.88rem; color: var(--texte-doux); margin: 0.5rem 0 0; }
+.encadre {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-left: 3px solid var(--or);
+  border-radius: 8px;
+  padding: 10px 13px;
+  margin: 0.8rem 0 1.2rem;
+  font-size: 0.92rem;
+  color: var(--texte-doux);
+}
+.encadre strong { color: var(--texte); }
+.tableau { overflow-x: auto; margin: 0 0 1rem; border: 1px solid var(--carte-bord); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 0.86rem; }
+caption { text-align: left; padding: 9px 11px; color: var(--texte-doux); font-size: 0.84rem; }
+th, td { text-align: left; vertical-align: top; padding: 7px 9px; border-top: 1px solid var(--bordure); }
+thead th { background: #0F1A16; color: var(--or-clair); font-weight: 600; white-space: nowrap; }
+tbody th { font-weight: 600; color: var(--texte); white-space: nowrap; }
+td.v { font-weight: 600; }
+.v-ok { color: var(--ok); }
+.v-limite { color: var(--limite); }
+.v-echec { color: var(--echec); }
+.v-obs { color: var(--attention); }
+.legende { font-size: 0.84rem; color: var(--texte-doux); margin: 0 0 1rem; }
+.galerie { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 720px) {
+  .galerie { grid-template-columns: 1fr 1fr; }
+}
+figure {
+  margin: 0;
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+figure a { display: block; background: #0A0F0D; }
+figure img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+figcaption {
+  padding: 10px 13px;
+  font-size: 0.9rem;
+  color: var(--texte);
+  border-top: 1px solid var(--carte-bord);
+  overflow-wrap: anywhere;
+}
+figcaption .fichier {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.76rem;
+  color: var(--texte-doux);
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+}
+.badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 0 7px;
+  margin-right: 4px;
+  white-space: nowrap;
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<nav class="retour"><a href="../">← Retour aux prototypes</a></nav>
+
+<header>
+  <h1>Tideworn — Refonte HUD &amp; écrans, résultat en jeu</h1>
+  <p class="intro">Captures réelles du portage <code>refonte-hud-ecrans</code>, prises en jeu sur un serveur Minecraft Fabric 26.3 de test local isolé (monde de test, réseau local) lors des sessions des 20 et 21 décembre 2026. Build de test du correctif <code>bd35654</code> : <strong>1 225 tests, 0 échec</strong> ; JAR serveur testé <code>tideworn-0.1.0.jar</code> (16 437 230 o), SHA-256 <code>A4E2876443C9DFB230DF018EC54FFB6E2BD849F117C37F8D676A55BFEF0F6CB3</code> (raccourci <code>A4E28764…6CB3</code>). Les captures 01–43 (test P6 du 20/12/2026) et 87 sont en 854×480 ; les captures 44–86 et 88 sont en 1264×721 (fenêtre 1280×760) : la résolution nominale 1280×720 et le compact nominal 960×540 n’ont pas été atteints exactement. Aucune valeur de démo : toutes les captures montrent les données réelles du joueur de test <code>Testeur</code>.</p>
+  <p class="encadre"><strong>À lire avant les images — limites assumées.</strong> Un écart fonctionnel distinct du HUD a été constaté à l’annexe : après une mort et un respawn, la session protocole Tideworn est perdue (<code>ProtocolGuard</code>), le HUD reste figé sur <code>VIE 0 / 20</code> et les commandes de menu échouent jusqu’à reconnexion (visible sur les captures 75–77 ; corrigé hors de ce lot). La capture 34 (E3 affiche encore 0 point en session 1) documente un ancien écart corrigé par <code>bd35654</code> et vérifié sans reconnexion sur la capture 73. Les captures fixes ne permettent pas de mesurer une cadence, une animation ou un indicateur de dégâts <code>−n</code> ; les points non testables sont marqués dans le tableau d’analyse ci-dessous. Touchez une image pour l’ouvrir en plein écran ; le nom de fichier d’origine figure sous chaque légende.</p>
+</header>
+
+<main>
+
+<section id="analyse">
+  <h2>Analyse systématique du HUD et des écrans</h2>
+  <p class="legende">Synthèse fidèle du tableau de l’annexe de test (<code>refonte-hud-ecrans-analyse-hud-captures-2026-12-21.md</code>) : chaque élément et état du HUD est confronté à l’attendu (direction validée, grille d’analyse, code de l’overlay) et à l’observé sur capture. Verdicts : <span class="badge v-ok">vérifié</span> conforme ; <span class="badge v-echec">échoué</span> écart constaté ; <span class="badge v-limite">non testable</span> non déclenché ou non mesurable ; <span class="badge v-obs">observation</span> non bloquant, hors HUD ou à arbitrer.</p>
+
+  <h3>Éléments du HUD (état Normal)</h3>
+  <div class="tableau">
+  <table>
+    <caption>Éléments B1 à B15 — attendu / observé / verdict</caption>
+    <thead><tr><th scope="col"># / élément</th><th scope="col">Attendu</th><th scope="col">Observé</th><th scope="col">Verdict</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">B1 — Boussole 360°</th><td>Ruban gradué continu, cardinaux et intercardinaux exacts, cap courant « Cap xx° · X », repère de quête.</td><td>Cap 17° · N (46), Cap 270° · O (47), Cap 0° · N (87, 01) ; P6 : 17° / N (03), 53° / NE (04), 270° / O (05) ; graduations et repères tournants cohérents, repère de quête orienté (06).</td><td class="v v-ok">vérifié</td></tr>
+      <tr><th scope="row">B2 — Mini-carte</th><td>Une seule mini-carte (pas de doublon), nord en haut, en-tête zone + jour, flèche joueur, marqueur de quête, pied météo.</td><td>En-tête « Les quais » + JOUR 20 (45) puis JOUR 21 / « Jour 21 • Dégagé » (80–88) ; flèche joueur orientée ; marqueur de quête à l’est (06) ; une seule mini-carte sur toutes les captures. État « En attente des données… » non rencontré.</td><td class="v v-ok">vérifié (rendu, unicité) / non testable (cadence ≤ 1 Hz et ~10 Hz, état d’attente)</td></tr>
+      <tr><th scope="row">B3 — Quête suivie, cible mob</th><td>Sur-titre / type, titre réel, progression, récompense, ligne de repérage « N xx° • xx m », marqueur.</td><td>P6 : panneau « Rodeur des quais », « N 90° • 30 m », marqueur sur la mini-carte (06) ; annexe : panneau quête prête « Le sel des mares » (45).</td><td class="v v-ok">vérifié (renvoi P6)</td></tr>
+      <tr><th scope="row">B4 — Quête suivie, cible zone</th><td>Ligne de repérage zone + marqueur losange.</td><td>Aucune quête de zone suivie déclenchée dans cette session (quête suivie le_sel_des_mares prête puis réclamée ; les_filets_du_quai complétée hors suivi).</td><td class="v v-limite">non testable</td></tr>
+      <tr><th scope="row">B5 — Quête prête</th><td>Panneau doré « À réclamer », sans repérage, marqueurs neutralisés.</td><td>45 : panneau « Le sel des mares », 2 / 2, badge À RÉCLAMER, sans ligne de distance ni marqueur ; P6 33 idem.</td><td class="v v-ok">vérifié</td></tr>
+      <tr><th scope="row">B6 — Panneau joueur / identité / avatar</th><td>Avatar rond, nom réel, niveau réel, rang (statique attendu), mise en page stable.</td><td>Testeur, NIVEAU 2 - MATELOT DU QUAI (45), NIVEAU 3 - MATELOT DU QUAI (72), avatar rond (44×44 px mesuré) ; comparaison 45 vs 72 : variations mineures de fond, avatar identique.</td><td class="v v-ok">vérifié</td></tr>
+      <tr><th scope="row">B7 — Vitales (VIE, ENDURANCE)</th><td>Deux jauges à bornes et valeurs courantes (« VIE n / 20 », « ENDURANCE 100 / 100 »), lisibles.</td><td>VIE 18 / 20 + ENDURANCE 100 / 100 (45) ; VIE 12 / 20 (69) ; VIE 20 / 20 (71) ; VIE 0 / 20 figée après respawn (75, 76, 77) — bug ProtocolGuard §7.1 ; jauges proportionnelles.</td><td class="v v-echec">vérifié (affichage) / échoué (rafraîchissement après respawn, §7.1)</td></tr>
+      <tr><th scope="row">B8 — Ressources</th><td>« n pièces d’or », « n Wornium », « Points : n », valeurs réelles.</td><td>0 pièce d’or, 8 Wornium, Points : 0 (45) ; 25 pièces d’or (62) ; Points : 1 (71, 72) ; cohérence E4 (54) et E8 (67 : coût 10 Wornium, « Wornium insuffisant ») ; ledger +25 confirmé.</td><td class="v v-ok">vérifié</td></tr>
+      <tr><th scope="row">B9 — XP / niveau</th><td>Tête « Niveau n », « x / total XP », barre remplie au ratio réel.</td><td>Niveau 2, 0 / 150 XP (45) ; 50 / 150 XP (62) ; 75 / 150 XP (69) ; Niveau 3, 0 / 200 XP (71, 72) ; barres proportionnelles ; DB finale level 3, xp 25.</td><td class="v v-ok">vérifié</td></tr>
+      <tr><th scope="row">B10 — Barre d’action 10 alvéoles</th><td>10 alvéoles : 9 réelles + 10e verrouillée, icônes réelles, quantités, durabilité, alvéole active, état vide.</td><td>64 : 10 alvéoles, icônes réelles (chair putréfiée, bâton 8, épée en fer, hache en pierre, pain 5, torche 16, épée en diamant sélectionnée, épée en bois), alvéole 9 vide en pointillés, alvéole 10 cadenas, alvéole 7 active (cadre doré) ; 45 : 9 occupées + 10e verrouillée ; P6 02 : 6 icônes réelles.</td><td class="v v-ok">vérifié</td></tr>
+      <tr><th scope="row">B11 — Carte de cible (Combat)</th><td>Carte cible (nom, vie / max, barre), panneau de quête remplacé, hints masqués, indicateur de dégâts « −n ».</td><td>75 : CIBLE Rodeur des quais 24 / 24 + barre, panneau de quête remplacé, hints masqués ; 74 : rodeur non aligné, aucune carte cible (attendu) ; 76 : après soin. Indicateur « −n » non observé (aucune attaque réelle du joueur capturée).</td><td class="v v-ok">vérifié (carte, remplacements) / non testable (indicateur −n)</td></tr>
+      <tr><th scope="row">B12 — Bannière d’arrivée de zone</th><td>Région, lieu, jour + météo ; apparition / fondu, durée 6 s ; masquée en compact / combat.</td><td>80–85 (join+2369 → +5758 ms) : PORT ENGLOUTI / Les quais / Jour 21 • Dégagé ; 86 (join+6434 ms) : fondu ; 44 : tentative ratée (nuit, +7 s, bannière expirée) ; 78 chargement, 79 monde sans HUD ; 87 prise après expiration : masquage compact établi par le code seulement ; toast vanilla chevauchant le coin haut droit de la mini-carte (80–85).</td><td class="v v-ok">vérifié (rendu, contenu, durée, fondu) ; masquage compact / combat vérifié par code, non observé en capture</td></tr>
+      <tr><th scope="row">B13 — Toasts Tideworn</th><td>Toast réel (icône, titre, texte) dans la zone dédiée, file unique, disparition propre.</td><td>71 (00:32:26) : toast « Information — Niveau 3 atteint ! » sous la mini-carte ; 60 : feedback inline E5 « Récompense réclamée : 50 XP et 25 pièces d’or » (dans l’écran, pas un toast HUD) ; aucun toast Tideworn à la complétion les_filets_du_quai (69 / 70) : toasts vanilla seulement.</td><td class="v v-obs">vérifié (toast de niveau, file unique) ; « Quête terminée » non conforme à la grille HUD-28 (écart potentiel §7.4, à arbitrer)</td></tr>
+      <tr><th scope="row">B14 — Hints clavier</th><td>Aides bas droite « M Carte », « Échap Menu », sans K.</td><td>45 : Carte (M), Échap, Menu ; absents en combat (75) ; absents en compact (87) ; aucun K (24, 25).</td><td class="v v-ok">vérifié</td></tr>
+      <tr><th scope="row">B15 — Texte pâle derrière la carte d’identité</th><td>Aucun élément Tideworn illisible ; superposition à identifier.</td><td>Lignes de chat vanilla en fondu au coin bas-gauche (« [Serveur] … », « Capture d’écran enregistrée sous le nom de … »), partiellement masquées par la carte joueur ; confirmé non-Tideworn par 52 (chat ouvert, HUD web masqué).</td><td class="v v-obs">observation (non un élément Tideworn ; §7.2)</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>États du HUD et écrans vanilla</h3>
+  <div class="tableau">
+  <table>
+    <caption>États Normal, Combat, Quête prête, Identité alternative, HUD masqué, Compact, écrans vanilla, Échap, K</caption>
+    <thead><tr><th scope="col">État</th><th scope="col">Attendu</th><th scope="col">Observé</th><th scope="col">Verdict</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Normal</th><td>Tous les blocs B1–B15, aucune bannière / toast / cible.</td><td>45 (après noon / clear), 46, 47, 62, 72, 88 ; monde visible, HUD complet.</td><td class="v v-ok">vérifié</td></tr>
+      <tr><th scope="row">Combat</th><td>Carte cible, quête remplacée, hints masqués, vitales inchangées.</td><td>75 (CIBLE Rodeur des quais 24 / 24, quête remplacée, hints masqués) ; 74 sans cible (rodeur non aligné) ; 76 après soin. VIE 0 / 20 figée = bug §7.1 (hors état Combat).</td><td class="v v-ok">vérifié (hors §7.1)</td></tr>
+      <tr><th scope="row">Quête prête</th><td>Panneau doré « À réclamer », sans repérage.</td><td>45 : Le sel des mares 2 / 2, À RÉCLAMER ; P6 33.</td><td class="v v-ok">vérifié</td></tr>
+      <tr><th scope="row">Identité alternative</th><td>Autre joueur / autre rang de démo, mise en page stable.</td><td>Non déclenchable proprement en jeu (pas de second joueur, pas de bascule d’identité sans simuler) ; preuve indirecte : l’identité suit le joueur réel (Testeur, NIVEAU 2 → NIVEAU 3, rang MATELOT DU QUAI, 72).</td><td class="v v-limite">non testable</td></tr>
+      <tr><th scope="row">HUD masqué (F1)</th><td>F1 : tous HUD masqués, monde seul ; second F1 : HUD rétabli.</td><td>48 : monde seul, y compris barre d’action vanilla masquée ; 49 : HUD complet rétabli.</td><td class="v v-ok">vérifié</td></tr>
+      <tr><th scope="row">Compact</th><td>Échelle réduite, hints masqués, bannière masquée, blocs sans chevauchement ; attendu 960×540.</td><td>Testé à 854×480 : 87 montre la variante compacte, HUD complet (Cap 0° · N, Jour 21 • Dégagé, quête, panneau joueur, vitales, XP, 10 alvéoles), hints absents, bannière absente (expirée) ; 88 : retour Normal 1264×721, hints revenus. Résolution nominale 960×540 non atteinte.</td><td class="v v-limite">vérifié à 854×480 ; 960×540 non testable</td></tr>
+      <tr><th scope="row">Écran vanilla — Échap (pause)</th><td>Menu pause, aucun élément HUD web dans le fond.</td><td>50 : menu pause vanilla, aucun élément HUD web ; 51 : retour au jeu, HUD complet.</td><td class="v v-ok">vérifié</td></tr>
+      <tr><th scope="row">Écran vanilla — chat (T)</th><td>Chat ouvert, HUD web masqué proprement.</td><td>52 : chat vanilla ouvert, HUD web entièrement masqué, barre d’action vanilla visible ; 53 : chat fermé, HUD complet.</td><td class="v v-ok">vérifié</td></tr>
+      <tr><th scope="row">Écran vanilla — inventaire E / table-coffre</th><td>HUD web masqué proprement.</td><td>Non capturé dans l’annexe ; en P6, E ouvre l’écran menu joueur Tideworn (WebGUI, 09) et non l’inventaire vanilla.</td><td class="v v-limite">non testable (dans cette annexe)</td></tr>
+      <tr><th scope="row">Écrans Tideworn E1–E8</th><td>Écrans opaques plein cadre, retour HUD propre.</td><td>E1 / E2 / E3 et menu joueur E : P6 (09–18, 26–43) ; E4–E8 : 54–68 ; retours HUD : 55, 62, 64, 66, 68.</td><td class="v v-ok">vérifié</td></tr>
+      <tr><th scope="row">Échap depuis écrans Tideworn</th><td>Retour HUD.</td><td>55, 62, 64, 66, 68 ; P6 18, 23, 43.</td><td class="v v-ok">vérifié</td></tr>
+      <tr><th scope="row">Touche K</th><td>Aucun écran, carnet supprimé.</td><td>Non re-testé en annexe ; P6 24 / 25 : K reçu (scancode=14 keycode=107), aucun écran.</td><td class="v v-ok">vérifié (renvoi P6)</td></tr>
+      <tr><th scope="row">Valeurs de démo interdites</th><td>Aucune valeur de démo (Niveau 7, 640 / 900 XP, 1 280 pièces, 48 Wornium, Points 3, Cap 62°, Jour 2, 144 m…).</td><td>Toutes les captures montrent des valeurs réelles : Testeur, Niveau 2 / Niveau 3, 0 / 150, 50 / 150, 75 / 150, 0 / 200, 0 / 25 pièces, 8 Wornium, Points 0 / 1, JOUR 20 / JOUR 21, Le sel des mares, Les filets du quai.</td><td class="v v-ok">vérifié</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Écrans Tideworn (E1–E8 et menu joueur E)</h3>
+  <div class="tableau">
+  <table>
+    <caption>Écrans du menu joueur et des menus Tideworn — attendu / observé / verdict</caption>
+    <thead><tr><th scope="col">Écran</th><th scope="col">Attendu</th><th scope="col">Observé</th><th scope="col">Verdict</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">E1 Menu</th><td>Écran E1, retour HUD.</td><td>Couvert P6 (13, 14, 15) ; non re-capturé en annexe.</td><td class="v v-ok">vérifié (P6)</td></tr>
+      <tr><th scope="row">E2 Personnage</th><td>8 stats, identité, vitales, aperçu équipement, transitions.</td><td>Couvert P6 (11, 12, 17, 18) ; non re-capturé en annexe.</td><td class="v v-ok">vérifié (P6)</td></tr>
+      <tr><th scope="row">E3 Compétences</th><td>5 onglets / arbres, détail, points, déblocage.</td><td>Couvert P6 (16, 26–32, 35–42) ; re-testé en annexe : 73 (Points disponibles : 1, Combat 1/7, Manier la hache Débloquée) ; correctif bd35654 vérifié sans reconnexion.</td><td class="v v-ok">vérifié</td></tr>
+      <tr><th scope="row">Menu joueur E</th><td>Inventaire 9×3 + barre 9, 8 stats, bouton Personnage, sans fabrication, déplacement réel.</td><td>Couvert P6 (09, 10, 19–23) ; non re-capturé en annexe.</td><td class="v v-ok">vérifié (P6)</td></tr>
+      <tr><th scope="row">E4 Argent</th><td>Solde réel, historique.</td><td>54 : onglet Argent, 0 pièce d’or, 8 Wornium, 0 transaction, navigation TIDEWORN ; 55 : Échap → HUD ; cohérent avec la DB (0 ligne avant 00:29:24, 1 après).</td><td class="v v-ok">vérifié</td></tr>
+      <tr><th scope="row">E5 Quêtes</th><td>Compteurs, suivi, onglets, détail, réclamation réelle, feedback, retour HUD.</td><td>56 : 1 active / 3 à réclamer / 4 à venir, Les filets du quai 4/5, Le sel des mares suivi 2/2 ; 57 : onglet Terminée, Le murmure des abysses 3/3 ; 58 : détail Le sel des mares (50 XP, 25 pièces) ; 59 : focus Réclamer ; 60 : badge RÉCOMPENSE RÉCUPÉRÉE, compteurs 2 / 2 / 3, feedback inline ; 61 : quête réclamée ; 62 : HUD 25 pièces, 50 / 150 XP. Preuve DB CLAIMED + ledger +25.</td><td class="v v-ok">vérifié</td></tr>
+      <tr><th scope="row">E6 Équipement</th><td>6 emplacements portés, inventaire 9×3 + barre 9, icônes réelles, sans fabrication.</td><td>63 : Équipement porté 1 / 6 PORTÉS, CASQUE, PLASTRON, JAMBIÈRES, BOTTES, MAIN PRINCIPALE (épée en diamant), MAIN SECONDAIRE, silhouette, inventaire 9×3 + barre 9, icônes réelles, hint clavier, aucune grille de fabrication ; 64 : Échap → HUD.</td><td class="v v-ok">vérifié</td></tr>
+      <tr><th scope="row">E7 Options</th><td>Réglages locaux, aperçu HUD réel sans valeur de démo, retour HUD.</td><td>65 : RÉGLAGES LOCAUX · E7, COMMANDE /OPTIONS (alias /reglages), VALEURS PAR DÉFAUT, interrupteurs Affichage du HUD, APERÇU DU HUD 1,0x réel (Testeur, NIVEAU 2, VIE, ENDURANCE, Le sel des mares 2/2, mention Aperçu indicatif), Son À VENIR, Réinitialiser, Ouvrir les options locales YACL, LANGUE FRANÇAIS ; 66 : Échap → HUD.</td><td class="v v-ok">vérifié</td></tr>
+      <tr><th scope="row">E8 Coffres à butin</th><td>Coffres, description, table de butin, coût, états d’achat.</td><td>67 : Coffre d’écume, table de butin (Lampe à huile 30 %, Corde de chanvre 25 %, Crochet de quai 20 %, Pain 15 %, Torche 10 %), coût 10 Wornium, bouton désactivé Wornium insuffisant, message Solde insuffisant (cohérent avec 8 Wornium au HUD) ; 68 : Échap → HUD. Ouverture réelle d’un coffre non testée (solde insuffisant).</td><td class="v v-limite">vérifié (écran, état insuffisant) ; ouverture non testable</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Logs et preuves transverses : 0 erreur / exception / CSP / 404 Tideworn-WebGUI sur les sessions 1 à 3 ; aucun <code>webgui_token</code> en clair dans les preuves conservées (logs caviardés, URL locale uniquement) ; arrêt propre du serveur et des clients, port libéré, options restaurées. Écart distinct du HUD (§7.1) : session protocole perdue au respawn (HUD figé <code>VIE 0 / 20</code>, commandes de menu refusées <code>tideworn.command.not_ready</code> jusqu’à reconnexion) ; corrigé hors de ce lot de publication.</p>
+</section>
+
+<section id="hud">
+  <h2>Galerie — HUD refondu</h2>
+
+  <h3>HUD initial, boussole 360° et quête géolocalisée <span class="note" style="font-weight:400">(6 captures, P6 854×480)</span></h3>
+  <div class="galerie">
+    <figure>
+      <a href="./01-hud-initial.png"><img src="./01-hud-initial.png" width="854" height="480" alt="HUD initial complet : panneau joueur (Testeur, NIVEAU 1 - MATELOT DU QUAI, VIE 18 / 20, ENDURANCE 100 / 100, 0 pièce d'or, 8 Wornium, Points : 0), boussole Cap 0° · N, mini-carte Les quais JOUR 19, quête Le sel des mares 1/2 Suivie, barre d'action 10 alvéoles, XP Niveau 1 · 25 / 100." loading="lazy" decoding="async"></a>
+      <figcaption>HUD initial complet : panneau joueur (Testeur, NIVEAU 1 - MATELOT DU QUAI, VIE 18 / 20, ENDURANCE 100 / 100, 0 pièce d'or, 8 Wornium, Points : 0), boussole Cap 0° · N, mini-carte Les quais JOUR 19, quête Le sel des mares 1/2 Suivie, barre d'action 10 alvéoles, XP Niveau 1 · 25 / 100.<span class="fichier">01-hud-initial.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./02-hud-barre-action-icones.png"><img src="./02-hud-barre-action-icones.png" width="854" height="480" alt="Barre d'action à icônes réelles : 6 icônes d'objets données par give (terre 12, bâton 8, épée en fer, hache en pierre, pain 5, torche 16) et 10e alvéole verrouillée." loading="lazy" decoding="async"></a>
+      <figcaption>Barre d'action à icônes réelles : 6 icônes d'objets données par give (terre 12, bâton 8, épée en fer, hache en pierre, pain 5, torche 16) et 10e alvéole verrouillée.<span class="fichier">02-hud-barre-action-icones.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./03-boussole-cap-17.png"><img src="./03-boussole-cap-17.png" width="854" height="480" alt="Boussole continue 360° : Cap 17° · N." loading="lazy" decoding="async"></a>
+      <figcaption>Boussole continue 360° : Cap 17° · N.<span class="fichier">03-boussole-cap-17.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./04-boussole-cap-53.png"><img src="./04-boussole-cap-53.png" width="854" height="480" alt="Boussole continue 360° : Cap 53° · NE." loading="lazy" decoding="async"></a>
+      <figcaption>Boussole continue 360° : Cap 53° · NE.<span class="fichier">04-boussole-cap-53.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./05-boussole-cap-270.png"><img src="./05-boussole-cap-270.png" width="854" height="480" alt="Boussole continue 360° : Cap 270° · O." loading="lazy" decoding="async"></a>
+      <figcaption>Boussole continue 360° : Cap 270° · O.<span class="fichier">05-boussole-cap-270.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./06-hud-quete-geolocalisee.png"><img src="./06-hud-quete-geolocalisee.png" width="854" height="480" alt="Quête géolocalisée : Rodeur des quais — N 90° • 30 m, marqueur de quête à l'est sur la mini-carte." loading="lazy" decoding="async"></a>
+      <figcaption>Quête géolocalisée : Rodeur des quais — N 90° • 30 m, marqueur de quête à l'est sur la mini-carte.<span class="fichier">06-hud-quete-geolocalisee.png</span></figcaption>
+    </figure>
+  </div>
+
+  <h3>HUD Normal, F1, pause et chat <span class="note" style="font-weight:400">(10 captures, annexe 1264×721)</span></h3>
+  <div class="galerie">
+    <figure>
+      <a href="./44-banniere-arrivee-tentative.png"><img src="./44-banniere-arrivee-tentative.png" width="1264" height="721" alt="Tentative de bannière d'arrivée (nuit, +7 s après connexion : bannière expirée, toast vanilla) — capture non probante pour la bannière." loading="lazy" decoding="async"></a>
+      <figcaption>Tentative de bannière d'arrivée (nuit, +7 s après connexion : bannière expirée, toast vanilla) — capture non probante pour la bannière.<span class="fichier">44-banniere-arrivee-tentative.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./45-hud-normal-quete-prete.png"><img src="./45-hud-normal-quete-prete.png" width="1264" height="721" alt="HUD Normal : quête prête Le sel des mares 2/2 À RÉCLAMER (panneau doré, sans repérage), VIE 18 / 20, ENDURANCE 100 / 100, 0 pièce d'or, 8 Wornium, Points : 0, Niveau 2, 0 / 150 XP, 9 alvéoles occupées + 10e verrouillée, hints Carte / Échap / Menu, Les quais JOUR 20." loading="lazy" decoding="async"></a>
+      <figcaption>HUD Normal : quête prête Le sel des mares 2/2 À RÉCLAMER (panneau doré, sans repérage), VIE 18 / 20, ENDURANCE 100 / 100, 0 pièce d'or, 8 Wornium, Points : 0, Niveau 2, 0 / 150 XP, 9 alvéoles occupées + 10e verrouillée, hints Carte / Échap / Menu, Les quais JOUR 20.<span class="fichier">45-hud-normal-quete-prete.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./46-hud-normal-cap-17.png"><img src="./46-hud-normal-cap-17.png" width="1264" height="721" alt="HUD Normal : boussole Cap 17° · N." loading="lazy" decoding="async"></a>
+      <figcaption>HUD Normal : boussole Cap 17° · N.<span class="fichier">46-hud-normal-cap-17.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./47-hud-normal-cap-270.png"><img src="./47-hud-normal-cap-270.png" width="1264" height="721" alt="HUD Normal : boussole Cap 270° · O." loading="lazy" decoding="async"></a>
+      <figcaption>HUD Normal : boussole Cap 270° · O.<span class="fichier">47-hud-normal-cap-270.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./48-hud-masque-f1.png"><img src="./48-hud-masque-f1.png" width="1264" height="721" alt="F1 : HUD entièrement masqué (monde seul, barre d'action vanilla masquée)." loading="lazy" decoding="async"></a>
+      <figcaption>F1 : HUD entièrement masqué (monde seul, barre d'action vanilla masquée).<span class="fichier">48-hud-masque-f1.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./49-hud-retour-f1.png"><img src="./49-hud-retour-f1.png" width="1264" height="721" alt="Retour F1 : HUD complet rétabli." loading="lazy" decoding="async"></a>
+      <figcaption>Retour F1 : HUD complet rétabli.<span class="fichier">49-hud-retour-f1.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./50-ecran-pause-echap.png"><img src="./50-ecran-pause-echap.png" width="1264" height="721" alt="Écran vanilla pause (Échap) : aucun élément HUD web dans le fond." loading="lazy" decoding="async"></a>
+      <figcaption>Écran vanilla pause (Échap) : aucun élément HUD web dans le fond.<span class="fichier">50-ecran-pause-echap.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./51-retour-jeu-apres-echap.png"><img src="./51-retour-jeu-apres-echap.png" width="1264" height="721" alt="Retour au jeu après Échap : HUD complet." loading="lazy" decoding="async"></a>
+      <figcaption>Retour au jeu après Échap : HUD complet.<span class="fichier">51-retour-jeu-apres-echap.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./52-chat-ouvert.png"><img src="./52-chat-ouvert.png" width="1264" height="721" alt="Chat vanilla ouvert (T) : HUD web entièrement masqué, barre d'action vanilla visible." loading="lazy" decoding="async"></a>
+      <figcaption>Chat vanilla ouvert (T) : HUD web entièrement masqué, barre d'action vanilla visible.<span class="fichier">52-chat-ouvert.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./53-chat-ferme.png"><img src="./53-chat-ferme.png" width="1264" height="721" alt="Chat fermé (Échap) : HUD complet." loading="lazy" decoding="async"></a>
+      <figcaption>Chat fermé (Échap) : HUD complet.<span class="fichier">53-chat-ferme.png</span></figcaption>
+    </figure>
+  </div>
+
+  <h3>Retours HUD, progression et toasts <span class="note" style="font-weight:400">(8 captures, annexe 1264×721)</span></h3>
+  <div class="galerie">
+    <figure>
+      <a href="./62-hud-apres-recompense.png"><img src="./62-hud-apres-recompense.png" width="1264" height="721" alt="HUD après réclamation de la quête Le sel des mares : 25 pièces d'or, 50 / 150 XP, Niveau 2 — retour HUD depuis E5." loading="lazy" decoding="async"></a>
+      <figcaption>HUD après réclamation de la quête Le sel des mares : 25 pièces d'or, 50 / 150 XP, Niveau 2 — retour HUD depuis E5.<span class="fichier">62-hud-apres-recompense.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./64-retour-e6-hud.png"><img src="./64-retour-e6-hud.png" width="1264" height="721" alt="Retour HUD après Échap depuis E6 : barre 10 alvéoles, icônes réelles, épée en diamant active en 7." loading="lazy" decoding="async"></a>
+      <figcaption>Retour HUD après Échap depuis E6 : barre 10 alvéoles, icônes réelles, épée en diamant active en 7.<span class="fichier">64-retour-e6-hud.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./66-retour-e7-hud.png"><img src="./66-retour-e7-hud.png" width="1264" height="721" alt="Retour HUD après Échap depuis E7." loading="lazy" decoding="async"></a>
+      <figcaption>Retour HUD après Échap depuis E7.<span class="fichier">66-retour-e7-hud.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./68-retour-e8-hud.png"><img src="./68-retour-e8-hud.png" width="1264" height="721" alt="Retour HUD après Échap depuis E8." loading="lazy" decoding="async"></a>
+      <figcaption>Retour HUD après Échap depuis E8.<span class="fichier">68-retour-e8-hud.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./69-toast-quete-terminee.png"><img src="./69-toast-quete-terminee.png" width="1264" height="721" alt="Complétion de les_filets_du_quai : 75 / 150 XP, VIE 12 / 20, toast vanilla recettes (aucun toast Tideworn « Quête terminée » — écart potentiel §7.4)." loading="lazy" decoding="async"></a>
+      <figcaption>Complétion de les_filets_du_quai : 75 / 150 XP, VIE 12 / 20, toast vanilla recettes (aucun toast Tideworn « Quête terminée » — écart potentiel §7.4).<span class="fichier">69-toast-quete-terminee.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./70-hud-filets-terminee.png"><img src="./70-hud-filets-terminee.png" width="1264" height="721" alt="HUD après complétion de les_filets_du_quai (toast vanilla encore visible)." loading="lazy" decoding="async"></a>
+      <figcaption>HUD après complétion de les_filets_du_quai (toast vanilla encore visible).<span class="fichier">70-hud-filets-terminee.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./71-toast-niveau3.png"><img src="./71-toast-niveau3.png" width="1264" height="721" alt="Toast Tideworn « Information — Niveau 3 atteint ! », Niveau 3, 0 / 200 XP, VIE 20 / 20, Points : 1." loading="lazy" decoding="async"></a>
+      <figcaption>Toast Tideworn « Information — Niveau 3 atteint ! », Niveau 3, 0 / 200 XP, VIE 20 / 20, Points : 1.<span class="fichier">71-toast-niveau3.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./72-hud-niveau3-point.png"><img src="./72-hud-niveau3-point.png" width="1264" height="721" alt="HUD niveau 3 sans toast : 0 / 200 XP, Points : 1, Testeur NIVEAU 3 - MATELOT DU QUAI." loading="lazy" decoding="async"></a>
+      <figcaption>HUD niveau 3 sans toast : 0 / 200 XP, Points : 1, Testeur NIVEAU 3 - MATELOT DU QUAI.<span class="fichier">72-hud-niveau3-point.png</span></figcaption>
+    </figure>
+  </div>
+
+  <h3>Combat, cible et respawn <span class="note" style="font-weight:400">(4 captures, annexe 1264×721)</span></h3>
+  <div class="galerie">
+    <figure>
+      <a href="./74-combat-vie-basse-sans-cible.png"><img src="./74-combat-vie-basse-sans-cible.png" width="1264" height="721" alt="Combat : rodeur non aligné dans le champ, aucune carte cible (attendu)." loading="lazy" decoding="async"></a>
+      <figcaption>Combat : rodeur non aligné dans le champ, aucune carte cible (attendu).<span class="fichier">74-combat-vie-basse-sans-cible.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./75-combat-cible-vie-basse.png"><img src="./75-combat-cible-vie-basse.png" width="1264" height="721" alt="Combat : CIBLE Rodeur des quais 24 / 24, panneau de quête remplacé, hints masqués, VIE 0 / 20 figée (écart §7.1)." loading="lazy" decoding="async"></a>
+      <figcaption>Combat : CIBLE Rodeur des quais 24 / 24, panneau de quête remplacé, hints masqués, VIE 0 / 20 figée (écart §7.1).<span class="fichier">75-combat-cible-vie-basse.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./76-combat-apres-soin.png"><img src="./76-combat-apres-soin.png" width="1264" height="721" alt="Combat après soin : nuit, VIE 0 / 20 figée, ENDURANCE 100 / 100, 0 / 200 XP." loading="lazy" decoding="async"></a>
+      <figcaption>Combat après soin : nuit, VIE 0 / 20 figée, ENDURANCE 100 / 100, 0 / 200 XP.<span class="fichier">76-combat-apres-soin.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./77-hud-apres-respawn-vie-figee.png"><img src="./77-hud-apres-respawn-vie-figee.png" width="1264" height="721" alt="HUD après respawn : joueur vivant mais VIE 0 / 20 figée (écart §7.1, session protocole perdue — hors HUD)." loading="lazy" decoding="async"></a>
+      <figcaption>HUD après respawn : joueur vivant mais VIE 0 / 20 figée (écart §7.1, session protocole perdue — hors HUD).<span class="fichier">77-hud-apres-respawn-vie-figee.png</span></figcaption>
+    </figure>
+  </div>
+
+  <h3>Bannière d’arrivée de zone <span class="note" style="font-weight:400">(9 captures, annexe 1264×721)</span></h3>
+  <div class="galerie">
+    <figure>
+      <a href="./78-banniere-arrivee.png"><img src="./78-banniere-arrivee.png" width="1264" height="721" alt="Bannière d'arrivée — écran de chargement Mojang (session 3, join+950 ms), pas encore la bannière." loading="lazy" decoding="async"></a>
+      <figcaption>Bannière d'arrivée — écran de chargement Mojang (session 3, join+950 ms), pas encore la bannière.<span class="fichier">78-banniere-arrivee.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./79-banniere-arrivee-2.png"><img src="./79-banniere-arrivee-2.png" width="1264" height="721" alt="Bannière d'arrivée — monde sans HUD (join+1688 ms), toast vanilla et chat." loading="lazy" decoding="async"></a>
+      <figcaption>Bannière d'arrivée — monde sans HUD (join+1688 ms), toast vanilla et chat.<span class="fichier">79-banniere-arrivee-2.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./80-banniere-arrivee-3.png"><img src="./80-banniere-arrivee-3.png" width="1264" height="721" alt="Bannière d'arrivée : PORT ENGLOUTI / Les quais / Jour 21 • Dégagé (join+2369 ms)." loading="lazy" decoding="async"></a>
+      <figcaption>Bannière d'arrivée : PORT ENGLOUTI / Les quais / Jour 21 • Dégagé (join+2369 ms).<span class="fichier">80-banniere-arrivee-3.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./81-banniere-arrivee-4.png"><img src="./81-banniere-arrivee-4.png" width="1264" height="721" alt="Bannière d'arrivée (join+3046 ms)." loading="lazy" decoding="async"></a>
+      <figcaption>Bannière d'arrivée (join+3046 ms).<span class="fichier">81-banniere-arrivee-4.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./82-banniere-arrivee-5.png"><img src="./82-banniere-arrivee-5.png" width="1264" height="721" alt="Bannière d'arrivée (join+3722 ms)." loading="lazy" decoding="async"></a>
+      <figcaption>Bannière d'arrivée (join+3722 ms).<span class="fichier">82-banniere-arrivee-5.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./83-banniere-arrivee-6.png"><img src="./83-banniere-arrivee-6.png" width="1264" height="721" alt="Bannière d'arrivée (join+4399 ms)." loading="lazy" decoding="async"></a>
+      <figcaption>Bannière d'arrivée (join+4399 ms).<span class="fichier">83-banniere-arrivee-6.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./84-banniere-arrivee-7.png"><img src="./84-banniere-arrivee-7.png" width="1264" height="721" alt="Bannière d'arrivée (join+5077 ms, début du fondu sortant)." loading="lazy" decoding="async"></a>
+      <figcaption>Bannière d'arrivée (join+5077 ms, début du fondu sortant).<span class="fichier">84-banniere-arrivee-7.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./85-banniere-arrivee-8.png"><img src="./85-banniere-arrivee-8.png" width="1264" height="721" alt="Bannière d'arrivée (join+5758 ms)." loading="lazy" decoding="async"></a>
+      <figcaption>Bannière d'arrivée (join+5758 ms).<span class="fichier">85-banniere-arrivee-8.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./86-banniere-arrivee-9.png"><img src="./86-banniere-arrivee-9.png" width="1264" height="721" alt="Bannière d'arrivée en fondu (join+6434 ms)." loading="lazy" decoding="async"></a>
+      <figcaption>Bannière d'arrivée en fondu (join+6434 ms).<span class="fichier">86-banniere-arrivee-9.png</span></figcaption>
+    </figure>
+  </div>
+
+  <h3>Compact et retour Normal <span class="note" style="font-weight:400">(2 captures, annexe)</span></h3>
+  <div class="galerie">
+    <figure>
+      <a href="./87-hud-compact-854x480.png"><img src="./87-hud-compact-854x480.png" width="854" height="480" alt="Variante compacte 854×480 : échelle réduite, hints absents, HUD complet (Cap 0° · N, Jour 21 • Dégagé, 10 alvéoles)." loading="lazy" decoding="async"></a>
+      <figcaption>Variante compacte 854×480 : échelle réduite, hints absents, HUD complet (Cap 0° · N, Jour 21 • Dégagé, 10 alvéoles).<span class="fichier">87-hud-compact-854x480.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./88-retour-normal-1280x760.png"><img src="./88-retour-normal-1280x760.png" width="1264" height="721" alt="Retour Normal 1264×721 (fenêtre 1280×760) : hints revenus, bannière absente, VIE 20 / 20." loading="lazy" decoding="async"></a>
+      <figcaption>Retour Normal 1264×721 (fenêtre 1280×760) : hints revenus, bannière absente, VIE 20 / 20.<span class="fichier">88-retour-normal-1280x760.png</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="menu-joueur">
+  <h2>Galerie — Écran E, menu joueur</h2>
+  <h3>Inventaire, statistiques et déplacement réel <span class="note" style="font-weight:400">(7 captures, P6 854×480)</span></h3>
+  <div class="galerie">
+    <figure>
+      <a href="./09-menu-joueur-e.png"><img src="./09-menu-joueur-e.png" width="854" height="480" alt="Écran E (menu joueur) : INVENTAIRE · ÉCRAN E, grille Inventaire 3×9 + Barre d'action 9, panneau de détail d'objet, bouton Fermer Échap, aucune grille de fabrication." loading="lazy" decoding="async"></a>
+      <figcaption>Écran E (menu joueur) : INVENTAIRE · ÉCRAN E, grille Inventaire 3×9 + Barre d'action 9, panneau de détail d'objet, bouton Fermer Échap, aucune grille de fabrication.<span class="fichier">09-menu-joueur-e.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./10-menu-joueur-stats-personnage.png"><img src="./10-menu-joueur-stats-personnage.png" width="854" height="480" alt="Écran E : 8 statistiques affichées sous l'inventaire et bouton Personnage focalisable." loading="lazy" decoding="async"></a>
+      <figcaption>Écran E : 8 statistiques affichées sous l'inventaire et bouton Personnage focalisable.<span class="fichier">10-menu-joueur-stats-personnage.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./19-menu-joueur-avant-deplacement.png"><img src="./19-menu-joueur-avant-deplacement.png" width="854" height="480" alt="Écran E : avant déplacement (terre ×12 en barre d'action, Slot 0b)." loading="lazy" decoding="async"></a>
+      <figcaption>Écran E : avant déplacement (terre ×12 en barre d'action, Slot 0b).<span class="fichier">19-menu-joueur-avant-deplacement.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./20-menu-joueur-mode-deplacement.png"><img src="./20-menu-joueur-mode-deplacement.png" width="854" height="480" alt="Écran E : mode déplacement actif (touche M)." loading="lazy" decoding="async"></a>
+      <figcaption>Écran E : mode déplacement actif (touche M).<span class="fichier">20-menu-joueur-mode-deplacement.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./21-menu-joueur-destination.png"><img src="./21-menu-joueur-destination.png" width="854" height="480" alt="Écran E : destination sélectionnée (Inventaire rangée 1, colonne 1)." loading="lazy" decoding="async"></a>
+      <figcaption>Écran E : destination sélectionnée (Inventaire rangée 1, colonne 1).<span class="fichier">21-menu-joueur-destination.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./22-menu-joueur-apres-deplacement.png"><img src="./22-menu-joueur-apres-deplacement.png" width="854" height="480" alt="Écran E : après validation — terre ×12 déplacée dans l'inventaire (Slot 9b), preuve serveur." loading="lazy" decoding="async"></a>
+      <figcaption>Écran E : après validation — terre ×12 déplacée dans l'inventaire (Slot 9b), preuve serveur.<span class="fichier">22-menu-joueur-apres-deplacement.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./23-retour-hud-apres-e.png"><img src="./23-retour-hud-apres-e.png" width="854" height="480" alt="HUD après Échap depuis E : case 1 de la barre d'action vide." loading="lazy" decoding="async"></a>
+      <figcaption>HUD après Échap depuis E : case 1 de la barre d'action vide.<span class="fichier">23-retour-hud-apres-e.png</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="transitions-ecrans">
+  <h2>Galerie — Transitions et écrans E1 à E8</h2>
+
+  <h3>Transitions E1↔E2↔E3 <span class="note" style="font-weight:400">(8 captures, P6 854×480)</span></h3>
+  <div class="galerie">
+    <figure>
+      <a href="./11-transition-e2.png"><img src="./11-transition-e2.png" width="854" height="480" alt="Transition (voile sombre) vers E2 Personnage — jamais de page blanche ni de retour au jeu." loading="lazy" decoding="async"></a>
+      <figcaption>Transition (voile sombre) vers E2 Personnage — jamais de page blanche ni de retour au jeu.<span class="fichier">11-transition-e2.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./12-ecran-e2-personnage.png"><img src="./12-ecran-e2-personnage.png" width="854" height="480" alt="Écran E2 Personnage." loading="lazy" decoding="async"></a>
+      <figcaption>Écran E2 Personnage.<span class="fichier">12-ecran-e2-personnage.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./13-transition-vers-e1.png"><img src="./13-transition-vers-e1.png" width="854" height="480" alt="Transition /menu → E1." loading="lazy" decoding="async"></a>
+      <figcaption>Transition /menu → E1.<span class="fichier">13-transition-vers-e1.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./14-ecran-e1-menu.png"><img src="./14-ecran-e1-menu.png" width="854" height="480" alt="Écran E1 Menu." loading="lazy" decoding="async"></a>
+      <figcaption>Écran E1 Menu.<span class="fichier">14-ecran-e1-menu.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./15-transition-vers-e3.png"><img src="./15-transition-vers-e3.png" width="854" height="480" alt="Transition /menu competences → E3." loading="lazy" decoding="async"></a>
+      <figcaption>Transition /menu competences → E3.<span class="fichier">15-transition-vers-e3.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./16-ecran-e3-competences.png"><img src="./16-ecran-e3-competences.png" width="854" height="480" alt="Écran E3 Compétences (5 onglets Combat / Défense / Endurance / Exploration / Artisanat 0/7, Points disponibles : 0)." loading="lazy" decoding="async"></a>
+      <figcaption>Écran E3 Compétences (5 onglets Combat / Défense / Endurance / Exploration / Artisanat 0/7, Points disponibles : 0).<span class="fichier">16-ecran-e3-competences.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./17-ecran-e2-retour.png"><img src="./17-ecran-e2-retour.png" width="854" height="480" alt="Retour E2 Personnage via /menu personnage." loading="lazy" decoding="async"></a>
+      <figcaption>Retour E2 Personnage via /menu personnage.<span class="fichier">17-ecran-e2-retour.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./18-retour-hud-apres-e2.png"><img src="./18-retour-hud-apres-e2.png" width="854" height="480" alt="HUD après Échap depuis E2." loading="lazy" decoding="async"></a>
+      <figcaption>HUD après Échap depuis E2.<span class="fichier">18-retour-hud-apres-e2.png</span></figcaption>
+    </figure>
+  </div>
+
+  <h3>Écrans E4 à E8 et retours HUD <span class="note" style="font-weight:400">(15 captures, annexe 1264×721)</span></h3>
+  <div class="galerie">
+    <figure>
+      <a href="./54-ecran-e4-argent.png"><img src="./54-ecran-e4-argent.png" width="1264" height="721" alt="Écran E4 Argent : onglet Argent, 0 pièce d'or, 8 Wornium, 0 transaction, navigation TIDEWORN." loading="lazy" decoding="async"></a>
+      <figcaption>Écran E4 Argent : onglet Argent, 0 pièce d'or, 8 Wornium, 0 transaction, navigation TIDEWORN.<span class="fichier">54-ecran-e4-argent.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./55-retour-e4-hud.png"><img src="./55-retour-e4-hud.png" width="1264" height="721" alt="Retour HUD après Échap depuis E4." loading="lazy" decoding="async"></a>
+      <figcaption>Retour HUD après Échap depuis E4.<span class="fichier">55-retour-e4-hud.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./56-ecran-e5-quetes.png"><img src="./56-ecran-e5-quetes.png" width="1264" height="721" alt="Écran E5 Quêtes : 1 active / 3 à réclamer / 4 à venir, Les filets du quai 4/5, Le sel des mares suivi 2/2 (40 XP / 30 pièces)." loading="lazy" decoding="async"></a>
+      <figcaption>Écran E5 Quêtes : 1 active / 3 à réclamer / 4 à venir, Les filets du quai 4/5, Le sel des mares suivi 2/2 (40 XP / 30 pièces).<span class="fichier">56-ecran-e5-quetes.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./57-e5-onglet-terminee.png"><img src="./57-e5-onglet-terminee.png" width="1264" height="721" alt="E5 onglet Terminée : Le murmure des abysses 3/3, détail + bouton Réclamer." loading="lazy" decoding="async"></a>
+      <figcaption>E5 onglet Terminée : Le murmure des abysses 3/3, détail + bouton Réclamer.<span class="fichier">57-e5-onglet-terminee.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./58-e5-le-sel-des-mares-detail.png"><img src="./58-e5-le-sel-des-mares-detail.png" width="1264" height="721" alt="E5 détail Le sel des mares : 50 XP, 25 pièces, bouton Réclamer." loading="lazy" decoding="async"></a>
+      <figcaption>E5 détail Le sel des mares : 50 XP, 25 pièces, bouton Réclamer.<span class="fichier">58-e5-le-sel-des-mares-detail.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./59-e5-focus-reclamer.png"><img src="./59-e5-focus-reclamer.png" width="1264" height="721" alt="E5 focus clavier sur Réclamer." loading="lazy" decoding="async"></a>
+      <figcaption>E5 focus clavier sur Réclamer.<span class="fichier">59-e5-focus-reclamer.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./60-e5-toast-recompense.png"><img src="./60-e5-toast-recompense.png" width="1264" height="721" alt="E5 réclamation : badge RÉCOMPENSE RÉCUPÉRÉE, compteurs 2 active / 2 à réclamer / 3 à venir, feedback inline « Récompense réclamée : 50 XP et 25 pièces d'or »." loading="lazy" decoding="async"></a>
+      <figcaption>E5 réclamation : badge RÉCOMPENSE RÉCUPÉRÉE, compteurs 2 active / 2 à réclamer / 3 à venir, feedback inline « Récompense réclamée : 50 XP et 25 pièces d'or ».<span class="fichier">60-e5-toast-recompense.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./61-e5-quete-reclamee.png"><img src="./61-e5-quete-reclamee.png" width="1264" height="721" alt="E5 quête réclamée (Le sel des mares)." loading="lazy" decoding="async"></a>
+      <figcaption>E5 quête réclamée (Le sel des mares).<span class="fichier">61-e5-quete-reclamee.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./62-hud-apres-recompense.png"><img src="./62-hud-apres-recompense.png" width="1264" height="721" alt="Retour HUD après réclamation : 25 pièces d'or, 50 / 150 XP, Niveau 2 (même capture que dans la section HUD)." loading="lazy" decoding="async"></a>
+      <figcaption>Retour HUD après réclamation : 25 pièces d'or, 50 / 150 XP, Niveau 2 (même capture que dans la section HUD).<span class="fichier">62-hud-apres-recompense.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./63-ecran-e6-equipement.png"><img src="./63-ecran-e6-equipement.png" width="1264" height="721" alt="Écran E6 Équipement : 1 / 6 PORTÉS, 6 emplacements (CASQUE, PLASTRON, JAMBIÈRES, BOTTES, MAIN PRINCIPALE épée en diamant, MAIN SECONDAIRE), inventaire 9×3 + barre 9, icônes réelles, sans fabrication." loading="lazy" decoding="async"></a>
+      <figcaption>Écran E6 Équipement : 1 / 6 PORTÉS, 6 emplacements (CASQUE, PLASTRON, JAMBIÈRES, BOTTES, MAIN PRINCIPALE épée en diamant, MAIN SECONDAIRE), inventaire 9×3 + barre 9, icônes réelles, sans fabrication.<span class="fichier">63-ecran-e6-equipement.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./64-retour-e6-hud.png"><img src="./64-retour-e6-hud.png" width="1264" height="721" alt="Retour HUD après Échap depuis E6 : barre 10 alvéoles, épée en diamant active en 7 (même capture que dans la section HUD)." loading="lazy" decoding="async"></a>
+      <figcaption>Retour HUD après Échap depuis E6 : barre 10 alvéoles, épée en diamant active en 7 (même capture que dans la section HUD).<span class="fichier">64-retour-e6-hud.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./65-ecran-e7-options.png"><img src="./65-ecran-e7-options.png" width="1264" height="721" alt="Écran E7 Options : RÉGLAGES LOCAUX · E7, interrupteurs HUD, APERÇU DU HUD 1,0x réel (Testeur, NIVEAU 2, VIE, ENDURANCE, Le sel des mares 2/2), Son À VENIR, Ouvrir les options locales YACL, LANGUE FRANÇAIS." loading="lazy" decoding="async"></a>
+      <figcaption>Écran E7 Options : RÉGLAGES LOCAUX · E7, interrupteurs HUD, APERÇU DU HUD 1,0x réel (Testeur, NIVEAU 2, VIE, ENDURANCE, Le sel des mares 2/2), Son À VENIR, Ouvrir les options locales YACL, LANGUE FRANÇAIS.<span class="fichier">65-ecran-e7-options.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./66-retour-e7-hud.png"><img src="./66-retour-e7-hud.png" width="1264" height="721" alt="Retour HUD après Échap depuis E7 (même capture que dans la section HUD)." loading="lazy" decoding="async"></a>
+      <figcaption>Retour HUD après Échap depuis E7 (même capture que dans la section HUD).<span class="fichier">66-retour-e7-hud.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./67-ecran-e8-coffres.png"><img src="./67-ecran-e8-coffres.png" width="1264" height="721" alt="Écran E8 Coffres : Coffre d'écume, table de butin (Lampe à huile 30 %, Corde de chanvre 25 %, Crochet de quai 20 %, Pain 15 %, Torche 10 %), coût 10 Wornium, bouton désactivé Wornium insuffisant, message Solde insuffisant." loading="lazy" decoding="async"></a>
+      <figcaption>Écran E8 Coffres : Coffre d'écume, table de butin (Lampe à huile 30 %, Corde de chanvre 25 %, Crochet de quai 20 %, Pain 15 %, Torche 10 %), coût 10 Wornium, bouton désactivé Wornium insuffisant, message Solde insuffisant.<span class="fichier">67-ecran-e8-coffres.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./68-retour-e8-hud.png"><img src="./68-retour-e8-hud.png" width="1264" height="721" alt="Retour HUD après Échap depuis E8 (même capture que dans la section HUD)." loading="lazy" decoding="async"></a>
+      <figcaption>Retour HUD après Échap depuis E8 (même capture que dans la section HUD).<span class="fichier">68-retour-e8-hud.png</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="competences">
+  <h2>Galerie — Compétences E3</h2>
+
+  <h3>Arbres, détail et déblocage <span class="note" style="font-weight:400">(19 captures, P6 854×480)</span></h3>
+  <div class="galerie">
+    <figure>
+      <a href="./16-ecran-e3-competences.png"><img src="./16-ecran-e3-competences.png" width="854" height="480" alt="Écran E3 Compétences : 5 onglets Combat / Défense / Endurance / Exploration / Artisanat 0/7, Points disponibles : 0 (même capture que dans la section Transitions)." loading="lazy" decoding="async"></a>
+      <figcaption>Écran E3 Compétences : 5 onglets Combat / Défense / Endurance / Exploration / Artisanat 0/7, Points disponibles : 0 (même capture que dans la section Transitions).<span class="fichier">16-ecran-e3-competences.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./26-e3-combat-arbre-bas.png"><img src="./26-e3-combat-arbre-bas.png" width="854" height="480" alt="E3 Combat : 7 nœuds (6 placeholders Emplacement réservé — À venir + Manier la hache Verrouillée), liens pointillés." loading="lazy" decoding="async"></a>
+      <figcaption>E3 Combat : 7 nœuds (6 placeholders Emplacement réservé — À venir + Manier la hache Verrouillée), liens pointillés.<span class="fichier">26-e3-combat-arbre-bas.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./27-e3-detail-manier-hache.png"><img src="./27-e3-detail-manier-hache.png" width="854" height="480" alt="E3 : panneau de détail Manier la hache (Verrouillée) — COMBAT, EFFET Dégâts de hache +10 %, COÛT 1 point(s), PRÉREQUIS Aucun." loading="lazy" decoding="async"></a>
+      <figcaption>E3 : panneau de détail Manier la hache (Verrouillée) — COMBAT, EFFET Dégâts de hache +10 %, COÛT 1 point(s), PRÉREQUIS Aucun.<span class="fichier">27-e3-detail-manier-hache.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./28-e3-bas-detail.png"><img src="./28-e3-bas-detail.png" width="854" height="480" alt="E3 : bas du détail — Points de compétence insuffisants., bouton Débloquer désactivé." loading="lazy" decoding="async"></a>
+      <figcaption>E3 : bas du détail — Points de compétence insuffisants., bouton Débloquer désactivé.<span class="fichier">28-e3-bas-detail.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./29-e3-onglet-defense.png"><img src="./29-e3-onglet-defense.png" width="854" height="480" alt="E3 onglet Défense (arbre 0/7)." loading="lazy" decoding="async"></a>
+      <figcaption>E3 onglet Défense (arbre 0/7).<span class="fichier">29-e3-onglet-defense.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./30-e3-onglet-endurance.png"><img src="./30-e3-onglet-endurance.png" width="854" height="480" alt="E3 onglet Endurance (arbre 0/7, prérequis inter-catégorie Combat - Défense)." loading="lazy" decoding="async"></a>
+      <figcaption>E3 onglet Endurance (arbre 0/7, prérequis inter-catégorie Combat - Défense).<span class="fichier">30-e3-onglet-endurance.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./31-e3-onglet-exploration.png"><img src="./31-e3-onglet-exploration.png" width="854" height="480" alt="E3 onglet Exploration (arbre 0/7, nœud réel Pied marin 1 pt Verrouillée)." loading="lazy" decoding="async"></a>
+      <figcaption>E3 onglet Exploration (arbre 0/7, nœud réel Pied marin 1 pt Verrouillée).<span class="fichier">31-e3-onglet-exploration.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./32-e3-onglet-artisanat.png"><img src="./32-e3-onglet-artisanat.png" width="854" height="480" alt="E3 onglet Artisanat (arbre 0/7, placeholders)." loading="lazy" decoding="async"></a>
+      <figcaption>E3 onglet Artisanat (arbre 0/7, placeholders).<span class="fichier">32-e3-onglet-artisanat.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./33-hud-niveau-2-point.png"><img src="./33-hud-niveau-2-point.png" width="854" height="480" alt="HUD niveau 2 : toast « Niveau 2 atteint ! », Points : 1, quête 2/2 À RÉCLAMER." loading="lazy" decoding="async"></a>
+      <figcaption>HUD niveau 2 : toast « Niveau 2 atteint ! », Points : 1, quête 2/2 À RÉCLAMER.<span class="fichier">33-hud-niveau-2-point.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./34-e3-point-disponible.png"><img src="./34-e3-point-disponible.png" width="854" height="480" alt="E3 après niveau 2 (session 1) : affiche encore Points disponibles : 0 — écart C4e du test P6, corrigé ensuite par bd35654 et vérifié en annexe (capture 73)." loading="lazy" decoding="async"></a>
+      <figcaption>E3 après niveau 2 (session 1) : affiche encore Points disponibles : 0 — écart C4e du test P6, corrigé ensuite par bd35654 et vérifié en annexe (capture 73).<span class="fichier">34-e3-point-disponible.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./35-e3-point-disponible-session2.png"><img src="./35-e3-point-disponible-session2.png" width="854" height="480" alt="E3 après reconnexion (session 2) : Points disponibles : 1." loading="lazy" decoding="async"></a>
+      <figcaption>E3 après reconnexion (session 2) : Points disponibles : 1.<span class="fichier">35-e3-point-disponible-session2.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./36-e3-manier-hache-disponible.png"><img src="./36-e3-manier-hache-disponible.png" width="854" height="480" alt="E3 Combat : nœud Manier la hache Disponible." loading="lazy" decoding="async"></a>
+      <figcaption>E3 Combat : nœud Manier la hache Disponible.<span class="fichier">36-e3-manier-hache-disponible.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./37-e3-detail-disponible.png"><img src="./37-e3-detail-disponible.png" width="854" height="480" alt="E3 détail : état Disponible, bouton Débloquer actif." loading="lazy" decoding="async"></a>
+      <figcaption>E3 détail : état Disponible, bouton Débloquer actif.<span class="fichier">37-e3-detail-disponible.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./38-e3-confirmation-deblocage.png"><img src="./38-e3-confirmation-deblocage.png" width="854" height="480" alt="Boîte Confirmer le déblocage (Annuler / Confirmer) — Dépenser 1 point(s) pour débloquer « Manier la hache » ?" loading="lazy" decoding="async"></a>
+      <figcaption>Boîte Confirmer le déblocage (Annuler / Confirmer) — Dépenser 1 point(s) pour débloquer « Manier la hache » ?<span class="fichier">38-e3-confirmation-deblocage.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./39-e3-confirmation-focus-confirmer.png"><img src="./39-e3-confirmation-focus-confirmer.png" width="854" height="480" alt="Focus clavier sur Confirmer." loading="lazy" decoding="async"></a>
+      <figcaption>Focus clavier sur Confirmer.<span class="fichier">39-e3-confirmation-focus-confirmer.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./40-e3-manier-hache-debloquee.png"><img src="./40-e3-manier-hache-debloquee.png" width="854" height="480" alt="Détail après déblocage : Débloquée, NIVEAU 1, message Compétence déjà débloquée." loading="lazy" decoding="async"></a>
+      <figcaption>Détail après déblocage : Débloquée, NIVEAU 1, message Compétence déjà débloquée.<span class="fichier">40-e3-manier-hache-debloquee.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./41-e3-apres-deblocage-haut.png"><img src="./41-e3-apres-deblocage-haut.png" width="854" height="480" alt="E3 après déblocage : Combat 1/7, Points disponibles : 0, bandeau aucun point." loading="lazy" decoding="async"></a>
+      <figcaption>E3 après déblocage : Combat 1/7, Points disponibles : 0, bandeau aucun point.<span class="fichier">41-e3-apres-deblocage-haut.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./42-e3-combat-manier-hache-debloquee.png"><img src="./42-e3-combat-manier-hache-debloquee.png" width="854" height="480" alt="Arbre Combat : nœud Manier la hache ✓ Débloquée." loading="lazy" decoding="async"></a>
+      <figcaption>Arbre Combat : nœud Manier la hache ✓ Débloquée.<span class="fichier">42-e3-combat-manier-hache-debloquee.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./43-hud-apres-deblocage.png"><img src="./43-hud-apres-deblocage.png" width="854" height="480" alt="HUD après Échap depuis E3 : Points : 0, Niveau 2, XP 0 / 150." loading="lazy" decoding="async"></a>
+      <figcaption>HUD après Échap depuis E3 : Points : 0, Niveau 2, XP 0 / 150.<span class="fichier">43-hud-apres-deblocage.png</span></figcaption>
+    </figure>
+  </div>
+
+  <h3>Correctif bd35654 — point de compétence visible sans reconnexion <span class="note" style="font-weight:400">(1 capture, annexe 1264×721)</span></h3>
+  <div class="galerie">
+    <figure>
+      <a href="./73-e3-points-disponibles-1.png"><img src="./73-e3-points-disponibles-1.png" width="1264" height="721" alt="E3 sans reconnexion (correctif bd35654 vérifié) : Points disponibles : 1, Combat 1/7, nœud Manier la hache Débloquée." loading="lazy" decoding="async"></a>
+      <figcaption>E3 sans reconnexion (correctif bd35654 vérifié) : Points disponibles : 1, Combat 1/7, nœud Manier la hache Débloquée.<span class="fichier">73-e3-points-disponibles-1.png</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="carnet-k">
+  <h2>Galerie — Carnet K supprimé</h2>
+  <h3>La touche K n’ouvre aucun écran <span class="note" style="font-weight:400">(2 captures, P6 854×480)</span></h3>
+  <div class="galerie">
+    <figure>
+      <a href="./24-hud-avant-k.png"><img src="./24-hud-avant-k.png" width="854" height="480" alt="HUD avant la touche K." loading="lazy" decoding="async"></a>
+      <figcaption>HUD avant la touche K.<span class="fichier">24-hud-avant-k.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="./25-hud-apres-k.png"><img src="./25-hud-apres-k.png" width="854" height="480" alt="HUD après K (inchangé, aucun carnet) — touche K reçue par le client (scancode=14 keycode=107)." loading="lazy" decoding="async"></a>
+      <figcaption>HUD après K (inchangé, aucun carnet) — touche K reçue par le client (scancode=14 keycode=107).<span class="fichier">25-hud-apres-k.png</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+</main>
+
+<p class="note">Source versionnée : <code>docs/publication/refonte-hud-ecrans/index.html</code> — page statique sombre / or, HTML5 et CSS embarqué, sans JavaScript ni ressource externe ; 86 captures PNG copiées à l’identique de <code>docs/rapports/captures/refonte-hud-ecrans/</code> (noms de fichiers d’origine conservés). Rapports de référence : <code>docs/rapports/refonte-hud-ecrans-test-en-jeu-2026-12-20.md</code> et <code>docs/rapports/refonte-hud-ecrans-analyse-hud-captures-2026-12-21.md</code>.</p>
+
+<nav class="retour retour-bas"><a href="../">← Retour aux prototypes</a></nav>
+
+</div>
+</body>
+</html>
