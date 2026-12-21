@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Galerie publique du chantier classes-pouvoirs de Tideworn : 4 classes, 16 pouvoirs, HUD, écrans E2/E3, refus, multi-comptes et persistance (captures réelles du test en jeu du 21/12/2026).">
+<title>Tideworn &mdash; Classes, pouvoirs et arbres de talents (galerie)</title>
+<style>
+:root {
+  --abysse: #0B1210;
+  --carte: #121C18;
+  --carte-bord: #27362F;
+  --or: #C9A24A;
+  --or-clair: #E8CE80;
+  --cuivre: #B87333;
+  --texte: #EAF2F7;
+  --texte-doux: #C3D0CA;
+  --bordure: #2A3A34;
+  --guerrier: #E0A36B;
+  --arcaniste: #B07CF0;
+  --mage: #5FD3D0;
+  --rodeur: #A8C0B0;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--abysse);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.page { max-width: 1120px; margin: 0 auto; padding: 14px 14px 36px; }
+a { color: var(--or-clair); }
+a:hover, a:focus { color: #FFFFFF; }
+.retour { font-size: 0.95rem; margin: 0 0 10px; }
+header h1 { font-size: 1.6rem; line-height: 1.25; margin: 0.3rem 0 0.5rem; color: var(--or-clair); }
+.sous-titre { margin: 0 0 0.5rem; color: var(--texte); font-size: 1.02rem; }
+.date { margin: 0 0 0.7rem; color: var(--texte-doux); font-size: 0.88rem; }
+.intro { margin: 0 0 1rem; color: var(--texte-doux); }
+.fiche {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-left: 3px solid var(--or);
+  border-radius: 10px;
+  padding: 10px 14px 12px;
+  margin: 0 0 1.2rem;
+  font-size: 0.9rem;
+}
+.fiche h2 { margin: 0 0 6px; font-size: 1rem; border: none; padding: 0; }
+.fiche ul { margin: 0; padding-left: 1.15rem; }
+.fiche li { margin: 0 0 4px; color: var(--texte-doux); }
+.fiche strong { color: var(--texte); }
+.sommaire, .liens {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  padding: 10px 14px 12px;
+  margin: 0 0 1.2rem;
+}
+.sommaire h2, .liens h2 { margin: 0 0 6px; font-size: 1rem; border: none; padding: 0; }
+.sommaire ul, .liens ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.sommaire a, .liens a { text-decoration: none; border-bottom: 1px dotted var(--or); }
+.sommaire .compte { color: var(--texte-doux); font-size: 0.85rem; }
+h2 {
+  font-size: 1.22rem;
+  margin: 2rem 0 0.4rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--bordure);
+  color: var(--or-clair);
+}
+h3 {
+  font-size: 1.05rem;
+  margin: 1.4rem 0 0.4rem;
+  color: var(--or-clair);
+}
+.section-desc { margin: 0 0 0.9rem; color: var(--texte-doux); font-size: 0.92rem; }
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.cartes-classes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.carte-classe {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-top: 3px solid var(--couleur, var(--or));
+  border-radius: 10px;
+  padding: 12px 14px 14px;
+}
+.carte-classe h3 { margin: 0 0 4px; color: var(--couleur, var(--or-clair)); }
+.carte-classe .role { margin: 0 0 8px; color: var(--texte); font-style: italic; }
+.carte-classe p { margin: 0 0 6px; font-size: 0.88rem; color: var(--texte-doux); }
+.carte-classe strong { color: var(--texte); }
+.carte-classe ul { margin: 0; padding-left: 1.05rem; font-size: 0.86rem; color: var(--texte-doux); }
+.carte-classe li { margin: 0 0 4px; }
+.guerrier { --couleur: var(--guerrier); }
+.arcaniste { --couleur: var(--arcaniste); }
+.mage { --couleur: var(--mage); }
+.rodeur { --couleur: var(--rodeur); }
+figure {
+  margin: 0;
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  overflow: hidden;
+}
+figure a { display: block; background: #0A0F0D; }
+img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+figcaption {
+  padding: 10px 13px;
+  font-size: 0.9rem;
+  color: var(--texte);
+  border-top: 1px solid var(--carte-bord);
+  overflow-wrap: anywhere;
+}
+figcaption .num { display: inline-block; min-width: 1.6em; color: var(--or-clair); font-weight: 700; }
+figcaption .titre { font-weight: 600; }
+figcaption .legende { display: block; margin-top: 4px; }
+figcaption .meta { display: block; margin-top: 4px; font-size: 0.8rem; color: var(--texte-doux); }
+figcaption .fichier { display: block; margin-top: 4px; font-size: 0.74rem; color: var(--texte-doux); }
+code {
+  background: #0F1A16;
+  border: 1px solid var(--bordure);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+.note { color: var(--texte-doux); font-size: 0.86rem; }
+.retour-bas { margin: 26px 0 0; font-size: 0.95rem; }
+footer {
+  margin-top: 2.2rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--bordure);
+  color: var(--texte-doux);
+  font-size: 0.84rem;
+}
+@media (max-width: 480px) {
+  .page { padding: 10px 10px 28px; }
+  header h1 { font-size: 1.35rem; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<nav class="retour"><a href="../">&larr; Retour aux prototypes</a></nav>
+
+<header>
+  <h1>Tideworn &mdash; Classes, pouvoirs et arbres de talents</h1>
+  <p class="sous-titre">Chantier <code>classes-pouvoirs</code> : 4 classes jouables, 16 pouvoirs actifs, deux progressions séparées (personnage &rarr; « Savoirs du port » ; classe &rarr; « Talents de classe »), HUD, écrans E2/E3 et persistance SQLite v4.</p>
+  <p class="date">Captures réelles du test en jeu caché &middot; 21/12/2026 &middot; 40 captures &middot; 1280&times;720</p>
+  <p class="intro">Cette galerie présente les preuves du chantier <code>classes-pouvoirs</code> sur le JAR final : 40 captures issues du test en jeu (serveur de test local isolé, monde plat, port 25591 ; captures internes Minecraft sans vol de focus, bureau virtuel dédié, comptes locaux génériques <code>TesteurCP1</code>/<code>TesteurCP2</code>). Chaque légende décrit ce que montre réellement l&rsquo;image et indique le nom du fichier d&rsquo;origine. Touchez une image pour l&rsquo;ouvrir en plein écran. Les captures de diagnostic, les journaux et les extraits <code>evidence/</code> ne sont pas publiés.</p>
+</header>
+
+<div class="fiche">
+  <h2>Version livrée et vérifications</h2>
+  <ul>
+    <li>JAR testé (reprise ciblée O1&ndash;O3) : <code>tideworn-0.1.0.jar</code>, <strong>18 131 801 o</strong>, SHA-256 <code>5C34C297&hellip;537046</code> (complet : <code>5C34C297DD61784611150D30E84CEEAC7E0163D8BA90EFECD9DBCEFF6A537046</code>), copié dans l&rsquo;instance isolée <code>run/test-server-classes-pouvoirs/mods/</code>.</li>
+    <li>Build <code>:mod:build</code> : <strong>1592 tests</strong>, 0 échec ; <code>check-lang</code> 0 violation ; 20/20 icônes de classes et pouvoirs conformes.</li>
+    <li>Test en jeu : 16/16 pouvoirs lancés, HUD, E2/E3, refus sans débit, multi-comptes, persistance/migration v4 ; reprise ciblée O1&ndash;O3 (mana max par classe, arrêt de la charge du bélier, touche réelle dans les fiches E3) vérifiée.</li>
+    <li>Vérification qualité : <strong><code>CONFORME</code></strong> (boucle 2 ; réserve mineure non bloquante sur la sémantique du repérage).</li>
+    <li>Renvois vers les rapports versionnés : <code>docs/rapports/classes-pouvoirs-test-en-jeu.md</code>, <code>docs/rapports/classes-pouvoirs-verification.md</code>, <code>docs/rapports/classes-pouvoirs.md</code> et <code>docs/guides/classes-pouvoirs.md</code>.</li>
+  </ul>
+</div>
+
+<nav class="liens" aria-label="Galeries liées">
+  <h2>Galeries liées</h2>
+  <ul>
+    <li><a href="../resultat-final/">Résultat final &mdash; convergence du 21/12/2026 &mdash; 36 captures</a></li>
+    <li><a href="../hud-final/">HUD final &amp; Mana &mdash; 44 captures</a></li>
+    <li><a href="../refonte-hud-ecrans/">Refonte HUD et écrans &mdash; 86 captures</a></li>
+    <li><a href="../lootboxes/">Coffres à butin et roulette &mdash; 16 captures</a></li>
+  </ul>
+</nav>
+
+<nav class="sommaire" aria-label="Sommaire">
+  <h2>Sommaire</h2>
+  <ul>
+    <li><a href="#classes">Les 4 classes</a> <span class="compte">(4 fiches)</span></li>
+    <li><a href="#pouvoirs">Les 16 pouvoirs</a> <span class="compte">(16 + 1 variante)</span></li>
+    <li><a href="#hud">HUD</a> <span class="compte">(6)</span></li>
+    <li><a href="#e3">Écran E3 &mdash; Compétences</a> <span class="compte">(10)</span></li>
+    <li><a href="#e2">Écran E2 &mdash; Personnage</a> <span class="compte">(1)</span></li>
+    <li><a href="#refus">Refus sans débit</a> <span class="compte">(2)</span></li>
+    <li><a href="#multi">Multi-comptes</a> <span class="compte">(3)</span></li>
+    <li><a href="#toast">Toast de niveau de classe</a> <span class="compte">(1)</span></li>
+  </ul>
+</nav>
+
+<main>
+  <section id="classes">
+    <h2>Les 4 classes</h2>
+    <p class="section-desc">Une <strong>classe active</strong> parmi 4. Chaque classe a son identité, ses bonus de base, sa mana maximale et son arbre de 6 talents (coût total 10 points de talent) qui débloque les pouvoirs P3/P4. La mana maximale de base part de 100 sans classe (plafond global 140, plancher 1) ; les bonus/malus de classe et les nœuds de l&rsquo;arbre Endurance s&rsquo;y ajoutent.</p>
+    <div class="cartes-classes">
+      <article class="carte-classe guerrier">
+        <h3>Guerrier des quais</h3>
+        <p class="role">Combattant de mêlée robuste.</p>
+        <p>Gardien des pontons, il encaisse les assauts, repousse les créatures de la rade et brise les lignes ennemies au contact. Id : <code>guerrier_des_quais</code>.</p>
+        <ul>
+          <li><strong>Mana max de base : 90</strong> (base &minus;10 ; 95 avec <code>guerrier_r5</code>, jusqu&rsquo;à 115 avec l&rsquo;arbre Endurance).</li>
+          <li>Bonus de base : PV max +4, armure +2, dégâts de classe +5 %.</li>
+          <li>Pouvoirs : Frappe du quai (V), Cri du contremaître (B), Mur de boucliers (G), Charge du bélier (X).</li>
+        </ul>
+      </article>
+      <article class="carte-classe arcaniste">
+        <h3>Arcaniste</h3>
+        <p class="role">Lanceur de sorts à distance.</p>
+        <p>Érudit des runes et des étoiles noyées, puissant à distance mais vulnérable au corps à corps. Id : <code>arcaniste</code>.</p>
+        <ul>
+          <li><strong>Mana max de base : 115</strong> (base +15, <code>arcaniste_r1</code> +5).</li>
+          <li>Bonus de base : PV max &minus;2, régénération de mana +0,5 /s, dégâts de classe +2 %.</li>
+          <li>Pouvoirs : Trait arcanique (V), Éclat arcanique (B), Bouclier arcanique (G), Météore arcanique (X).</li>
+        </ul>
+      </article>
+      <article class="carte-classe mage">
+        <h3>Mage des marées</h3>
+        <p class="role">Contrôle et soutien des flots.</p>
+        <p>Prêtre des flots et des orages : vagues, éclairs, soins et protections de zone. Id : <code>mage_des_marees</code>.</p>
+        <ul>
+          <li><strong>Mana max de base : 110</strong> (base +10, <code>mage_des_marees_r1</code> +5).</li>
+          <li>Bonus de base : régénération de mana +0,5 /s, dégâts de classe &minus;2 %.</li>
+          <li>Pouvoirs : Vague de marée (V), Source de lumière (B), Chaîne d&rsquo;éclairs (G), Colonne des marées (X).</li>
+        </ul>
+      </article>
+      <article class="carte-classe rodeur">
+        <h3>Rôdeur des brumes</h3>
+        <p class="role">Combattant agile à distance.</p>
+        <p>Harcèle à distance, frappe par surprise et compense sa fragilité par la vitesse et la mobilité. Id : <code>rodeur_des_brumes</code>.</p>
+        <ul>
+          <li><strong>Mana max de base : 100</strong> (<code>rodeur_des_brumes_r6</code> +5).</li>
+          <li>Bonus de base : vitesse de classe +5 %.</li>
+          <li>Pouvoirs : Trait des brumes (V), Pas de brume (B), Piège de brume (G), Pluie de flèches (X).</li>
+        </ul>
+      </article>
+    </div>
+    <p class="note">Deux progressions indépendantes : le niveau du <strong>personnage</strong> donne des <strong>points de compétence</strong> pour l&rsquo;arbre généraliste « Savoirs du port » (35 nœuds réels, coût total 70) ; le niveau de la <strong>classe active</strong> (XP de classe = <code>floor(XP personnage / 2)</code>, plafond niveau 10) donne des <strong>points de talent</strong> pour l&rsquo;arbre « Talents de classe » de cette classe. Aucun mélange de monnaies ; chaque classe conserve sa progression.</p>
+  </section>
+
+  <section id="pouvoirs">
+    <h2>Les 16 pouvoirs</h2>
+    <p class="section-desc">4 pouvoirs par classe : P1 (touche <strong>V</strong>) et P2 (<strong>B</strong>) disponibles dès le choix de la classe ; P3 (<strong>G</strong>) et P4 (<strong>X</strong>) débloqués par les talents <code>r2</code> et <code>r4</code> de l&rsquo;arbre de la classe. Captures prises pendant/après le lancement réel de chaque pouvoir : particules/zone/projectile visibles, mana décrémentée et emplacement en recharge dans le HUD. Touches remappables dans Options &rarr; Commandes, catégorie « Tideworn &mdash; Pouvoirs ».</p>
+
+    <h3>Guerrier des quais</h3>
+    <div class="grille">
+      <figure id="cap-01">
+        <a href="./pouvoir-guerrier_des_quais-frappe_du_quai.png"><img src="./pouvoir-guerrier_des_quais-frappe_du_quai.png" width="1280" height="720" alt="Capture 01 - Guerrier des quais, Frappe du quai (V) : poussière cuivre/or devant le lanceur, cible Golem de corail, mana 89/100, slot V en recharge." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">01</span> <span class="titre">Guerrier des quais &mdash; Frappe du quai</span>
+          <span class="legende">Touche <strong>V</strong> (P1) &middot; Mana <strong>12</strong> &middot; Recharge <strong>6 s</strong> &middot; Arc 3 blocs (110&deg;), 7,0 PV, recul 0,6, max 4 cibles. Poussière cuivre/or devant le lanceur, cible Golem de corail, mana 89/100, slot V en recharge.</span>
+          <span class="meta">Déblocage : base &middot; 1280&times;720</span>
+          <span class="fichier">pouvoir-guerrier_des_quais-frappe_du_quai.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-02">
+        <a href="./pouvoir-guerrier_des_quais-cri_du_contremaitre.png"><img src="./pouvoir-guerrier_des_quais-cri_du_contremaitre.png" width="1280" height="720" alt="Capture 02 - Guerrier des quais, Cri du contremaître (B) : anneau de poussière cuivre autour du Golem de corail, flash rouge, mana 85/100, slot B en recharge." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">02</span> <span class="titre">Guerrier des quais &mdash; Cri du contremaître</span>
+          <span class="legende">Touche <strong>B</strong> (P2) &middot; Mana <strong>16</strong> &middot; Recharge <strong>14 s</strong> &middot; Rayon 5 blocs, 5,0 PV, recul 0,9, ralentit 25 % (2 s), Résistance I (4 s) aux alliés. Anneau de poussière cuivre autour du golem (flash rouge), mana 85/100, slot B en recharge.</span>
+          <span class="meta">Déblocage : base &middot; 1280&times;720</span>
+          <span class="fichier">pouvoir-guerrier_des_quais-cri_du_contremaitre.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-03">
+        <a href="./pouvoir-guerrier_des_quais-mur_de_boucliers.png"><img src="./pouvoir-guerrier_des_quais-mur_de_boucliers.png" width="1280" height="720" alt="Capture 03 - Guerrier des quais, Mur de boucliers (G) : dôme et anneau de particules cuivre autour du lanceur, Golem de corail en cible, mana 81/100, slot G en recharge 18 s." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">03</span> <span class="titre">Guerrier des quais &mdash; Mur de boucliers</span>
+          <span class="legende">Touche <strong>G</strong> (P3) &middot; Mana <strong>20</strong> &middot; Recharge <strong>18 s</strong> &middot; Rayon 4 blocs, Absorption I (4 PV, 10 s) + Résistance I (5 s), lanceur + 2 alliés. Dôme/anneau de particules cuivre autour du lanceur, golem en cible, mana 81/100, slot G en recharge (18 s).</span>
+          <span class="meta">Déblocage : talent <code>guerrier_r2</code> &middot; 1280&times;720</span>
+          <span class="fichier">pouvoir-guerrier_des_quais-mur_de_boucliers.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-04">
+        <a href="./pouvoir-guerrier_des_quais-charge_du_belier.png"><img src="./pouvoir-guerrier_des_quais-charge_du_belier.png" width="1280" height="720" alt="Capture 04 - Guerrier des quais, Charge du bélier (X) : traînée télégraphe cuivre et blanche devant le lanceur sans cible, mana 77/100, slot X en recharge 22 s." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">04</span> <span class="titre">Guerrier des quais &mdash; Charge du bélier</span>
+          <span class="legende">Touche <strong>X</strong> (P4) &middot; Mana <strong>24</strong> &middot; Recharge <strong>22 s</strong> &middot; Ruée 6 blocs max, arrêt au premier obstacle ou à la première cible touchée, 13,0 PV, recul 1,0, ralentit 20 % (1,5 s), 1 cible. Traînée télégraphe cuivre/blanche devant le lanceur (sans cible, 6 blocs parcourus), mana 77/100, slot X en recharge (22 s).</span>
+          <span class="meta">Déblocage : talent <code>guerrier_r4</code> &middot; 1280&times;720</span>
+          <span class="fichier">pouvoir-guerrier_des_quais-charge_du_belier.png</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <h3>Arcaniste</h3>
+    <div class="grille">
+      <figure id="cap-05">
+        <a href="./pouvoir-arcaniste-trait_arcanique.png"><img src="./pouvoir-arcaniste-trait_arcanique.png" width="1280" height="720" alt="Capture 05 - Arcaniste, Trait arcanique (V) : projectile et traînée améthyste avec impact sur le Golem de corail, mana 107/120, slot V en recharge." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">05</span> <span class="titre">Arcaniste &mdash; Trait arcanique</span>
+          <span class="legende">Touche <strong>V</strong> (P1) &middot; Mana <strong>14</strong> &middot; Recharge <strong>5 s</strong> &middot; Projectile 22 blocs, 7,0 PV directs + 3,0 PV (rayon 1,5), 1 + 2 cibles. Projectile/traînée améthyste et impact sur le golem, mana 107/120, slot V en recharge.</span>
+          <span class="meta">Déblocage : base &middot; 1280&times;720</span>
+          <span class="fichier">pouvoir-arcaniste-trait_arcanique.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-06">
+        <a href="./pouvoir-arcaniste-eclat_arcanique.png"><img src="./pouvoir-arcaniste-eclat_arcanique.png" width="1280" height="720" alt="Capture 06 - Arcaniste, Éclat arcanique (B) : anneau de zone améthyste et blanc autour du Golem de corail, mana 101/120, slot B en recharge 10 s." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">06</span> <span class="titre">Arcaniste &mdash; Éclat arcanique</span>
+          <span class="legende">Touche <strong>B</strong> (P2) &middot; Mana <strong>20</strong> &middot; Recharge <strong>10 s</strong> &middot; Zone rayon 3,5 blocs (3 s), 3 &times; 2,5 PV, max 5 cibles. Anneau de zone améthyste/blanc autour du golem, mana 101/120, slot B en recharge (10 s).</span>
+          <span class="meta">Déblocage : base &middot; 1280&times;720</span>
+          <span class="fichier">pouvoir-arcaniste-eclat_arcanique.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-07">
+        <a href="./pouvoir-arcaniste-bouclier_arcanique.png"><img src="./pouvoir-arcaniste-bouclier_arcanique.png" width="1280" height="720" alt="Capture 07 - Arcaniste, Bouclier arcanique (G) : particules blanches et améthyste autour du lanceur, mana 99/120, slot G en recharge 20 s." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">07</span> <span class="titre">Arcaniste &mdash; Bouclier arcanique</span>
+          <span class="legende">Touche <strong>G</strong> (P3) &middot; Mana <strong>22</strong> &middot; Recharge <strong>20 s</strong> &middot; Absorption I (4 PV, 10 s), immunité 0,5 s, soi uniquement. Particules blanches/améthyste autour du lanceur, mana 99/120, slot G en recharge (20 s).</span>
+          <span class="meta">Déblocage : talent <code>arcaniste_r2</code> &middot; 1280&times;720</span>
+          <span class="fichier">pouvoir-arcaniste-bouclier_arcanique.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-08">
+        <a href="./pouvoir-arcaniste-meteore_arcanique.png"><img src="./pouvoir-arcaniste-meteore_arcanique.png" width="1280" height="720" alt="Capture 08 - Arcaniste, Météore arcanique (X) : éclats améthyste et nuages autour du Golem de corail, impact, mana 89/120, slot X en recharge 26 s." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">08</span> <span class="titre">Arcaniste &mdash; Météore arcanique</span>
+          <span class="legende">Touche <strong>X</strong> (P4) &middot; Mana <strong>32</strong> &middot; Recharge <strong>26 s</strong> &middot; Zone rayon 4,5 blocs (portée 20), 14,0 PV, recul 0,8, max 6 cibles. Éclats améthyste et nuages autour du golem (impact), mana 89/120, slot X en recharge (26 s).</span>
+          <span class="meta">Déblocage : talent <code>arcaniste_r4</code> &middot; 1280&times;720</span>
+          <span class="fichier">pouvoir-arcaniste-meteore_arcanique.png</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <h3>Mage des marées</h3>
+    <div class="grille">
+      <figure id="cap-09">
+        <a href="./pouvoir-mage_des_marees-vague_de_maree.png"><img src="./pouvoir-mage_des_marees-vague_de_maree.png" width="1280" height="720" alt="Capture 09 - Mage des marées, Vague de marée (V) : cône de poussière turquoise et blanche devant le mage, Golem de corail en cible, mana 100/115, slot V en recharge 8 s." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">09</span> <span class="titre">Mage des marées &mdash; Vague de marée</span>
+          <span class="legende">Touche <strong>V</strong> (P1) &middot; Mana <strong>16</strong> &middot; Recharge <strong>8 s</strong> &middot; Vague d&rsquo;écume qui renverse et ralentit les ennemis. Cône de poussière turquoise/blanche devant le mage, golem en cible, mana 100/115, slot V en recharge (8 s).</span>
+          <span class="meta">Déblocage : base &middot; 1280&times;720</span>
+          <span class="fichier">pouvoir-mage_des_marees-vague_de_maree.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-10">
+        <a href="./pouvoir-mage_des_marees-source_de_lumiere.png"><img src="./pouvoir-mage_des_marees-source_de_lumiere.png" width="1280" height="720" alt="Capture 10 - Mage des marées, Source de lumière (B) : particules claires et turquoise autour du lanceur, Golem de corail en cible, mana 96/115, slot B en recharge 14 s." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">10</span> <span class="titre">Mage des marées &mdash; Source de lumière</span>
+          <span class="legende">Touche <strong>B</strong> (P2) &middot; Mana <strong>20</strong> &middot; Recharge <strong>14 s</strong> &middot; Rayon 5 blocs, +4 PV, Résistance I (3 s), lanceur + 3 alliés. Particules claires/turquoise autour du lanceur, mana 96/115, slot B en recharge (14 s).</span>
+          <span class="meta">Déblocage : base &middot; 1280&times;720</span>
+          <span class="fichier">pouvoir-mage_des_marees-source_de_lumiere.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-11">
+        <a href="./pouvoir-mage_des_marees-chaine_eclairs.png"><img src="./pouvoir-mage_des_marees-chaine_eclairs.png" width="1280" height="720" alt="Capture 11 - Mage des marées, Chaîne d'éclairs (G) : éclair blanc en colonne et poussière turquoise sur le Golem de corail, mana 92/115, slot G en recharge 18 s." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">11</span> <span class="titre">Mage des marées &mdash; Chaîne d&rsquo;éclairs</span>
+          <span class="legende">Touche <strong>G</strong> (P3) &middot; Mana <strong>24</strong> &middot; Recharge <strong>18 s</strong> &middot; Portée 14 blocs, rebond 5 blocs, 6,0 PV par cible, max 3 cibles. Éclair blanc/colonne et poussière turquoise sur le golem, mana 92/115, slot G en recharge (18 s).</span>
+          <span class="meta">Déblocage : talent <code>mage_des_marees_r2</code> &middot; 1280&times;720</span>
+          <span class="fichier">pouvoir-mage_des_marees-chaine_eclairs.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-12">
+        <a href="./pouvoir-mage_des_marees-colonne_des_marees.png"><img src="./pouvoir-mage_des_marees-colonne_des_marees.png" width="1280" height="720" alt="Capture 12 - Mage des marées, Colonne des marées (X) : anneau et colonne turquoise et blanc autour du Golem de corail, mana 86/115, slot X en recharge 24 s." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">12</span> <span class="titre">Mage des marées &mdash; Colonne des marées</span>
+          <span class="legende">Touche <strong>X</strong> (P4) &middot; Mana <strong>30</strong> &middot; Recharge <strong>24 s</strong> &middot; Zone rayon 4,5 blocs (4 s), 4 &times; 3,0 PV, ralentit 30 %, max 6 cibles. Anneau/colonne turquoise et blanc autour du golem, mana 86/115, slot X en recharge (24 s).</span>
+          <span class="meta">Déblocage : talent <code>mage_des_marees_r4</code> &middot; 1280&times;720</span>
+          <span class="fichier">pouvoir-mage_des_marees-colonne_des_marees.png</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <h3>Rôdeur des brumes</h3>
+    <div class="grille">
+      <figure id="cap-13">
+        <a href="./pouvoir-rodeur_des_brumes-trait_des_brumes.png"><img src="./pouvoir-rodeur_des_brumes-trait_des_brumes.png" width="1280" height="720" alt="Capture 13 - Rôdeur des brumes, Trait des brumes (V) : traînée de brume blanche et grise jusqu'au Golem de corail, mana 89/100, slot V en recharge 6 s." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">13</span> <span class="titre">Rôdeur des brumes &mdash; Trait des brumes</span>
+          <span class="legende">Touche <strong>V</strong> (P1) &middot; Mana <strong>12</strong> &middot; Recharge <strong>6 s</strong> &middot; Trait 18 blocs, 7,0 PV, ralentit 20 % (1,5 s), 1 cible. Traînée de brume blanche/grise jusqu&rsquo;au golem, mana 89/100, slot V en recharge (6 s).</span>
+          <span class="meta">Déblocage : base &middot; 1280&times;720</span>
+          <span class="fichier">pouvoir-rodeur_des_brumes-trait_des_brumes.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-14">
+        <a href="./pouvoir-rodeur_des_brumes-pas_de_brume.png"><img src="./pouvoir-rodeur_des_brumes-pas_de_brume.png" width="1280" height="720" alt="Capture 14 - Rôdeur des brumes, Pas de brume (B) : nuages et traînée de brume blanche après l'élan, mana 86/100, slot B en recharge 12 s." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">14</span> <span class="titre">Rôdeur des brumes &mdash; Pas de brume</span>
+          <span class="legende">Touche <strong>B</strong> (P2) &middot; Mana <strong>14</strong> &middot; Recharge <strong>12 s</strong> &middot; Élan 5 blocs, Vitesse I (3 s), soi uniquement. Nuages/traînée de brume, position serveur déplacée de 5 blocs, mana 86/100, slot B en recharge (12 s).</span>
+          <span class="meta">Déblocage : base &middot; 1280&times;720</span>
+          <span class="fichier">pouvoir-rodeur_des_brumes-pas_de_brume.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-15">
+        <a href="./pouvoir-rodeur_des_brumes-piege_de_brume.png"><img src="./pouvoir-rodeur_des_brumes-piege_de_brume.png" width="1280" height="720" alt="Capture 15 - Rôdeur des brumes, Piège de brume (G) : cercle de brume et blanc au sol autour de la zone, Golem de corail en cible, mana 79/100, slot G en recharge 18 s." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">15</span> <span class="titre">Rôdeur des brumes &mdash; Piège de brume</span>
+          <span class="legende">Touche <strong>G</strong> (P3) &middot; Mana <strong>22</strong> &middot; Recharge <strong>18 s</strong> &middot; Zone rayon 3 blocs (5 s), 5 &times; 2,0 PV, ralentit 30 %, max 6 cibles. Cercle de brume/blanc au sol autour de la zone, golem en cible, mana 79/100, slot G en recharge (18 s).</span>
+          <span class="meta">Déblocage : talent <code>rodeur_des_brumes_r2</code> &middot; 1280&times;720</span>
+          <span class="fichier">pouvoir-rodeur_des_brumes-piege_de_brume.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-16">
+        <a href="./pouvoir-rodeur_des_brumes-pluie_de_fleches.png"><img src="./pouvoir-rodeur_des_brumes-pluie_de_fleches.png" width="1280" height="720" alt="Capture 16 - Rôdeur des brumes, Pluie de flèches (X) : pluie de traits et de poussière blanche avec impacts sur le Golem de corail, mana 73/100, slot X en recharge 22 s." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">16</span> <span class="titre">Rôdeur des brumes &mdash; Pluie de flèches</span>
+          <span class="legende">Touche <strong>X</strong> (P4) &middot; Mana <strong>28</strong> &middot; Recharge <strong>22 s</strong> &middot; Zone rayon 4 blocs (portée 16), 3 &times; 3,5 PV, max 6 cibles. Pluie de traits/poussière blanche et impacts sur le golem, mana 73/100, slot X en recharge (22 s).</span>
+          <span class="meta">Déblocage : talent <code>rodeur_des_brumes_r4</code> &middot; 1280&times;720</span>
+          <span class="fichier">pouvoir-rodeur_des_brumes-pluie_de_fleches.png</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <h3>Variante &mdash; Charge du bélier avec cible (correctif O2)</h3>
+    <div class="grille">
+      <figure id="cap-17">
+        <a href="./pouvoir-guerrier_des_quais-charge_du_belier-cible.png"><img src="./pouvoir-guerrier_des_quais-charge_du_belier-cible.png" width="1280" height="720" alt="Capture 17 - Guerrier des quais, Charge du bélier avec cible : arrivée au contact du Golem de corail, mana 72/95, slot X en recharge 22 s." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">17</span> <span class="titre">Guerrier des quais &mdash; Charge du bélier (arrêt au contact)</span>
+          <span class="legende">Touche <strong>X</strong> (P4) &middot; Mana <strong>24</strong> (sur 95 avec <code>guerrier_r5</code>) &middot; Recharge <strong>22 s</strong> &middot; Ruée arrêtée au contact du golem placé à 5 blocs (position finale mesurée 496,2 ; golem touché 110 &rarr; 98 PV). Preuve du correctif O2 : la charge s&rsquo;arrête sur la première cible au lieu de traverser ; mana 72/95, slot X en recharge (22 s).</span>
+          <span class="meta">Déblocage : talent <code>guerrier_r4</code> &middot; 1280&times;720</span>
+          <span class="fichier">pouvoir-guerrier_des_quais-charge_du_belier-cible.png</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="hud">
+    <h2>HUD &mdash; barre de pouvoirs et mana</h2>
+    <p class="section-desc">Le HUD ajoute une <strong>barre de pouvoirs</strong> à 4 emplacements (icône, touche configurée, coût mana, recharge restante, état prêt / verrouillé / en recharge) au-dessus de la barre d&rsquo;XP de classe et de la barre d&rsquo;XP personnage. Mana maximale par classe : Guerrier 90 (95 avec <code>guerrier_r5</code>), Arcaniste 115, Mage des marées 115 avec <code>r1</code> (110 de base), Rôdeur des brumes 100.</p>
+    <div class="grille">
+      <figure id="cap-18">
+        <a href="./hud-barre-pouvoirs.png"><img src="./hud-barre-pouvoirs.png" width="1280" height="720" alt="Capture 18 - HUD barre de pouvoirs prête : Guerrier des quais niveau de classe 8, 4 emplacements V 12, B 16, G 20, X 24, mana 100/100." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">18</span> <span class="titre">Barre de pouvoirs &mdash; 4 emplacements prêts</span>
+          <span class="legende">Guerrier des quais (niveau de classe 8) : les 4 emplacements V, B, G et X sont affichés avec leur coût mana (12, 16, 20, 24), la barre d&rsquo;XP de classe et la barre d&rsquo;XP personnage restent distinctes ; mana 100/100 (capture du 1ᵉʳ passage avant le correctif O1 sur la mana Guerrier).</span>
+          <span class="meta">HUD en jeu &middot; 1280&times;720</span>
+          <span class="fichier">hud-barre-pouvoirs.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-19">
+        <a href="./hud-barre-pouvoirs-recharge.png"><img src="./hud-barre-pouvoirs-recharge.png" width="1280" height="720" alt="Capture 19 - HUD barre de pouvoirs en recharge : Rôdeur des brumes niveau 6, mana 87/100, emplacement G en recharge." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">19</span> <span class="titre">Barre de pouvoirs &mdash; emplacement en recharge</span>
+          <span class="legende">Rôdeur des brumes (niveau de classe 6) : mana 87/100, barre d&rsquo;XP de classe remplie (~150/350), Talents : 0, Points : 2 ; l&rsquo;emplacement G affiche le compte à rebours de recharge restant.</span>
+          <span class="meta">HUD en jeu &middot; 1280&times;720</span>
+          <span class="fichier">hud-barre-pouvoirs-recharge.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-20">
+        <a href="./hud-mana-guerrier-90.png"><img src="./hud-mana-guerrier-90.png" width="1280" height="720" alt="Capture 20 - Mana du Guerrier sans talent : TesteurCP2 Guerrier des quais niveau 1, MANA 90 / 90, 4 emplacements de pouvoirs V/B/G/X visibles." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">20</span> <span class="titre">Mana du Guerrier sans talent &mdash; 90 / 90 (O1)</span>
+          <span class="legende">TesteurCP2, Guerrier des quais niveau 1 sans nœud : le HUD affiche <strong>MANA 90 / 90</strong> (malus de classe &minus;10 appliqué), barre de pouvoirs V/B/G/X visible, Vie 18/24, 1 point de talent.</span>
+          <span class="meta">Correctif O1 vérifié &middot; 1280&times;720</span>
+          <span class="fichier">hud-mana-guerrier-90.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-21">
+        <a href="./hud-mana-guerrier-95-r5.png"><img src="./hud-mana-guerrier-95-r5.png" width="1280" height="720" alt="Capture 21 - Mana du Guerrier avec guerrier_r5 : TesteurCP1 Guerrier des quais niveau de classe 8, MANA 95 / 95, 4 emplacements V/B/G/X visibles." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">21</span> <span class="titre">Mana du Guerrier avec <code>guerrier_r5</code> &mdash; 95 / 95 (O1)</span>
+          <span class="legende">TesteurCP1, Guerrier des quais niveau de classe 8 avec r1&ndash;r5 débloqués : le HUD affiche <strong>MANA 95 / 95</strong> (malus &minus;10 et bonus +5 de Peau de cuivre), 4 emplacements V/B/G/X prêts, Vie 28/28, 2 points de compétence.</span>
+          <span class="meta">Correctif O1 vérifié &middot; 1280&times;720</span>
+          <span class="fichier">hud-mana-guerrier-95-r5.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-22">
+        <a href="./02-hud-classe-guerrier.png"><img src="./02-hud-classe-guerrier.png" width="1280" height="720" alt="Capture 22 - HUD de la première passe avant correctif : Guerrier des quais niveau de classe 3, barre de pouvoirs réduite au-dessus de la barre d'XP personnage, mana 100/100." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">22</span> <span class="titre">HUD avant correctif &mdash; barre de pouvoirs réduite (1<sup>re</sup> passe)</span>
+          <span class="legende">Capture de la 1<sup>re</sup> passe conservée comme preuve avant/après : Guerrier des quais niveau de classe 3, la barre de pouvoirs était réduite à quelques pixels (illisible) au-dessus de la barre d&rsquo;XP personnage ; mana 100/100 (avant O1). Corrigé sur les captures 18, 19, 20 et 21.</span>
+          <span class="meta">Preuve avant correctif &middot; 1280&times;720</span>
+          <span class="fichier">02-hud-classe-guerrier.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-23">
+        <a href="./persistance-hud-apres-redemarrage.png"><img src="./persistance-hud-apres-redemarrage.png" width="1280" height="720" alt="Capture 23 - HUD après redémarrage du serveur : TesteurCP1 Mage des marées niveau 6, mana 115/115, barre de pouvoirs 4 emplacements, classe et talents conservés." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">23</span> <span class="titre">HUD après redémarrage du serveur</span>
+          <span class="legende">Après arrêt/redémarrage du serveur et reconnexion : TesteurCP1, Mage des marées niveau de classe 6, mana <strong>115 / 115</strong>, 4 emplacements de pouvoirs V/B/G/X, barre d&rsquo;XP de classe 0/350, Talents : 0, 2 points de compétence ; la classe active, la mana et la barre de pouvoirs sont conservées (persistance SQLite v4).</span>
+          <span class="meta">Persistance &middot; 1280&times;720</span>
+          <span class="fichier">persistance-hud-apres-redemarrage.png</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="e3">
+    <h2>Écran E3 &mdash; Compétences</h2>
+    <p class="section-desc">Deux onglets : « Savoirs du port » (arbre généraliste de 35 nœuds réels, 5 branches de 7 rangs) et « Talents de classe » (6 nœuds par classe, coût total 10). En-tête : classe active, XP de classe, XP personnage, points de compétence et points de talent, sélecteur de classe avec coût de changement (gratuit sans talent dépensé, sinon 150 pièces d&rsquo;or). Les fiches de pouvoirs affichent la touche réelle de leur emplacement depuis le correctif O3.</p>
+    <div class="grille">
+      <figure id="cap-24">
+        <a href="./e3-guerrier.png"><img src="./e3-guerrier.png" width="1280" height="720" alt="Capture 24 - E3 Compétences, Guerrier des quais niveau 7 : onglet Savoirs du port, branche Combat 1/7, nœud Manier la hache débloqué (coût 1 pt, Dégâts de hache +10 %)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">24</span> <span class="titre">E3 &mdash; Guerrier des quais et arbre généraliste</span>
+          <span class="legende">Classes actives : Guerrier des quais (niveau de classe 7, 0/400 XP de classe). Onglet « Savoirs du port » : Combat 1/7, nœud <em>Manier la hache</em> débloqué (coût 1 pt, Dégâts de hache +10 %) ; points de compétence 4, points de talent 1 ; les 3 autres classes sont « Non commencée » (coût 150 pièces d&rsquo;or).</span>
+          <span class="meta">Écran E3 &middot; 1280&times;720</span>
+          <span class="fichier">e3-guerrier.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-25">
+        <a href="./e3-arcaniste.png"><img src="./e3-arcaniste.png" width="1280" height="720" alt="Capture 25 - E3 Compétences, Arcaniste actif niveau 6 : onglet Talents de classe, Esprit affûté, Bouclier arcanique et Concentration débloqués." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">25</span> <span class="titre">E3 &mdash; Arcaniste</span>
+          <span class="legende">Classe active Arcaniste (niveau de classe 6, 0/350 XP de classe, 100/300 XP personnage). Onglet « Talents de classe » : <em>Esprit affûté</em> (mana max +5), <em>Bouclier arcanique</em> et <em>Concentration</em> débloqués ; Guerrier des quais conservé (coût 150 pièces d&rsquo;or).</span>
+          <span class="meta">Écran E3 &middot; 1280&times;720</span>
+          <span class="fichier">e3-arcaniste.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-26">
+        <a href="./e3-mage_des_marees.png"><img src="./e3-mage_des_marees.png" width="1280" height="720" alt="Capture 26 - E3 Compétences, Mage des marées actif niveau 6 : onglet Talents de classe, Âme des flots, Chaîne d'éclairs et Marée bienfaisante débloqués." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">26</span> <span class="titre">E3 &mdash; Mage des marées</span>
+          <span class="legende">Classe active Mage des marées (niveau de classe 6, 0/350 XP de classe). Onglet « Talents de classe » : <em>Âme des flots</em> (mana max +5), <em>Chaîne d&rsquo;éclairs</em> et <em>Marée bienfaisante</em> débloqués ; Guerrier des quais et Arcaniste conservés.</span>
+          <span class="meta">Écran E3 &middot; 1280&times;720</span>
+          <span class="fichier">e3-mage_des_marees.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-27">
+        <a href="./e3-rodeur_des_brumes.png"><img src="./e3-rodeur_des_brumes.png" width="1280" height="720" alt="Capture 27 - E3 Compétences, Rôdeur des brumes actif niveau 6 : onglet Talents de classe, Pas léger, Piège de brume et Œil du faucon débloqués." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">27</span> <span class="titre">E3 &mdash; Rôdeur des brumes</span>
+          <span class="legende">Classe active Rôdeur des brumes (niveau de classe 6, 0/350 XP de classe). Onglet « Talents de classe » : <em>Pas léger</em> (vitesse +3 %), <em>Piège de brume</em> et <em>Œil du faucon</em> débloqués ; les trois autres classes sont conservées.</span>
+          <span class="meta">Écran E3 &middot; 1280&times;720</span>
+          <span class="fichier">e3-rodeur_des_brumes.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-28">
+        <a href="./e3-guerrier-fiches-pouvoirs-v2.png"><img src="./e3-guerrier-fiches-pouvoirs-v2.png" width="1280" height="720" alt="Capture 28 - E3 Compétences, panneau Pouvoirs de la classe du Guerrier : 4 fiches Frappe du quai (Touche V), Cri du contremaître (Touche B), Mur de boucliers (Touche G), Charge du bélier (Touche X)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">28</span> <span class="titre">E3 &mdash; fiches des pouvoirs, touche réelle (O3)</span>
+          <span class="legende">Panneau « Pouvoirs de la classe » du Guerrier : les 4 fiches affichent « Touche : <strong>V</strong> » (Frappe du quai), « Touche : <strong>B</strong> » (Cri du contremaître), « Touche : <strong>G</strong> » (Mur de boucliers), « Touche : <strong>X</strong> » (Charge du bélier), avec coût mana, recharge, effet et état « Prêt » ; arbre de classe r1&ndash;r5 débloqués au-dessus.</span>
+          <span class="meta">Correctif O3 vérifié &middot; 1280&times;720</span>
+          <span class="fichier">e3-guerrier-fiches-pouvoirs-v2.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-29">
+        <a href="./e3-guerrier-talents.png"><img src="./e3-guerrier-talents.png" width="1280" height="720" alt="Capture 29 - E3 Compétences, onglet Talents de classe de la première passe avant correctif : en-tête Aucune classe et Points de talent 0 alors que l'arbre Guerrier est affiché." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">29</span> <span class="titre">E3 &mdash; Talents de classe, capture de la 1<sup>re</sup> passe (avant correctif)</span>
+          <span class="legende">Capture de la 1<sup>re</sup> passe conservée comme preuve avant/après : l&rsquo;onglet « Talents de classe » affiche bien l&rsquo;arbre du Guerrier des quais (<em>Cœur de docker</em>, <em>Mur de boucliers</em>&hellip;), mais l&rsquo;en-tête indiquait encore « Aucune classe » et « Points de talent : 0 » ; corrigé dans la reprise (voir captures 24, 30 et 31, en-tête Guerrier des quais et compteurs corrects).</span>
+          <span class="meta">Preuve avant correctif &middot; 1280&times;720</span>
+          <span class="fichier">e3-guerrier-talents.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-30">
+        <a href="./e3-guerrier-r1-debloque.png"><img src="./e3-guerrier-r1-debloque.png" width="1280" height="720" alt="Capture 30 - E3 Compétences, Guerrier des quais niveau 4 : Cœur de docker débloqué, Mur de boucliers disponible avec prérequis rempli, 3 points de talent." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">30</span> <span class="titre">E3 &mdash; talent <code>guerrier_r1</code> débloqué</span>
+          <span class="legende">Guerrier des quais niveau de classe 4 : <em>Cœur de docker</em> (PV max +2) débloqué, 3 points de talent restants ; le nœud <em>Mur de boucliers</em> (type Pouvoir) est « Disponible », prérequis « Cœur de docker » rempli, coût 1 point.</span>
+          <span class="meta">Écran E3 &middot; 1280&times;720</span>
+          <span class="fichier">e3-guerrier-r1-debloque.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-31">
+        <a href="./e3-guerrier-apres-unlock-generaliste.png"><img src="./e3-guerrier-apres-unlock-generaliste.png" width="1280" height="720" alt="Capture 31 - E3 Compétences après déblocage généraliste robustesse et defense_2 : Guerrier des quais niveau 7, points de compétence 2, points de talent 1, Défense 2/7." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">31</span> <span class="titre">E3 &mdash; après déblocage généraliste, sans réouverture</span>
+          <span class="legende">Après déblocage de <code>robustesse</code> (armure +2) puis <code>defense_2</code> (PV max +2), écran laissé ouvert : en-tête Guerrier des quais (niveau de classe 7), Points de compétence 2, Points de talent 1, onglet Défense 2/7, <em>Manier la hache</em> débloqué ; les attributs sont réappliqués en ligne.</span>
+          <span class="meta">Écran E3 &middot; 1280&times;720</span>
+          <span class="fichier">e3-guerrier-apres-unlock-generaliste.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-32">
+        <a href="./e3-guerrier-apres-unlock-talent.png"><img src="./e3-guerrier-apres-unlock-talent.png" width="1280" height="720" alt="Capture 32 - E3 Compétences après déblocage du talent guerrier_r5 : Guerrier des quais niveau 8, points de compétence 2, points de talent 0, nœuds r1 à r5 débloqués." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">32</span> <span class="titre">E3 &mdash; après déblocage de <code>guerrier_r5</code>, sans réouverture</span>
+          <span class="legende">Après déblocage de <code>guerrier_des_quais:guerrier_r5</code> : en-tête Guerrier des quais (niveau de classe 8), Points de compétence 2, Points de talent 0, nœuds r1&ndash;r5 « Débloquée », 0/450 XP de classe ; aucun mélange entre points de compétence et points de talent.</span>
+          <span class="meta">Écran E3 &middot; 1280&times;720</span>
+          <span class="fichier">e3-guerrier-apres-unlock-talent.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-33">
+        <a href="./persistance-e3-apres-redemarrage.png"><img src="./persistance-e3-apres-redemarrage.png" width="1280" height="720" alt="Capture 33 - E3 Compétences après redémarrage du serveur : Mage des marées actif niveau 6, Manier la hache débloqué, Défense 2/7, points de compétence 2, points de talent 0." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">33</span> <span class="titre">E3 &mdash; persistance après redémarrage</span>
+          <span class="legende">Après arrêt/redémarrage du serveur et reconnexion : Mage des marées actif (niveau de classe 6, 0/350 XP de classe), arbre généraliste conservé (<em>Manier la hache</em> débloqué, Défense 2/7), points de compétence 2, points de talent 0 ; snapshot identique avant/après redémarrage.</span>
+          <span class="meta">Persistance &middot; 1280&times;720</span>
+          <span class="fichier">persistance-e3-apres-redemarrage.png</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="e2">
+    <h2>Écran E2 &mdash; Personnage</h2>
+    <p class="section-desc">L&rsquo;écran E2 Personnage ajoute un panneau <strong>Classe</strong> : icône, nom, rôle, niveau de classe, barre d&rsquo;XP de classe, points de talent, points de compétence et bouton « Voir les compétences ».</p>
+    <div class="grille">
+      <figure id="cap-34">
+        <a href="./e2-classe.png"><img src="./e2-classe.png" width="1280" height="720" alt="Capture 34 - Écran E2 Personnage : panneau Classe avec Guerrier des quais, Niveau de classe 8, 0/450 XP de classe, Points de talent 0, Points de compétence 2, bouton Voir les compétences ; barre d'XP personnage Niveau 5 100/300 XP." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">34</span> <span class="titre">E2 &mdash; panneau Classe</span>
+          <span class="legende">Panneau « Classe » : Guerrier des quais, combattant de mêlée robuste, <strong>Niveau de classe 8</strong>, 0/450 XP de classe, Points de talent : 0, Points de compétence : 2, bouton « Voir les compétences » ; barre d&rsquo;XP personnage Niveau 5 &middot; 100/300 XP, mana 100/100 ; bloc préexistant « Statistiques détaillées bientôt disponibles ».</span>
+          <span class="meta">Écran E2 &middot; 1280&times;720</span>
+          <span class="fichier">e2-classe.png</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="refus">
+    <h2>Refus sans débit</h2>
+    <p class="section-desc">Un lancement refusé ne consomme ni mana ni recharge et affiche un message français en barre d&rsquo;action (lu par JDI dans le test en jeu). Le refus « Mana insuffisant » n&rsquo;a pas pu être capturé en direct faute de commande admin de mana ; il est couvert par les tests JUnit.</p>
+    <div class="grille">
+      <figure id="cap-35">
+        <a href="./refus-recharge.png"><img src="./refus-recharge.png" width="1280" height="720" alt="Capture 35 - Refus pour pouvoir en recharge : Guerrier des quais niveau 8, mana inchangée 100/100, emplacement V affiche le compte à rebours de recharge." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">35</span> <span class="titre">Refus &mdash; pouvoir en recharge</span>
+          <span class="legende">Guerrier des quais niveau 8 : nouveau lancement du pouvoir en recharge refusé, message « Pouvoir en recharge : X s » (barre d&rsquo;action, relevé JDI) ; mana inchangée à 100/100, aucune recharge relancée, l&rsquo;emplacement V affiche son compte à rebours restant.</span>
+          <span class="meta">Refus sans débit &middot; 1280&times;720</span>
+          <span class="fichier">refus-recharge.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-36">
+        <a href="./refus-non-debloque.png"><img src="./refus-non-debloque.png" width="1280" height="720" alt="Capture 36 - Refus pour pouvoir non débloqué : Arcaniste niveau 1, mana inchangée 111/115, lancement du slot P3 verrouillé." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">36</span> <span class="titre">Refus &mdash; pouvoir non débloqué</span>
+          <span class="legende">Arcaniste niveau 1 : lancement du pouvoir P3 non débloqué refusé, message « Pouvoir non débloqué » (barre d&rsquo;action, relevé JDI) ; mana inchangée à 111/115, aucune recharge ni occupation déclenchée.</span>
+          <span class="meta">Refus sans débit &middot; 1280&times;720</span>
+          <span class="fichier">refus-non-debloque.png</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="multi">
+    <h2>Multi-comptes &mdash; deux classes en jeu</h2>
+    <p class="section-desc">Deux clients cachés simultanés : <code>TesteurCP1</code> (Mage des marées niveau 6) et <code>TesteurCP2</code> (Guerrier puis Arcaniste niveau 1), gameDirs et connexions JDWP distincts, sans vol de focus.</p>
+    <div class="grille">
+      <figure id="cap-37">
+        <a href="./multi-compte-source-de-lumiere.png"><img src="./multi-compte-source-de-lumiere.png" width="1280" height="720" alt="Capture 37 - Soin allié avec Source de lumière : TesteurCP2 dans l'onde de particules turquoise et blanches, santé alliée 9,16 → 14,16 (+5,0 PV)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">37</span> <span class="titre">Soin allié &mdash; Source de lumière</span>
+          <span class="legende">TesteurCP1 (Mage des marées niveau 6, mana 96/115) lance <em>Source de lumière</em> : TesteurCP2 (Guerrier/Arcaniste) est dans l&rsquo;onde de particules turquoise/blanches ; santé de l&rsquo;allié 9,16 &rarr; 14,16 (<strong>+5,0 PV</strong> = base 4 + talent <code>mage_des_marees_r3</code>), position inchangée.</span>
+          <span class="meta">Multi-comptes &middot; 1280&times;720</span>
+          <span class="fichier">multi-compte-source-de-lumiere.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-38">
+        <a href="./multi-compte-offensif-allie.png"><img src="./multi-compte-offensif-allie.png" width="1280" height="720" alt="Capture 38 - Allié exclu des pouvoirs offensifs : TesteurCP2 dans le cône de Vague de marée, particules turquoise autour de lui, aucune perte de PV." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">38</span> <span class="titre">Allié exclu des pouvoirs offensifs &mdash; Vague de marée</span>
+          <span class="legende">TesteurCP1 (Mage des marées, mana 100/115) lance <em>Vague de marée</em> : TesteurCP2 est dans le cône de particules turquoise mais reste indemne (santé 24,0 &rarr; 24,0, position inchangée) ; les pouvoirs offensifs excluent le lanceur, les joueurs et les alliés.</span>
+          <span class="meta">Multi-comptes &middot; 1280&times;720</span>
+          <span class="fichier">multi-compte-offensif-allie.png</span>
+        </figcaption>
+      </figure>
+      <figure id="cap-39">
+        <a href="./multi-compte-hud-b.png"><img src="./multi-compte-hud-b.png" width="1280" height="720" alt="Capture 39 - HUD du second compte TesteurCP2 : Guerrier des quais niveau 1, 1 point de talent, 4 emplacements de pouvoirs V/B/G/X, mana 100/100." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">39</span> <span class="titre">HUD du second compte</span>
+          <span class="legende">TesteurCP2, Guerrier des quais niveau 1 : Talents : 1, 4 emplacements de pouvoirs V/B/G/X affichés (verrouillés pour P3/P4), barre d&rsquo;XP de classe 0/100, barre d&rsquo;XP personnage Niveau 1 0/100, mana 100/100 ; géométrie HUD identique à celle du premier compte (mesures JDI).</span>
+          <span class="meta">Multi-comptes &middot; 1280&times;720</span>
+          <span class="fichier">multi-compte-hud-b.png</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="toast">
+    <h2>Toast de montée de niveau de classe</h2>
+    <p class="section-desc">La montée de niveau de classe affiche un toast traduit en français, en complément de la barre d&rsquo;action.</p>
+    <div class="grille">
+      <figure id="cap-40">
+        <a href="./04-toast-classe-niveau7.png"><img src="./04-toast-classe-niveau7.png" width="1280" height="720" alt="Capture 40 - Toast de montée de niveau de classe : Information, Niveau 7 atteint : Guerrier des quais ; HUD avec 4 emplacements de pouvoirs V/B/G/X et mana 100/100." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">40</span> <span class="titre">Toast &laquo; Niveau 7 atteint : Guerrier des quais &raquo;</span>
+          <span class="legende">Toast affiché après montée de niveau de classe : « <strong>Niveau 7 atteint : Guerrier des quais</strong> » (clé <code>tideworn.classe.guerrier_des_quais.nom</code> résolue côté HUD, au lieu de la clé brute de la 1<sup>re</sup> passe) ; sévérité toujours « Information » (réserve O4 non bloquante) ; HUD : Guerrier des quais niveau 7, 4 emplacements V/B/G/X, mana 100/100 (avant O1).</span>
+          <span class="meta">Toast de classe &middot; 1280&times;720</span>
+          <span class="fichier">04-toast-classe-niveau7.png</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<h2>Limites et remarques</h2>
+<ul class="note">
+  <li><strong>Captures réelles</strong> : issues du test en jeu caché du 21/12/2026 (serveur isolé port 25591, monde plat, captures internes sans vol de focus). Elles ne sont pas des maquettes.</li>
+  <li><strong>Compression</strong> : les 40 PNG sont recompressés en palette 256 couleurs (ffmpeg, tramage léger) pour limiter le poids de la galerie ; la lisibilité des textes et des effets a été contrôlée après compression.</li>
+  <li><strong>Avant/après conservé</strong> : les captures 22 (HUD) et 29 (E3 Talents de classe) documentent la 1<sup>re</sup> passe avant correctif et sont légendées comme telles ; les captures obsolètes non publiées restent dans les preuves versionnées du chantier.</li>
+  <li><strong>Non testé en jeu</strong> : M1 (effets des nœuds marchand, quête et durabilité), mode compact du HUD (fenêtre cachée non redimensionnable sans focus) et refus « Mana insuffisant » (aucune commande admin de mana) sont couverts par les tests JUnit et les tests de géométrie.</li>
+  <li><strong>Réserves mineures</strong> : sévérité du toast de niveau de classe toujours « Information » (O4) ; anciens profils <code>options.txt</code> conservant les anciennes touches jusqu&rsquo;à réinitialisation de la catégorie « Tideworn &mdash; Pouvoirs » (O5).</li>
+</ul>
+
+<p class="retour-bas"><a href="#">&uarr; Haut de page</a> &middot; <a href="../">&larr; Retour aux prototypes</a></p>
+
+<footer>
+  Tideworn &mdash; galerie du chantier <code>classes-pouvoirs</code>, 21/12/2026. JAR <code>tideworn-0.1.0.jar</code> 18 131 801 o, SHA-256 <code>5C34C297&hellip;537046</code> &middot; 1592 tests &middot; 40 captures 1280&times;720. Page statique sans JavaScript ni ressource externe.
+</footer>
+
+</div>
+</body>
+</html>
