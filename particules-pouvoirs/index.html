@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Galerie publique du chantier particules-pouvoirs de Tideworn : 12 types de particules custom tideworn:* des 16 pouvoirs de classe, captures réelles du client de test local.">
+<title>Tideworn &mdash; particules custom des pouvoirs (galerie)</title>
+<style>
+:root {
+  --abysse: #0B1210;
+  --carte: #121C18;
+  --carte-bord: #27362F;
+  --or: #C9A24A;
+  --or-clair: #E8CE80;
+  --cuivre: #D89A5E;
+  --turquoise: #5CC9C2;
+  --violet: #B7A8FF;
+  --brume: #C4D6CC;
+  --texte: #EAF2F7;
+  --texte-doux: #C3D0CA;
+  --bordure: #2A3A34;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--abysse);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.page { max-width: 1120px; margin: 0 auto; padding: 14px 14px 36px; }
+a { color: var(--or-clair); }
+a:hover, a:focus { color: #FFFFFF; }
+.retour { font-size: 0.95rem; margin: 0 0 10px; }
+header h1 { font-size: 1.55rem; line-height: 1.25; margin: 0.3rem 0 0.5rem; color: var(--or-clair); }
+.sous-titre { margin: 0 0 0.5rem; color: var(--texte); font-size: 1.02rem; }
+.date { margin: 0 0 0.7rem; color: var(--texte-doux); font-size: 0.88rem; }
+.intro { margin: 0 0 1rem; color: var(--texte-doux); }
+.fiche {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-left: 3px solid var(--or);
+  border-radius: 10px;
+  padding: 10px 14px 12px;
+  margin: 0 0 1.2rem;
+  font-size: 0.9rem;
+}
+.fiche h2 { margin: 0 0 6px; font-size: 1rem; border: none; padding: 0; }
+.fiche ul { margin: 0; padding-left: 1.15rem; }
+.fiche li { margin: 0 0 4px; color: var(--texte-doux); }
+.fiche strong { color: var(--texte); }
+.sommaire {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  padding: 10px 14px 12px;
+  margin: 0 0 1.2rem;
+}
+.sommaire h2 { margin: 0 0 6px; font-size: 1rem; border: none; padding: 0; }
+.sommaire ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.sommaire a { text-decoration: none; border-bottom: 1px dotted var(--or); }
+.sommaire .compte { color: var(--texte-doux); font-size: 0.85rem; }
+h2 {
+  font-size: 1.22rem;
+  margin: 2rem 0 0.4rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--bordure);
+  color: var(--or-clair);
+}
+.section-desc { margin: 0 0 0.9rem; color: var(--texte-doux); font-size: 0.92rem; }
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+figure {
+  margin: 0;
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  overflow: hidden;
+}
+figure a { display: block; background: #0A0F0D; }
+img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+figcaption {
+  padding: 10px 13px;
+  font-size: 0.9rem;
+  color: var(--texte);
+  border-top: 1px solid var(--carte-bord);
+  overflow-wrap: anywhere;
+}
+figcaption .num { display: inline-block; min-width: 2.2em; color: var(--or-clair); font-weight: 700; }
+figcaption .titre { font-weight: 600; }
+figcaption .legende { display: block; margin-top: 4px; }
+figcaption .meta { display: block; margin-top: 4px; font-size: 0.8rem; color: var(--texte-doux); }
+figcaption .fichier { display: block; margin-top: 4px; font-size: 0.74rem; color: var(--texte-doux); }
+code {
+  background: #0F1A16;
+  border: 1px solid var(--bordure);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+.tableau { overflow-x: auto; margin: 0 0 1rem; }
+table { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
+caption { text-align: left; color: var(--texte-doux); font-size: 0.84rem; padding: 0 0 6px; }
+th, td { border: 1px solid var(--bordure); padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: #16231D; color: var(--or-clair); font-weight: 600; }
+tbody th { background: #121C18; color: var(--texte); font-weight: 600; }
+td code, th code { white-space: nowrap; }
+.classe-or { color: var(--cuivre); }
+.classe-violet { color: var(--violet); }
+.classe-turquoise { color: var(--turquoise); }
+.classe-brume { color: var(--brume); }
+.notes {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-left: 3px solid var(--or);
+  border-radius: 10px;
+  padding: 10px 14px 12px;
+  margin: 0.6rem 0 1rem;
+  font-size: 0.9rem;
+}
+.notes h3 { margin: 0 0 6px; font-size: 0.98rem; color: var(--or-clair); }
+.notes ul { margin: 0; padding-left: 1.15rem; }
+.notes li { margin: 0 0 4px; color: var(--texte-doux); }
+.notes strong { color: var(--texte); }
+.note { color: var(--texte-doux); font-size: 0.86rem; }
+.retour-bas { margin: 26px 0 0; font-size: 0.95rem; }
+footer {
+  margin-top: 2.2rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--bordure);
+  color: var(--texte-doux);
+  font-size: 0.84rem;
+}
+@media (min-width: 760px) {
+  .page { padding: 22px 22px 44px; }
+  header h1 { font-size: 1.9rem; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<nav class="retour"><a href="../">&larr; Retour aux prototypes</a></nav>
+
+<header>
+  <h1>Tideworn &mdash; particules custom des pouvoirs de classe</h1>
+  <p class="sous-titre">Galerie du chantier <code>particules-pouvoirs</code> : 12 types de particules custom Fabric 26.3 (<code>tideworn:*</code>) des 16 pouvoirs de classe, chute et accroche puis détachement.</p>
+  <p class="date">Captures réelles du client de test local &middot; 21/12/2026 &middot; 1280&times;720 &middot; 24 images (planche des textures + 23 captures)</p>
+  <p class="intro">Cette galerie montre les <strong>résultats visuels du chantier <code>particules-pouvoirs</code></strong> de Tideworn : 12 types de particules custom enregistrés sous <code>tideworn:&lt;id&gt;</code> (0 particule vanilla dans les VFX des 16 pouvoirs), générés localement et teintés par <code>color</code> en mode <code>MULTIPLY</code>. Toutes les captures sont <strong>réelles</strong>, prises dans le <strong>client de test local</strong> (1280&times;720, client de dev Loom sur un bureau virtuel caché, harnais JDI sans vol de focus) sur un serveur isolé, avec une cible inerte <code>minecraft:armor_stand</code>. Les recadrages agrandis <strong>&times;2</strong> sont signalés comme tels. Ce ne sont pas des rendus artistiques ni des captures du serveur officiel. Touchez une image pour l'ouvrir en plein écran.</p>
+</header>
+
+<div class="fiche">
+  <h2>Sources, méthode et limites</h2>
+  <ul>
+    <li><strong>Références versionnées</strong> (texte, pas de lien externe) : <code>docs/technique/particules-pouvoirs.md</code> (fiche technique) et <code>docs/rapports/particules-pouvoirs.md</code> (rapport de test en jeu) ; conception : <code>docs/design/particules-pouvoirs.md</code> ; licence des textures : <code>docs/licenses/particules-pouvoirs.md</code> ; rapport de test détaillé : <code>docs/rapports/captures/particules-pouvoirs/RAPPORT.md</code>.</li>
+    <li><strong>Campagne</strong> : 21/12/2026, campagne initiale 18:10&ndash;18:40 (commit <code>4e6fac6</code>), re-vérification après correctif É1 18:56&ndash;19:01 (commit <code>2c39529</code>) ; JAR final <code>tideworn-0.1.0.jar</code> 18 203 604 o, SHA-256 <code>A9B7EF5F&hellip;5254</code>, build 1653 tests verts ; 12 types de particules et 12 providers enregistrés au démarrage.</li>
+    <li><strong>Ce que prouvent les preuves</strong> : les 12 types custom sont émis, teintés et visibles pour les 16 pouvoirs (4 classes) ; chute/rebond/pose et accroche puis détachement (<code>HAND</code>, <code>PROJECTILE</code>, <code>TARGET</code>) sont prouvés par captures et traces JDI ; audit <code>classes.json</code> : 251 valeurs <code>tideworn:*</code>, 0 valeur <code>minecraft:*</code> ; correctif É1 (<code>trait_arcanique</code> sans particule vanilla) vérifié avec <code>vanilla=0</code>.</li>
+    <li><strong>Méthode</strong> : aucun vol de focus ; captures internes <code>Screenshot.grab</code> sur le thread de rendu via JDI (breakpoint sur <code>Minecraft.renderFrame</code>), introspection JDI du <code>ParticleEngine</code> ; scène en monde plat y=65, midi et météo figés, <code>tw spawn off</code>, cible inerte <code>armor_stand</code> à 2,5 blocs ; effets de potion de test retirés avant les traces finales.</li>
+    <li><strong>Limites</strong> : particules petites en plein cadre (7&ndash;14 px à 1280&times;720) &rarr; zooms &times;2 fournis pour <code>02</code>, <code>05</code> et <code>06</code> ; <code>BURST</code> autour du lanceur quasi invisible en 1<sup>re</sup> personne &rarr; captures en 3<sup>e</sup> personne pour les frames clés ; bureau virtuel caché &asymp; 30 FPS hors JDI (&asymp; 10 FPS avec breakpoint) ; <code>Screenshot.grab</code> peut refléter la frame précédente (~100 ms de décalage).</li>
+  </ul>
+</div>
+
+<nav class="sommaire" aria-label="Sommaire">
+  <h2>Sommaire</h2>
+  <ul>
+    <li><a href="#types">Les 12 types et leurs textures</a> <span class="compte">(1 planche)</span></li>
+    <li><a href="#chute">Chute, rebond et pose</a> <span class="compte">(7 figures)</span></li>
+    <li><a href="#accroche">Accroché puis détaché</a> <span class="compte">(7 figures)</span></li>
+    <li><a href="#pouvoirs">Les 16 pouvoirs en jeu</a> <span class="compte">(23 figures)</span></li>
+    <li><a href="#recap">Tableau des 16 pouvoirs et limites</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section id="types">
+    <h2>Les 12 types <code>tideworn:*</code> et leurs textures</h2>
+    <p class="section-desc">Planche des <strong>textures sources générées localement</strong> par <code>tools/gen-particules-pouvoirs.ps1</code> (12 PNG RGBA 8 bits : onze 16&times;16 et <code>shock_ring</code> 32&times;32), affichées en agrandissement <strong>&times;8 NearestNeighbor</strong>. Ces textures sont <strong>neutres en luminance</strong> (R = G = B, alpha = forme) et représentées ici <strong>avant teinte MULTIPLY</strong> : en jeu, la couleur vient du champ <code>color</code> de chaque phase. Les étiquettes de la planche sont les identifiants ASCII des 12 types.</p>
+    <div class="grille">
+      <figure id="fig-a1">
+        <a href="./planche-textures-particules.png"><img src="./planche-textures-particules.png" width="1216" height="1062" alt="Planche des 12 textures sources de particules Tideworn, agrandies ×8 NearestNeighbor sur fond sombre : ember_fall, brass_shard, rune_spark, arcane_shard, droplet_fall, foam_bubble, tide_orb, mist_puff, leaf_fall, abyss_ash, shock_ring et weapon_trail, avant teinte MULTIPLY." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">A1</span> <span class="titre">Planche des 12 textures sources (avant teinte MULTIPLY)</span>
+          <span class="legende">Textures sources générées localement, avant teinte MULTIPLY : losange incandescent (<code>ember_fall</code>), éclat de bronze (<code>brass_shard</code>), rune (<code>rune_spark</code>), cristal (<code>arcane_shard</code>), goutte (<code>droplet_fall</code>), bulle d'écume (<code>foam_bubble</code>), orbe de marée (<code>tide_orb</code>), volute de brume (<code>mist_puff</code>), feuille (<code>leaf_fall</code>), cendre (<code>abyss_ash</code>), anneau de choc 32&times;32 (<code>shock_ring</code>) et traînée effilée (<code>weapon_trail</code>). Agrandissement &times;8 NearestNeighbor, fond sombre, étiquettes ASCII des identifiants.</span>
+          <span class="meta">Planche 1216&times;1062 &middot; 12 textures 16&times;16 + <code>shock_ring</code> 32&times;32 &middot; 12 PNG sources de 1 108 o à 4 196 o &middot; aucune teinte appliquée</span>
+          <span class="fichier">Fichier : planche-textures-particules.png (généré pour cette galerie à partir des 12 PNG de <code>mod/src/main/resources/assets/tideworn/textures/particle/</code>)</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="tableau">
+      <table>
+        <caption>Les 12 types custom <code>tideworn:*</code> (catalogue de conception, 0 particule vanilla dans les VFX des 16 pouvoirs)</caption>
+        <thead>
+          <tr><th scope="col">ID</th><th scope="col">Rôle</th><th scope="col">Signature / teinte défaut</th><th scope="col">Texture</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><code>tideworn:ember_fall</code></th><td>Braise qui tombe (chute, rebond, pose)</td><td>Guerrier &middot; <code>#FFB347</code></td><td>16&times;16</td></tr>
+          <tr><th scope="row"><code>tideworn:brass_shard</code></th><td>Éclat de bronze/cuivre projeté qui retombe</td><td>Guerrier &middot; <code>#D89A5E</code></td><td>16&times;16</td></tr>
+          <tr><th scope="row"><code>tideworn:rune_spark</code></th><td>Étincelle/rune montante (orbite si accrochée)</td><td>Arcaniste &middot; <code>#9B8CFF</code></td><td>16&times;16</td></tr>
+          <tr><th scope="row"><code>tideworn:arcane_shard</code></th><td>Éclat cristallin arcanique (chute/éclatement)</td><td>Arcaniste &middot; <code>#B7A8FF</code></td><td>16&times;16</td></tr>
+          <tr><th scope="row"><code>tideworn:droplet_fall</code></th><td>Goutte d'eau de mer qui tombe</td><td>Mage des marées &middot; <code>#5CC9C2</code></td><td>16&times;16</td></tr>
+          <tr><th scope="row"><code>tideworn:foam_bubble</code></th><td>Bulle d'écume qui monte en oscillant</td><td>Mage des marées &middot; <code>#EAF2F7</code></td><td>16&times;16</td></tr>
+          <tr><th scope="row"><code>tideworn:tide_orb</code></th><td>Orbe/goutte de marée lumineuse (orbite si accrochée)</td><td>Mage des marées &middot; <code>#5CC9C2</code></td><td>16&times;16</td></tr>
+          <tr><th scope="row"><code>tideworn:mist_puff</code></th><td>Volute de brume/poussière</td><td>Rôdeur des brumes &middot; <code>#C4D6CC</code></td><td>16&times;16</td></tr>
+          <tr><th scope="row"><code>tideworn:leaf_fall</code></th><td>Feuille/algue brumeuse qui tombe en tournoyant</td><td>Rôdeur des brumes &middot; <code>#8FAF9C</code></td><td>16&times;16</td></tr>
+          <tr><th scope="row"><code>tideworn:abyss_ash</code></th><td>Cendre des abysses (dérive lente en tombant)</td><td>Transverse &middot; <code>#16242E</code></td><td>16&times;16</td></tr>
+          <tr><th scope="row"><code>tideworn:shock_ring</code></th><td>Anneau de choc / onde en expansion</td><td>Transverse &middot; <code>#F0C28A</code></td><td>32&times;32</td></tr>
+          <tr><th scope="row"><code>tideworn:weapon_trail</code></th><td>Traînée accrochée (émettrice) puis détachée en enfants</td><td>Transverse &middot; <code>#F0C28A</code></td><td>16&times;16</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="chute">
+    <h2>Chute, rebond et pose</h2>
+    <p class="section-desc">Frames nettes de particules <strong>qui tombent</strong> (gravité, tournoiement, rebond/pose au sol) : <code>meteore_arcanique</code> (<code>arcane_shard</code>) avec les recadrages <strong>&times;2</strong> <code>05-zoom</code> et <code>06-zoom</code>, puis <code>frappe_du_quai</code> (<code>ember_fall</code>, <code>brass_shard</code>, <code>abyss_ash</code>) avec <code>02</code> (+ zoom &times;2) et <code>03</code>. Les comptages cités proviennent des traces JDI du rapport de test.</p>
+    <div class="grille">
+      <figure id="fig-b1">
+        <a href="./05-arcaniste-meteore-arcanique-onde-chute.png"><img src="./05-arcaniste-meteore-arcanique-onde-chute.png" width="1280" height="720" alt="Météore arcanique à 1300 ms, vue 1re personne : 31 anneaux de choc violets en couronne, 45 éclats cristallins dont 34 en chute, 6 volutes de brume et 20 étincelles de rune autour de la cible." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">B1</span> <span class="titre"><code>meteore_arcanique</code> &mdash; onde et chute</span>
+          <span class="legende">Arcaniste, 1300 ms, 1<sup>re</sup> personne : 31 <code>shock_ring</code> violets en couronne + <strong>45 <code>arcane_shard</code> dont 34 en chute</strong> (7 posés) + 6 <code>mist_puff</code> + 20 <code>rune_spark</code> (102 particules custom, 0 vanilla) ; grand anneau blanc (<code>scale=3.0</code>) près de l'épée.</span>
+          <span class="meta">1280&times;720 &middot; plein cadre, HUD masqué</span>
+          <span class="fichier">Fichier : 05-arcaniste-meteore-arcanique-onde-chute.png</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-b2">
+        <a href="./05-arcaniste-meteore-arcanique-onde-chute-zoom.png"><img src="./05-arcaniste-meteore-arcanique-onde-chute-zoom.png" width="1160" height="640" alt="Recadrage ×2 de la frame 05 : cristaux violets en chute et anneaux de choc violets nets autour de la cible." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">B2</span> <span class="titre">Zoom &times;2 de la frame 05</span>
+          <span class="legende">Recadrage <strong>&times;2</strong> (1160&times;640) de <code>05</code> : cristaux <code>arcane_shard</code> en chute et anneaux violets nets. Signalé comme recadrage agrandi, pas une capture plein cadre.</span>
+          <span class="meta">1160&times;640 &middot; recadrage &times;2</span>
+          <span class="fichier">Fichier : 05-arcaniste-meteore-arcanique-onde-chute-zoom.png</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-b3">
+        <a href="./06-arcaniste-meteore-arcanique-chute.png"><img src="./06-arcaniste-meteore-arcanique-chute.png" width="1280" height="720" alt="Météore arcanique à 1000 ms, vue 3e personne : éclats cristallins répartis et posés autour du joueur, complément de la frame de chute précédente." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">B3</span> <span class="titre"><code>meteore_arcanique</code> &mdash; éclats retombés</span>
+          <span class="legende">Arcaniste, 1000 ms, 3<sup>e</sup> personne : 20 <code>arcane_shard</code> répartis/posés autour du joueur (tous <code>onGround</code> à cet instant d'après la trace) + 20 <code>rune_spark</code> ; complément « retombés/dispersés » de B1.</span>
+          <span class="meta">1280&times;720 &middot; 3<sup>e</sup> personne</span>
+          <span class="fichier">Fichier : 06-arcaniste-meteore-arcanique-chute.png</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-b4">
+        <a href="./06-arcaniste-meteore-arcanique-chute-zoom.png"><img src="./06-arcaniste-meteore-arcanique-chute-zoom.png" width="1240" height="760" alt="Recadrage ×2 de la frame 06 : éclats cristallins retombés autour du joueur en 3e personne." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">B4</span> <span class="titre">Zoom &times;2 de la frame 06</span>
+          <span class="legende">Recadrage <strong>&times;2</strong> (1240&times;760) de <code>06</code> : éclats retombés autour du joueur. Signalé comme recadrage agrandi.</span>
+          <span class="meta">1240&times;760 &middot; recadrage &times;2</span>
+          <span class="fichier">Fichier : 06-arcaniste-meteore-arcanique-chute-zoom.png</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-b5">
+        <a href="./02-guerrier-frappe-du-quai-chute-detache.png"><img src="./02-guerrier-frappe-du-quai-chute-detache.png" width="1280" height="720" alt="Frappe du quai à 660 ms, vue 3e personne avec épée : braises, éclats de cuivre et cendres détachés dispersés en l'air et au sol autour du joueur." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">B5</span> <span class="titre"><code>frappe_du_quai</code> &mdash; chute après détachement</span>
+          <span class="legende">Guerrier, 660 ms, 3<sup>e</sup> personne : l'émetteur <code>weapon_trail|HAND</code> a déjà disparu ; 62 enfants détachés (<code>ember_fall</code> 34, <code>brass_shard</code> 22, <code>abyss_ash</code> 6) dispersés en l'air et au sol (23 <code>ember_fall</code> + 4 <code>brass_shard</code> encore en l'air).</span>
+          <span class="meta">1280&times;720 &middot; 3<sup>e</sup> personne</span>
+          <span class="fichier">Fichier : 02-guerrier-frappe-du-quai-chute-detache.png</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-b6">
+        <a href="./02-guerrier-frappe-du-quai-chute-detache-zoom.png"><img src="./02-guerrier-frappe-du-quai-chute-detache-zoom.png" width="1320" height="740" alt="Recadrage ×2 de la frame 02 : éclats de cuivre en suspension et au sol autour du joueur en 3e personne." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">B6</span> <span class="titre">Zoom &times;2 de la frame 02</span>
+          <span class="legende">Recadrage <strong>&times;2</strong> (1320&times;740) du joueur : éclats cuivre en suspension et au sol bien visibles. Signalé comme recadrage agrandi.</span>
+          <span class="meta">1320&times;740 &middot; recadrage &times;2</span>
+          <span class="fichier">Fichier : 02-guerrier-frappe-du-quai-chute-detache-zoom.png</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-b7">
+        <a href="./03-guerrier-frappe-du-quai-sol.png"><img src="./03-guerrier-frappe-du-quai-sol.png" width="1280" height="720" alt="Frappe du quai à 1050 ms : braises et éclats posés au sol autour du joueur, émetteur disparu." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">B7</span> <span class="titre"><code>frappe_du_quai</code> &mdash; pose au sol</span>
+          <span class="legende">Guerrier, 1050 ms : 62 enfants restants (<code>ember_fall</code>/<code>brass_shard</code>/<code>abyss_ash</code>) posés au sol autour du joueur (émetteur disparu depuis 660 ms).</span>
+          <span class="meta">1280&times;720 &middot; 3<sup>e</sup> personne</span>
+          <span class="fichier">Fichier : 03-guerrier-frappe-du-quai-sol.png</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="accroche">
+    <h2>Accroché puis détaché</h2>
+    <p class="section-desc">Preuves d'<strong>accroche à une ancre puis détachement en chute libre</strong> : <code>frappe_du_quai</code> (ancre <code>HAND</code> disparue à 660 ms, figures C1/C2), <code>trait_arcanique</code> (ancre <code>PROJECTILE</code>, C3/C4, après correctif <code>2c39529</code>), <code>bouclier_arcanique</code> (ancre <code>HAND</code>, C5), <code>chaine_eclairs</code> (ancre <code>TARGET</code>, C6) et <code>trait_des_brumes</code> (ancre <code>PROJECTILE</code>, C7).</p>
+    <div class="grille">
+      <figure id="fig-c1">
+        <a href="./02-guerrier-frappe-du-quai-chute-detache.png"><img src="./02-guerrier-frappe-du-quai-chute-detache.png" width="1280" height="720" alt="Frappe du quai à 660 ms : l'émetteur accroché à la main a disparu, les enfants braises et éclats sont détachés autour du joueur." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">C1</span> <span class="titre"><code>frappe_du_quai</code> &mdash; ancre <code>HAND</code> détachée</span>
+          <span class="legende">Guerrier, 660 ms : émetteur <code>weapon_trail|HAND|e:2</code> présent à 360 ms et 500 ms puis <strong>absent dès 660 ms</strong> (trace JDI) ; 62 enfants encore présents de 660 à 1350 ms. Capture reprise de B5.</span>
+          <span class="meta">1280&times;720 &middot; 3<sup>e</sup> personne</span>
+          <span class="fichier">Fichier : 02-guerrier-frappe-du-quai-chute-detache.png</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-c2">
+        <a href="./02-guerrier-frappe-du-quai-chute-detache-zoom.png"><img src="./02-guerrier-frappe-du-quai-chute-detache-zoom.png" width="1320" height="740" alt="Recadrage ×2 de la frame 02 : éclats cuivre détachés de la main, en l'air et au sol." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">C2</span> <span class="titre">Zoom &times;2 &mdash; enfants détachés</span>
+          <span class="legende">Recadrage <strong>&times;2</strong> (1320&times;740) de C1 : les éclats cuivre détachés de l'arme sont nets. Capture reprise de B6.</span>
+          <span class="meta">1320&times;740 &middot; recadrage &times;2</span>
+          <span class="fichier">Fichier : 02-guerrier-frappe-du-quai-chute-detache-zoom.png</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-c3">
+        <a href="./07-arcaniste-trait-arcanique-projectile.png"><img src="./07-arcaniste-trait-arcanique-projectile.png" width="1280" height="720" alt="Trait arcanique à 620 ms après correctif : grosses étincelles de rune violettes et éclats cristallins lilas autour de la cible, sans particule vanilla." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">C3</span> <span class="titre"><code>trait_arcanique</code> &mdash; ancre <code>PROJECTILE</code></span>
+          <span class="legende">Arcaniste, 620 ms (échantillon à 778 ms), <strong>après correctif <code>2c39529</code></strong> : 91 particules custom (40 <code>arcane_shard</code> dont 16 en chute, 39 <code>rune_spark</code>, 10 <code>shock_ring</code>, 2 <code>weapon_trail</code>, 2 émetteurs <code>PROJECTILE</code> <code>e:4</code>/<code>e:-1</code>) ; <strong>0 particule vanilla</strong>.</span>
+          <span class="meta">1280&times;720 &middot; 1<sup>re</sup> personne</span>
+          <span class="fichier">Fichier : 07-arcaniste-trait-arcanique-projectile.png</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-c4">
+        <a href="./07b-arcaniste-trait-arcanique-impact.png"><img src="./07b-arcaniste-trait-arcanique-impact.png" width="1280" height="720" alt="Trait arcanique à 760 ms après correctif : étincelles de rune blanches et lilas d'impact près de la cible, éclats en chute et anneaux de choc, sans vanilla." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">C4</span> <span class="titre"><code>trait_arcanique</code> &mdash; impact custom</span>
+          <span class="legende">Arcaniste, 760 ms (échantillon à 934 ms), <strong>après correctif</strong> : <code>rune_spark</code> blancs/lilas d'impact près de la cible + <code>arcane_shard</code> en chute + <code>shock_ring</code> (53 particules custom, 0 vanilla).</span>
+          <span class="meta">1280&times;720 &middot; 1<sup>re</sup> personne</span>
+          <span class="fichier">Fichier : 07b-arcaniste-trait-arcanique-impact.png</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-c5">
+        <a href="./08-arcaniste-bouclier-arcanique-hand.png"><img src="./08-arcaniste-bouclier-arcanique-hand.png" width="1280" height="720" alt="Bouclier arcanique à 520 ms, vue 3e personne : étincelles de rune en orbite autour de la main et de l'arme, éclats lilas en chute et anneaux de choc." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">C5</span> <span class="titre"><code>bouclier_arcanique</code> &mdash; ancre <code>HAND</code></span>
+          <span class="legende">Arcaniste, 520 ms, 3<sup>e</sup> personne : 17 <code>rune_spark</code> (orbite autour de la main/arme, émetteur <code>rune_spark|HAND|e:2</code>) + 26 <code>arcane_shard</code> lilas en chute + 14 <code>shock_ring</code> (57 particules custom, 0 vanilla).</span>
+          <span class="meta">1280&times;720 &middot; 3<sup>e</sup> personne</span>
+          <span class="fichier">Fichier : 08-arcaniste-bouclier-arcanique-hand.png</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-c6">
+        <a href="./10-mage-chaine-eclairs-cible.png"><img src="./10-mage-chaine-eclairs-cible.png" width="1280" height="720" alt="Chaîne d'éclairs à 820 ms : étincelles de rune cyan et émetteur de traînée accroché sur le porte-armure, gouttes en chute sous la cible." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">C6</span> <span class="titre"><code>chaine_eclairs</code> &mdash; ancre <code>TARGET</code></span>
+          <span class="legende">Mage des marées, 820 ms, 1<sup>re</sup> personne : 49 <code>rune_spark</code> cyan + émetteur <code>weapon_trail|TARGET|e:45</code> sur le porte-armure (<code>remaining 6/8</code>, <code>liveChildren 3</code>) + 3 <code>droplet_fall</code> en chute sous la cible (53 particules custom, 0 vanilla).</span>
+          <span class="meta">1280&times;720 &middot; 1<sup>re</sup> personne</span>
+          <span class="fichier">Fichier : 10-mage-chaine-eclairs-cible.png</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-c7">
+        <a href="./11-rodeur-trait-des-brumes-projectile.png"><img src="./11-rodeur-trait-des-brumes-projectile.png" width="1280" height="720" alt="Trait des brumes à 560 ms : volutes de brume grise et claire autour du porte-armure, feuilles en chute." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">C7</span> <span class="titre"><code>trait_des_brumes</code> &mdash; ancre <code>PROJECTILE</code></span>
+          <span class="legende">Rôdeur des brumes, 560 ms, 1<sup>re</sup> personne : 32 <code>mist_puff</code> gris/écume autour du porte-armure (émetteur <code>weapon_trail|PROJECTILE|e:46</code>, <code>remaining 5/8</code>, <code>liveChildren 4</code>) + 15 <code>leaf_fall</code> en chute (48 particules custom, 0 vanilla).</span>
+          <span class="meta">1280&times;720 &middot; 1<sup>re</sup> personne</span>
+          <span class="fichier">Fichier : 11-rodeur-trait-des-brumes-projectile.png</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="pouvoirs">
+    <h2>Les 16 pouvoirs en jeu</h2>
+    <p class="section-desc">Les 23 captures retenues (12 numérotées, <code>07b</code> après correctif, 3 recadrages <strong>&times;2</strong>, annexes <code>13</code>&ndash;<code>19</code>), dans l'ordre des noms de fichiers, avec pour chacune le pouvoir, la classe, l'instant après le lancement et ce que l'image montre réellement. Les captures de <code>meteore_arcanique</code> (B1&ndash;B4) et <code>frappe_du_quai</code> (B5&ndash;B7) sont reprises ici.</p>
+    <div class="grille">
+      <figure id="fig-d01">
+        <a href="./01-guerrier-frappe-du-quai-hud.png"><img src="./01-guerrier-frappe-du-quai-hud.png" width="1280" height="720" alt="Frappe du quai à 600 ms avec HUD Tideworn visible : carte du personnage, mana 84 sur 95, barre de pouvoirs, cible Porte-armure 20 sur 20, braises et éclats cuivre près de l'épaule et de la cible." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">D01</span> <span class="titre"><code>frappe_du_quai</code> &mdash; <span class="classe-or">Guerrier</span></span>
+          <span class="legende">~600 ms, 1<sup>re</sup> personne, <strong>HUD Tideworn visible</strong> (non-régression : carte perso, mana 84/95, barre de pouvoirs, cible « Porte-armure 20/20 ») ; quelques braises/éclats cuivre au sol autour de la cible et près de l'épaule.</span>
+          <span class="meta">1280&times;720 &middot; 1<sup>re</sup> personne &middot; HUD visible</span>
+          <span class="fichier">Fichier : 01-guerrier-frappe-du-quai-hud.png</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-d02">
+        <a href="./02-guerrier-frappe-du-quai-chute-detache.png"><img src="./02-guerrier-frappe-du-quai-chute-detache.png" width="1280" height="720" alt="Frappe du quai à 660 ms, vue 3e personne avec épée : 62 enfants braises, éclats cuivre et cendres détachés autour du joueur, émetteur main disparu." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">D02</span> <span class="titre"><code>frappe_du_quai</code> &mdash; <span class="classe-or">Guerrier</span></span>
+          <span class="legende">660 ms, 3<sup>e</sup> personne, joueur + épée : émetteur <code>weapon_trail|HAND</code> déjà disparu ; 62 enfants détachés (<code>ember_fall</code> 34, <code>brass_shard</code> 22, <code>abyss_ash</code> 6) dispersés en l'air et au sol (23 <code>ember_fall</code> + 4 <code>brass_shard</code> encore en l'air).</span>
+          <span class="meta">1280&times;720 &middot; 3<sup>e</sup> personne</span>
+          <span class="fichier">Fichier : 02-guerrier-frappe-du-quai-chute-detache.png</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-d03">
+        <a href="./02-guerrier-frappe-du-quai-chute-detache-zoom.png"><img src="./02-guerrier-frappe-du-quai-chute-detache-zoom.png" width="1320" height="740" alt="Recadrage ×2 de la frame 02 : éclats cuivre en suspension et au sol autour du joueur." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">D03</span> <span class="titre">Zoom &times;2 &mdash; <code>frappe_du_quai</code> (<span class="classe-or">Guerrier</span>)</span>
+          <span class="legende">Recadrage <strong>&times;2</strong> (1320&times;740) du joueur à 660 ms : éclats cuivre en suspension et au sol bien visibles.</span>
+          <span class="meta">1320&times;740 &middot; recadrage &times;2</span>
+          <span class="fichier">Fichier : 02-guerrier-frappe-du-quai-chute-detache-zoom.png</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-d04">
+        <a href="./03-guerrier-frappe-du-quai-sol.png"><img src="./03-guerrier-frappe-du-quai-sol.png" width="1280" height="720" alt="Frappe du quai à 1050 ms : 62 braises et éclats posés au sol autour du joueur." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">D04</span> <span class="titre"><code>frappe_du_quai</code> &mdash; <span class="classe-or">Guerrier</span></span>
+          <span class="legende">1050 ms : 62 enfants restants (<code>ember_fall</code>/<code>brass_shard</code>/<code>abyss_ash</code>) posés au sol autour du joueur (émetteur disparu depuis 660 ms).</span>
+          <span class="meta">1280&times;720 &middot; 3<sup>e</sup> personne</span>
+          <span class="fichier">Fichier : 03-guerrier-frappe-du-quai-sol.png</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-d05">
+        <a href="./04-guerrier-cri-du-contremaitre-onde.png"><img src="./04-guerrier-cri-du-contremaitre-onde.png" width="1280" height="720" alt="Cri du contremaître à 470 ms : 60 anneaux de choc cuivre orangés en deux vagues au sol autour de l'arène et 12 cendres sombres." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">D05</span> <span class="titre"><code>cri_du_contremaitre</code> &mdash; <span class="classe-or">Guerrier</span></span>
+          <span class="legende">470 ms : 60 <code>shock_ring</code> cuivre orangés (2 vagues de 30) en couronne au sol autour de l'arène + 12 <code>abyss_ash</code> sombres (72 particules custom, 0 vanilla).</span>
+          <span class="meta">1280&times;720 &middot; 1<sup>re</sup> personne</span>
+          <span class="fichier">Fichier : 04-guerrier-cri-du-contremaitre-onde.png</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-d06">
+        <a href="./05-arcaniste-meteore-arcanique-onde-chute.png"><img src="./05-arcaniste-meteore-arcanique-onde-chute.png" width="1280" height="720" alt="Météore arcanique à 1300 ms : 31 anneaux violets, 45 éclats dont 34 en chute, volutes et étincelles de rune autour de la cible." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">D06</span> <span class="titre"><code>meteore_arcanique</code> &mdash; <span class="classe-violet">Arcaniste</span></span>
+          <span class="legende">1300 ms : 31 <code>shock_ring</code> violets en couronne + 45 <code>arcane_shard</code> dont 34 en chute (7 posés) + 6 <code>mist_puff</code> + 20 <code>rune_spark</code> (102 custom, 0 vanilla) + grand anneau blanc (<code>scale=3.0</code>) près de l'épée.</span>
+          <span class="meta">1280&times;720 &middot; 1<sup>re</sup> personne</span>
+          <span class="fichier">Fichier : 05-arcaniste-meteore-arcanique-onde-chute.png</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-d07">
+        <a href="./05-arcaniste-meteore-arcanique-onde-chute-zoom.png"><img src="./05-arcaniste-meteore-arcanique-onde-chute-zoom.png" width="1160" height="640" alt="Recadrage ×2 de la frame 05 : cristaux en chute et anneaux violets nets." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">D07</span> <span class="titre">Zoom &times;2 &mdash; <code>meteore_arcanique</code> (<span class="classe-violet">Arcaniste</span>)</span>
+          <span class="legende">Recadrage <strong>&times;2</strong> (1160&times;640) : cristaux <code>arcane_shard</code> en chute et anneaux violets nets.</span>
+          <span class="meta">1160&times;640 &middot; recadrage &times;2</span>
+          <span class="fichier">Fichier : 05-arcaniste-meteore-arcanique-onde-chute-zoom.png</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-d08">
+        <a href="./06-arcaniste-meteore-arcanique-chute.png"><img src="./06-arcaniste-meteore-arcanique-chute.png" width="1280" height="720" alt="Météore arcanique à 1000 ms, vue 3e personne : 20 éclats cristallins posés autour du joueur et 20 étincelles de rune." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">D08</span> <span class="titre"><code>meteore_arcanique</code> &mdash; <span class="classe-violet">Arcaniste</span></span>
+          <span class="legende">1000 ms, 3<sup>e</sup> personne : 20 <code>arcane_shard</code> répartis/posés autour du joueur + 20 <code>rune_spark</code> ; complément « retombés/dispersés » de D06.</span>
+          <span class="meta">1280&times;720 &middot; 3<sup>e</sup> personne</span>
+          <span class="fichier">Fichier : 06-arcaniste-meteore-arcanique-chute.png</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-d09">
+        <a href="./06-arcaniste-meteore-arcanique-chute-zoom.png"><img src="./06-arcaniste-meteore-arcanique-chute-zoom.png" width="1240" height="760" alt="Recadrage ×2 de la frame 06 : éclats cristallins retombés autour du joueur." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">D09</span> <span class="titre">Zoom &times;2 &mdash; <code>meteore_arcanique</code> (<span class="classe-violet">Arcaniste</span>)</span>
+          <span class="legende">Recadrage <strong>&times;2</strong> (1240&times;760) de la frame 06.</span>
+          <span class="meta">1240&times;760 &middot; recadrage &times;2</span>
+          <span class="fichier">Fichier : 06-arcaniste-meteore-arcanique-chute-zoom.png</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-d10">
+        <a href="./07-arcaniste-trait-arcanique-projectile.png"><img src="./07-arcaniste-trait-arcanique-projectile.png" width="1280" height="720" alt="Trait arcanique à 620 ms après correctif : étincelles de rune violettes et éclats lilas autour de la cible, 0 particule vanilla." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">D10</span> <span class="titre"><code>trait_arcanique</code> &mdash; <span class="classe-violet">Arcaniste</span></span>
+          <span class="legende">620 ms (échantillon à 778 ms), <strong>après correctif <code>2c39529</code></strong> : 91 particules custom (40 <code>arcane_shard</code> dont 16 en chute, 39 <code>rune_spark</code>, 10 <code>shock_ring</code>, 2 <code>weapon_trail</code>, 2 émetteurs <code>PROJECTILE</code>) ; <strong>0 vanilla</strong> (<code>DustParticle=0</code>, <code>CritParticle=0</code>).</span>
+          <span class="meta">1280&times;720 &middot; 1<sup>re</sup> personne</span>
+          <span class="fichier">Fichier : 07-arcaniste-trait-arcanique-projectile.png</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-d11">
+        <a href="./07b-arcaniste-trait-arcanique-impact.png"><img src="./07b-arcaniste-trait-arcanique-impact.png" width="1280" height="720" alt="Trait arcanique à 760 ms après correctif : étincelles d'impact blanches et lilas, éclats en chute et anneaux de choc, 0 vanilla." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">D11</span> <span class="titre"><code>trait_arcanique</code> &mdash; <span class="classe-violet">Arcaniste</span></span>
+          <span class="legende">760 ms (échantillon à 934 ms), <strong>après correctif</strong> : <code>rune_spark</code> blancs/lilas d'impact près de la cible + <code>arcane_shard</code> en chute + <code>shock_ring</code> (53 particules custom, 0 vanilla).</span>
+          <span class="meta">1280&times;720 &middot; 1<sup>re</sup> personne</span>
+          <span class="fichier">Fichier : 07b-arcaniste-trait-arcanique-impact.png</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-d12">
+        <a href="./08-arcaniste-bouclier-arcanique-hand.png"><img src="./08-arcaniste-bouclier-arcanique-hand.png" width="1280" height="720" alt="Bouclier arcanique à 520 ms, 3e personne : étincelles de rune en orbite autour de la main, éclats lilas en chute, anneaux de choc." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">D12</span> <span class="titre"><code>bouclier_arcanique</code> &mdash; <span class="classe-violet">Arcaniste</span></span>
+          <span class="legende">520 ms, 3<sup>e</sup> personne : 17 <code>rune_spark</code> (orbite autour de la main/arme, émetteur <code>rune_spark|HAND|e:2</code>) + 26 <code>arcane_shard</code> lilas en chute + 14 <code>shock_ring</code> (57 particules custom, 0 vanilla).</span>
+          <span class="meta">1280&times;720 &middot; 3<sup>e</sup> personne</span>
+          <span class="fichier">Fichier : 08-arcaniste-bouclier-arcanique-hand.png</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-d13">
+        <a href="./09-mage-vague-de-maree-tide-orb.png"><img src="./09-mage-vague-de-maree-tide-orb.png" width="1280" height="720" alt="Vague de marée à 480 ms : 100 orbes de marée turquoise, 16 anneaux de bulles d'écume blancs, 5 gouttes en chute et 4 volutes de brume." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">D13</span> <span class="titre"><code>vague_de_maree</code> &mdash; <span class="classe-turquoise">Mage des marées</span></span>
+          <span class="legende">480 ms, 1<sup>re</sup> personne : <strong>100 <code>tide_orb</code> turquoise</strong> + 16 anneaux <code>foam_bubble</code> blancs + 5 <code>droplet_fall</code> en chute + 4 <code>mist_puff</code> (125 particules custom, 0 vanilla).</span>
+          <span class="meta">1280&times;720 &middot; 1<sup>re</sup> personne</span>
+          <span class="fichier">Fichier : 09-mage-vague-de-maree-tide-orb.png</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-d14">
+        <a href="./10-mage-chaine-eclairs-cible.png"><img src="./10-mage-chaine-eclairs-cible.png" width="1280" height="720" alt="Chaîne d'éclairs à 820 ms : 49 étincelles de rune cyan, émetteur de traînée accroché sur le porte-armure et 3 gouttes en chute sous la cible." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">D14</span> <span class="titre"><code>chaine_eclairs</code> &mdash; <span class="classe-turquoise">Mage des marées</span></span>
+          <span class="legende">820 ms, 1<sup>re</sup> personne : 49 <code>rune_spark</code> cyan + émetteur <code>weapon_trail|TARGET|e:45</code> sur le porte-armure (<code>remaining 6/8</code>, <code>liveChildren 3</code>) + 3 <code>droplet_fall</code> en chute sous la cible (53 particules custom, 0 vanilla).</span>
+          <span class="meta">1280&times;720 &middot; 1<sup>re</sup> personne</span>
+          <span class="fichier">Fichier : 10-mage-chaine-eclairs-cible.png</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-d15">
+        <a href="./11-rodeur-trait-des-brumes-projectile.png"><img src="./11-rodeur-trait-des-brumes-projectile.png" width="1280" height="720" alt="Trait des brumes à 560 ms : 32 volutes de brume autour du porte-armure et 15 feuilles en chute." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">D15</span> <span class="titre"><code>trait_des_brumes</code> &mdash; <span class="classe-brume">Rôdeur des brumes</span></span>
+          <span class="legende">560 ms, 1<sup>re</sup> personne : 32 <code>mist_puff</code> gris/écume autour du porte-armure (émetteur <code>weapon_trail|PROJECTILE|e:46</code>, <code>remaining 5/8</code>, <code>liveChildren 4</code>) + 15 <code>leaf_fall</code> en chute (48 particules custom, 0 vanilla).</span>
+          <span class="meta">1280&times;720 &middot; 1<sup>re</sup> personne</span>
+          <span class="fichier">Fichier : 11-rodeur-trait-des-brumes-projectile.png</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-d16">
+        <a href="./12-rodeur-pluie-de-fleches-onde.png"><img src="./12-rodeur-pluie-de-fleches-onde.png" width="1280" height="720" alt="Pluie de flèches à 1960 ms, 3e personne : 10 anneaux de choc blancs autour du joueur, 24 volutes de brume et 12 éclats cristallins." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">D16</span> <span class="titre"><code>pluie_de_fleches</code> &mdash; <span class="classe-brume">Rôdeur des brumes</span></span>
+          <span class="legende">1960 ms, 3<sup>e</sup> personne : 10 <code>shock_ring</code> blancs autour du joueur + 24 <code>mist_puff</code> + 12 <code>arcane_shard</code> (4 en chute, 7 posés) (46 particules custom, 0 vanilla).</span>
+          <span class="meta">1280&times;720 &middot; 3<sup>e</sup> personne</span>
+          <span class="fichier">Fichier : 12-rodeur-pluie-de-fleches-onde.png</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-d17">
+        <a href="./13-guerrier-mur-de-boucliers.png"><img src="./13-guerrier-mur-de-boucliers.png" width="1280" height="720" alt="Mur de boucliers à 460 ms : gros éclats de bronze cuivre en chute depuis le haut de l'écran et éclats au sol autour du porte-armure." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">D17</span> <span class="titre"><code>mur_de_boucliers</code> &mdash; <span class="classe-or">Guerrier</span></span>
+          <span class="legende">460 ms, 1<sup>re</sup> personne : gros <code>brass_shard</code> cuivre en chute depuis le haut de l'écran + éclats/braises au sol autour du porte-armure (124 particules custom ; 2 <code>SpellParticle</code> d'effet de potion, hors VFX).</span>
+          <span class="meta">1280&times;720 &middot; 1<sup>re</sup> personne</span>
+          <span class="fichier">Fichier : 13-guerrier-mur-de-boucliers.png</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-d18">
+        <a href="./14-guerrier-charge-du-belier.png"><img src="./14-guerrier-charge-du-belier.png" width="1280" height="720" alt="Charge du bélier à 700 ms après la ruée : 90 particules custom, braises au sol et volute de brume près du porte-armure, 0 vanilla à cet instant." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">D18</span> <span class="titre"><code>charge_du_belier</code> &mdash; <span class="classe-or">Guerrier</span></span>
+          <span class="legende">700 ms, 1<sup>re</sup> personne après la ruée : 90 particules custom (<code>ember_fall</code>/<code>brass_shard</code>/<code>abyss_ash</code>/<code>mist_puff</code>/<code>shock_ring</code>/<code>weapon_trail</code>), braises au sol et volute de brume près du porte-armure (0 vanilla à cet instant).</span>
+          <span class="meta">1280&times;720 &middot; 1<sup>re</sup> personne</span>
+          <span class="fichier">Fichier : 14-guerrier-charge-du-belier.png</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-d19">
+        <a href="./15-arcaniste-eclat-arcanique.png"><img src="./15-arcaniste-eclat-arcanique.png" width="1280" height="720" alt="Éclat arcanique à 620 ms : nuée de petits éclats cristallins et étincelles de rune violets autour du porte-armure." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">D19</span> <span class="titre"><code>eclat_arcanique</code> &mdash; <span class="classe-violet">Arcaniste</span></span>
+          <span class="legende">620 ms, 1<sup>re</sup> personne : nuée de petits <code>arcane_shard</code> et <code>rune_spark</code> violets autour du porte-armure (104 particules custom, 0 vanilla).</span>
+          <span class="meta">1280&times;720 &middot; 1<sup>re</sup> personne</span>
+          <span class="fichier">Fichier : 15-arcaniste-eclat-arcanique.png</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-d20">
+        <a href="./16-mage-source-de-lumiere.png"><img src="./16-mage-source-de-lumiere.png" width="1280" height="720" alt="Source de lumière à 760 ms : anneaux de bulles d'écume blancs, orbes de marée turquoise et étincelles de rune blanches." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">D20</span> <span class="titre"><code>source_de_lumiere</code> &mdash; <span class="classe-turquoise">Mage des marées</span></span>
+          <span class="legende">760 ms, 1<sup>re</sup> personne : anneaux <code>foam_bubble</code> blancs + <code>tide_orb</code> turquoise + <code>rune_spark</code> blancs (118 particules custom, 0 vanilla).</span>
+          <span class="meta">1280&times;720 &middot; 1<sup>re</sup> personne</span>
+          <span class="fichier">Fichier : 16-mage-source-de-lumiere.png</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-d21">
+        <a href="./17-mage-colonne-des-marees.png"><img src="./17-mage-colonne-des-marees.png" width="1280" height="720" alt="Colonne des marées à 860 ms : étincelles de rune et gouttes turquoise, volutes de brume autour du porte-armure." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">D21</span> <span class="titre"><code>colonne_des_marees</code> &mdash; <span class="classe-turquoise">Mage des marées</span></span>
+          <span class="legende">860 ms, 1<sup>re</sup> personne : <code>rune_spark</code>/<code>droplet_fall</code> turquoise et <code>mist_puff</code> autour du porte-armure (98 particules custom, 0 vanilla ; <code>tide_orb</code> <code>TARGET</code> en point fixe <code>e:-1</code>, repli prévu car l'émission est au-dessus de la cible).</span>
+          <span class="meta">1280&times;720 &middot; 1<sup>re</sup> personne</span>
+          <span class="fichier">Fichier : 17-mage-colonne-des-marees.png</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-d22">
+        <a href="./18-rodeur-pas-de-brume.png"><img src="./18-rodeur-pas-de-brume.png" width="1280" height="720" alt="Pas de brume à 450 ms, 3e personne en ruée : 69 particules custom, volutes de brume autour du joueur, anneaux de choc blancs au sol, feuilles et étincelles en chute." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">D22</span> <span class="titre"><code>pas_de_brume</code> &mdash; <span class="classe-brume">Rôdeur des brumes</span></span>
+          <span class="legende">450 ms, 3<sup>e</sup> personne (ruée) : 69 particules custom &mdash; <code>mist_puff</code> gris/écume autour du joueur, <code>shock_ring</code> blancs au sol, <code>leaf_fall</code>/<code>rune_spark</code> en chute, émetteur <code>weapon_trail|HAND|e:2</code> ; 5 <code>SpellParticle</code> (effet Vitesse, hors VFX).</span>
+          <span class="meta">1280&times;720 &middot; 3<sup>e</sup> personne</span>
+          <span class="fichier">Fichier : 18-rodeur-pas-de-brume.png</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-d23">
+        <a href="./19-rodeur-piege-de-brume.png"><img src="./19-rodeur-piege-de-brume.png" width="1280" height="720" alt="Piège de brume à 1000 ms : grosses volutes de brume grise translucide, cercles de choc et petits feuilles et étincelles autour du porte-armure." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">D23</span> <span class="titre"><code>piege_de_brume</code> &mdash; <span class="classe-brume">Rôdeur des brumes</span></span>
+          <span class="legende">1000 ms, 1<sup>re</sup> personne : grosses volutes <code>mist_puff</code> gris translucide + cercles <code>shock_ring</code> + petits <code>leaf_fall</code>/<code>rune_spark</code> autour du porte-armure (82 particules custom, 0 vanilla). Réserve : <code>mist_puff</code> paraît un bloc gris très pixelisé vu de près.</span>
+          <span class="meta">1280&times;720 &middot; 1<sup>re</sup> personne</span>
+          <span class="fichier">Fichier : 19-rodeur-piege-de-brume.png</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="recap">
+    <h2>Tableau récapitulatif des 16 pouvoirs</h2>
+    <p class="section-desc">Pour chaque pouvoir : classe, types custom émis (conception et audit <code>classes.json</code> : 100 % <code>tideworn:*</code>), accroche éventuelle et captures correspondantes (numéros des figures ci-dessus / noms de fichiers sources).</p>
+    <div class="tableau">
+      <table>
+        <caption>16 pouvoirs de classe &mdash; particules custom <code>tideworn:*</code>, accroche et captures</caption>
+        <thead>
+          <tr><th scope="col">Classe</th><th scope="col">Pouvoir</th><th scope="col">Types custom</th><th scope="col">Accroche</th><th scope="col">Captures</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row" class="classe-or">Guerrier</th><td><code>frappe_du_quai</code></td><td><code>weapon_trail</code>, <code>ember_fall</code>, <code>brass_shard</code>, <code>abyss_ash</code></td><td><code>HAND</code> (t0/t6) &rarr; détachement en <code>ember_fall</code></td><td><code>01</code>, <code>02</code> (+ zoom), <code>03</code> (B5&ndash;B7, D01&ndash;D04)</td></tr>
+          <tr><th scope="row" class="classe-or">Guerrier</th><td><code>cri_du_contremaitre</code></td><td><code>shock_ring</code>, <code>brass_shard</code>, <code>ember_fall</code>, <code>abyss_ash</code>, <code>mist_puff</code></td><td>&mdash;</td><td><code>04</code> (D05)</td></tr>
+          <tr><th scope="row" class="classe-or">Guerrier</th><td><code>mur_de_boucliers</code></td><td><code>brass_shard</code>, <code>ember_fall</code>, <code>rune_spark</code>, <code>shock_ring</code></td><td>&mdash;</td><td><code>13</code> (D17)</td></tr>
+          <tr><th scope="row" class="classe-or">Guerrier</th><td><code>charge_du_belier</code></td><td><code>weapon_trail</code>, <code>brass_shard</code>, <code>ember_fall</code>, <code>abyss_ash</code>, <code>mist_puff</code>, <code>shock_ring</code></td><td><code>HAND</code> (t0/t8) &rarr; détachement en <code>ember_fall</code></td><td><code>14</code> (D18)</td></tr>
+          <tr><th scope="row" class="classe-violet">Arcaniste</th><td><code>trait_arcanique</code></td><td><code>rune_spark</code>, <code>arcane_shard</code>, <code>shock_ring</code>, <code>weapon_trail</code></td><td><code>PROJECTILE</code> (t8/t12) &rarr; détachement en <code>arcane_shard</code></td><td><code>07</code>, <code>07b</code> (C3/C4, D10/D11) &mdash; après correctif <code>2c39529</code></td></tr>
+          <tr><th scope="row" class="classe-violet">Arcaniste</th><td><code>eclat_arcanique</code></td><td><code>rune_spark</code>, <code>arcane_shard</code>, <code>shock_ring</code>, <code>mist_puff</code></td><td>&mdash;</td><td><code>15</code> (D19)</td></tr>
+          <tr><th scope="row" class="classe-violet">Arcaniste</th><td><code>bouclier_arcanique</code></td><td><code>rune_spark</code>, <code>arcane_shard</code>, <code>shock_ring</code></td><td><code>HAND</code> (t0) &rarr; détachement en <code>arcane_shard</code></td><td><code>08</code> (C5, D12)</td></tr>
+          <tr><th scope="row" class="classe-violet">Arcaniste</th><td><code>meteore_arcanique</code></td><td><code>rune_spark</code>, <code>arcane_shard</code>, <code>shock_ring</code>, <code>mist_puff</code></td><td>&mdash;</td><td><code>05</code> (+ zoom), <code>06</code> (+ zoom) (B1&ndash;B4, D06&ndash;D09)</td></tr>
+          <tr><th scope="row" class="classe-turquoise">Mage des marées</th><td><code>vague_de_maree</code></td><td><code>tide_orb</code>, <code>foam_bubble</code>, <code>droplet_fall</code>, <code>mist_puff</code></td><td>&mdash;</td><td><code>09</code> (D13)</td></tr>
+          <tr><th scope="row" class="classe-turquoise">Mage des marées</th><td><code>source_de_lumiere</code></td><td><code>tide_orb</code>, <code>rune_spark</code>, <code>foam_bubble</code>, <code>droplet_fall</code>, <code>shock_ring</code></td><td>&mdash;</td><td><code>16</code> (D20)</td></tr>
+          <tr><th scope="row" class="classe-turquoise">Mage des marées</th><td><code>chaine_eclairs</code></td><td><code>shock_ring</code>, <code>rune_spark</code>, <code>weapon_trail</code>, <code>droplet_fall</code></td><td><code>TARGET</code> (t10&ndash;t15) &rarr; détachement en <code>droplet_fall</code></td><td><code>10</code> (C6, D14)</td></tr>
+          <tr><th scope="row" class="classe-turquoise">Mage des marées</th><td><code>colonne_des_marees</code></td><td><code>rune_spark</code>, <code>foam_bubble</code>, <code>mist_puff</code>, <code>tide_orb</code>, <code>droplet_fall</code>, <code>shock_ring</code></td><td><code>TARGET</code> (t15, <code>tide_orb</code>) &rarr; repli point fixe <code>e:-1</code></td><td><code>17</code> (D21)</td></tr>
+          <tr><th scope="row" class="classe-brume">Rôdeur des brumes</th><td><code>trait_des_brumes</code></td><td><code>mist_puff</code>, <code>leaf_fall</code>, <code>weapon_trail</code></td><td><code>PROJECTILE</code> (t4&ndash;t10) &rarr; détachement en <code>leaf_fall</code></td><td><code>11</code> (C7, D15)</td></tr>
+          <tr><th scope="row" class="classe-brume">Rôdeur des brumes</th><td><code>pas_de_brume</code></td><td><code>mist_puff</code>, <code>leaf_fall</code>, <code>shock_ring</code>, <code>weapon_trail</code></td><td><code>HAND</code> (t3) &rarr; détachement en <code>leaf_fall</code></td><td><code>18</code> (D22)</td></tr>
+          <tr><th scope="row" class="classe-brume">Rôdeur des brumes</th><td><code>piege_de_brume</code></td><td><code>mist_puff</code>, <code>leaf_fall</code>, <code>rune_spark</code>, <code>shock_ring</code></td><td>&mdash;</td><td><code>19</code> (D23)</td></tr>
+          <tr><th scope="row" class="classe-brume">Rôdeur des brumes</th><td><code>pluie_de_fleches</code></td><td><code>shock_ring</code>, <code>rune_spark</code>, <code>arcane_shard</code>, <code>mist_puff</code>, <code>leaf_fall</code></td><td>&mdash;</td><td><code>12</code> (D16)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="notes">
+      <h3>Note É2 (hors VFX) et limites</h3>
+      <ul>
+        <li><strong>É2 &mdash; <code>SpellParticle</code> d'effets de potion (hors VFX)</strong> : 1 à 8 <code>SpellParticle</code> apparaissent par intermittence pour les pouvoirs qui appliquent un effet de potion vanilla (<code>bouclier_arcanique</code>, <code>mur_de_boucliers</code>, <code>cri_du_contremaitre</code>, <code>source_de_lumiere</code>, <code>pas_de_brume</code>, <code>charge_du_belier</code>). Ce sont les particules d'ambiance de l'effet de jeu, pas des VFX <code>classes.json</code> ; aucun autre particule vanilla n'est émise par les 16 pouvoirs (audit : 0 <code>minecraft:*</code>).</li>
+        <li><strong>Particules petites</strong> : ~7&ndash;14 px en plein cadre à 1280&times;720 (<code>quadSize</code> 0,075&ndash;0,10 bloc) &rarr; zooms <strong>&times;2</strong> fournis et signalés pour <code>02</code>, <code>05</code>, <code>06</code>.</li>
+        <li><strong>BURST autour du lanceur</strong> : quasi invisible en 1<sup>re</sup> personne (spawn à ~0,6 bloc du joueur) &rarr; captures en 3<sup>e</sup> personne pour les frames clés (<code>02</code>, <code>06</code>, <code>08</code>, <code>12</code>, <code>18</code>).</li>
+        <li><strong>Cadence</strong> : bureau virtuel caché &asymp; 30 FPS hors JDI, &asymp; 10 FPS avec breakpoint JDI ; <code>Screenshot.grab</code> peut refléter la frame précédente (~100 ms).</li>
+        <li><strong>Réserves de rendu</strong> : <code>mist_puff</code> (texture 16&times;16) paraît un bloc gris translucide très pixelisé vu de près ; <code>colonne_des_marees</code> résout son <code>tide_orb</code> <code>TARGET</code> en point fixe (<code>e:-1</code>) car l'émission est au-dessus de la cible (&gt; 4 blocs) ; correctif É1 appliqué (<code>trait_arcanique</code> sans particule vanilla, <code>vanilla=0</code>).</li>
+        <li><strong>Scène de test</strong> : monde plat y=65, midi et météo figés, <code>tw spawn off</code>, cible inerte <code>armor_stand</code> ; effets de potion de test retirés avant les traces finales ; instance serveur isolée, répertoire utilisateur local non touché.</li>
+      </ul>
+    </div>
+
+    <p class="note">Rappel : cette galerie est une publication statique (HTML + CSS, sans JavaScript, sans ressource externe) ; les images sont servies depuis ce seul sous-dossier. Les renvois vers la documentation du dépôt Tideworn sont textuels.</p>
+  </section>
+</main>
+
+<p class="retour-bas"><a href="../">&larr; Retour aux prototypes</a></p>
+
+<footer>
+  <p>Tideworn &mdash; galerie du chantier <code>particules-pouvoirs</code> &middot; 21/12/2026 &middot; 12 types <code>tideworn:*</code>, 16 pouvoirs de classe, 24 images (planche des textures + 23 captures du client de test local).</p>
+  <p>Page statique sans JavaScript ni ressource externe ; capturée sur le client de test local, pas sur le serveur officiel.</p>
+</footer>
+
+</div>
+</body>
+</html>
