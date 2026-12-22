@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tideworn — Effets 3D réalistes (POC)</title>
-<meta name="description" content="Tideworn — POC effets 3D réalistes : boule de feu (trident, focalisateur) et météore arcanique. Maillages lisses, flammes animées en plans alpha additifs, preview Three.js locale et vidéos 720p.">
+<meta name="description" content="Tideworn — POC effets 3D réalistes : boule de feu (trident, focalisateur) et météore arcanique. Maillages lisses, langues de flamme alpha additifs, braises détachées, impact (anneau, flash, gerbe), preview Three.js locale et vidéos 720p.">
 <link rel="icon" href="data:,">
 <style>
 :root {
@@ -261,10 +261,10 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
 <header>
   <h1>Tideworn — Effets 3D réalistes (POC)</h1>
   <p class="meta">POC visuel · 2 effets : <code>effet_boule_de_feu</code> (variantes <code>trident</code>, <code>focalisateur</code>) et <code>effet_meteore</code> (<code>arcaniste</code>) · 22/12/2026</p>
-  <p class="intro">Deux effets 3D réalistes dans la direction artistique Fantasy classique : une boule de feu en vol (volume ellipsoïde lisse, trois plans de flamme croisés, halo) puis son impact (anneau en expansion, flashs, lueur au sol), et un météore dont la roche arrondie en ardoise et grès tombe avec une traînée de flammes violet-cristal avant l'impact et la lueur au sol. Aucun cube : maillages procéduraux lisses et textures alpha animées en plans additifs. La preview interactive et les vidéos ci-dessous rejouent les mêmes maillages, textures et paramètres que le rendu du mod ; l'intégration en jeu est vérifiée séparément.</p>
+  <p class="intro">Deux effets 3D réalistes dans la direction artistique Fantasy classique : une boule de feu en vol (volume ellipsoïde à texture projetée jaune-or, douze langues de flamme effilées dressées, braises détachées, halo doux) puis son impact (anneau en expansion, colonne de flammes, flashs, lueur au sol, gerbe de braises), et un météore dont la roche arrondie en ardoise et grès (veines organiques) tombe avec une traînée de flammes violet-cristal dans l'axe de la chute et des braises, avant l'impact (flash, anneau au sol, gerbe) et la lueur au sol. Aucun cube : maillages procéduraux lisses et textures alpha animées en plans additifs. La preview interactive et les vidéos ci-dessous rejouent les mêmes maillages, textures, braises et paramètres que le rendu du mod ; l'intégration en jeu est vérifiée séparément.</p>
   <div class="encadre">
-    <p><strong>Méthode</strong> — sources de vérité <code>docs/design/effets-3d-realistes/</code> (maillages, plans, vitesses UV, teintes) compilées par le générateur Node déterministe <code>tools/gen-effets-3d-realistes.mjs</code> en 8 PNG RGBA (610 029 o) et <code>params.json</code> (copié ici tel quel). La page lit <code>./params.json</code>, charge <code>./textures/</code> et reconstruit les maillages (ellipsoïde 12×8, anneau 64 segments, roche bruitée 16×10 avec partition ardoise/grès) dans Three.js 0.188.0 vendorisé localement (MIT, import map relative). Aucune URL externe n'est chargée.</p>
-    <p><strong>Limites connues</strong> — preview fidèle en paramètres, maillages, textures, blending additif et animation UV, mais pas au pixel près du moteur de jeu (pas de lightmap ni de brouillard Minecraft dans la page, particules custom <code>tideworn:*</code> non simulées). La hauteur de chute du météore est fixée à 4 blocs pour la lisibilité de la preview ; le rendu du mod reste la référence.</p>
+    <p><strong>Méthode</strong> — sources de vérité <code>docs/design/effets-3d-realistes/</code> (maillages, plans, braises, vitesses UV, teintes) compilées par le générateur Node déterministe <code>tools/gen-effets-3d-realistes.mjs</code> en 8 PNG RGBA (505 226 o) et <code>params.json</code> (copié ici tel quel). La page lit <code>./params.json</code>, charge <code>./textures/</code> et reconstruit les maillages (ellipsoïde 16×10 à texture projetée, anneau 64 segments, roche bruitée 18×10 à teinte continue ardoise/grès), les plans, les braises et les impacts dans Three.js 0.188.0 vendorisé localement (MIT, import map relative). Aucune URL externe n'est chargée.</p>
+    <p><strong>Limites connues</strong> — preview fidèle en paramètres, maillages, textures, blending additif et animation UV, mais pas au pixel près du moteur de jeu (pas de lightmap ni de brouillard Minecraft dans la page, particules custom <code>tideworn:*</code> non simulées). La chute du météore utilise la même hauteur que le mod (2,25 blocs, lue dans <code>params.json</code>) ; le rendu du mod reste la référence.</p>
   </div>
 </header>
 
@@ -343,7 +343,7 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
         <source src="./videos/boule_de_feu.mp4" type="video/mp4">
         Votre navigateur ne lit pas la vidéo MP4 : voir <a href="./videos/boule_de_feu.mp4">boule_de_feu.mp4</a>.
       </video>
-      <figcaption>Boule de feu — <code>vol</code> (volume lisse, plans de flamme animés, halo) puis <code>impact</code> (anneau en expansion, flashs, lueur au sol), caméra orbitale.
+      <figcaption>Boule de feu — <code>vol</code> (cœur jaune-or texturé, langues de flamme effilées, braises) puis <code>impact</code> (anneau en expansion, colonne de flammes, flashs, lueur au sol, gerbe de braises), caméra orbitale.
         <span class="fichier">videos/boule_de_feu.mp4 · <span id="poids-video-boule_de_feu">— o · — s</span> · 1280×720 H.264</span>
       </figcaption>
     </figure>
@@ -352,7 +352,7 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
         <source src="./videos/meteore.mp4" type="video/mp4">
         Votre navigateur ne lit pas la vidéo MP4 : voir <a href="./videos/meteore.mp4">meteore.mp4</a>.
       </video>
-      <figcaption>Météore — <code>chute</code> : roche arrondie ardoise/grès, quatre plans de traînée violet-cristal, puis flash et lueur au sol à l'impact, caméra orbitale.
+      <figcaption>Météore — <code>chute</code> : roche arrondie ardoise/grès (veines organiques), traînée de flammes violet-cristal dans l'axe de la chute et braises, puis impact (flash, anneau au sol en expansion, gerbe de braises) et lueur au sol, caméra orbitale.
         <span class="fichier">videos/meteore.mp4 · <span id="poids-video-meteore">— o · — s</span> · 1280×720 H.264</span>
       </figcaption>
     </figure>
@@ -398,7 +398,6 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const TICKS_PAR_SECONDE = 20;
-const HAUTEUR_CHUTE = 4.0;
 const RAYON_SOL = 5.0;
 const VOL_HOVER_Y = 0.8;
 
@@ -407,14 +406,14 @@ const ITEMS = [
     id: 'effet_boule_de_feu',
     nom: 'Boule de feu',
     video: { id: 'boule_de_feu', fichier: './videos/boule_de_feu.mp4', poster: './captures/poster-boule_de_feu.png' },
-    camera: { theta: 0.62, phi: 1.22, rayon: 4.1, cibleY: 0.85 },
+    camera: { theta: 0.62, phi: 1.22, rayon: 4.15, cibleY: 0.86 },
     sequence: ['primaire', 'impact']
   },
   {
     id: 'effet_meteore',
     nom: 'Météore',
     video: { id: 'meteore', fichier: './videos/meteore.mp4', poster: './captures/poster-meteore.png' },
-    camera: { theta: 0.62, phi: 1.22, rayon: 9.6, cibleY: 1.8 },
+    camera: { theta: 0.62, phi: 1.22, rayon: 10.8, cibleY: 2.1 },
     sequence: ['primaire']
   }
 ];
@@ -477,8 +476,35 @@ function fbm3(graine, x, y, z, octaves) {
   return somme / norme;
 }
 
-function estQuadGres(partition, quadIndex) {
-  return hash2(partition.graine, quadIndex, partition.constelle) / 4294967295 < partition.seuilGres;
+function estQuadGres(partition, quadIndex, segments, anneaux) {
+  const j = Math.floor(quadIndex / segments);
+  const i = quadIndex % segments;
+  const theta = 2 * Math.PI * (i + 0.5) / segments;
+  const phi = Math.PI * (j + 0.5) / anneaux;
+  const dx = Math.sin(phi) * Math.cos(theta);
+  const dy = Math.cos(phi);
+  const dz = Math.sin(phi) * Math.sin(theta);
+  return fbm3(partition.graine, dx * partition.frequence, dy * partition.frequence,
+    dz * partition.frequence, partition.octaves) > partition.seuilGres;
+}
+
+function facteurGresRoche(partition, dx, dy, dz) {
+  const n = fbm3(partition.graine, dx * partition.frequence, dy * partition.frequence,
+    dz * partition.frequence, partition.octaves);
+  let t = (n - partition.seuilBas) / (partition.seuilHaut - partition.seuilBas);
+  t = t < 0 ? 0 : t > 1 ? 1 : t;
+  return t * t * (3 - 2 * t);
+}
+
+function teinteRocheJS(partition, dx, dy, dz) {
+  const t = facteurGresRoche(partition, dx, dy, dz);
+  const a = partition.teinteArdoise;
+  const b = partition.teinteGres;
+  return [
+    Math.round(a[0] + (b[0] - a[0]) * t),
+    Math.round(a[1] + (b[1] - a[1]) * t),
+    Math.round(a[2] + (b[2] - a[2]) * t)
+  ];
 }
 
 /* ---------------------------------------------------------------- maillages lisses */
@@ -563,6 +589,7 @@ function geometrieRoche(m, partition) {
   const seg = m.segments;
   const ann = m.anneaux;
   const brut = new Float64Array((ann + 1) * seg * 3);
+  const teintesGrille = new Array((ann + 1) * seg);
   function indice(j, i) { return j * seg + ((i % seg) + seg) % seg; }
   for (let j = 0; j <= ann; j++) {
     const phi = Math.PI * j / ann;
@@ -575,10 +602,12 @@ function geometrieRoche(m, partition) {
       const dz = sp * Math.sin(th);
       const b = fbm3(m.graineBruit, dx * m.frequenceBruit, dy * m.frequenceBruit, dz * m.frequenceBruit, m.octaves);
       const r = m.rayon * (1 + m.amplitudeBruit * b);
-      const o = indice(j, i) * 3;
+      const idx = indice(j, i);
+      const o = idx * 3;
       brut[o] = dx * r;
       brut[o + 1] = dy * r;
       brut[o + 2] = dz * r;
+      teintesGrille[idx] = teinteRocheJS(partition, dx, dy, dz);
     }
   }
   const norm = new Float64Array((ann + 1) * seg * 3);
@@ -617,16 +646,21 @@ function geometrieRoche(m, partition) {
     norm[k * 3 + 1] = norm[k * 3 + 1] * s / l;
     norm[k * 3 + 2] = norm[k * 3 + 2] * s / l;
   }
-  const groupes = { ardoise: { pos: [], norm: [], uv: [] }, gres: { pos: [], norm: [], uv: [] } };
+  const groupes = {
+    ardoise: { pos: [], norm: [], uv: [], col: [] },
+    gres: { pos: [], norm: [], uv: [], col: [] }
+  };
   function pousser(g, k, u, v) {
     g.pos.push(brut[k * 3], brut[k * 3 + 1], brut[k * 3 + 2]);
     g.norm.push(norm[k * 3], norm[k * 3 + 1], norm[k * 3 + 2]);
     g.uv.push(u, v);
+    const t = teintesGrille[k];
+    g.col.push(t[0] / 255, t[1] / 255, t[2] / 255);
   }
   for (let j = 0; j < ann; j++) {
     for (let i = 0; i < seg; i++) {
       const q = j * seg + i;
-      const g = estQuadGres(partition, q) ? groupes.gres : groupes.ardoise;
+      const g = estQuadGres(partition, q, seg, ann) ? groupes.gres : groupes.ardoise;
       const a = indice(j, i);
       const b = indice(j, i + 1);
       const c = indice(j + 1, i);
@@ -650,6 +684,7 @@ function geometrieRoche(m, partition) {
     geo.setAttribute('position', new THREE.Float32BufferAttribute(g.pos, 3));
     geo.setAttribute('normal', new THREE.Float32BufferAttribute(g.norm, 3));
     geo.setAttribute('uv', new THREE.Float32BufferAttribute(g.uv, 2));
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(g.col, 3));
     sortie[nom] = geo;
   }
   return sortie;
@@ -854,32 +889,40 @@ function creerPlan(plan) {
   return { plan: plan, mesh: mesh, mat: mat, tex: tex };
 }
 
+const planGeoPartage = new THREE.PlaneGeometry(1, 1);
+
 function construireEffet(id) {
   const pe = paramsEffet(id);
   const racine = new THREE.Group();
   racine.visible = false;
   const stades = {};
   for (const stageKey of Object.keys(pe.stades)) {
+    const stade = pe.stades[stageKey];
     const groupe = new THREE.Group();
     groupe.visible = false;
     if (id === 'effet_boule_de_feu' && stageKey === 'primaire') groupe.position.y = VOL_HOVER_Y;
     racine.add(groupe);
     const entree = {
-      groupe: groupe, plans: [], lueurs: [],
-      meshBoule: null, meshAnneau: null, anneauMat: null,
-      rocheGroupe: null, rocheCorps: null, rocheMeshes: [], rocheMats: []
+      groupe: groupe, stade: stade, plans: [], lueurs: [], braises: [],
+      meshBoule: null, bouleGeo: null, bouleDef: null,
+      meshAnneau: null, anneauMat: null,
+      rocheGroupe: null, rocheCorps: null, rocheDef: null, rocheMeshes: [], rocheMats: []
     };
     const meshDef = params.maillages[pe.maillages[stageKey]];
     if (meshDef && meshDef.type === 'ellipsoide') {
-      const mat = new THREE.MeshStandardMaterial({
-        color: 0x332211, emissive: 0xffffff, emissiveIntensity: 1.55,
-        roughness: 0.5, metalness: 0.0, transparent: true, opacity: 0.8,
-        blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
+      const geo = geometrieEllipsoide(meshDef);
+      const mat = new THREE.MeshBasicMaterial({
+        map: textures.halo, color: 0xffffff, transparent: true, opacity: 0,
+        blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true,
+        side: THREE.DoubleSide, toneMapped: true
       });
-      const mesh = new THREE.Mesh(geometrieEllipsoide(meshDef), mat);
+      const mesh = new THREE.Mesh(geo, mat);
       mesh.frustumCulled = false;
+      mesh.renderOrder = 1;
       groupe.add(mesh);
       entree.meshBoule = mesh;
+      entree.bouleGeo = geo;
+      entree.bouleDef = meshDef;
     } else if (meshDef && meshDef.type === 'anneau') {
       const mat = new THREE.MeshBasicMaterial({
         map: textures.anneau_impact, color: 0xffffff, transparent: true, opacity: 0,
@@ -889,6 +932,7 @@ function construireEffet(id) {
       const mesh = new THREE.Mesh(geometrieAnneau(meshDef), mat);
       mesh.frustumCulled = false;
       mesh.visible = false;
+      mesh.renderOrder = 1;
       groupe.add(mesh);
       entree.meshAnneau = mesh;
       entree.anneauMat = mat;
@@ -902,28 +946,87 @@ function construireEffet(id) {
       for (const nom of ['ardoise', 'gres']) {
         const texId = params.maillages.partitionRoche[nom === 'ardoise' ? 'textureArdoise' : 'textureGres'];
         const mat = new THREE.MeshStandardMaterial({
-          map: textures[texId], color: 0xffffff, roughness: 0.86, metalness: 0.04,
-          transparent: true, opacity: 1, side: THREE.DoubleSide, depthWrite: true
+          map: textures[texId], color: 0xffffff, roughness: 0.88, metalness: 0.03,
+          vertexColors: true, transparent: true, opacity: 1, side: THREE.DoubleSide,
+          depthWrite: true
         });
         const mesh = new THREE.Mesh(geos[nom], mat);
         mesh.frustumCulled = false;
+        mesh.renderOrder = 0;
         rocheCorps.add(mesh);
         entree.rocheMeshes.push(mesh);
         entree.rocheMats.push(mat);
       }
       entree.rocheGroupe = rocheGroupe;
       entree.rocheCorps = rocheCorps;
+      entree.rocheDef = meshDef;
     }
     for (const plan of (pe.plans[stageKey] || [])) {
       const ePlan = creerPlan(plan);
-      const surRoche = entree.rocheGroupe && plan.id.indexOf('trainee') === 0;
-      (surRoche ? entree.rocheGroupe : groupe).add(ePlan.mesh);
+      ePlan.mesh.renderOrder = 2;
+      const surRoche = plan.ancre === 'roche' && entree.rocheCorps;
+      (surRoche ? entree.rocheCorps : groupe).add(ePlan.mesh);
       entree.plans.push(ePlan);
     }
     for (const lueur of (pe.lueurs[stageKey] || [])) {
       const eLueur = creerPlan(lueur);
+      eLueur.mesh.renderOrder = 4;
       groupe.add(eLueur.mesh);
       entree.lueurs.push(eLueur);
+    }
+    for (const g of (pe.braises && pe.braises[stageKey] || [])) {
+      const chuteTicks = stade.chuteTicks || 0;
+      const hauteur = stade.hauteurChute || 0;
+      const decalage = meshDef && meshDef.rayon ? meshDef.rayon * 0.95 : 0;
+      const fin = g.fenetre.debutTick + g.fenetre.dureeTicks;
+      for (let k = 0; k < g.nombre; k++) {
+        const fr = function (c) { return hash2(g.graine, k, c) / 4294967295; };
+        const etendue = g.etendueNaissanceTicks;
+        const naissance = g.fenetre.debutTick + (etendue > 0 ? Math.floor(fr(1) * etendue) : 0);
+        let vie = g.vieMinTicks + Math.floor(fr(2) * (g.vieMaxTicks - g.vieMinTicks + 1));
+        const max = fin - naissance;
+        if (max < 1) vie = 1; else if (vie > max) vie = max;
+        let baseY = 0;
+        if (g.ancre === 'roche' && chuteTicks > 0 && hauteur > 0) {
+          const pC = Math.max(0, Math.min(1, naissance / chuteTicks));
+          const reste = 1 - pC;
+          baseY = hauteur * reste * reste + decalage;
+        }
+        const az1 = 2 * Math.PI * fr(3);
+        const ce1 = 2 * fr(4) - 1;
+        const se1 = Math.sqrt(Math.max(0, 1 - ce1 * ce1));
+        const dep = [
+          g.offset[0] + g.rayon * se1 * Math.cos(az1),
+          g.offset[1] + baseY + g.rayon * ce1,
+          g.offset[2] + g.rayon * se1 * Math.sin(az1)
+        ];
+        const az2 = 2 * Math.PI * fr(5);
+        const ce2 = 2 * fr(6) - 1;
+        const se2 = Math.sqrt(Math.max(0, 1 - ce2 * ce2));
+        const vit = g.vitesseMin + fr(7) * (g.vitesseMax - g.vitesseMin);
+        const v = [
+          g.vitesseBase[0] + vit * se2 * Math.cos(az2),
+          g.vitesseBase[1] + vit * ce2,
+          g.vitesseBase[2] + vit * se2 * Math.sin(az2)
+        ];
+        const mat = new THREE.MeshBasicMaterial({
+          map: textures[g.texture], color: 0xffffff, transparent: true, opacity: 0,
+          blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true,
+          side: THREE.DoubleSide, toneMapped: true
+        });
+        const mesh = new THREE.Mesh(planGeoPartage, mat);
+        mesh.frustumCulled = false;
+        mesh.visible = false;
+        mesh.renderOrder = 3;
+        groupe.add(mesh);
+        entree.braises.push({
+          groupe: g, mesh: mesh, mat: mat, naissance: naissance, vie: vie,
+          fenetreDebut: g.fenetre.debutTick, fenetreFin: fin,
+          dep: dep, v: v, gravite: g.gravite,
+          tailleBase: g.tailleMin + fr(8) * (g.tailleMax - g.tailleMin),
+          alphaMax: g.alpha, rotDeg: fr(9) * 360
+        });
+      }
     }
     stades[stageKey] = entree;
   }
@@ -940,16 +1043,16 @@ function appliquerVariante(id, varianteNom) {
   for (const stageKey of Object.keys(rt.stades)) {
     const e = rt.stades[stageKey];
     if (e.meshBoule && teintes.volume) {
-      const c = hexCouleur(v[teintes.volume] || '#FFFFFF');
-      e.meshBoule.material.emissive.copy(c);
-      e.meshBoule.material.color.copy(c).multiplyScalar(0.3);
+      e.meshBoule.material.color.copy(hexCouleur(v[teintes.volume] || '#FFFFFF'));
     }
     if (e.meshAnneau && teintes.anneau) {
       e.meshAnneau.material.color.copy(hexCouleur(v[teintes.anneau] || '#FFFFFF'));
     }
     for (const ePlan of e.plans.concat(e.lueurs)) {
-      const cle = ePlan.plan.teinte;
-      ePlan.mat.color.copy(hexCouleur(v[cle] || '#FFFFFF'));
+      ePlan.mat.color.copy(hexCouleur(v[ePlan.plan.teinte] || '#FFFFFF'));
+    }
+    for (const b of e.braises) {
+      b.mat.color.copy(hexCouleur(v[b.groupe.teinte] || '#FFFFFF'));
     }
   }
 }
@@ -969,8 +1072,12 @@ function majPlan(e, tick, alphaStade, camera3d) {
   const dv = (p.vitesseUv ? p.vitesseUv[1] : 0) * tick;
   e.tex.offset.x = du;
   e.tex.offset.y = -dv;
+  const ed = p.echelleDebut !== undefined ? p.echelleDebut : 1;
+  const ef = p.echelleFin !== undefined ? p.echelleFin : 1;
+  const prog = fen.dureeTicks > 0 ? Math.max(0, Math.min(1, (tick - fen.debutTick) / fen.dureeTicks)) : 0;
+  const ech = ed + (ef - ed) * prog;
   const puls = p.pulsationEchelle || { amplitude: 0, periodeTicks: 12, phase: 0 };
-  const fac = 1 + puls.amplitude * Math.sin(2 * Math.PI * tick / puls.periodeTicks + puls.phase);
+  const fac = ech * (1 + puls.amplitude * Math.sin(2 * Math.PI * tick / puls.periodeTicks + puls.phase));
   const off = p.offset || [0, 0, 0];
   if (p.orientation === 'sol') {
     e.mesh.quaternion.identity();
@@ -984,6 +1091,38 @@ function majPlan(e, tick, alphaStade, camera3d) {
     e.mesh.scale.set(p.largeur * fac, p.hauteur * fac, 1);
   }
   e.mat.opacity = Math.max(0, Math.min(1, (p.alpha !== undefined ? p.alpha : 1) * alphaStade));
+}
+
+function majVolume(e, tick, alphaStade, camera3d) {
+  const md = e.bouleDef;
+  const geo = e.bouleGeo;
+  const pos = geo.attributes.position.array;
+  const uv = geo.attributes.uv.array;
+  const q = camera3d.quaternion;
+  const rx = 1 - 2 * (q.y * q.y + q.z * q.z);
+  const ry = 2 * (q.x * q.y + q.w * q.z);
+  const rz = 2 * (q.x * q.z - q.w * q.y);
+  const ux = 2 * (q.x * q.y - q.w * q.z);
+  const uy = 1 - 2 * (q.x * q.x + q.z * q.z);
+  const uz = 2 * (q.y * q.z + q.w * q.x);
+  const angle = tick * md.rotationUvParTick;
+  const ca = Math.cos(angle);
+  const sa = Math.sin(angle);
+  const inv = 1 / (2 * md.rayon);
+  const ech = md.echelleUv;
+  for (let i = 0, j = 0; i < pos.length; i += 3, j += 2) {
+    const x = pos[i], y = pos[i + 1], z = pos[i + 2];
+    const du = (x * rx + y * ry + z * rz) * inv;
+    const dv = (x * ux + y * uy + z * uz) * inv;
+    uv[j] = 0.5 + ech * (du * ca - dv * sa);
+    uv[j + 1] = 0.5 + ech * (du * sa + dv * ca);
+  }
+  geo.attributes.uv.needsUpdate = true;
+  const puls = md.pulsation || { amplitude: 0, periodeTicks: 12, phase: 0 };
+  const pulse = 1 + puls.amplitude * Math.sin(2 * Math.PI * tick / puls.periodeTicks + puls.phase);
+  e.meshBoule.scale.set(pulse, pulse, pulse);
+  e.meshBoule.material.opacity = 0.72 * alphaStade;
+  e.meshBoule.visible = alphaStade > 0.001;
 }
 
 function mettreAJourEffet(id, stageKey, tSec) {
@@ -1002,8 +1141,7 @@ function mettreAJourEffet(id, stageKey, tSec) {
   const progression = dureeTicks > 0 ? tick / dureeTicks : 0;
 
   if (e.meshBoule) {
-    e.meshBoule.material.opacity = 0.8 * alphaStade;
-    e.meshBoule.visible = alphaStade > 0.001;
+    majVolume(e, tick, alphaStade, camera);
   }
   if (e.meshAnneau) {
     const m = params.maillages[pe.maillages[stageKey]];
@@ -1013,12 +1151,18 @@ function mettreAJourEffet(id, stageKey, tSec) {
     e.meshAnneau.visible = alphaStade > 0.001;
   }
   if (e.rocheGroupe) {
-    const chuteTicks = stade.chuteTicks || dureeTicks;
-    const pChute = Math.max(0, Math.min(1, tick / chuteTicks));
-    e.rocheGroupe.position.y = HAUTEUR_CHUTE * (1 - pChute) * (1 - pChute);
-    for (const mesh of e.rocheMeshes) {
-      mesh.rotation.set(tick * 0.025, tick * 0.07, tick * 0.018);
+    const md = e.rocheDef;
+    const chuteTicks = stade.chuteTicks || 0;
+    const hauteur = stade.hauteurChute || 0;
+    let chuteY = 0;
+    if (chuteTicks > 0 && hauteur > 0) {
+      const pChute = Math.max(0, Math.min(1, tick / chuteTicks));
+      const reste = 1 - pChute;
+      chuteY = hauteur * reste * reste;
     }
+    e.rocheGroupe.position.y = chuteY;
+    const rot = md.rotationParTick || [0.025, 0.07, 0.018];
+    for (const mesh of e.rocheMeshes) mesh.rotation.set(tick * rot[0], tick * rot[1], tick * rot[2]);
     for (const mat of e.rocheMats) {
       mat.opacity = alphaStade;
       mat.transparent = alphaStade < 0.999;
@@ -1026,6 +1170,23 @@ function mettreAJourEffet(id, stageKey, tSec) {
     e.rocheGroupe.visible = alphaStade > 0.001;
   }
   for (const ePlan of e.plans) majPlan(ePlan, tick, alphaStade, camera);
+  for (const b of e.braises) {
+    const age = tick - b.naissance;
+    const visible = age > 0 && age < b.vie && tick >= b.fenetreDebut && tick < b.fenetreFin;
+    b.mesh.visible = visible;
+    if (!visible) continue;
+    const p2 = age / b.vie;
+    const x = b.dep[0] + b.v[0] * age;
+    const y = b.dep[1] + b.v[1] * age + 0.5 * b.gravite * age * age;
+    const z = b.dep[2] + b.v[2] * age;
+    const taille = b.tailleBase * (1 - 0.55 * p2);
+    const alpha = b.alphaMax * Math.sin(Math.PI * p2) * alphaStade;
+    qRoulis.setFromAxisAngle(axeZ, b.rotDeg * Math.PI / 180);
+    b.mesh.quaternion.copy(camera.quaternion).multiply(qRoulis);
+    b.mesh.position.set(x, y, z);
+    b.mesh.scale.set(taille, taille, 1);
+    b.mat.opacity = Math.max(0, Math.min(1, alpha));
+  }
   for (const eLueur of e.lueurs) majPlan(eLueur, tick, alphaStade, camera);
 }
 
@@ -1083,6 +1244,7 @@ function texturesDe(id) {
   for (const stageKey of Object.keys(pe.stades)) {
     for (const p of (pe.plans[stageKey] || [])) set.add(p.texture);
     for (const l of (pe.lueurs[stageKey] || [])) set.add(l.texture);
+    for (const b of (pe.braises && pe.braises[stageKey] || [])) set.add(b.texture);
     const md = params.maillages[pe.maillages[stageKey]];
     if (md) {
       if (md.type === 'anneau') set.add('anneau_impact');
