@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tideworn — Effets 3D réalistes (POC)</title>
+<meta name="description" content="Tideworn — POC effets 3D réalistes : boule de feu (trident, focalisateur) et météore arcanique. Maillages lisses, flammes animées en plans alpha additifs, preview Three.js locale et vidéos 720p.">
+<link rel="icon" href="data:,">
+<style>
+:root {
+  --fond: #08090c;
+  --carte: #0d0f14;
+  --carte2: #141821;
+  --carte-bord: #263041;
+  --or: #c9a24a;
+  --or-clair: #e8ce80;
+  --texte: #eef1f7;
+  --texte-doux: #c2c9d6;
+  --bordure: #2a3445;
+  --ok: #7fd6a4;
+  --alerte: #e8a06a;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.page { max-width: 1120px; margin: 0 auto; padding: 14px 14px 40px; }
+a { color: var(--or-clair); }
+a:hover, a:focus { color: #ffffff; }
+.retour { font-size: 0.95rem; margin: 0 0 10px; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 0.3rem 0 0.5rem; color: var(--or-clair); }
+h2 {
+  font-size: 1.2rem;
+  margin: 2rem 0 0.8rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--bordure);
+  color: var(--or-clair);
+}
+h3 { font-size: 1rem; margin: 0 0 4px; color: var(--or-clair); }
+.intro { margin: 0 0 0.8rem; color: var(--texte-doux); }
+.encadre {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 0 0 12px;
+  font-size: 0.92rem;
+  color: var(--texte-doux);
+}
+.encadre p { margin: 0.25rem 0; }
+.encadre strong { color: var(--texte); }
+code, .mono {
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+}
+code {
+  background: #111621;
+  border: 1px solid var(--bordure);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+.meta { font-size: 0.86rem; color: var(--texte-doux); margin: 0 0 4px; }
+
+/* ---------- Preview Three.js ---------- */
+.viewer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 14px;
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .viewer { grid-template-columns: 1fr; }
+}
+.scene-cadre {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #05060a;
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  overflow: hidden;
+}
+#scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+#scene:active { cursor: grabbing; }
+.pastille {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  background: rgba(8, 9, 12, 0.82);
+  border: 1px solid var(--carte-bord);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  color: var(--texte-doux);
+  pointer-events: none;
+  max-width: calc(100% - 20px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pastille.ok { color: var(--ok); }
+.pastille.erreur { color: var(--alerte); }
+.msg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 18px;
+  background: rgba(8, 9, 12, 0.94);
+  color: var(--texte);
+  margin: 0;
+  z-index: 2;
+}
+.msg[hidden] { display: none; }
+.aide { font-size: 0.84rem; color: var(--texte-doux); margin: 8px 0 0; }
+.panneau {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 0.9rem;
+}
+.groupe { display: flex; flex-direction: column; gap: 6px; }
+.etiquette {
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+}
+.boutons { display: flex; flex-wrap: wrap; gap: 6px; }
+.btn {
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--texte);
+  background: var(--carte2);
+  border: 1px solid var(--bordure);
+  border-radius: 7px;
+  padding: 5px 9px;
+  cursor: pointer;
+  line-height: 1.25;
+}
+.btn:hover { border-color: var(--or); }
+.btn:focus-visible { outline: 2px solid var(--or-clair); outline-offset: 1px; }
+.btn[aria-pressed="true"] {
+  background: var(--or);
+  border-color: var(--or-clair);
+  color: #10150f;
+  font-weight: 600;
+}
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn[hidden] { display: none; }
+.ligne { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.case { display: flex; align-items: center; gap: 6px; font-size: 0.84rem; color: var(--texte-doux); cursor: pointer; }
+.case input { accent-color: var(--or); width: 15px; height: 15px; }
+.curseur { display: flex; flex-direction: column; gap: 2px; font-size: 0.84rem; color: var(--texte-doux); }
+.curseur span { display: flex; justify-content: space-between; gap: 8px; }
+.curseur input[type="range"] { width: 100%; accent-color: var(--or); }
+.clips, .poids-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; font-size: 0.8rem; }
+.clips li { display: flex; justify-content: space-between; gap: 8px; color: var(--texte-doux); }
+.clips li strong { color: var(--texte); font-weight: 600; }
+.poids-courant {
+  font-size: 0.78rem;
+  color: var(--texte);
+  background: #0a0d13;
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+  padding: 5px 7px;
+  overflow-wrap: anywhere;
+}
+.poids-liste li {
+  border-left: 2px solid transparent;
+  padding: 2px 0 2px 6px;
+  color: var(--texte-doux);
+  overflow-wrap: anywhere;
+}
+.poids-liste li.courant { border-left-color: var(--or); color: var(--texte); }
+.poids-liste .nom-item { color: var(--texte); }
+
+/* ---------- Galerie ---------- */
+.videos { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 920px) {
+  .videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+figure {
+  margin: 0 0 18px;
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.videos figure { margin: 0; }
+figure a { display: block; background: #0a0c11; }
+img, video { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+video { width: 100%; background: #05060a; }
+figcaption {
+  padding: 10px 13px;
+  font-size: 0.9rem;
+  color: var(--texte);
+  border-top: 1px solid var(--carte-bord);
+  overflow-wrap: anywhere;
+}
+figcaption .fichier {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: var(--texte-doux);
+}
+.captures { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 760px) {
+  .captures { grid-template-columns: 1fr 1fr; }
+}
+.captures figure { margin: 0; }
+.liens { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (min-width: 760px) {
+  .liens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.lien-carte {
+  display: block;
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  padding: 10px 12px;
+  text-decoration: none;
+  color: var(--texte);
+}
+.lien-carte:hover, .lien-carte:focus { border-color: var(--or); color: #ffffff; }
+.lien-carte span { display: block; font-size: 0.8rem; color: var(--texte-doux); margin-top: 2px; }
+footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./three/build/three.module.js",
+    "three/addons/": "./three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div class="page">
+
+<nav class="retour"><a href="../">← Retour aux prototypes</a></nav>
+
+<header>
+  <h1>Tideworn — Effets 3D réalistes (POC)</h1>
+  <p class="meta">POC visuel · 2 effets : <code>effet_boule_de_feu</code> (variantes <code>trident</code>, <code>focalisateur</code>) et <code>effet_meteore</code> (<code>arcaniste</code>) · 22/12/2026</p>
+  <p class="intro">Deux effets 3D réalistes dans la direction artistique Fantasy classique : une boule de feu en vol (volume ellipsoïde lisse, trois plans de flamme croisés, halo) puis son impact (anneau en expansion, flashs, lueur au sol), et un météore dont la roche arrondie en ardoise et grès tombe avec une traînée de flammes violet-cristal avant l'impact et la lueur au sol. Aucun cube : maillages procéduraux lisses et textures alpha animées en plans additifs. La preview interactive et les vidéos ci-dessous rejouent les mêmes maillages, textures et paramètres que le rendu du mod ; l'intégration en jeu est vérifiée séparément.</p>
+  <div class="encadre">
+    <p><strong>Méthode</strong> — sources de vérité <code>docs/design/effets-3d-realistes/</code> (maillages, plans, vitesses UV, teintes) compilées par le générateur Node déterministe <code>tools/gen-effets-3d-realistes.mjs</code> en 8 PNG RGBA (610 029 o) et <code>params.json</code> (copié ici tel quel). La page lit <code>./params.json</code>, charge <code>./textures/</code> et reconstruit les maillages (ellipsoïde 12×8, anneau 64 segments, roche bruitée 16×10 avec partition ardoise/grès) dans Three.js 0.188.0 vendorisé localement (MIT, import map relative). Aucune URL externe n'est chargée.</p>
+    <p><strong>Limites connues</strong> — preview fidèle en paramètres, maillages, textures, blending additif et animation UV, mais pas au pixel près du moteur de jeu (pas de lightmap ni de brouillard Minecraft dans la page, particules custom <code>tideworn:*</code> non simulées). La hauteur de chute du météore est fixée à 4 blocs pour la lisibilité de la preview ; le rendu du mod reste la référence.</p>
+  </div>
+</header>
+
+<main>
+
+<section id="preview">
+  <h2>Preview 3D interactive (Three.js local)</h2>
+  <div class="viewer">
+    <div class="scene-col">
+      <div class="scene-cadre" id="scene-cadre">
+        <canvas id="scene" aria-label="Aperçu 3D interactif de l'effet réaliste sélectionné"></canvas>
+        <noscript><p class="msg">La preview 3D interactive nécessite JavaScript. Les vidéos et captures ci-dessous restent consultables.</p></noscript>
+        <div id="msg-webgl" class="msg" hidden>WebGL n'est pas disponible dans ce navigateur : la preview 3D interactive est désactivée. Les vidéos et captures ci-dessous montrent quand même les effets 3D réalistes.</div>
+        <div id="etat-chargement" class="pastille">Chargement des textures et paramètres…</div>
+      </div>
+      <p class="aide">Souris ou tactile : glisser pour orbiter, molette ou pincer pour zoomer, clic droit ou deux doigts pour déplacer la cible. Choisissez l'effet, la variante et le stade (vol, impact, chute) ; le curseur de temps, la vitesse et la boucle pilotent l'animation. Pour la <strong>Boule de feu</strong>, la séquence enchaîne <code>vol</code> puis <code>impact</code> ; décochez « Boucle de la séquence » pour une lecture unique.</p>
+    </div>
+    <aside class="panneau" aria-label="Contrôles de la preview">
+      <div class="groupe" role="group" aria-label="Choisir l'effet">
+        <span class="etiquette">Effet</span>
+        <div class="boutons" id="boutons-item">
+          <button type="button" class="btn" data-item="effet_boule_de_feu" aria-pressed="true" disabled>Boule de feu</button>
+          <button type="button" class="btn" data-item="effet_meteore" aria-pressed="false" disabled>Météore</button>
+        </div>
+      </div>
+      <div class="groupe" role="group" aria-label="Choisir la variante">
+        <span class="etiquette">Variante</span>
+        <div class="boutons" id="boutons-variante">
+          <button type="button" class="btn" data-variante="trident" aria-pressed="true" disabled>Trident</button>
+          <button type="button" class="btn" data-variante="focalisateur" aria-pressed="false" disabled>Focalisateur</button>
+          <button type="button" class="btn" data-variante="arcaniste" aria-pressed="false" disabled hidden>Arcaniste</button>
+        </div>
+      </div>
+      <div class="groupe" role="group" aria-label="Choisir le stade">
+        <span class="etiquette">Stade</span>
+        <div class="boutons" id="boutons-anim">
+          <button type="button" class="btn" data-anim="primaire" aria-pressed="true" disabled>Vol</button>
+          <button type="button" class="btn" data-anim="impact" aria-pressed="false" disabled>Impact</button>
+        </div>
+      </div>
+      <div class="groupe">
+        <span class="etiquette">Lecture</span>
+        <div class="ligne">
+          <button type="button" id="btn-lecture" class="btn" aria-pressed="true" disabled>Pause</button>
+          <label class="case"><input type="checkbox" id="chk-boucle" checked disabled> Boucle de la séquence</label>
+        </div>
+        <label class="curseur">Temps
+          <span><span id="val-temps" class="mono">0,00 / 0,00 s</span></span>
+          <input type="range" id="scrub" min="0" max="1" step="0.005" value="0" disabled>
+        </label>
+        <label class="curseur">Vitesse
+          <span><span id="val-vitesse" class="mono">1,00×</span></span>
+          <input type="range" id="vitesse" min="0.25" max="2" step="0.05" value="1" disabled>
+        </label>
+        <label class="case"><input type="checkbox" id="chk-rotation" disabled> Rotation auto de la caméra</label>
+      </div>
+      <div class="groupe">
+        <span class="etiquette">Stades (durées réelles)</span>
+        <ul id="clips" class="clips"></ul>
+      </div>
+      <div class="groupe">
+        <span class="etiquette">Poids (textures + vidéos)</span>
+        <div id="poids-courant" class="mono poids-courant">—</div>
+        <ul id="poids-liste" class="poids-liste"></ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="videos">
+  <h2>Vidéos (1280×720, H.264 MP4)</h2>
+  <p class="intro">Une vidéo courte par effet, rendue image par image depuis la même scène Three.js (temps fixes, caméra orbitale) puis encodée avec ffmpeg. La boule de feu enchaîne vol puis impact avec un impact au ralenti ; le météore montre la chute de la roche, la traînée de flamme, puis l'impact et la lueur au sol.</p>
+  <div class="videos">
+    <figure>
+      <video data-video="boule_de_feu" controls loop muted playsinline preload="metadata" poster="./captures/poster-boule_de_feu.png" width="1280" height="720" aria-label="Vidéo Boule de feu : vol, flamme animée, puis impact et lueur au sol">
+        <source src="./videos/boule_de_feu.mp4" type="video/mp4">
+        Votre navigateur ne lit pas la vidéo MP4 : voir <a href="./videos/boule_de_feu.mp4">boule_de_feu.mp4</a>.
+      </video>
+      <figcaption>Boule de feu — <code>vol</code> (volume lisse, plans de flamme animés, halo) puis <code>impact</code> (anneau en expansion, flashs, lueur au sol), caméra orbitale.
+        <span class="fichier">videos/boule_de_feu.mp4 · <span id="poids-video-boule_de_feu">— o · — s</span> · 1280×720 H.264</span>
+      </figcaption>
+    </figure>
+    <figure>
+      <video data-video="meteore" controls loop muted playsinline preload="metadata" poster="./captures/poster-meteore.png" width="1280" height="720" aria-label="Vidéo Météore : chute de la roche, traînée de flamme, impact et lueur au sol">
+        <source src="./videos/meteore.mp4" type="video/mp4">
+        Votre navigateur ne lit pas la vidéo MP4 : voir <a href="./videos/meteore.mp4">meteore.mp4</a>.
+      </video>
+      <figcaption>Météore — <code>chute</code> : roche arrondie ardoise/grès, quatre plans de traînée violet-cristal, puis flash et lueur au sol à l'impact, caméra orbitale.
+        <span class="fichier">videos/meteore.mp4 · <span id="poids-video-meteore">— o · — s</span> · 1280×720 H.264</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="captures">
+  <h2>Captures de la preview</h2>
+  <div class="captures">
+    <figure>
+      <a href="./captures/01-preview-effet_boule_de_feu.png"><img src="./captures/01-preview-effet_boule_de_feu.png" width="1280" height="720" alt="Capture de la page : preview 3D Boule de feu en vol, flamme et volume lisse" loading="lazy" decoding="async"></a>
+      <figcaption>Preview réelle de la page — Boule de feu, <code>vol</code> (variante trident).
+        <span class="fichier">captures/01-preview-effet_boule_de_feu.png</span>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="./captures/02-preview-effet_meteore.png"><img src="./captures/02-preview-effet_meteore.png" width="1280" height="720" alt="Capture de la page : preview 3D Météore pendant la chute, roche lisse et traînée de flamme" loading="lazy" decoding="async"></a>
+      <figcaption>Preview réelle de la page — Météore, <code>chute</code> (roche lisse et traînée de flamme).
+        <span class="fichier">captures/02-preview-effet_meteore.png</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="liens">
+  <h2>Retour</h2>
+  <div class="liens">
+    <a class="lien-carte" href="../">Hub des prototypes<span>Toutes les galeries</span></a>
+    <a class="lien-carte" href="../effets-3d/">Galerie effets-3d<span>POC précédent (GeckoLib, cubes)</span></a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Tideworn — galerie <code>effets-3d-realistes/</code> · page autonome sans dépendance réseau · Three.js 0.188.0 (MIT) vendorisé localement · <a href="../">retour au hub</a>.
+</footer>
+
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const TICKS_PAR_SECONDE = 20;
+const HAUTEUR_CHUTE = 4.0;
+const RAYON_SOL = 5.0;
+const VOL_HOVER_Y = 0.8;
+
+const ITEMS = [
+  {
+    id: 'effet_boule_de_feu',
+    nom: 'Boule de feu',
+    video: { id: 'boule_de_feu', fichier: './videos/boule_de_feu.mp4', poster: './captures/poster-boule_de_feu.png' },
+    camera: { theta: 0.62, phi: 1.22, rayon: 4.1, cibleY: 0.85 },
+    sequence: ['primaire', 'impact']
+  },
+  {
+    id: 'effet_meteore',
+    nom: 'Météore',
+    video: { id: 'meteore', fichier: './videos/meteore.mp4', poster: './captures/poster-meteore.png' },
+    camera: { theta: 0.62, phi: 1.22, rayon: 9.6, cibleY: 1.8 },
+    sequence: ['primaire']
+  }
+];
+
+/* ---------------------------------------------------------------- hash et bruit (portables, identiques a maillages.mjs) */
+function hash2(graine, x, y) {
+  let h = (Math.imul(graine | 0, 0x9e3779b1) ^ Math.imul(x | 0, 0x85ebca6b) ^ Math.imul(y | 0, 0xc2b2ae35)) >>> 0;
+  h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d) >>> 0;
+  h = Math.imul(h ^ (h >>> 12), 0x297a2d39) >>> 0;
+  return (h ^ (h >>> 15)) >>> 0;
+}
+
+function hash3(graine, x, y, z) {
+  let h = (Math.imul(graine | 0, 0x9e3779b1)
+    ^ Math.imul(x | 0, 0x85ebca6b)
+    ^ Math.imul(y | 0, 0xc2b2ae35)
+    ^ Math.imul(z | 0, 0x27d4eb2f)) >>> 0;
+  h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d) >>> 0;
+  h = Math.imul(h ^ (h >>> 12), 0x297a2d39) >>> 0;
+  return (h ^ (h >>> 15)) >>> 0;
+}
+
+const FADE = function (t) { return t * t * t * (t * (t * 6 - 15) + 10); };
+const lerp = function (a, b, t) { return a + (b - a) * t; };
+const versUn = function (h) { return h / 4294967295; };
+
+function bruitValeur3(graine, x, y, z) {
+  const xi = Math.floor(x);
+  const yi = Math.floor(y);
+  const zi = Math.floor(z);
+  const u = FADE(x - xi);
+  const v = FADE(y - yi);
+  const w = FADE(z - zi);
+  const c000 = versUn(hash3(graine, xi, yi, zi));
+  const c100 = versUn(hash3(graine, xi + 1, yi, zi));
+  const c010 = versUn(hash3(graine, xi, yi + 1, zi));
+  const c110 = versUn(hash3(graine, xi + 1, yi + 1, zi));
+  const c001 = versUn(hash3(graine, xi, yi, zi + 1));
+  const c101 = versUn(hash3(graine, xi + 1, yi, zi + 1));
+  const c011 = versUn(hash3(graine, xi, yi + 1, zi + 1));
+  const c111 = versUn(hash3(graine, xi + 1, yi + 1, zi + 1));
+  const x00 = lerp(c000, c100, u);
+  const x10 = lerp(c010, c110, u);
+  const x01 = lerp(c001, c101, u);
+  const x11 = lerp(c011, c111, u);
+  return lerp(lerp(x00, x10, v), lerp(x01, x11, v), w) * 2 - 1;
+}
+
+function fbm3(graine, x, y, z, octaves) {
+  let somme = 0;
+  let amplitude = 0.5;
+  let norme = 0;
+  let frequence = 1;
+  for (let o = 0; o < octaves; o++) {
+    somme += amplitude * bruitValeur3(graine + o * 7919, x * frequence, y * frequence, z * frequence);
+    norme += amplitude;
+    amplitude *= 0.5;
+    frequence *= 2;
+  }
+  return somme / norme;
+}
+
+function estQuadGres(partition, quadIndex) {
+  return hash2(partition.graine, quadIndex, partition.constelle) / 4294967295 < partition.seuilGres;
+}
+
+/* ---------------------------------------------------------------- maillages lisses */
+function geometrieEllipsoide(m) {
+  const seg = m.segments;
+  const ann = m.anneaux;
+  const pos = [];
+  const norm = [];
+  const uv = [];
+  const idx = [];
+  for (let j = 0; j <= ann; j++) {
+    const phi = Math.PI * j / ann;
+    const sp = Math.sin(phi);
+    const cp = Math.cos(phi);
+    for (let i = 0; i <= seg; i++) {
+      const th = 2 * Math.PI * i / seg;
+      const dx = sp * Math.cos(th);
+      const dy = cp;
+      const dz = sp * Math.sin(th);
+      pos.push(dx * m.rayon * m.echelle[0], dy * m.rayon * m.echelle[1], dz * m.rayon * m.echelle[2]);
+      const nx = dx / m.echelle[0];
+      const ny = dy / m.echelle[1];
+      const nz = dz / m.echelle[2];
+      const l = Math.hypot(nx, ny, nz) || 1;
+      norm.push(nx / l, ny / l, nz / l);
+      uv.push(i / seg, 1 - j / ann);
+    }
+  }
+  for (let j = 0; j < ann; j++) {
+    for (let i = 0; i < seg; i++) {
+      const a = j * (seg + 1) + i;
+      const b = a + 1;
+      const c = a + seg + 1;
+      const d = c + 1;
+      idx.push(a, c, b, b, c, d);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(norm, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  return g;
+}
+
+function geometrieAnneau(m) {
+  const seg = m.segments;
+  const pos = [];
+  const norm = [];
+  const uv = [];
+  const idx = [];
+  const y = m.hauteur;
+  for (let i = 0; i <= seg; i++) {
+    const a = 2 * Math.PI * i / seg;
+    const ca = Math.cos(a);
+    const sa = Math.sin(a);
+    for (let k = 0; k < 2; k++) {
+      const r = k === 0 ? m.rayonInterne : m.rayonExterne;
+      const x = ca * r;
+      const z = sa * r;
+      pos.push(x, y, z);
+      norm.push(0, 1, 0);
+      uv.push(0.5 + x / (2 * m.rayonExterne), 0.5 + z / (2 * m.rayonExterne));
+    }
+  }
+  for (let i = 0; i < seg; i++) {
+    const a = i * 2;
+    const b = a + 1;
+    const c = a + 2;
+    const d = a + 3;
+    idx.push(a, b, c, c, b, d);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(norm, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  return g;
+}
+
+function geometrieRoche(m, partition) {
+  const seg = m.segments;
+  const ann = m.anneaux;
+  const brut = new Float64Array((ann + 1) * seg * 3);
+  function indice(j, i) { return j * seg + ((i % seg) + seg) % seg; }
+  for (let j = 0; j <= ann; j++) {
+    const phi = Math.PI * j / ann;
+    const sp = Math.sin(phi);
+    const cp = Math.cos(phi);
+    for (let i = 0; i < seg; i++) {
+      const th = 2 * Math.PI * i / seg;
+      const dx = sp * Math.cos(th);
+      const dy = cp;
+      const dz = sp * Math.sin(th);
+      const b = fbm3(m.graineBruit, dx * m.frequenceBruit, dy * m.frequenceBruit, dz * m.frequenceBruit, m.octaves);
+      const r = m.rayon * (1 + m.amplitudeBruit * b);
+      const o = indice(j, i) * 3;
+      brut[o] = dx * r;
+      brut[o + 1] = dy * r;
+      brut[o + 2] = dz * r;
+    }
+  }
+  const norm = new Float64Array((ann + 1) * seg * 3);
+  function ajouterTriangle(a, b, c) {
+    const ax = brut[a * 3], ay = brut[a * 3 + 1], az = brut[a * 3 + 2];
+    const ux = brut[b * 3] - ax, uy = brut[b * 3 + 1] - ay, uz = brut[b * 3 + 2] - az;
+    const vx = brut[c * 3] - ax, vy = brut[c * 3 + 1] - ay, vz = brut[c * 3 + 2] - az;
+    const nx = uy * vz - uz * vy;
+    const ny = uz * vx - ux * vz;
+    const nz = ux * vy - uy * vx;
+    for (const k of [a, b, c]) {
+      norm[k * 3] += nx;
+      norm[k * 3 + 1] += ny;
+      norm[k * 3 + 2] += nz;
+    }
+  }
+  for (let j = 0; j < ann; j++) {
+    for (let i = 0; i < seg; i++) {
+      const a = indice(j, i);
+      const b = indice(j, i + 1);
+      const c = indice(j + 1, i);
+      const d = indice(j + 1, i + 1);
+      ajouterTriangle(a, b, c);
+      ajouterTriangle(b, d, c);
+    }
+  }
+  let signe = 0;
+  const nbSommets = (ann + 1) * seg;
+  for (let k = 0; k < nbSommets; k++) {
+    signe += norm[k * 3] * brut[k * 3] + norm[k * 3 + 1] * brut[k * 3 + 1] + norm[k * 3 + 2] * brut[k * 3 + 2];
+  }
+  const s = signe < 0 ? -1 : 1;
+  for (let k = 0; k < nbSommets; k++) {
+    const l = Math.hypot(norm[k * 3], norm[k * 3 + 1], norm[k * 3 + 2]) || 1;
+    norm[k * 3] = norm[k * 3] * s / l;
+    norm[k * 3 + 1] = norm[k * 3 + 1] * s / l;
+    norm[k * 3 + 2] = norm[k * 3 + 2] * s / l;
+  }
+  const groupes = { ardoise: { pos: [], norm: [], uv: [] }, gres: { pos: [], norm: [], uv: [] } };
+  function pousser(g, k, u, v) {
+    g.pos.push(brut[k * 3], brut[k * 3 + 1], brut[k * 3 + 2]);
+    g.norm.push(norm[k * 3], norm[k * 3 + 1], norm[k * 3 + 2]);
+    g.uv.push(u, v);
+  }
+  for (let j = 0; j < ann; j++) {
+    for (let i = 0; i < seg; i++) {
+      const q = j * seg + i;
+      const g = estQuadGres(partition, q) ? groupes.gres : groupes.ardoise;
+      const a = indice(j, i);
+      const b = indice(j, i + 1);
+      const c = indice(j + 1, i);
+      const d = indice(j + 1, i + 1);
+      const u0 = (i / seg) * 2;
+      const u1 = ((i + 1) / seg) * 2;
+      const v0 = 1 - j / ann;
+      const v1 = 1 - (j + 1) / ann;
+      pousser(g, a, u0, v0);
+      pousser(g, b, u1, v0);
+      pousser(g, c, u0, v1);
+      pousser(g, b, u1, v0);
+      pousser(g, d, u1, v1);
+      pousser(g, c, u0, v1);
+    }
+  }
+  const sortie = {};
+  for (const nom of Object.keys(groupes)) {
+    const g = groupes[nom];
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(g.pos, 3));
+    geo.setAttribute('normal', new THREE.Float32BufferAttribute(g.norm, 3));
+    geo.setAttribute('uv', new THREE.Float32BufferAttribute(g.uv, 2));
+    sortie[nom] = geo;
+  }
+  return sortie;
+}
+
+/* ---------------------------------------------------------------- etat global */
+const canvas = document.getElementById('scene');
+const cadre = document.getElementById('scene-cadre');
+const msgWebgl = document.getElementById('msg-webgl');
+const badgeEtat = document.getElementById('etat-chargement');
+const composer = document.createElement('canvas');
+
+const paramsUrl = new URLSearchParams(location.search);
+const modeHarnais = paramsUrl.get('harnais') || '';
+const itemInitial = ITEMS.some(function (i) { return i.id === paramsUrl.get('item'); }) ? paramsUrl.get('item') : ITEMS[0].id;
+const varianteInitiale = paramsUrl.get('variante') || null;
+const animInitiale = paramsUrl.get('anim') || null;
+const tempsInitial = paramsUrl.has('t') ? Number(paramsUrl.get('t')) : 0;
+const pauseInitiale = paramsUrl.get('pause') === '1';
+
+let params = null;
+let textures = {};
+let octetsTextures = {};
+let octetsVideos = {};
+let etats = {};
+const erreurs = [];
+let pret = false;
+
+let renderer = null;
+let scene = null;
+let camera = null;
+let controls = null;
+let holder = null;
+let webglOk = false;
+
+let itemCourant = null;
+let varianteCourante = 'trident';
+let animCourante = 'primaire';
+let lecture = true;
+let boucleSequence = true;
+let vitesse = 1;
+let tempsCourant = 0;
+let tailleForcee = null;
+
+function fmtKo(o) { return (o / 1024).toFixed(1).replace('.', ',') + ' Ko'; }
+function fmtNombre(v, d) { return Number(v).toFixed(d).replace('.', ','); }
+function majBadge(texte, classe) {
+  if (!badgeEtat) return;
+  badgeEtat.textContent = texte;
+  badgeEtat.className = 'pastille' + (classe ? ' ' + classe : '');
+}
+function webglDisponible() {
+  try {
+    const c = document.createElement('canvas');
+    return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')));
+  } catch (e) { return false; }
+}
+function hexCouleur(hex) { return new THREE.Color(hex); }
+function itemParId(id) { return ITEMS.find(function (i) { return i.id === id; }) || null; }
+function paramsEffet(id) { return params && params.effets ? params.effets[id] : null; }
+function clipDe(id, stageKey) {
+  const pe = paramsEffet(id);
+  if (!pe || !pe.stades || !pe.stades[stageKey]) return 0;
+  return pe.stades[stageKey].dureeTicks / TICKS_PAR_SECONDE;
+}
+function dureeCourante() { return itemCourant ? clipDe(itemCourant, animCourante) : 0; }
+
+/* ---------------------------------------------------------------- scene Three.js */
+function fondDegrade() {
+  const c = document.createElement('canvas');
+  c.width = 16;
+  c.height = 256;
+  const g = c.getContext('2d');
+  const grad = g.createLinearGradient(0, 0, 0, 256);
+  grad.addColorStop(0, '#161a24');
+  grad.addColorStop(0.55, '#0a0c12');
+  grad.addColorStop(1, '#040508');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 16, 256);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function creerScene() {
+  renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.1;
+
+  scene = new THREE.Scene();
+  scene.background = fondDegrade();
+
+  camera = new THREE.PerspectiveCamera(40, 16 / 9, 0.05, 90);
+
+  const hemi = new THREE.HemisphereLight(0x9fb4e0, 0x0b0d14, 0.85);
+  scene.add(hemi);
+  const cle = new THREE.DirectionalLight(0xffe8c8, 2.2);
+  cle.position.set(4.2, 7.5, 5.0);
+  scene.add(cle);
+  const contre = new THREE.DirectionalLight(0x86a8ff, 1.0);
+  contre.position.set(-5.0, 3.2, -4.0);
+  scene.add(contre);
+  const remplissage = new THREE.DirectionalLight(0xc9a24a, 0.45);
+  remplissage.position.set(-2.4, 1.4, 4.0);
+  scene.add(remplissage);
+
+  const sol = new THREE.Mesh(
+    new THREE.CircleGeometry(RAYON_SOL, 72),
+    new THREE.MeshStandardMaterial({ color: 0x11141c, roughness: 0.88, metalness: 0.18 })
+  );
+  sol.rotation.x = -Math.PI / 2;
+  sol.position.y = 0;
+  scene.add(sol);
+
+  const anneauSol = new THREE.Mesh(
+    new THREE.TorusGeometry(RAYON_SOL - 0.08, 0.02, 8, 96),
+    new THREE.MeshStandardMaterial({ color: 0xc9a24a, roughness: 0.32, metalness: 0.85, emissive: 0x2c220d })
+  );
+  anneauSol.rotation.x = Math.PI / 2;
+  anneauSol.position.y = 0.004;
+  scene.add(anneauSol);
+
+  const grille = new THREE.GridHelper(RAYON_SOL * 2, 40, 0x2a3445, 0x161b26);
+  grille.position.y = 0.002;
+  grille.material.transparent = true;
+  grille.material.opacity = 0.4;
+  scene.add(grille);
+
+  holder = new THREE.Group();
+  scene.add(holder);
+
+  controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.09;
+  controls.minDistance = 1.2;
+  controls.maxDistance = 16;
+  controls.maxPolarAngle = 1.55;
+  controls.enablePan = true;
+  controls.autoRotateSpeed = 1.6;
+
+  positionnerCamera(ITEMS[0].camera);
+  webglOk = true;
+}
+
+function positionnerCamera(opts) {
+  const o = Object.assign({ theta: 0.62, phi: 1.22, rayon: 4.6, cibleY: 0.6 }, opts || {});
+  const cible = new THREE.Vector3(0, o.cibleY, 0);
+  const sp = Math.sin(o.phi);
+  const cp = Math.cos(o.phi);
+  camera.position.set(
+    cible.x + o.rayon * sp * Math.sin(o.theta),
+    cible.y + o.rayon * cp,
+    cible.z + o.rayon * sp * Math.cos(o.theta)
+  );
+  camera.lookAt(cible);
+  if (controls) controls.target.copy(cible);
+  camera.updateMatrixWorld();
+}
+
+function appliquerTaille() {
+  if (!renderer || !camera) return;
+  if (tailleForcee) {
+    renderer.setPixelRatio(1);
+    renderer.setSize(tailleForcee.largeur, tailleForcee.hauteur, false);
+    camera.aspect = tailleForcee.largeur / tailleForcee.hauteur;
+    camera.updateProjectionMatrix();
+    return;
+  }
+  const l = Math.max(1, Math.round(cadre.clientWidth));
+  const h = Math.max(1, Math.round(cadre.clientHeight));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(l, h, false);
+  camera.aspect = l / h;
+  camera.updateProjectionMatrix();
+}
+
+/* ---------------------------------------------------------------- construction des effets */
+function creerPlan(plan) {
+  const base = textures[plan.texture];
+  const tex = base.clone();
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(1, 1);
+  tex.offset.set(0, 0);
+  tex.needsUpdate = true;
+  const mat = new THREE.MeshBasicMaterial({
+    map: tex,
+    color: 0xffffff,
+    transparent: true,
+    opacity: 0,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    depthTest: true,
+    side: THREE.DoubleSide,
+    toneMapped: true
+  });
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
+  mesh.frustumCulled = false;
+  mesh.visible = false;
+  return { plan: plan, mesh: mesh, mat: mat, tex: tex };
+}
+
+function construireEffet(id) {
+  const pe = paramsEffet(id);
+  const racine = new THREE.Group();
+  racine.visible = false;
+  const stades = {};
+  for (const stageKey of Object.keys(pe.stades)) {
+    const groupe = new THREE.Group();
+    groupe.visible = false;
+    if (id === 'effet_boule_de_feu' && stageKey === 'primaire') groupe.position.y = VOL_HOVER_Y;
+    racine.add(groupe);
+    const entree = {
+      groupe: groupe, plans: [], lueurs: [],
+      meshBoule: null, meshAnneau: null, anneauMat: null,
+      rocheGroupe: null, rocheCorps: null, rocheMeshes: [], rocheMats: []
+    };
+    const meshDef = params.maillages[pe.maillages[stageKey]];
+    if (meshDef && meshDef.type === 'ellipsoide') {
+      const mat = new THREE.MeshStandardMaterial({
+        color: 0x332211, emissive: 0xffffff, emissiveIntensity: 1.55,
+        roughness: 0.5, metalness: 0.0, transparent: true, opacity: 0.8,
+        blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
+      });
+      const mesh = new THREE.Mesh(geometrieEllipsoide(meshDef), mat);
+      mesh.frustumCulled = false;
+      groupe.add(mesh);
+      entree.meshBoule = mesh;
+    } else if (meshDef && meshDef.type === 'anneau') {
+      const mat = new THREE.MeshBasicMaterial({
+        map: textures.anneau_impact, color: 0xffffff, transparent: true, opacity: 0,
+        blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true,
+        side: THREE.DoubleSide, toneMapped: true
+      });
+      const mesh = new THREE.Mesh(geometrieAnneau(meshDef), mat);
+      mesh.frustumCulled = false;
+      mesh.visible = false;
+      groupe.add(mesh);
+      entree.meshAnneau = mesh;
+      entree.anneauMat = mat;
+    } else if (meshDef && meshDef.type === 'sphere_bruitee') {
+      const geos = geometrieRoche(meshDef, params.maillages.partitionRoche);
+      const rocheGroupe = new THREE.Group();
+      groupe.add(rocheGroupe);
+      const rocheCorps = new THREE.Group();
+      rocheCorps.position.y = meshDef.rayon * 0.95;
+      rocheGroupe.add(rocheCorps);
+      for (const nom of ['ardoise', 'gres']) {
+        const texId = params.maillages.partitionRoche[nom === 'ardoise' ? 'textureArdoise' : 'textureGres'];
+        const mat = new THREE.MeshStandardMaterial({
+          map: textures[texId], color: 0xffffff, roughness: 0.86, metalness: 0.04,
+          transparent: true, opacity: 1, side: THREE.DoubleSide, depthWrite: true
+        });
+        const mesh = new THREE.Mesh(geos[nom], mat);
+        mesh.frustumCulled = false;
+        rocheCorps.add(mesh);
+        entree.rocheMeshes.push(mesh);
+        entree.rocheMats.push(mat);
+      }
+      entree.rocheGroupe = rocheGroupe;
+      entree.rocheCorps = rocheCorps;
+    }
+    for (const plan of (pe.plans[stageKey] || [])) {
+      const ePlan = creerPlan(plan);
+      const surRoche = entree.rocheGroupe && plan.id.indexOf('trainee') === 0;
+      (surRoche ? entree.rocheGroupe : groupe).add(ePlan.mesh);
+      entree.plans.push(ePlan);
+    }
+    for (const lueur of (pe.lueurs[stageKey] || [])) {
+      const eLueur = creerPlan(lueur);
+      groupe.add(eLueur.mesh);
+      entree.lueurs.push(eLueur);
+    }
+    stades[stageKey] = entree;
+  }
+  holder.add(racine);
+  return { id: id, racine: racine, stades: stades };
+}
+
+function appliquerVariante(id, varianteNom) {
+  const pe = paramsEffet(id);
+  const rt = etats[id];
+  if (!pe || !rt) return;
+  const v = pe.variantes[varianteNom] || pe.variantes[pe.varianteDefaut] || { blanc: '#FFFFFF' };
+  const teintes = pe.teintes || {};
+  for (const stageKey of Object.keys(rt.stades)) {
+    const e = rt.stades[stageKey];
+    if (e.meshBoule && teintes.volume) {
+      const c = hexCouleur(v[teintes.volume] || '#FFFFFF');
+      e.meshBoule.material.emissive.copy(c);
+      e.meshBoule.material.color.copy(c).multiplyScalar(0.3);
+    }
+    if (e.meshAnneau && teintes.anneau) {
+      e.meshAnneau.material.color.copy(hexCouleur(v[teintes.anneau] || '#FFFFFF'));
+    }
+    for (const ePlan of e.plans.concat(e.lueurs)) {
+      const cle = ePlan.plan.teinte;
+      ePlan.mat.color.copy(hexCouleur(v[cle] || '#FFFFFF'));
+    }
+  }
+}
+
+const qRoulis = new THREE.Quaternion();
+const axeZ = new THREE.Vector3(0, 0, 1);
+
+function majPlan(e, tick, alphaStade, camera3d) {
+  const p = e.plan;
+  const fen = p.fenetre || { debutTick: 0, dureeTicks: 100000 };
+  const dansFenetre = tick >= fen.debutTick && tick < fen.debutTick + fen.dureeTicks;
+  const visible = dansFenetre && alphaStade > 0.001;
+  e.mesh.visible = visible;
+  if (!visible) return;
+  const batt = p.battement || { amplitude: 0, periodeTicks: 12, phase: 0 };
+  const du = (p.vitesseUv ? p.vitesseUv[0] : 0) * tick + batt.amplitude * Math.sin(2 * Math.PI * tick / batt.periodeTicks + batt.phase);
+  const dv = (p.vitesseUv ? p.vitesseUv[1] : 0) * tick;
+  e.tex.offset.x = du;
+  e.tex.offset.y = -dv;
+  const puls = p.pulsationEchelle || { amplitude: 0, periodeTicks: 12, phase: 0 };
+  const fac = 1 + puls.amplitude * Math.sin(2 * Math.PI * tick / puls.periodeTicks + puls.phase);
+  const off = p.offset || [0, 0, 0];
+  if (p.orientation === 'sol') {
+    e.mesh.quaternion.identity();
+    e.mesh.rotation.set(-Math.PI / 2, 0, 0);
+    e.mesh.position.set(off[0], off[1], off[2]);
+    e.mesh.scale.set(p.largeur * fac, p.hauteur * fac, 1);
+  } else {
+    qRoulis.setFromAxisAngle(axeZ, (p.roulisDeg || 0) * Math.PI / 180);
+    e.mesh.quaternion.copy(camera3d.quaternion).multiply(qRoulis);
+    e.mesh.position.set(off[0], off[1], off[2]);
+    e.mesh.scale.set(p.largeur * fac, p.hauteur * fac, 1);
+  }
+  e.mat.opacity = Math.max(0, Math.min(1, (p.alpha !== undefined ? p.alpha : 1) * alphaStade));
+}
+
+function mettreAJourEffet(id, stageKey, tSec) {
+  const rt = etats[id];
+  const pe = paramsEffet(id);
+  if (!rt || !pe) return;
+  const stade = pe.stades[stageKey];
+  if (!stade) return;
+  for (const k of Object.keys(rt.stades)) rt.stades[k].groupe.visible = (k === stageKey);
+  const e = rt.stades[stageKey];
+  const dureeTicks = stade.dureeTicks;
+  const tick = Math.max(0, Math.min(dureeTicks, tSec * TICKS_PAR_SECONDE));
+  const fonduIn = stade.fonduEntreeTicks > 0 ? Math.max(0, Math.min(1, tick / stade.fonduEntreeTicks)) : 1;
+  const fonduOut = stade.fonduSortieTicks > 0 ? Math.max(0, Math.min(1, (dureeTicks - tick) / stade.fonduSortieTicks)) : 1;
+  const alphaStade = Math.max(0, Math.min(fonduIn, fonduOut));
+  const progression = dureeTicks > 0 ? tick / dureeTicks : 0;
+
+  if (e.meshBoule) {
+    e.meshBoule.material.opacity = 0.8 * alphaStade;
+    e.meshBoule.visible = alphaStade > 0.001;
+  }
+  if (e.meshAnneau) {
+    const m = params.maillages[pe.maillages[stageKey]];
+    const ech = m.echelleDebut + (m.echelleFin - m.echelleDebut) * progression;
+    e.meshAnneau.scale.setScalar(ech);
+    e.anneauMat.opacity = 0.95 * alphaStade;
+    e.meshAnneau.visible = alphaStade > 0.001;
+  }
+  if (e.rocheGroupe) {
+    const chuteTicks = stade.chuteTicks || dureeTicks;
+    const pChute = Math.max(0, Math.min(1, tick / chuteTicks));
+    e.rocheGroupe.position.y = HAUTEUR_CHUTE * (1 - pChute) * (1 - pChute);
+    for (const mesh of e.rocheMeshes) {
+      mesh.rotation.set(tick * 0.025, tick * 0.07, tick * 0.018);
+    }
+    for (const mat of e.rocheMats) {
+      mat.opacity = alphaStade;
+      mat.transparent = alphaStade < 0.999;
+    }
+    e.rocheGroupe.visible = alphaStade > 0.001;
+  }
+  for (const ePlan of e.plans) majPlan(ePlan, tick, alphaStade, camera);
+  for (const eLueur of e.lueurs) majPlan(eLueur, tick, alphaStade, camera);
+}
+
+function mettreAJourScenes() {
+  for (const it of ITEMS) {
+    const rt = etats[it.id];
+    if (rt) rt.racine.visible = (it.id === itemCourant);
+  }
+  if (itemCourant && etats[itemCourant]) mettreAJourEffet(itemCourant, animCourante, tempsCourant);
+}
+
+function dessinerMaintenant() {
+  if (!renderer || !scene || !camera) return;
+  camera.updateMatrixWorld();
+  mettreAJourScenes();
+  renderer.render(scene, camera);
+}
+
+function composerLegende(titre, sousTitre) {
+  const l = canvas.width;
+  const h = canvas.height;
+  composer.width = l;
+  composer.height = h;
+  const g = composer.getContext('2d');
+  g.drawImage(canvas, 0, 0, l, h);
+  const haut = h * 0.72;
+  const grad = g.createLinearGradient(0, haut, 0, h);
+  grad.addColorStop(0, 'rgba(5,6,10,0)');
+  grad.addColorStop(1, 'rgba(5,6,10,0.84)');
+  g.fillStyle = grad;
+  g.fillRect(0, haut, l, h - haut);
+  g.fillStyle = '#c9a24a';
+  g.fillRect(30, 28, 5, 52);
+  g.textBaseline = 'top';
+  g.textAlign = 'left';
+  g.fillStyle = '#e8ce80';
+  g.font = '600 32px "Segoe UI", system-ui, sans-serif';
+  g.fillText(String(titre || ''), 48, 28);
+  g.fillStyle = '#c2c9d6';
+  g.font = '20px "Segoe UI", system-ui, sans-serif';
+  g.fillText(String(sousTitre || ''), 48, 67);
+  g.textAlign = 'right';
+  g.fillStyle = '#e8ce80';
+  g.font = '600 18px "Segoe UI", system-ui, sans-serif';
+  g.fillText('Tideworn · Effets 3D réalistes · POC', l - 30, 32);
+  g.textAlign = 'left';
+  return composer.toDataURL('image/png');
+}
+
+/* ---------------------------------------------------------------- poids et selection */
+function texturesDe(id) {
+  const pe = paramsEffet(id);
+  const set = new Set();
+  if (!pe) return [];
+  for (const stageKey of Object.keys(pe.stades)) {
+    for (const p of (pe.plans[stageKey] || [])) set.add(p.texture);
+    for (const l of (pe.lueurs[stageKey] || [])) set.add(l.texture);
+    const md = params.maillages[pe.maillages[stageKey]];
+    if (md) {
+      if (md.type === 'anneau') set.add('anneau_impact');
+      if (md.type === 'sphere_bruitee') {
+        set.add(params.maillages.partitionRoche.textureArdoise);
+        set.add(params.maillages.partitionRoche.textureGres);
+      }
+    }
+  }
+  return Array.from(set).sort();
+}
+
+function poidsTexturesDe(id) {
+  return texturesDe(id).reduce(function (s, t) { return s + (octetsTextures[t] || 0); }, 0);
+}
+
+function poidsVideosTotal() {
+  return Object.keys(octetsVideos).reduce(function (s, k) { return s + (octetsVideos[k] || 0); }, 0);
+}
+
+function poidsTexturesTotal() {
+  return Object.keys(octetsTextures).reduce(function (s, k) { return s + (octetsTextures[k] || 0); }, 0);
+}
+
+function selectionnerAnimation(nom, opts) {
+  const o = opts || {};
+  const pe = paramsEffet(itemCourant);
+  if (!pe || !pe.stades || !pe.stades[nom]) return false;
+  animCourante = nom;
+  const d = clipDe(itemCourant, nom);
+  let t = Number.isFinite(o.temps) ? o.temps : 0;
+  if (d > 0) t = Math.max(0, Math.min(d, t));
+  tempsCourant = t;
+  if (!o.silencieux) {
+    majUI();
+    dessinerMaintenant();
+  }
+  return true;
+}
+
+function selectionnerItem(id, opts) {
+  const o = opts || {};
+  const pe = paramsEffet(id);
+  if (!etats[id] || !pe) return Promise.reject(new Error('effet non chargé : ' + id));
+  itemCourant = id;
+  const variantes = Object.keys(pe.variantes);
+  const vDemandee = o.variante || varianteCourante;
+  varianteCourante = variantes.indexOf(vDemandee) !== -1 ? vDemandee : pe.varianteDefaut;
+  appliquerVariante(id, varianteCourante);
+  if (typeof o.pause === 'boolean') lecture = !o.pause;
+  const seq = itemParId(id).sequence;
+  const anim = o.anim && pe.stades[o.anim] ? o.anim : seq[0];
+  selectionnerAnimation(anim, { silencieux: true, temps: Number.isFinite(o.temps) ? o.temps : 0 });
+  positionnerCamera(o.camera || itemParId(id).camera);
+  appliquerTaille();
+  majUI();
+  dessinerMaintenant();
+  return Promise.resolve(true);
+}
+
+function selectionnerVariante(nom) {
+  const pe = paramsEffet(itemCourant);
+  if (!pe || !pe.variantes || !pe.variantes[nom]) return false;
+  varianteCourante = nom;
+  appliquerVariante(itemCourant, nom);
+  majUI();
+  dessinerMaintenant();
+  return true;
+}
+
+function reglerTemps(t) {
+  const d = dureeCourante();
+  const v = Math.max(0, Math.min(d, Number(t) || 0));
+  lecture = false;
+  tempsCourant = v;
+  majUI();
+  dessinerMaintenant();
+  return v;
+}
+
+function reglerVitesse(v) {
+  vitesse = Math.max(0.25, Math.min(2, Number(v) || 1));
+  majUI();
+  return vitesse;
+}
+
+function reglerLecture(actif) {
+  lecture = !!actif;
+  majUI();
+  return lecture;
+}
+
+function reglerBoucle(actif) {
+  boucleSequence = !!actif;
+  majUI();
+  return boucleSequence;
+}
+
+function reglerRotationAuto(actif) {
+  if (controls) controls.autoRotate = !!actif;
+  majUI();
+  return controls ? controls.autoRotate : false;
+}
+
+function reglerCamera(opts) {
+  const o = opts || {};
+  positionnerCamera({ theta: o.theta, phi: o.phi, rayon: o.rayon, cibleY: o.cibleY });
+  if (controls) {
+    controls.autoRotate = false;
+    controls.update();
+  }
+  dessinerMaintenant();
+  return true;
+}
+
+function tailleCapture(l, h) {
+  if (l === null || l === undefined) {
+    tailleForcee = null;
+  } else {
+    tailleForcee = { largeur: Math.max(16, Math.round(l)), hauteur: Math.max(16, Math.round(h)) };
+  }
+  appliquerTaille();
+  dessinerMaintenant();
+  return tailleForcee ? Object.assign({}, tailleForcee) : null;
+}
+
+async function rendreFrame(opts) {
+  const o = opts || {};
+  if (o.item && o.item !== itemCourant) {
+    await selectionnerItem(o.item, { silencieux: true, variante: o.variante });
+  } else if (o.variante && o.variante !== varianteCourante) {
+    selectionnerVariante(o.variante);
+  }
+  const pe = paramsEffet(itemCourant);
+  if (!pe) throw new Error('aucun effet charge');
+  const anim = o.anim && pe.stades[o.anim] ? o.anim : itemParId(itemCourant).sequence[0];
+  const d = clipDe(itemCourant, anim);
+  let t = Number.isFinite(o.temps) ? o.temps : 0;
+  if (o.boucle !== false && d > 0) t = ((t % d) + d) % d;
+  t = Math.max(0, Math.min(d, t));
+  animCourante = anim;
+  tempsCourant = t;
+  lecture = false;
+  positionnerCamera(o.camera || itemParId(itemCourant).camera);
+  appliquerTaille();
+  dessinerMaintenant();
+  if (o.legende === false) return canvas.toDataURL('image/png');
+  return composerLegende(o.legende || '', o.sousLegende || '');
+}
+
+/* ---------------------------------------------------------------- UI */
+const boutonsItem = Array.from(document.querySelectorAll('[data-item]'));
+const boutonsVariante = Array.from(document.querySelectorAll('[data-variante]'));
+const boutonsAnim = Array.from(document.querySelectorAll('[data-anim]'));
+const btnLecture = document.getElementById('btn-lecture');
+const chkBoucle = document.getElementById('chk-boucle');
+const chkRotation = document.getElementById('chk-rotation');
+const scrub = document.getElementById('scrub');
+const curseurVitesse = document.getElementById('vitesse');
+const valTemps = document.getElementById('val-temps');
+const valVitesse = document.getElementById('val-vitesse');
+const listeClips = document.getElementById('clips');
+const poidsCourant = document.getElementById('poids-courant');
+const poidsListe = document.getElementById('poids-liste');
+
+function majPoidsVideos() {
+  for (const it of ITEMS) {
+    const el = document.getElementById('poids-video-' + it.video.id);
+    if (!el) continue;
+    const octets = octetsVideos[it.video.id];
+    if (octets === undefined || octets === null) continue;
+    const video = document.querySelector('#videos video[data-video="' + it.video.id + '"]');
+    const duree = video && Number.isFinite(video.duration) && video.duration > 0 ? video.duration : null;
+    el.textContent = octets + ' o (' + fmtKo(octets) + ')' + (duree ? ' · ' + fmtNombre(duree, 1) + ' s' : '');
+  }
+}
+
+function activerControles(actif) {
+  boutonsItem.forEach(function (b) { b.disabled = !actif; });
+  const pe = itemCourant ? paramsEffet(itemCourant) : null;
+  const variantes = pe ? Object.keys(pe.variantes) : [];
+  boutonsVariante.forEach(function (b) {
+    const dispo = variantes.indexOf(b.dataset.variante) !== -1;
+    b.hidden = !dispo;
+    b.disabled = !actif || !dispo;
+  });
+  boutonsAnim.forEach(function (b) {
+    const dispo = !!(pe && pe.stades && pe.stades[b.dataset.anim]);
+    b.disabled = !actif || !dispo;
+  });
+  [btnLecture, chkBoucle, chkRotation, scrub, curseurVitesse].forEach(function (el) { if (el) el.disabled = !actif; });
+}
+
+function majUI() {
+  const pe = itemCourant ? paramsEffet(itemCourant) : null;
+  const it = itemCourant ? itemParId(itemCourant) : null;
+  const variantes = pe ? Object.keys(pe.variantes) : [];
+  boutonsItem.forEach(function (b) {
+    b.setAttribute('aria-pressed', b.dataset.item === itemCourant ? 'true' : 'false');
+    b.disabled = !pret;
+  });
+  boutonsVariante.forEach(function (b) {
+    const dispo = variantes.indexOf(b.dataset.variante) !== -1;
+    b.hidden = !dispo;
+    b.disabled = !pret || !dispo;
+    b.setAttribute('aria-pressed', (dispo && b.dataset.variante === varianteCourante) ? 'true' : 'false');
+  });
+  if (pe && pe.stades && pe.stades.primaire) {
+    const bPrim = document.querySelector('[data-anim="primaire"]');
+    if (bPrim) {
+      const lib = pe.stades.primaire.libelle || 'primaire';
+      bPrim.textContent = lib.charAt(0).toUpperCase() + lib.slice(1);
+    }
+  }
+  boutonsAnim.forEach(function (b) {
+    const dispo = !!(pe && pe.stades && pe.stades[b.dataset.anim]);
+    b.disabled = !pret || !dispo;
+    b.setAttribute('aria-pressed', (dispo && b.dataset.anim === animCourante) ? 'true' : 'false');
+  });
+  if (btnLecture) {
+    btnLecture.textContent = lecture ? 'Pause' : 'Lecture';
+    btnLecture.setAttribute('aria-pressed', lecture ? 'true' : 'false');
+    btnLecture.disabled = !pret;
+  }
+  if (chkBoucle) { chkBoucle.checked = boucleSequence; chkBoucle.disabled = !pret; }
+  if (chkRotation) { chkRotation.checked = !!(controls && controls.autoRotate); chkRotation.disabled = !pret; }
+  const d = dureeCourante();
+  if (scrub) {
+    scrub.disabled = !pret;
+    scrub.max = d > 0 ? String(d) : '1';
+    scrub.step = '0.005';
+    scrub.value = String(tempsCourant);
+  }
+  if (curseurVitesse) { curseurVitesse.disabled = !pret; curseurVitesse.value = String(vitesse); }
+  if (valVitesse) valVitesse.textContent = fmtNombre(vitesse, 2) + '×';
+  if (valTemps) valTemps.textContent = fmtNombre(tempsCourant, 2) + ' / ' + fmtNombre(d, 2) + ' s';
+
+  if (listeClips) {
+    listeClips.textContent = '';
+    if (pe && it) {
+      for (const nom of it.sequence) {
+        if (!pe.stades[nom]) continue;
+        const st = pe.stades[nom];
+        const li = document.createElement('li');
+        const gauche = document.createElement('strong');
+        gauche.textContent = st.libelle || nom;
+        const droite = document.createElement('span');
+        droite.className = 'mono';
+        let info = fmtNombre(clipDe(itemCourant, nom), 2) + ' s';
+        if (st.boucleTicks) info += ' · boucle ' + st.boucleTicks + ' t';
+        droite.textContent = info;
+        li.appendChild(gauche);
+        li.appendChild(droite);
+        listeClips.appendChild(li);
+      }
+    }
+  }
+
+  if (poidsCourant) {
+    if (pe && it) {
+      const texIds = texturesDe(itemCourant);
+      const octetsTex = poidsTexturesDe(itemCourant);
+      const octetsVid = octetsVideos[it.video.id];
+      const total = octetsTex + (octetsVid || 0);
+      poidsCourant.textContent = itemCourant + ' : textures ' + octetsTex + ' o (' + texIds.length + ' PNG) · vidéo ' +
+        (octetsVid !== undefined ? octetsVid + ' o' : '—') + ' · total ' + total + ' o (' + fmtKo(total) + ')';
+    } else {
+      poidsCourant.textContent = '—';
+    }
+  }
+  if (poidsListe) {
+    poidsListe.textContent = '';
+    for (const it2 of ITEMS) {
+      const pe2 = paramsEffet(it2.id);
+      const e = etats[it2.id];
+      const li = document.createElement('li');
+      if (it2.id === itemCourant) li.className = 'courant';
+      const nom = document.createElement('span');
+      nom.className = 'nom-item';
+      nom.textContent = it2.nom + ' — ';
+      li.appendChild(nom);
+      if (e && pe2) {
+        const texIds = texturesDe(it2.id);
+        const octetsTex = poidsTexturesDe(it2.id);
+        const octetsVid = octetsVideos[it2.video.id] || 0;
+        li.appendChild(document.createTextNode(
+          'textures ' + octetsTex + ' o (' + texIds.length + ' PNG) · vidéo ' + octetsVid + ' o · total ' + (octetsTex + octetsVid) + ' o (' + fmtKo(octetsTex + octetsVid) + ')'
+        ));
+      } else {
+        li.appendChild(document.createTextNode('non chargé'));
+      }
+      poidsListe.appendChild(li);
+    }
+    const liTotal = document.createElement('li');
+    const nomTotal = document.createElement('span');
+    nomTotal.className = 'nom-item';
+    nomTotal.textContent = 'Ensemble — ';
+    liTotal.appendChild(nomTotal);
+    const totalTex = poidsTexturesTotal();
+    const totalVid = poidsVideosTotal();
+    liTotal.appendChild(document.createTextNode(
+      '8 PNG ' + totalTex + ' o (' + fmtKo(totalTex) + ') · vidéos ' + totalVid + ' o (' + fmtKo(totalVid) + ') · total ' + (totalTex + totalVid) + ' o (' + fmtKo(totalTex + totalVid) + ')'
+    ));
+    poidsListe.appendChild(liTotal);
+  }
+  activerControles(pret);
+  if (pret) {
+    majBadge('Prêt · ' + Object.keys(etats).length + '/' + ITEMS.length + ' effets · ' + Object.keys(textures).length + ' textures · Three.js r' + THREE.REVISION, 'ok');
+  }
+}
+
+boutonsItem.forEach(function (b) {
+  b.addEventListener('click', function () {
+    if (!pret) return;
+    lecture = true;
+    const suite = itemParId(b.dataset.item).sequence;
+    selectionnerItem(b.dataset.item, { anim: suite[0], temps: 0 }).catch(function (e) { erreurs.push(String(e)); });
+  });
+});
+boutonsVariante.forEach(function (b) {
+  b.addEventListener('click', function () {
+    if (!pret || b.disabled || b.hidden) return;
+    selectionnerVariante(b.dataset.variante);
+  });
+});
+boutonsAnim.forEach(function (b) {
+  b.addEventListener('click', function () {
+    if (!pret || b.disabled) return;
+    lecture = true;
+    selectionnerAnimation(b.dataset.anim, { temps: 0 });
+  });
+});
+if (btnLecture) btnLecture.addEventListener('click', function () { reglerLecture(!lecture); });
+if (chkBoucle) chkBoucle.addEventListener('change', function () { reglerBoucle(chkBoucle.checked); });
+if (chkRotation) chkRotation.addEventListener('change', function () { reglerRotationAuto(chkRotation.checked); });
+if (scrub) scrub.addEventListener('input', function () { reglerTemps(Number(scrub.value)); });
+if (curseurVitesse) curseurVitesse.addEventListener('input', function () { reglerVitesse(Number(curseurVitesse.value)); });
+
+/* ---------------------------------------------------------------- API de test */
+const api = {
+  pret: false,
+  version: '1.0',
+  selectionnerItem: function (id, opts) { return selectionnerItem(id, opts); },
+  selectionnerAnimation: function (nom, opts) { return selectionnerAnimation(nom, opts); },
+  selectionnerVariante: function (nom) { return selectionnerVariante(nom); },
+  reglerTemps: function (t) { return reglerTemps(t); },
+  reglerLecture: function (b) { return reglerLecture(b); },
+  reglerVitesse: function (v) { return reglerVitesse(v); },
+  reglerBoucle: function (b) { return reglerBoucle(b); },
+  reglerCamera: function (opts) { return reglerCamera(opts); },
+  rotationAuto: function (b) { return reglerRotationAuto(b); },
+  tailleCapture: function (l, h) { return tailleCapture(l, h); },
+  capturerPNG: function (opts) {
+    const o = opts || {};
+    dessinerMaintenant();
+    if (o.legende === false) return canvas.toDataURL('image/png');
+    return composerLegende(o.legende || '', o.sousLegende || '');
+  },
+  rendreFrame: function (opts) { return rendreFrame(opts); },
+  etat: function () {
+    const pe = itemCourant ? paramsEffet(itemCourant) : null;
+    const it = itemCourant ? itemParId(itemCourant) : null;
+    const clips = {};
+    const stades = {};
+    if (pe) {
+      for (const k of Object.keys(pe.stades)) {
+        clips[k] = clipDe(itemCourant, k);
+        stades[k] = {
+          libelle: pe.stades[k].libelle,
+          dureeTicks: pe.stades[k].dureeTicks,
+          duree: clipDe(itemCourant, k),
+          fonduEntreeTicks: pe.stades[k].fonduEntreeTicks,
+          fonduSortieTicks: pe.stades[k].fonduSortieTicks
+        };
+      }
+    }
+    const octetsTexCourant = itemCourant ? poidsTexturesDe(itemCourant) : null;
+    const octetsVidCourant = it && octetsVideos[it.video.id] !== undefined ? octetsVideos[it.video.id] : null;
+    return {
+      pret: pret,
+      webgl: webglOk,
+      trois: THREE.REVISION,
+      item: itemCourant,
+      nom: it ? it.nom : null,
+      variante: varianteCourante,
+      variantes: pe ? Object.keys(pe.variantes) : [],
+      varianteDefaut: pe ? pe.varianteDefaut : null,
+      animation: animCourante,
+      sequence: itemCourant ? itemParId(itemCourant).sequence.slice() : [],
+      duree: dureeCourante(),
+      temps: Math.round(tempsCourant * 1000) / 1000,
+      lecture: lecture,
+      vitesse: vitesse,
+      boucle: boucleSequence,
+      rotationAuto: controls ? controls.autoRotate : false,
+      clips: clips,
+      stades: stades,
+      items: ITEMS.map(function (i2) {
+        const e = etats[i2.id];
+        const pe2 = paramsEffet(i2.id);
+        const texIds = pe2 ? texturesDe(i2.id) : [];
+        const clips2 = {};
+        if (pe2) {
+          for (const k of i2.sequence) if (pe2.stades[k]) clips2[k] = clipDe(i2.id, k);
+        }
+        return {
+          id: i2.id,
+          nom: i2.nom,
+          charge: !!e,
+          variantes: pe2 ? Object.keys(pe2.variantes) : [],
+          varianteDefaut: pe2 ? pe2.varianteDefaut : null,
+          animations: pe2 ? i2.sequence.filter(function (k) { return !!pe2.stades[k]; }) : [],
+          clips: clips2,
+          maillages: pe2 ? pe2.maillages : {},
+          quads: pe2 ? pe2.quads : {},
+          textures: texIds,
+          octetsTextures: texIds.reduce(function (s, t) { return s + (octetsTextures[t] || 0); }, 0),
+          video: { id: i2.video.id, fichier: i2.video.fichier, octets: octetsVideos[i2.video.id] !== undefined ? octetsVideos[i2.video.id] : null }
+        };
+      }),
+      poids: {
+        textures: {
+          total: poidsTexturesTotal(),
+          nombre: Object.keys(octetsTextures).length,
+          detail: Object.assign({}, octetsTextures)
+        },
+        videos: {
+          total: poidsVideosTotal(),
+          detail: Object.assign({}, octetsVideos)
+        },
+        courant: { textures: octetsTexCourant, video: octetsVidCourant, total: (octetsTexCourant || 0) + (octetsVidCourant || 0) }
+      },
+      camera: camera ? (function () {
+        const cible = controls ? controls.target : new THREE.Vector3(0, 0.6, 0);
+        const v = camera.position.clone().sub(cible);
+        const r = v.length() || 1;
+        return {
+          theta: Math.round(Math.atan2(v.x, v.z) * 1000) / 1000,
+          phi: Math.round(Math.acos(Math.max(-1, Math.min(1, v.y / r))) * 1000) / 1000,
+          rayon: Math.round(r * 1000) / 1000,
+          cibleY: Math.round(cible.y * 1000) / 1000
+        };
+      })() : null,
+      canvas: { largeur: canvas.width, hauteur: canvas.height },
+      tailleForcee: tailleForcee ? Object.assign({}, tailleForcee) : null,
+      controles: {
+        items: boutonsItem.length,
+        animations: boutonsAnim.length,
+        variantes: boutonsVariante.length,
+        orbit: !!controls,
+        videos: document.querySelectorAll('#videos video').length
+      },
+      erreurs: erreurs.slice()
+    };
+  }
+};
+window.__twPreview = api;
+
+/* ---------------------------------------------------------------- chargement */
+async function chargerPoids() {
+  const taches = params.textures.map(function (t) {
+    return fetch('./textures/' + t.fichier, { method: 'HEAD' }).then(function (r) {
+      return r.ok ? r.headers.get('content-length') : null;
+    }).catch(function () { return null; }).then(function (n) {
+      if (n !== null && Number.isFinite(Number(n))) octetsTextures[t.id] = Number(n);
+    });
+  });
+  for (const it of ITEMS) {
+    taches.push(fetch(it.video.fichier, { method: 'HEAD' }).then(function (r) {
+      return r.ok ? r.headers.get('content-length') : null;
+    }).catch(function () { return null; }).then(function (n) {
+      if (n !== null && Number.isFinite(Number(n))) octetsVideos[it.video.id] = Number(n);
+    }));
+  }
+  await Promise.all(taches);
+}
+
+function afficherFallbackWebgl() {
+  webglOk = false;
+  pret = false;
+  api.pret = false;
+  if (msgWebgl) msgWebgl.hidden = false;
+  if (canvas) canvas.style.visibility = 'hidden';
+  majBadge('WebGL indisponible — preview désactivée', 'erreur');
+  activerControles(false);
+}
+
+function afficherErreur(texte) {
+  if (msgWebgl) {
+    msgWebgl.hidden = false;
+    msgWebgl.textContent = 'Impossible de charger les ressources de la preview : ' + texte;
+  }
+  majBadge('Erreur de chargement : ' + texte, 'erreur');
+  majUI();
+}
+
+async function chargerTout() {
+  if (!webglDisponible()) {
+    afficherFallbackWebgl();
+    return;
+  }
+  try {
+    creerScene();
+  } catch (e) {
+    erreurs.push('Initialisation WebGL : ' + (e && e.message ? e.message : String(e)));
+    afficherFallbackWebgl();
+    return;
+  }
+  appliquerTaille();
+  if (window.ResizeObserver) {
+    const ro = new ResizeObserver(function () {
+      if (!tailleForcee) { appliquerTaille(); dessinerMaintenant(); }
+    });
+    ro.observe(cadre);
+  }
+  window.addEventListener('resize', function () {
+    if (!tailleForcee) { appliquerTaille(); dessinerMaintenant(); }
+  });
+
+  majBadge('Chargement des paramètres…');
+  try {
+    const rep = await fetch('./params.json');
+    if (!rep.ok) throw new Error('réponse ' + rep.status + ' pour params.json');
+    params = await rep.json();
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    erreurs.push('Chargement params.json : ' + msg);
+    afficherErreur(msg);
+    return;
+  }
+
+  majBadge('Chargement des textures…');
+  const loader = new THREE.TextureLoader();
+  let chargees = 0;
+  try {
+    await Promise.all(params.textures.map(async function (t) {
+      const tex = await loader.loadAsync('./textures/' + t.fichier);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.anisotropy = 4;
+      tex.needsUpdate = true;
+      textures[t.id] = tex;
+      chargees += 1;
+      majBadge('Chargement des textures… ' + chargees + '/' + params.textures.length);
+    }));
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    erreurs.push('Chargement textures : ' + msg);
+    afficherErreur(msg);
+    return;
+  }
+
+  await chargerPoids();
+  for (const it of ITEMS) {
+    try {
+      etats[it.id] = construireEffet(it.id);
+    } catch (e) {
+      erreurs.push('Construction ' + it.id + ' : ' + (e && e.message ? e.message : String(e)));
+    }
+  }
+
+  if (ITEMS.every(function (it) { return !!etats[it.id]; })) {
+    pret = true;
+    api.pret = true;
+    await selectionnerItem(itemInitial, {
+      variante: varianteInitiale || undefined,
+      anim: animInitiale || undefined,
+      temps: Number.isFinite(tempsInitial) ? tempsInitial : 0,
+      pause: pauseInitiale,
+      silencieux: true
+    });
+    majPoidsVideos();
+    majUI();
+    dessinerMaintenant();
+  } else {
+    afficherErreur(erreurs[0] || 'ressource absente');
+  }
+}
+
+/* ---------------------------------------------------------------- boucle de rendu */
+let dernierTemps = performance.now();
+function boucle(now) {
+  requestAnimationFrame(boucle);
+  const dt = Math.min(0.1, Math.max(0, (now - dernierTemps) / 1000));
+  dernierTemps = now;
+  if (pret && lecture) {
+    tempsCourant += dt * vitesse;
+    const d = dureeCourante();
+    if (d > 0 && tempsCourant >= d) {
+      const seq = itemParId(itemCourant).sequence;
+      const idx = seq.indexOf(animCourante);
+      let suivant = null;
+      if (idx >= 0 && idx + 1 < seq.length) suivant = seq[idx + 1];
+      else if (boucleSequence && seq.length > 0) suivant = seq[0];
+      if (suivant) {
+        animCourante = suivant;
+        tempsCourant = 0;
+        majUI();
+      } else {
+        tempsCourant = d;
+        lecture = false;
+        majUI();
+      }
+    }
+  }
+  if (controls) controls.update();
+  if (renderer && scene && camera) {
+    camera.updateMatrixWorld();
+    mettreAJourScenes();
+    renderer.render(scene, camera);
+  }
+  if (pret) {
+    const d = dureeCourante();
+    if (scrub && document.activeElement !== scrub) scrub.value = String(tempsCourant);
+    if (valTemps) valTemps.textContent = fmtNombre(tempsCourant, 2) + ' / ' + fmtNombre(d, 2) + ' s';
+  }
+}
+
+majUI();
+chargerTout().then(function () {
+  const videos = Array.prototype.slice.call(document.querySelectorAll('#videos video'));
+  videos.forEach(function (v, idx) {
+    const it = ITEMS[idx];
+    if (it) v.setAttribute('data-video', it.video.id);
+    v.addEventListener('loadedmetadata', majPoidsVideos);
+  });
+  majPoidsVideos();
+  requestAnimationFrame(boucle);
+});
+</script>
+</body>
+</html>
