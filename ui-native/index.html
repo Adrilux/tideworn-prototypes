@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Galerie publique du chantier bascule-ui-native de Tideworn : UI Java native sans WebGUI ni Chromium, 28 captures en jeu du serveur de test isolé, défauts en cours de correction.">
+<title>Tideworn &mdash; UI Java native : avancement (galerie)</title>
+<style>
+:root {
+  --abysse: #0B1210;
+  --carte: #121C18;
+  --carte-bord: #27362F;
+  --or: #C9A24A;
+  --or-clair: #E8CE80;
+  --cuivre: #D89A5E;
+  --turquoise: #5CC9C2;
+  --violet: #B7A8FF;
+  --brume: #C4D6CC;
+  --texte: #EAF2F7;
+  --texte-doux: #C3D0CA;
+  --bordure: #2A3A34;
+  --danger: #E07A5F;
+  --danger-fond: #2A1713;
+  --ok: #7BD88F;
+  --ok-fond: #14261A;
+  --attention: #E8CE80;
+  --attention-fond: #2A2413;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--abysse);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.page { max-width: 1120px; margin: 0 auto; padding: 14px 14px 36px; }
+a { color: var(--or-clair); }
+a:hover, a:focus { color: #FFFFFF; }
+.retour { font-size: 0.95rem; margin: 0 0 10px; }
+header h1 { font-size: 1.55rem; line-height: 1.25; margin: 0.3rem 0 0.5rem; color: var(--or-clair); }
+.sous-titre { margin: 0 0 0.5rem; color: var(--texte); font-size: 1.02rem; }
+.date { margin: 0 0 0.7rem; color: var(--texte-doux); font-size: 0.88rem; }
+.intro { margin: 0 0 1rem; color: var(--texte-doux); }
+.avertissement {
+  background: var(--attention-fond);
+  border: 1px solid var(--or);
+  border-left: 4px solid var(--or);
+  border-radius: 10px;
+  padding: 10px 14px 12px;
+  margin: 0 0 1.1rem;
+  color: var(--texte);
+  font-size: 0.93rem;
+}
+.avertissement strong { color: var(--or-clair); }
+.fiche {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-left: 3px solid var(--or);
+  border-radius: 10px;
+  padding: 10px 14px 12px;
+  margin: 0 0 1.2rem;
+  font-size: 0.9rem;
+}
+.fiche h2 { margin: 0 0 6px; font-size: 1rem; border: none; padding: 0; }
+.fiche ul { margin: 0; padding-left: 1.15rem; }
+.fiche li { margin: 0 0 4px; color: var(--texte-doux); }
+.fiche strong { color: var(--texte); }
+.timeline {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  padding: 10px 14px 12px;
+  margin: 0 0 1.2rem;
+}
+.timeline h2 { margin: 0 0 8px; font-size: 1rem; border: none; padding: 0; }
+.timeline ol { margin: 0; padding-left: 1.35rem; }
+.timeline li { margin: 0 0 6px; color: var(--texte-doux); font-size: 0.9rem; }
+.timeline li strong { color: var(--texte); }
+.timeline li.etape-ok strong { color: var(--ok); }
+.timeline li.etape-encours strong { color: var(--attention); }
+.timeline li.etape-avenir { color: var(--texte-doux); }
+.sommaire {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  padding: 10px 14px 12px;
+  margin: 0 0 1.2rem;
+}
+.sommaire h2 { margin: 0 0 6px; font-size: 1rem; border: none; padding: 0; }
+.sommaire ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.sommaire a { text-decoration: none; border-bottom: 1px dotted var(--or); }
+.sommaire .compte { color: var(--texte-doux); font-size: 0.85rem; }
+h2 {
+  font-size: 1.22rem;
+  margin: 2rem 0 0.4rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--bordure);
+  color: var(--or-clair);
+}
+h3 {
+  font-size: 1.03rem;
+  margin: 1.4rem 0 0.5rem;
+  color: var(--texte);
+}
+h3 .compte { color: var(--texte-doux); font-weight: 400; font-size: 0.86rem; }
+.section-desc { margin: 0 0 0.9rem; color: var(--texte-doux); font-size: 0.92rem; }
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+figure {
+  margin: 0;
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  overflow: hidden;
+}
+figure figure, figure:target { scroll-margin-top: 12px; }
+figure:target { border-color: var(--or); box-shadow: 0 0 0 1px var(--or); }
+figure a { display: block; background: #0A0F0D; }
+img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+figcaption {
+  padding: 10px 13px;
+  font-size: 0.9rem;
+  color: var(--texte);
+  border-top: 1px solid var(--carte-bord);
+  overflow-wrap: anywhere;
+}
+figcaption .num { display: inline-block; min-width: 2.2em; color: var(--or-clair); font-weight: 700; }
+figcaption .titre { font-weight: 600; }
+figcaption .legende { display: block; margin-top: 4px; }
+figcaption .meta { display: block; margin-top: 4px; font-size: 0.8rem; color: var(--texte-doux); }
+figcaption .fichier { display: block; margin-top: 4px; font-size: 0.74rem; color: var(--texte-doux); overflow-wrap: anywhere; }
+.badge {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  border: 1px solid var(--bordure);
+  background: #0F1A16;
+  color: var(--texte-doux);
+}
+.badge-ok { background: var(--ok-fond); border-color: #2D5A3B; color: var(--ok); }
+.badge-defaut { background: var(--danger-fond); border-color: #6B3025; color: #FFB4A2; }
+.badge-attention { background: var(--attention-fond); border-color: #6B5A25; color: var(--attention); }
+code {
+  background: #0F1A16;
+  border: 1px solid var(--bordure);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+.tableau { overflow-x: auto; margin: 0 0 1rem; }
+table { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
+caption { text-align: left; color: var(--texte-doux); font-size: 0.84rem; padding: 0 0 6px; }
+th, td { border: 1px solid var(--bordure); padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: #16231D; color: var(--or-clair); font-weight: 600; }
+tbody th { background: #121C18; color: var(--texte); font-weight: 600; }
+td code, th code { white-space: normal; }
+.sev-bloquant { color: #FFB4A2; font-weight: 600; }
+.sev-majeur { color: #FFD0A8; font-weight: 600; }
+.sev-moyen { color: var(--attention); font-weight: 600; }
+.sev-mineur { color: var(--brume); font-weight: 600; }
+.notes {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-left: 3px solid var(--or);
+  border-radius: 10px;
+  padding: 10px 14px 12px;
+  margin: 0.6rem 0 1rem;
+  font-size: 0.9rem;
+}
+.notes h3 { margin: 0 0 6px; font-size: 0.98rem; color: var(--or-clair); }
+.notes ul { margin: 0; padding-left: 1.15rem; }
+.notes li { margin: 0 0 4px; color: var(--texte-doux); }
+.notes strong { color: var(--texte); }
+.apres {
+  background: var(--carte);
+  border: 1px dashed var(--or);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 0.8rem 0 1rem;
+}
+.apres .badge { margin-top: 0; margin-bottom: 8px; font-size: 0.82rem; }
+.apres p { margin: 0 0 6px; color: var(--texte-doux); }
+.apres p:last-child { margin-bottom: 0; }
+.placeholder {
+  margin-top: 10px;
+  padding: 14px;
+  border: 1px solid var(--carte-bord);
+  border-radius: 8px;
+  background: #0F1A16;
+  color: var(--texte-doux);
+  font-size: 0.86rem;
+  text-align: center;
+}
+.note { color: var(--texte-doux); font-size: 0.86rem; }
+.retour-bas { margin: 26px 0 0; font-size: 0.95rem; }
+footer {
+  margin-top: 2.2rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--bordure);
+  color: var(--texte-doux);
+  font-size: 0.84rem;
+}
+@media (min-width: 760px) {
+  .page { padding: 22px 22px 44px; }
+  header h1 { font-size: 1.9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<nav class="retour"><a href="../">&larr; Retour aux prototypes</a></nav>
+
+<header>
+  <h1>Tideworn &mdash; UI Java native : avancement</h1>
+  <p class="sous-titre">Galerie du chantier <code>bascule-ui-native</code> : abandon de WebGUI/Chromium, retour &agrave; une interface 100&nbsp;% Java native (HUD, &eacute;crans E1&ndash;E8, menu E avec drag &amp; drop) et premier test en jeu sur serveur isol&eacute;.</p>
+  <p class="date">Derni&egrave;re mise &agrave; jour : 2026-12-22 &agrave; 23:55 (heure locale) &middot; capture interm&eacute;diaire &middot; 28 captures 1280&times;720 &middot; serveur isol&eacute; sans <code>webgui</code>, 2 clients</p>
+  <p class="intro">Cette page pr&eacute;sente l&rsquo;<strong>&eacute;tat actuel de l&rsquo;UI Java native</strong> de Tideworn apr&egrave;s la suppression de WebGUI/Chromium, tel qu&rsquo;observ&eacute; lors du <strong>premier test en jeu</strong> du 2026-12-22 (session de nuit, serveur isol&eacute; sans mod <code>webgui</code>, 2 clients cach&eacute;s, captures internes 1280&times;720). Les captures sont <strong>r&eacute;elles</strong> et <strong>interm&eacute;diaires</strong> : les d&eacute;fauts visibles sont recens&eacute;s plus bas et en cours de correction.</p>
+</header>
+
+<div class="avertissement" role="note">
+  <strong>Captures interm&eacute;diaires :</strong> certains d&eacute;fauts visibles ici sont en cours de correction ; la version suivante sera mise &agrave; jour.
+</div>
+
+<nav class="sommaire" aria-label="Sommaire">
+  <h2>Sommaire</h2>
+  <ul>
+    <li><a href="#etat">&Eacute;tat actuel &mdash; UI Java native</a> <span class="compte">(28 captures)</span></li>
+    <li><a href="#defauts">D&eacute;fauts rep&eacute;r&eacute;s au test (en cours de correction)</a></li>
+    <li><a href="#apres">Corrig&eacute; / apr&egrave;s</a> <span class="compte">(&agrave; venir)</span></li>
+  </ul>
+</nav>
+
+<section class="timeline" aria-label="Rep&egrave;res chronologiques">
+  <h2>Rep&egrave;res &mdash; de WebGUI/Chromium vers l&rsquo;UI Java native</h2>
+  <ol>
+    <li class="etape-ok"><strong>UI native reprise de l&rsquo;historique Git</strong> : &eacute;crans E1&ndash;E8 et composants restaur&eacute;s depuis l&rsquo;historique (<code>ed8657d^</code>), HUD restaur&eacute; depuis <code>e758610^</code>, puis adapt&eacute;s &agrave; l&rsquo;&eacute;tat courant (caches, actions, classes).</li>
+    <li class="etape-ok"><strong>WebGUI / Chromium supprim&eacute;</strong> : code client WebGUI, d&eacute;pendance et mod <code>webgui</code> retir&eacute;s, pages et tests associ&eacute;s supprim&eacute;s ; plus de serveur HTTP/SSE local.</li>
+    <li class="etape-ok"><strong>Build final vert</strong> : <code>:mod:build --offline</code> &mdash; <strong>835 tests verts</strong> (0 &eacute;chec, 130 suites), <code>check-lang</code> 0 violation.</li>
+    <li class="etape-ok"><strong>JAR de test</strong> : <code>tideworn-0.1.0.jar</code> &mdash; <strong>19&nbsp;629&nbsp;879&nbsp;o</strong>, SHA-256 <code>AA072B2C560086271A363F7C36954A1D82677F8FD291A2D9BE38158A75A07887</code>.</li>
+    <li class="etape-ok"><strong>Premier test en jeu</strong> : serveur isol&eacute; sans <code>webgui</code>, 2 clients, 28 captures 1280&times;720, 0 erreur Tideworn, HUD et &eacute;crans natifs op&eacute;rationnels &mdash; mais drag &amp; drop clic gauche cass&eacute;, menu E refus&eacute; apr&egrave;s respawn, messages masqu&eacute;s par le HUD et d&eacute;bordements visuels.</li>
+    <li class="etape-encours"><strong>Corrections en cours</strong> : drag &amp; drop clic gauche, session apr&egrave;s respawn, lisibilit&eacute; chat/action bar et &minus;n, mise en page des &eacute;crans E, s&eacute;lection de classe E3 &agrave; confirmer.</li>
+    <li class="etape-avenir"><strong>JAR final (à venir)</strong> : apr&egrave;s corrections, build final et nouveau test en jeu ; SHA-256 et captures post-correctif seront ajout&eacute;s &agrave; la section <a href="#apres">&laquo;&nbsp;Corrig&eacute; / apr&egrave;s&nbsp;&raquo;</a>.</li>
+  </ol>
+</section>
+
+<div class="fiche">
+  <h2>Sources, m&eacute;thode et limites</h2>
+  <ul>
+    <li><strong>R&eacute;f&eacute;rences versionn&eacute;es</strong> (texte, pas de lien externe) : <code>docs/rapports/bascule-ui-native-test-en-jeu.md</code> (rapport de test en jeu), <code>docs/plans/bascule-ui-native.md</code> (plan et journal), <code>docs/briefs/bascule-ui-native.md</code> (brief).</li>
+    <li><strong>Environnement de test</strong> : instance isol&eacute;e <code>run/test-server-ui-native</code>, port 25576, <code>online-mode=false</code>, monde plat, <code>difficulty=easy</code>, 4 JAR de mods (<code>fabric-api</code>, <code>geckolib</code>, <code>lithium</code>, <code>tideworn</code>), <strong>sans <code>webgui</code></strong> ; 2 clients de d&eacute;v cach&eacute;s (<code>guiScale=1</code>, 1280&times;720) ; pilotage par harnais JDI sans vol de focus, clics et clavier par les m&eacute;thodes r&eacute;elles de <code>Screen</code>.</li>
+    <li><strong>Absence WebGUI v&eacute;rifi&eacute;e</strong> : 0 occurrence <code>webgui</code>/<code>Chromium</code>/<code>CEF</code>/<code>SSE</code>/HTTP local dans les logs serveur et clients ; aucun port HTTP/SSE de test ; 0 <code>ERROR</code> c&ocirc;t&eacute; serveur.</li>
+    <li><strong>Limites</strong> : captures interm&eacute;diaires avant corrections ; d&eacute;g&acirc;t de pouvoir/AoE d&eacute;di&eacute; non test&eacute; s&eacute;par&eacute;ment (le m&eacute;canisme <code>&minus;n</code> est valid&eacute; en m&ecirc;l&eacute;e) ; multi-joueurs minimal (pr&eacute;sence, vue mutuelle, E1/HUD, pas de combat PvP simultan&eacute;) ; ligne de commande et texte masqu&eacute;s par le HUD signal&eacute;s dans les d&eacute;fauts.</li>
+  </ul>
+</div>
+
+<main>
+
+  <section id="etat">
+    <h2>&Eacute;tat actuel &mdash; UI Java native (sans WebGUI/Chromium)</h2>
+    <p class="section-desc">Les <strong>28 captures</strong> du test en jeu, regroup&eacute;es par &eacute;cran ou fonction. Chaque figure indique le <strong>nom de fichier d&rsquo;origine</strong>, une description et, si n&eacute;cessaire, le <strong>statut</strong> (v&eacute;rifi&eacute;, d&eacute;faut en cours de correction, repli). Touchez une image pour l&rsquo;ouvrir en pleine taille.</p>
+
+    <h3>HUD natif <span class="compte">(1 capture)</span></h3>
+    <div class="grille">
+      <figure id="fig-01">
+        <a href="./01-hud-natif.png"><img src="./01-hud-natif.png" width="1280" height="720" alt="HUD 100 % natif lisible, non superposé : carte personnage (TesteurUINatif, Niveau 1, Matelot du quai), barres Vie 20/20 et Mana 100/100, XP 0 / 100 XP, pièces 0, Wornium 48, Points : 1 ; hotbar 9 cases + case verrouillée ; indicateurs pouvoirs V/B/G/X ; boussole et Jour 9 ; mini-carte Les quais ; réticule orné ; aides clavier K/M/Échap. Le suivi de quête affiche « Aucune quête suivie » pour un nouveau joueur." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">01</span> <span class="titre">HUD natif en jeu (survie, 1<sup>re</sup> personne)</span>
+          <span class="legende">HUD 100&nbsp;% natif lisible, non superpos&eacute; : carte personnage (TesteurUINatif, Niveau 1, Matelot du quai), barres <strong>Vie 20/20</strong> et <strong>Mana 100/100</strong>, XP <code>0 / 100 XP</code>, pi&egrave;ces <code>0</code>, Wornium <code>48</code>, <code>Points : 1</code> ; hotbar 9 cases + case verrouill&eacute;e ; indicateurs pouvoirs <strong>V/B/G/X</strong> ; boussole et <code>Jour 9</code> ; mini-carte <code>Les quais</code> ; r&eacute;ticule orn&eacute; ; aides clavier K/M/&Eacute;chap. Le suivi de qu&ecirc;te affiche &laquo;&nbsp;Aucune qu&ecirc;te suivie&nbsp;&raquo; pour un nouveau joueur.</span>
+          <span class="meta">1280&times;720 &middot; 519&nbsp;302&nbsp;o</span>
+          <span class="fichier">Fichier d&rsquo;origine : 01-hud-natif.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute; &middot; r&eacute;serve : aucune qu&ecirc;te suivie par d&eacute;faut</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <h3>Hub E1 + navigation / &Eacute;chap <span class="compte">(3 captures)</span></h3>
+    <div class="grille">
+      <figure id="fig-02">
+        <a href="./02-e1-menu.png"><img src="./02-e1-menu.png" width="1280" height="720" alt="Écran natif MainMenuScreen ouvert par /menu : barre de navigation à 8 entrées, onglet « Menu » actif, contenu du hub et raccourcis." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">02</span> <span class="titre">Hub E1 &mdash; menu principal</span>
+          <span class="legende">&Eacute;cran natif <code>MainMenuScreen</code> ouvert par <code>/menu</code> : barre de navigation &agrave; 8 entr&eacute;es, onglet &laquo;&nbsp;Menu&nbsp;&raquo; actif, contenu du hub et raccourcis.</span>
+          <span class="meta">1280&times;720 &middot; 247&nbsp;411&nbsp;o</span>
+          <span class="fichier">Fichier d&rsquo;origine : 02-e1-menu.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-10">
+        <a href="./10-nav-clic-e3.png"><img src="./10-nav-clic-e3.png" width="1280" height="720" alt="Clic gauche réel sur l'entrée « Compétences » de la barre de navigation : l'écran SkillsScreen s'affiche et l'onglet actif passe sur Compétences (index 2)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">10</span> <span class="titre">Navigation par clic E1 &rarr; E3 (Comp&eacute;tences)</span>
+          <span class="legende">Clic gauche r&eacute;el sur l&rsquo;entr&eacute;e &laquo;&nbsp;Comp&eacute;tences&nbsp;&raquo; de la barre de navigation : l&rsquo;&eacute;cran <code>SkillsScreen</code> s&rsquo;affiche et l&rsquo;onglet actif passe sur Comp&eacute;tences (index 2).</span>
+          <span class="meta">1280&times;720 &middot; 257&nbsp;804&nbsp;o</span>
+          <span class="fichier">Fichier d&rsquo;origine : 10-nav-clic-e3.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-14">
+        <a href="./14-echap-retour-e1.png"><img src="./14-echap-retour-e1.png" width="1280" height="720" alt="Touche Échap depuis un écran E : retour à l'écran précédent (E3 → E1), puis Échap depuis E1 ferme l'écran (screen=null)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">14</span> <span class="titre">Retour E1 par &Eacute;chap</span>
+          <span class="legende">Touche &Eacute;chap depuis un &eacute;cran E : retour &agrave; l&rsquo;&eacute;cran pr&eacute;c&eacute;dent (E3 &rarr; E1), puis &Eacute;chap depuis E1 ferme l&rsquo;&eacute;cran (<code>screen=null</code>).</span>
+          <span class="meta">1280&times;720 &middot; 308&nbsp;212&nbsp;o</span>
+          <span class="fichier">Fichier d&rsquo;origine : 14-echap-retour-e1.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <h3>Comp&eacute;tences E3 &mdash; classes, Arcaniste, s&eacute;lection <span class="compte">(3 captures)</span></h3>
+    <div class="grille">
+      <figure id="fig-11">
+        <a href="./11-e3-classes.png"><img src="./11-e3-classes.png" width="1280" height="720" alt="Arbre généraliste (35 cases, 5 compétences, Points : 1) et vue « Classes » listant les 4 classes disponibles." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">11</span> <span class="titre">Comp&eacute;tences E3 &mdash; vue Classes (4 classes)</span>
+          <span class="legende">Arbre g&eacute;n&eacute;raliste (35 cases, 5 comp&eacute;tences, <code>Points : 1</code>) et vue &laquo;&nbsp;Classes&nbsp;&raquo; listant les 4 classes disponibles.</span>
+          <span class="meta">1280&times;720 &middot; 242&nbsp;939&nbsp;o</span>
+          <span class="fichier">Fichier d&rsquo;origine : 11-e3-classes.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute; &middot; s&eacute;lection de classe &agrave; confirmer</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-12">
+        <a href="./12-e3-arcaniste.png"><img src="./12-e3-arcaniste.png" width="1280" height="720" alt="Onglet de classe « Arcaniste » : arbre de classe et description (texte coupé en bas à droite, voir défauts)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">12</span> <span class="titre">Comp&eacute;tences E3 &mdash; onglet Arcaniste</span>
+          <span class="legende">Onglet de classe &laquo;&nbsp;Arcaniste&nbsp;&raquo; : arbre de classe et description (texte coup&eacute; en bas &agrave; droite, voir <a href="#defauts">d&eacute;fauts</a>).</span>
+          <span class="meta">1280&times;720 &middot; 255&nbsp;899&nbsp;o</span>
+          <span class="fichier">Fichier d&rsquo;origine : 12-e3-arcaniste.png</span>
+          <span class="badge badge-attention">V&eacute;rifi&eacute; &middot; d&eacute;bordement visuel mineur</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-13">
+        <a href="./13-e3-classe-choisie.png"><img src="./13-e3-classe-choisie.png" width="1280" height="720" alt="Modale de confirmation du choix de classe Arcaniste ouverte depuis l'onglet ; le clic confirme et ferme la modale, mais l'application côté serveur reste à confirmer (ClassCache.activeClassId vide après 1,5 s)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">13</span> <span class="titre">Comp&eacute;tences E3 &mdash; modale &laquo;&nbsp;Choisir Arcaniste&nbsp;?&nbsp;&raquo;</span>
+          <span class="legende">Modale de confirmation du choix de classe Arcaniste ouverte depuis l&rsquo;onglet ; le clic confirme et ferme la modale, mais l&rsquo;application c&ocirc;t&eacute; serveur reste &agrave; confirmer (<code>ClassCache.activeClassId</code> vide apr&egrave;s 1,5&nbsp;s).</span>
+          <span class="meta">1280&times;720 &middot; 186&nbsp;603&nbsp;o</span>
+          <span class="fichier">Fichier d&rsquo;origine : 13-e3-classe-choisie.png</span>
+          <span class="badge badge-attention">&Agrave; confirmer &middot; d&eacute;faut mineur</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <h3>Personnage E2 <span class="compte">(1 capture)</span></h3>
+    <div class="grille">
+      <figure id="fig-20">
+        <a href="./20-e2-personnage.png"><img src="./20-e2-personnage.png" width="1280" height="720" alt="Écran natif CharacterScreen (nav active index 1) : fiche personnage, valeurs 1, 0 / 100 XP, 0 pièces d'or ; valeurs au bord/tronquées (voir défauts)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">20</span> <span class="titre">Personnage E2</span>
+          <span class="legende">&Eacute;cran natif <code>CharacterScreen</code> (nav active index 1) : fiche personnage, valeurs <code>1</code>, <code>0 / 100 XP</code>, <code>0 pi&egrave;ces d&rsquo;or</code> ; valeurs au bord/tronqu&eacute;es (voir <a href="#defauts">d&eacute;fauts</a>).</span>
+          <span class="meta">1280&times;720 &middot; 317&nbsp;679&nbsp;o</span>
+          <span class="fichier">Fichier d&rsquo;origine : 20-e2-personnage.png</span>
+          <span class="badge badge-attention">V&eacute;rifi&eacute; &middot; d&eacute;bordement visuel</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <h3>&Eacute;conomie E4 <span class="compte">(1 capture)</span></h3>
+    <div class="grille">
+      <figure id="fig-21">
+        <a href="./21-e4-economie.png"><img src="./21-e4-economie.png" width="1280" height="720" alt="Écran natif EconomyScreen (nav active index 3) : cartes économiques ; libellés et valeurs superposés en tête de cartes (voir défauts)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">21</span> <span class="titre">&Eacute;conomie E4</span>
+          <span class="legende">&Eacute;cran natif <code>EconomyScreen</code> (nav active index 3) : cartes &eacute;conomiques ; libell&eacute;s et valeurs superpos&eacute;s en t&ecirc;te de cartes (voir <a href="#defauts">d&eacute;fauts</a>).</span>
+          <span class="meta">1280&times;720 &middot; 314&nbsp;703&nbsp;o</span>
+          <span class="fichier">Fichier d&rsquo;origine : 21-e4-economie.png</span>
+          <span class="badge badge-attention">V&eacute;rifi&eacute; &middot; d&eacute;bordement visuel</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <h3>Qu&ecirc;tes E5 <span class="compte">(1 capture)</span></h3>
+    <div class="grille">
+      <figure id="fig-22">
+        <a href="./22-e5-quetes.png"><img src="./22-e5-quetes.png" width="1280" height="720" alt="Écran natif QuestsScreen (nav active index 4) : 16 quêtes chargées côté serveur, aucune quête suivie par défaut pour un nouveau joueur." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">22</span> <span class="titre">Qu&ecirc;tes E5</span>
+          <span class="legende">&Eacute;cran natif <code>QuestsScreen</code> (nav active index 4) : 16 qu&ecirc;tes charg&eacute;es c&ocirc;t&eacute; serveur, aucune qu&ecirc;te suivie par d&eacute;faut pour un nouveau joueur.</span>
+          <span class="meta">1280&times;720 &middot; 297&nbsp;097&nbsp;o</span>
+          <span class="fichier">Fichier d&rsquo;origine : 22-e5-quetes.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <h3>&Eacute;quipement E6 <span class="compte">(1 capture)</span></h3>
+    <div class="grille">
+      <figure id="fig-23">
+        <a href="./23-e6-equipement.png"><img src="./23-e6-equipement.png" width="1280" height="720" alt="Écran natif GearScreen (nav active index 5) : équipement du personnage et emplacements." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">23</span> <span class="titre">&Eacute;quipement E6</span>
+          <span class="legende">&Eacute;cran natif <code>GearScreen</code> (nav active index 5) : &eacute;quipement du personnage et emplacements.</span>
+          <span class="meta">1280&times;720 &middot; 288&nbsp;063&nbsp;o</span>
+          <span class="fichier">Fichier d&rsquo;origine : 23-e6-equipement.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <h3>Options E7 <span class="compte">(1 capture)</span></h3>
+    <div class="grille">
+      <figure id="fig-24">
+        <a href="./24-e7-options.png"><img src="./24-e7-options.png" width="1280" height="720" alt="Écran natif OptionsScreen (nav active index 7) : libellés ON/OFF et aperçu HUD serrés, bouton « Réinitialiser » proche du titre « Options avancées » (voir défauts)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">24</span> <span class="titre">Options E7</span>
+          <span class="legende">&Eacute;cran natif <code>OptionsScreen</code> (nav active index 7) : libell&eacute;s ON/OFF et aper&ccedil;u HUD serr&eacute;s, bouton &laquo;&nbsp;R&eacute;initialiser&nbsp;&raquo; proche du titre &laquo;&nbsp;Options avanc&eacute;es&nbsp;&raquo; (voir <a href="#defauts">d&eacute;fauts</a>).</span>
+          <span class="meta">1280&times;720 &middot; 316&nbsp;623&nbsp;o</span>
+          <span class="fichier">Fichier d&rsquo;origine : 24-e7-options.png</span>
+          <span class="badge badge-attention">V&eacute;rifi&eacute; &middot; d&eacute;bordement visuel</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <h3>Coffres E8 <span class="compte">(1 capture)</span></h3>
+    <div class="grille">
+      <figure id="fig-25">
+        <a href="./25-e8-coffres.png"><img src="./25-e8-coffres.png" width="1280" height="720" alt="Écran natif LootboxesScreen (nav active index 6) : titres tronqués (« Coffre de la marée no… »), table « Contenu du coffre » aux descriptions coupées/chevauchements et pourcentages serrés (voir défauts)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">25</span> <span class="titre">Coffres E8</span>
+          <span class="legende">&Eacute;cran natif <code>LootboxesScreen</code> (nav active index 6) : titres tronqu&eacute;s (&laquo;&nbsp;Coffre de la mar&eacute;e no&hellip;&nbsp;&raquo;), table &laquo;&nbsp;Contenu du coffre&nbsp;&raquo; aux descriptions coup&eacute;es/chevauchements et pourcentages serr&eacute;s (voir <a href="#defauts">d&eacute;fauts</a>).</span>
+          <span class="meta">1280&times;720 &middot; 338&nbsp;239&nbsp;o</span>
+          <span class="fichier">Fichier d&rsquo;origine : 25-e8-coffres.png</span>
+          <span class="badge badge-attention">V&eacute;rifi&eacute; &middot; d&eacute;bordement visuel</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <h3>Menu E natif &mdash; vide, items, drag &amp; drop <span class="compte">(5 captures)</span></h3>
+    <div class="grille">
+      <figure id="fig-30">
+        <a href="./30-menu-e-vide.png"><img src="./30-menu-e-vide.png" width="1280" height="720" alt="Touche E réelle après /clear → NativeInventoryScreen : grille de 36 cases vides affichée proprement, aucun chargement infini, barre de navigation présente (Menu active) ; cartes de stats du haut qui se chevauchent/tronquent (voir défauts)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">30</span> <span class="titre">Menu E natif &mdash; inventaire vide</span>
+          <span class="legende">Touche E r&eacute;elle apr&egrave;s <code>/clear</code> &rarr; <code>NativeInventoryScreen</code> : grille de 36 cases vides affich&eacute;e proprement, aucun chargement infini, barre de navigation pr&eacute;sente (Menu active) ; cartes de stats du haut qui se chevauchent/tronquent (voir <a href="#defauts">d&eacute;fauts</a>).</span>
+          <span class="meta">1280&times;720 &middot; 299&nbsp;169&nbsp;o</span>
+          <span class="fichier">Fichier d&rsquo;origine : 30-menu-e-vide.png</span>
+          <span class="badge badge-attention">V&eacute;rifi&eacute; &middot; d&eacute;faut visuel stats</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-31">
+        <a href="./31-menu-e-items.png"><img src="./31-menu-e-items.png" width="1280" height="720" alt="Items donnés (dirt ×5, trident) visibles dans la grille ; cartes de stats du haut écrasées (voir défauts)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">31</span> <span class="titre">Menu E natif &mdash; items</span>
+          <span class="legende">Items donn&eacute;s (dirt &times;5, trident) visibles dans la grille ; cartes de stats du haut &eacute;cras&eacute;es (voir <a href="#defauts">d&eacute;fauts</a>).</span>
+          <span class="meta">1280&times;720 &middot; 294&nbsp;233&nbsp;o</span>
+          <span class="fichier">Fichier d&rsquo;origine : 31-menu-e-items.png</span>
+          <span class="badge badge-attention">V&eacute;rifi&eacute; &middot; d&eacute;faut visuel stats</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-32">
+        <a href="./32-drag-pendant.png"><img src="./32-drag-pendant.png" width="1280" height="720" alt="Tentative de glisser-déposer au clic gauche depuis la hotbar vers une case de rangement : aucun objet ne suit le curseur, aucune cible surlignée (mouseDragged=false, heldSource=-1)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">32</span> <span class="titre">Drag &amp; drop au clic gauche &mdash; &eacute;chec</span>
+          <span class="legende">Tentative de glisser-d&eacute;poser au clic gauche depuis la hotbar vers une case de rangement : aucun objet ne suit le curseur, aucune cible surlign&eacute;e (<code>mouseDragged=false</code>, <code>heldSource=-1</code>).</span>
+          <span class="meta">1280&times;720 &middot; 294&nbsp;494&nbsp;o</span>
+          <span class="fichier">Fichier d&rsquo;origine : 32-drag-pendant.png</span>
+          <span class="badge badge-defaut">D&eacute;faut bloquant &mdash; en cours de correction</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-33">
+        <a href="./33-drag-droit-pendant.png"><img src="./33-drag-droit-pendant.png" width="1280" height="720" alt="Repli au bouton droit : l'objet suit le curseur et la case cible est surlignée (drag fonctionnel, sans perte ni duplication)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">33</span> <span class="titre">Drag &amp; drop au clic droit &mdash; repli fonctionnel</span>
+          <span class="legende">Repli au bouton droit : l&rsquo;objet suit le curseur et la case cible est surlign&eacute;e (drag fonctionnel, sans perte ni duplication).</span>
+          <span class="meta">1280&times;720 &middot; 295&nbsp;186&nbsp;o</span>
+          <span class="fichier">Fichier d&rsquo;origine : 33-drag-droit-pendant.png</span>
+          <span class="badge badge-attention">Repli fonctionnel &middot; comportement &agrave; corriger (clic gauche)</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-34">
+        <a href="./34-drag-apres.png"><img src="./34-drag-apres.png" width="1280" height="720" alt="Après dépôt : inv[0] vide, dirt ×5 déplacé en inv[9] (état serveur vérifié, 0 perte / 0 duplication)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">34</span> <span class="titre">Drag &amp; drop &mdash; d&eacute;p&ocirc;t effectu&eacute;</span>
+          <span class="legende">Apr&egrave;s d&eacute;p&ocirc;t : <code>inv[0]</code> vide, <code>dirt &times;5</code> d&eacute;plac&eacute; en <code>inv[9]</code> (&eacute;tat serveur v&eacute;rifi&eacute;, 0 perte / 0 duplication).</span>
+          <span class="meta">1280&times;720 &middot; 302&nbsp;362&nbsp;o</span>
+          <span class="fichier">Fichier d&rsquo;origine : 34-drag-apres.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <h3>Cooldown d&rsquo;arme &mdash; t+1&nbsp;s, t+5&nbsp;s, expir&eacute;, message <span class="compte">(4 captures)</span></h3>
+    <div class="grille">
+      <figure id="fig-40">
+        <a href="./40-hud-cooldown-t1s.png"><img src="./40-hud-cooldown-t1s.png" width="1280" height="720" alt="Trident du roi noyé en main après utilisation : icône d'arme assombrie/surlignée par la jauge de recharge sur la hotbar, mana consommé (100 → 66)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">40</span> <span class="titre">Cooldown d&rsquo;arme &mdash; t+1&nbsp;s</span>
+          <span class="legende">Trident du roi noy&eacute; en main apr&egrave;s utilisation : ic&ocirc;ne d&rsquo;arme assombrie/surlign&eacute;e par la jauge de recharge sur la hotbar, mana consomm&eacute; (100 &rarr; 66).</span>
+          <span class="meta">1280&times;720 &middot; 529&nbsp;655&nbsp;o</span>
+          <span class="fichier">Fichier d&rsquo;origine : 40-hud-cooldown-t1s.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-41">
+        <a href="./41-cooldown-message.png"><img src="./41-cooldown-message.png" width="1280" height="720" alt="Re-clic précoce pendant le cooldown : le serveur envoie « Attaque en recharge : 18 s » (reçu par le client), mais le texte est masqué/recouvert par le HUD natif (voir défauts)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">41</span> <span class="titre">Message &laquo;&nbsp;Attaque en recharge&nbsp;&raquo; &mdash; invisible &agrave; l&rsquo;&eacute;cran</span>
+          <span class="legende">Re-clic pr&eacute;coce pendant le cooldown : le serveur envoie &laquo;&nbsp;Attaque en recharge&nbsp;: 18&nbsp;s&nbsp;&raquo; (re&ccedil;u par le client), mais le texte est masqu&eacute;/recouvert par le HUD natif (voir <a href="#defauts">d&eacute;fauts</a>).</span>
+          <span class="meta">1280&times;720 &middot; 523&nbsp;911&nbsp;o</span>
+          <span class="fichier">Fichier d&rsquo;origine : 41-cooldown-message.png</span>
+          <span class="badge badge-defaut">D&eacute;faut majeur UX &mdash; en cours de correction</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-42">
+        <a href="./42-hud-cooldown-t5s.png"><img src="./42-hud-cooldown-t5s.png" width="1280" height="720" alt="Cooldown toujours actif à ~t+5 s : jauge de recharge visible sur l'icône d'arme et mana toujours consommé." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">42</span> <span class="titre">Cooldown d&rsquo;arme &mdash; t+5&nbsp;s</span>
+          <span class="legende">Cooldown toujours actif &agrave; ~t+5&nbsp;s : jauge de recharge visible sur l&rsquo;ic&ocirc;ne d&rsquo;arme et mana toujours consomm&eacute;.</span>
+          <span class="meta">1280&times;720 &middot; 526&nbsp;234&nbsp;o</span>
+          <span class="fichier">Fichier d&rsquo;origine : 42-hud-cooldown-t5s.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-43">
+        <a href="./43-hud-cooldown-expire.png"><img src="./43-hud-cooldown-expire.png" width="1280" height="720" alt="Après expiration (~t+21 s) : l'icône redevient claire et le mana remonte à 100/100." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">43</span> <span class="titre">Cooldown d&rsquo;arme &mdash; expir&eacute;</span>
+          <span class="legende">Apr&egrave;s expiration (~t+21&nbsp;s) : l&rsquo;ic&ocirc;ne redevient claire et le mana remonte &agrave; 100/100.</span>
+          <span class="meta">1280&times;720 &middot; 524&nbsp;642&nbsp;o</span>
+          <span class="fichier">Fichier d&rsquo;origine : 43-hud-cooldown-expire.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <h3>D&eacute;g&acirc;ts <code>&minus;n</code> <span class="compte">(1 capture)</span></h3>
+    <div class="grille">
+      <figure id="fig-45">
+        <a href="./45-degats-n.png"><img src="./45-degats-n.png" width="1280" height="720" alt="Attaque mêlée réelle sur un Rodeur des quais (24 → 14,652 PV) : panneau Cible / Rodeur des quais / 15 / 24 et indicateur −9 présent mais dessiné tout en haut à droite (y=2), partiellement masqué par l'ornement du cadre, très peu lisible en 1280×720." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">45</span> <span class="titre">D&eacute;g&acirc;ts <code>&minus;n</code> sur la carte de cible</span>
+          <span class="legende">Attaque m&ecirc;l&eacute;e r&eacute;elle sur un Rodeur des quais (24 &rarr; 14,652 PV) : panneau <code>Cible / Rodeur des quais / 15 / 24</code> et indicateur <code>&minus;9</code> pr&eacute;sent mais dessin&eacute; tout en haut &agrave; droite (<code>y=2</code>), partiellement masqu&eacute; par l&rsquo;ornement du cadre, tr&egrave;s peu lisible en 1280&times;720.</span>
+          <span class="meta">1280&times;720 &middot; 636&nbsp;077&nbsp;o</span>
+          <span class="fichier">Fichier d&rsquo;origine : 45-degats-n.png</span>
+          <span class="badge badge-attention">V&eacute;rifi&eacute; &middot; lisibilit&eacute; insuffisante (d&eacute;faut moyen)</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <h3>Mort / respawn &mdash; vie pleine 20/20 <span class="compte">(2 captures)</span></h3>
+    <div class="grille">
+      <figure id="fig-50">
+        <a href="./50-ecran-mort.png"><img src="./50-ecran-mort.png" width="1280" height="720" alt="Mort réelle du joueur (mobs Tideworn) : écran DeathScreen avec bouton « Ressusciter »." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">50</span> <span class="titre">&Eacute;cran de mort</span>
+          <span class="legende">Mort r&eacute;elle du joueur (mobs Tideworn) : &eacute;cran <code>DeathScreen</code> avec bouton &laquo;&nbsp;Ressusciter&nbsp;&raquo;.</span>
+          <span class="meta">1280&times;720 &middot; 500&nbsp;662&nbsp;o</span>
+          <span class="fichier">Fichier d&rsquo;origine : 50-ecran-mort.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-51">
+        <a href="./51-hud-respawn-vie-pleine.png"><img src="./51-hud-respawn-vie-pleine.png" width="1280" height="720" alt="Après respawn : health=20.0/20.0, mana 100/100, HUD Vie 20/20 et Mana 100/100, titre de zone « Les quais » ; plus de 0/18 ni 0/20. Attaque mêlée fonctionnelle après respawn." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">51</span> <span class="titre">HUD apr&egrave;s respawn &mdash; vie pleine 20/20</span>
+          <span class="legende">Apr&egrave;s respawn : <code>health=20.0/20.0</code>, mana 100/100, HUD <strong>Vie 20/20</strong> et <strong>Mana 100/100</strong>, titre de zone &laquo;&nbsp;Les quais&nbsp;&raquo; ; plus de <code>0/18</code> ni <code>0/20</code>. Attaque m&ecirc;l&eacute;e fonctionnelle apr&egrave;s respawn.</span>
+          <span class="meta">1280&times;720 &middot; 527&nbsp;916&nbsp;o</span>
+          <span class="fichier">Fichier d&rsquo;origine : 51-hud-respawn-vie-pleine.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <h3>Multi-joueurs &mdash; 2 clients <span class="compte">(2 captures)</span></h3>
+    <div class="grille">
+      <figure id="fig-60">
+        <a href="./60-multi-client2-e1.png"><img src="./60-multi-client2-e1.png" width="1280" height="720" alt="2ᵉ client caché (TesteurUINatif2) connecté simultanément : /menu ouvre E1 natif avec barre de navigation et nom TesteurUINatif2 ; 2 joueurs en ligne, vue mutuelle dist=2.00." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">60</span> <span class="titre">Multi-joueurs &mdash; 2<sup>e</sup> client, menu E1</span>
+          <span class="legende">2<sup>e</sup> client cach&eacute; (TesteurUINatif2) connect&eacute; simultan&eacute;ment : <code>/menu</code> ouvre E1 natif avec barre de navigation et nom TesteurUINatif2 ; 2 joueurs en ligne, vue mutuelle <code>dist=2.00</code>.</span>
+          <span class="meta">1280&times;720 &middot; 244&nbsp;350&nbsp;o</span>
+          <span class="fichier">Fichier d&rsquo;origine : 60-multi-client2-e1.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-61">
+        <a href="./61-multi-client2-hud.png"><img src="./61-multi-client2-hud.png" width="1280" height="720" alt="Après Échap, HUD natif du 2ᵉ client ; aucune erreur réseau/protocole." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">61</span> <span class="titre">Multi-joueurs &mdash; 2<sup>e</sup> client, HUD natif</span>
+          <span class="legende">Apr&egrave;s &Eacute;chap, HUD natif du 2<sup>e</sup> client ; aucune erreur r&eacute;seau/protocole.</span>
+          <span class="meta">1280&times;720 &middot; 513&nbsp;697&nbsp;o</span>
+          <span class="fichier">Fichier d&rsquo;origine : 61-multi-client2-hud.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <h3>D&eacute;faut relev&eacute; apr&egrave;s respawn <span class="compte">(1 capture)</span></h3>
+    <div class="grille">
+      <figure id="fig-52">
+        <a href="./52-apres-respawn-menu-refuse.png"><img src="./52-apres-respawn-menu-refuse.png" width="1280" height="720" alt="Après respawn du joueur 1, /menu et /competences échouent avec « Connexion au serveur pas encore prête. » (message serveur visible seulement en tout début, derrière la carte personnage)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">52</span> <span class="titre">D&eacute;faut &mdash; menu refus&eacute; apr&egrave;s respawn</span>
+          <span class="legende">Apr&egrave;s respawn du joueur 1, <code>/menu</code> et <code>/competences</code> &eacute;chouent avec &laquo;&nbsp;Connexion au serveur pas encore pr&ecirc;te.&nbsp;&raquo; (message serveur visible seulement en tout d&eacute;but, derri&egrave;re la carte personnage).</span>
+          <span class="meta">1280&times;720 &middot; 222&nbsp;518&nbsp;o</span>
+          <span class="fichier">Fichier d&rsquo;origine : 52-apres-respawn-menu-refuse.png</span>
+          <span class="badge badge-defaut">D&eacute;faut majeur &mdash; en cours de correction</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="defauts">
+    <h2>D&eacute;fauts rep&eacute;r&eacute;s au test (en cours de correction)</h2>
+    <p class="section-desc">Liste honn&ecirc;te et exhaustive des &eacute;carts constat&eacute;s lors du test en jeu du 2026-12-22. Les captures concern&eacute;es sont les m&ecirc;mes images que ci-dessus (liens vers les figures). La correction est en cours ; les captures post-correctif seront ajout&eacute;es dans la section <a href="#apres">&laquo;&nbsp;Corrig&eacute; / apr&egrave;s&nbsp;&raquo;</a>.</p>
+    <div class="tableau">
+      <table>
+        <caption>D&eacute;fauts du test interm&eacute;diaire &mdash; 2026-12-22</caption>
+        <thead>
+          <tr><th scope="col">S&eacute;v&eacute;rit&eacute;</th><th scope="col">D&eacute;faut constat&eacute;</th><th scope="col">Captures concern&eacute;es</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" class="sev-bloquant">Bloquant</th>
+            <td><strong>Drag &amp; drop impossible au clic gauche</strong> dans <code>NativeInventoryScreen</code> : <code>mouseClicked</code> teste <code>event.button() == 1</code> comme clic droit, alors qu&rsquo;en MC&nbsp;26.3 le bouton gauche vaut 1 et le bouton droit 3 ; aucun objet ne suit le curseur (<code>mouseDragged=false</code>). Seul le repli clic droit fonctionne.</td>
+            <td><a href="#fig-32">32-drag-pendant.png</a> &middot; <a href="#fig-33">33-drag-droit-pendant.png</a> &middot; <a href="#fig-34">34-drag-apres.png</a></td>
+          </tr>
+          <tr>
+            <th scope="row" class="sev-majeur">Majeur</th>
+            <td><strong>&Eacute;crans natifs E1&ndash;E8 inaccessibles apr&egrave;s un respawn</strong> : <code>/menu</code> et <code>/competences</code> &eacute;chouent avec &laquo;&nbsp;Connexion au serveur pas encore pr&ecirc;te.&nbsp;&raquo; ; la session de handshake du joueur semble perdue/non r&eacute;associ&eacute;e apr&egrave;s mort/respawn (le 2<sup>e</sup> client non mort ouvre <code>/menu</code> normalement).</td>
+            <td><a href="#fig-52">52-apres-respawn-menu-refuse.png</a></td>
+          </tr>
+          <tr>
+            <th scope="row" class="sev-majeur">Majeur (UX)</th>
+            <td><strong>Le HUD natif masque le chat vanilla et les messages d&rsquo;action bar</strong> : &laquo;&nbsp;Attaque en recharge&nbsp;: 18&nbsp;s&nbsp;&raquo; est bien re&ccedil;u mais invisible &agrave; l&rsquo;&eacute;cran ; le message d&rsquo;erreur serveur de <code>52</code> n&rsquo;est visible qu&rsquo;en tout d&eacute;but derri&egrave;re la carte personnage.</td>
+            <td><a href="#fig-41">41-cooldown-message.png</a> &middot; <a href="#fig-52">52-apres-respawn-menu-refuse.png</a></td>
+          </tr>
+          <tr>
+            <th scope="row" class="sev-moyen">Moyen (visuel)</th>
+            <td><strong>D&eacute;bordements et textes tronqu&eacute;s</strong> : E8 titres coup&eacute;s (&laquo;&nbsp;Coffre de la mar&eacute;e no&hellip;&nbsp;&raquo;), table &laquo;&nbsp;Contenu du coffre&nbsp;&raquo; aux descriptions chevauchantes ; E2 valeurs au bord/tronqu&eacute;es ; E4 libell&eacute;s/valeurs superpos&eacute;s ; E7 libell&eacute;s ON/OFF et aper&ccedil;u HUD serr&eacute;s ; E3 description de classe coup&eacute;e en bas &agrave; droite.</td>
+            <td><a href="#fig-25">25-e8-coffres.png</a> &middot; <a href="#fig-20">20-e2-personnage.png</a> &middot; <a href="#fig-21">21-e4-economie.png</a> &middot; <a href="#fig-24">24-e7-options.png</a> &middot; <a href="#fig-12">12-e3-arcaniste.png</a></td>
+          </tr>
+          <tr>
+            <th scope="row" class="sev-moyen">Moyen (visuel)</th>
+            <td><strong>Cartes de statistiques du menu E &eacute;cras&eacute;es</strong> : libell&eacute;s et valeurs se chevauchent/tronquent (<code>Vie</code>/<code>20 / 20</code>, <code>Solde</code>/<code>0 pi&egrave;ces d&rsquo;or</code>, <code>Points de comp&eacute;tence</code>/<code>1</code>, <code>&Eacute;quipement</code>/<code>0 / 6</code>) dans les &eacute;tats vide et rempli.</td>
+            <td><a href="#fig-30">30-menu-e-vide.png</a> &middot; <a href="#fig-31">31-menu-e-items.png</a></td>
+          </tr>
+          <tr>
+            <th scope="row" class="sev-moyen">Moyen (visuel)</th>
+            <td><strong>Indicateur <code>&minus;n</code> trop discret et rogn&eacute;</strong> : <code>&minus;9</code> est dessin&eacute; tout en haut &agrave; droite (<code>y=2</code>) et partiellement masqu&eacute; par l&rsquo;ornement du cadre de la carte de cible ; tr&egrave;s peu lisible en 1280&times;720.</td>
+            <td><a href="#fig-45">45-degats-n.png</a></td>
+          </tr>
+          <tr>
+            <th scope="row" class="sev-mineur">Mineur (&agrave; confirmer)</th>
+            <td><strong>S&eacute;lection de classe Arcaniste non appliqu&eacute;e</strong> : la modale se ferme apr&egrave;s confirmation, mais <code>ClassCache.activeClassId</code> reste vide apr&egrave;s 1,5&nbsp;s et aucune classe active n&rsquo;appara&icirc;t ensuite.</td>
+            <td><a href="#fig-11">11-e3-classes.png</a> &middot; <a href="#fig-12">12-e3-arcaniste.png</a> &middot; <a href="#fig-13">13-e3-classe-choisie.png</a></td>
+          </tr>
+          <tr>
+            <th scope="row" class="sev-mineur">Mineur (observation)</th>
+            <td><strong>Suivi de qu&ecirc;te HUD</strong> : &laquo;&nbsp;Aucune qu&ecirc;te suivie&nbsp;&raquo; par d&eacute;faut pour un nouveau joueur alors que 16 qu&ecirc;tes sont charg&eacute;es ; aucune qu&ecirc;te active suivie automatiquement.</td>
+            <td><a href="#fig-01">01-hud-natif.png</a> &middot; <a href="#fig-22">22-e5-quetes.png</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="notes">
+      <h3>Ce qui fonctionne d&eacute;j&agrave;</h3>
+      <ul>
+        <li><strong>UI 100&nbsp;% native</strong> sans WebGUI/Chromium : HUD complet, &eacute;crans E1&ndash;E8 avec barre de navigation et onglet actif, ouverture par commandes et par clic de navigation, fermeture/retour par &Eacute;chap.</li>
+        <li><strong>Menu E natif</strong> : grille 36 cases vide propre, items affich&eacute;s, drag &amp; drop fonctionnel en repli clic droit sans perte ni duplication ; <strong>cooldown d&rsquo;arme</strong> visible et expiration correcte ; <strong>HP respawn</strong> &agrave; 20/20 ; <strong>multi-joueurs</strong> 2 clients ; <strong>0 erreur Tideworn</strong> dans les logs.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="apres">
+    <h2>Corrig&eacute; / apr&egrave;s</h2>
+    <div class="apres">
+      <span class="badge badge-attention">En cours &mdash; captures post-correctif &agrave; venir</span>
+      <p>Cette page sera mise &agrave; jour avec les captures apr&egrave;s corrections et le SHA du JAR final.</p>
+      <p class="note">Emplacement r&eacute;serv&eacute; pour les figures &laquo;&nbsp;apr&egrave;s&nbsp;&raquo; (drag &amp; drop clic gauche, menu apr&egrave;s respawn, chat/action bar lisibles, <code>&minus;n</code> lisible, mise en page des &eacute;crans E, s&eacute;lection de classe E3) et le nouveau couple taille / SHA-256 du JAR.</p>
+      <div class="placeholder">Zone &agrave; compl&eacute;ter lors de la prochaine mise &agrave; jour de la galerie.</div>
+    </div>
+  </section>
+
+  <p class="retour-bas"><a href="../">&larr; Retour aux prototypes</a> &middot; <a href="#etat">Haut de la galerie</a></p>
+</main>
+
+<footer>
+  <p>Tideworn &mdash; galerie du chantier <code>bascule-ui-native</code> &middot; UI Java native (sans WebGUI/Chromium) &middot; 28 captures interm&eacute;diaires 1280&times;720, test en jeu du 2026-12-22 &middot; page statique sans JavaScript ni ressource externe.</p>
+</footer>
+
+</div>
+</body>
+</html>
