@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tideworn — Armes 3D HD (POC)</title>
+<meta name="description" content="Tideworn — POC armes 3D HD : 3 items animés GeckoLib avec atlas 512×512, preview Three.js locale, vidéos et planche avant/après.">
+<link rel="icon" href="data:,">
+<style>
+:root {
+  --abysse: #070d0b;
+  --carte: #0b1210;
+  --carte2: #121c18;
+  --carte-bord: #27362f;
+  --or: #c9a24a;
+  --or-clair: #e8ce80;
+  --texte: #eaf2f7;
+  --texte-doux: #c3d0ca;
+  --bordure: #2a3a34;
+  --ok: #7fd6a4;
+  --alerte: #e8a06a;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--abysse);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.page { max-width: 1120px; margin: 0 auto; padding: 14px 14px 40px; }
+a { color: var(--or-clair); }
+a:hover, a:focus { color: #ffffff; }
+.retour { font-size: 0.95rem; margin: 0 0 10px; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 0.3rem 0 0.5rem; color: var(--or-clair); }
+h2 {
+  font-size: 1.2rem;
+  margin: 2rem 0 0.8rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--bordure);
+  color: var(--or-clair);
+}
+h3 { font-size: 1rem; margin: 0 0 4px; color: var(--or-clair); }
+.intro { margin: 0 0 0.8rem; color: var(--texte-doux); }
+.encadre {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 0 0 12px;
+  font-size: 0.92rem;
+  color: var(--texte-doux);
+}
+.encadre p { margin: 0.25rem 0; }
+.encadre strong { color: var(--texte); }
+code, .mono {
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+}
+code {
+  background: #0f1a16;
+  border: 1px solid var(--bordure);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+.meta { font-size: 0.86rem; color: var(--texte-doux); margin: 0 0 4px; }
+
+/* ---------- Preview Three.js ---------- */
+.viewer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 14px;
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .viewer { grid-template-columns: 1fr; }
+}
+.scene-cadre {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #050a09;
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  overflow: hidden;
+}
+#scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+#scene:active { cursor: grabbing; }
+.pastille {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  background: rgba(7, 13, 11, 0.82);
+  border: 1px solid var(--carte-bord);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  color: var(--texte-doux);
+  pointer-events: none;
+  max-width: calc(100% - 20px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pastille.ok { color: var(--ok); }
+.pastille.erreur { color: var(--alerte); }
+.msg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 18px;
+  background: rgba(7, 13, 11, 0.94);
+  color: var(--texte);
+  margin: 0;
+  z-index: 2;
+}
+.msg[hidden] { display: none; }
+.aide { font-size: 0.84rem; color: var(--texte-doux); margin: 8px 0 0; }
+.panneau {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 0.9rem;
+}
+.groupe { display: flex; flex-direction: column; gap: 6px; }
+.etiquette {
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+}
+.boutons { display: flex; flex-wrap: wrap; gap: 6px; }
+.btn {
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--texte);
+  background: var(--carte2);
+  border: 1px solid var(--bordure);
+  border-radius: 7px;
+  padding: 5px 9px;
+  cursor: pointer;
+  line-height: 1.25;
+}
+.btn:hover { border-color: var(--or); }
+.btn:focus-visible { outline: 2px solid var(--or-clair); outline-offset: 1px; }
+.btn[aria-pressed="true"] {
+  background: var(--or);
+  border-color: var(--or-clair);
+  color: #10150f;
+  font-weight: 600;
+}
+.btn:disabled { opacity: 0.45; cursor: default; }
+.ligne { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.case { display: flex; align-items: center; gap: 6px; font-size: 0.84rem; color: var(--texte-doux); cursor: pointer; }
+.case input { accent-color: var(--or); width: 15px; height: 15px; }
+.curseur { display: flex; flex-direction: column; gap: 2px; font-size: 0.84rem; color: var(--texte-doux); }
+.curseur span { display: flex; justify-content: space-between; gap: 8px; }
+.curseur input[type="range"] { width: 100%; accent-color: var(--or); }
+.clips, .poids-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; font-size: 0.8rem; }
+.clips li { display: flex; justify-content: space-between; gap: 8px; color: var(--texte-doux); }
+.clips li strong { color: var(--texte); font-weight: 600; }
+.poids-courant {
+  font-size: 0.78rem;
+  color: var(--texte);
+  background: #0a120f;
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+  padding: 5px 7px;
+  overflow-wrap: anywhere;
+}
+.poids-liste li {
+  border-left: 2px solid transparent;
+  padding: 2px 0 2px 6px;
+  color: var(--texte-doux);
+  overflow-wrap: anywhere;
+}
+.poids-liste li.courant { border-left-color: var(--or); color: var(--texte); }
+.poids-liste .nom-item { color: var(--texte); }
+
+/* ---------- Galerie ---------- */
+.videos { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 920px) {
+  .videos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+figure {
+  margin: 0 0 18px;
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.videos figure { margin: 0; }
+figure a { display: block; background: #0a0f0d; }
+img, video { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+video { width: 100%; background: #050a09; }
+figcaption {
+  padding: 10px 13px;
+  font-size: 0.9rem;
+  color: var(--texte);
+  border-top: 1px solid var(--carte-bord);
+  overflow-wrap: anywhere;
+}
+figcaption .fichier {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: var(--texte-doux);
+}
+.captures { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 760px) {
+  .captures { grid-template-columns: 1fr 1fr; }
+}
+.captures figure { margin: 0; }
+.captures .large { grid-column: 1 / -1; }
+.atlas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.atlas img { image-rendering: pixelated; background: #0a0f0d; }
+.atlas figure { margin: 0; }
+.atlas figcaption { padding: 8px 9px; font-size: 0.82rem; }
+@media (max-width: 640px) {
+  .atlas { grid-template-columns: 1fr; }
+}
+.liens { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (min-width: 760px) {
+  .liens { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.lien-carte {
+  display: block;
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  padding: 10px 12px;
+  text-decoration: none;
+  color: var(--texte);
+}
+.lien-carte:hover, .lien-carte:focus { border-color: var(--or); color: #ffffff; }
+.lien-carte span { display: block; font-size: 0.8rem; color: var(--texte-doux); margin-top: 2px; }
+footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./three/build/three.module.js",
+    "three/addons/": "./three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div class="page">
+
+<nav class="retour"><a href="../">← Retour aux prototypes</a></nav>
+
+<header>
+  <h1>Tideworn — Armes 3D HD (POC)</h1>
+  <p class="meta">POC visuel · 3 items : <code>baton_maree_noire</code>, <code>couteau_de_quai</code>, <code>orbe_des_marees</code> · 22/12/2026</p>
+  <p class="intro">Modèles GeckoLib HD (cubes et os enrichis, atlas 512×512, animations <code>idle</code> / <code>cast</code> / <code>attack</code> retravaillées) exportés en GLB autonomes et prévisualisés dans une page Three.js 100 % locale. La preview interactive, les 3 vidéos et la planche avant/après ci-dessous montrent le résultat ; l'intégration en jeu est vérifiée séparément (la vérité reste le mod).</p>
+  <div class="encadre">
+    <p><strong>Méthode</strong> — générateur Node déterministe (<code>tools/gen-armes-3d-hd.mjs</code>, zéro dépendance npm) → <code>.geo.json</code> / <code>.animation.json</code> GeckoLib + atlas PNG 512×512 dans le mod, et GLB autonome (texture PNG intégrée) pour la preview. Three.js 0.188.0 vendorisé localement dans <code>./three/</code> (MIT, import map relative) : aucune URL externe chargée par la page.</p>
+    <p><strong>Limite connue</strong> — GeckoLib est cubique (cubes + os, pas de mesh sculpté custom) ; le viewer Three.js rejoue les mêmes cubes, UV, pivots et keyframes que le mod, c'est une approximation fidèle et non le moteur de rendu du jeu.</p>
+  </div>
+</header>
+
+<main>
+
+<section id="preview">
+  <h2>Preview 3D interactive (Three.js local)</h2>
+  <div class="viewer">
+    <div class="scene-col">
+      <div class="scene-cadre" id="scene-cadre">
+        <canvas id="scene" aria-label="Aperçu 3D interactif de l'arme sélectionnée"></canvas>
+        <noscript><p class="msg">La preview 3D interactive nécessite JavaScript. Les vidéos, captures et planches ci-dessous restent consultables.</p></noscript>
+        <div id="msg-webgl" class="msg" hidden>WebGL n'est pas disponible dans ce navigateur : la preview 3D interactive est désactivée. Les vidéos et captures ci-dessous montrent quand même les modèles HD.</div>
+        <div id="etat-chargement" class="pastille">Chargement des modèles…</div>
+      </div>
+      <p class="aide">Souris ou tactile : glisser pour orbiter, molette ou pincer pour zoomer, clic droit ou deux doigts pour déplacer la cible. Les boutons, le curseur de temps et la vitesse pilotent les clips GLB <code>idle</code>, <code>cast</code>, <code>attack</code> (durées réelles du GLB).</p>
+    </div>
+    <aside class="panneau" aria-label="Contrôles de la preview">
+      <div class="groupe" role="group" aria-label="Choisir l'item">
+        <span class="etiquette">Item</span>
+        <div class="boutons" id="boutons-item">
+          <button type="button" class="btn" data-item="baton_maree_noire" aria-pressed="true" disabled>Bâton de la marée noire</button>
+          <button type="button" class="btn" data-item="couteau_de_quai" aria-pressed="false" disabled>Couteau de quai</button>
+          <button type="button" class="btn" data-item="orbe_des_marees" aria-pressed="false" disabled>Orbe des marées</button>
+        </div>
+      </div>
+      <div class="groupe" role="group" aria-label="Choisir l'animation">
+        <span class="etiquette">Animation</span>
+        <div class="boutons" id="boutons-anim">
+          <button type="button" class="btn" data-anim="idle" aria-pressed="true" disabled>idle</button>
+          <button type="button" class="btn" data-anim="cast" aria-pressed="false" disabled>cast</button>
+          <button type="button" class="btn" data-anim="attack" aria-pressed="false" disabled>attack</button>
+        </div>
+      </div>
+      <div class="groupe">
+        <span class="etiquette">Lecture</span>
+        <div class="ligne">
+          <button type="button" id="btn-lecture" class="btn" aria-pressed="true" disabled>Pause</button>
+          <label class="case"><input type="checkbox" id="chk-boucle" disabled> Boucle cast/attack</label>
+        </div>
+        <label class="curseur">Temps
+          <span><span id="val-temps" class="mono">0,00 / 0,00 s</span></span>
+          <input type="range" id="scrub" min="0" max="1" step="0.005" value="0" disabled>
+        </label>
+        <label class="curseur">Vitesse
+          <span><span id="val-vitesse" class="mono">1,00×</span></span>
+          <input type="range" id="vitesse" min="0.25" max="2" step="0.05" value="1" disabled>
+        </label>
+        <label class="case"><input type="checkbox" id="chk-rotation" disabled> Rotation auto de la caméra</label>
+      </div>
+      <div class="groupe">
+        <span class="etiquette">Clips du GLB (durées réelles)</span>
+        <ul id="clips" class="clips"></ul>
+      </div>
+      <div class="groupe">
+        <span class="etiquette">Poids</span>
+        <div id="poids-courant" class="mono poids-courant">—</div>
+        <ul id="poids-liste" class="poids-liste"></ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="videos">
+  <h2>Vidéos (1280×720, H.264 MP4)</h2>
+  <p class="intro">Une vidéo par item, rendue image par image depuis la même scène Three.js (temps fixes, caméra orbitale) puis encodée avec ffmpeg : <code>idle</code> avec rotation orbitale lente, déclenchement de l'animation spéciale (caméra rapprochée, vue 3/4), retour à <code>idle</code> avec rotation complète.</p>
+  <div class="videos">
+    <figure>
+      <video controls muted playsinline loop preload="metadata" poster="./captures/poster-baton_maree_noire.png" width="1280" height="720" aria-label="Vidéo du bâton de la marée noire : idle, cast, idle">
+        <source src="./videos/baton_maree_noire.mp4" type="video/mp4">
+        Votre navigateur ne lit pas la vidéo MP4 : voir <a href="./videos/baton_maree_noire.mp4">baton_maree_noire.mp4</a>.
+      </video>
+      <figcaption>Bâton de la marée noire — <code>idle</code> → <code>cast</code> (Marée noire) → <code>idle</code>, rotation orbitale.
+        <span class="fichier">videos/baton_maree_noire.mp4 · <span id="poids-video-baton_maree_noire">383 045 o (0,37 Mo) · 8,00 s</span> · 1280×720 H.264</span>
+      </figcaption>
+    </figure>
+    <figure>
+      <video controls muted playsinline loop preload="metadata" poster="./captures/poster-couteau_de_quai.png" width="1280" height="720" aria-label="Vidéo du couteau de quai : idle, attack, idle">
+        <source src="./videos/couteau_de_quai.mp4" type="video/mp4">
+        Votre navigateur ne lit pas la vidéo MP4 : voir <a href="./videos/couteau_de_quai.mp4">couteau_de_quai.mp4</a>.
+      </video>
+      <figcaption>Couteau de quai — <code>idle</code> → <code>attack</code> (Bond du quai, ralenti 0,6×) → <code>idle</code>, rotation orbitale.
+        <span class="fichier">videos/couteau_de_quai.mp4 · <span id="poids-video-couteau_de_quai">283 205 o (0,27 Mo) · 7,00 s</span> · 1280×720 H.264</span>
+      </figcaption>
+    </figure>
+    <figure>
+      <video controls muted playsinline loop preload="metadata" poster="./captures/poster-orbe_des_marees.png" width="1280" height="720" aria-label="Vidéo de l'orbe des marées : idle, cast, attack, idle">
+        <source src="./videos/orbe_des_marees.mp4" type="video/mp4">
+        Votre navigateur ne lit pas la vidéo MP4 : voir <a href="./videos/orbe_des_marees.mp4">orbe_des_marees.mp4</a>.
+      </video>
+      <figcaption>Orbe des marées — <code>idle</code> → <code>cast</code> → <code>attack</code> (Bénédiction des marées) → <code>idle</code>, rotation orbitale.
+        <span class="fichier">videos/orbe_des_marees.mp4 · <span id="poids-video-orbe_des_marees">721 908 o (0,69 Mo) · 8,50 s</span> · 1280×720 H.264</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="captures">
+  <h2>Captures clés et planche avant/après</h2>
+  <div class="captures">
+    <figure class="large">
+      <a href="./captures/planche-avant-apres.png"><img src="./captures/planche-avant-apres.png" width="1644" height="1882" alt="Planche avant/après : pour chaque item, ancien atlas 128×128 agrandi ×4, nouvel atlas 512×512 et capture de la preview 3D" loading="lazy" decoding="async"></a>
+      <figcaption>Planche avant/après — pour chaque item : ancien atlas 128×128 agrandi ×4 (voisin le plus proche), nouvel atlas 512×512 et capture de la preview 3D du nouvel item, avec noms et poids.
+        <span class="fichier">captures/planche-avant-apres.png</span>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="./captures/01-preview-baton_maree_noire.png"><img src="./captures/01-preview-baton_maree_noire.png" width="1280" height="720" alt="Capture de la page : preview 3D du bâton de la marée noire en idle" loading="lazy" decoding="async"></a>
+      <figcaption>Preview réelle de la page — bâton de la marée noire, <code>idle</code>.
+        <span class="fichier">captures/01-preview-baton_maree_noire.png</span>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="./captures/02-preview-couteau_de_quai.png"><img src="./captures/02-preview-couteau_de_quai.png" width="1280" height="720" alt="Capture de la page : preview 3D du couteau de quai en idle" loading="lazy" decoding="async"></a>
+      <figcaption>Preview réelle de la page — couteau de quai, <code>idle</code>.
+        <span class="fichier">captures/02-preview-couteau_de_quai.png</span>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="./captures/03-preview-orbe_des_marees.png"><img src="./captures/03-preview-orbe_des_marees.png" width="1280" height="720" alt="Capture de la page : preview 3D de l'orbe des marées en idle" loading="lazy" decoding="async"></a>
+      <figcaption>Preview réelle de la page — orbe des marées, <code>idle</code>.
+        <span class="fichier">captures/03-preview-orbe_des_marees.png</span>
+      </figcaption>
+    </figure>
+  </div>
+  <h3 style="margin-top:18px">Atlas 512×512 (nouveaux)</h3>
+  <div class="atlas">
+    <figure>
+      <a href="./captures/atlas-512-baton_maree_noire.png"><img src="./captures/atlas-512-baton_maree_noire.png" width="512" height="512" alt="Nouvel atlas 512×512 du bâton de la marée noire" loading="lazy" decoding="async"></a>
+      <figcaption>Bâton de la marée noire — 512×512.
+        <span class="fichier">captures/atlas-512-baton_maree_noire.png</span>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="./captures/atlas-512-couteau_de_quai.png"><img src="./captures/atlas-512-couteau_de_quai.png" width="512" height="512" alt="Nouvel atlas 512×512 du couteau de quai" loading="lazy" decoding="async"></a>
+      <figcaption>Couteau de quai — 512×512.
+        <span class="fichier">captures/atlas-512-couteau_de_quai.png</span>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="./captures/atlas-512-orbe_des_marees.png"><img src="./captures/atlas-512-orbe_des_marees.png" width="512" height="512" alt="Nouvel atlas 512×512 de l'orbe des marées" loading="lazy" decoding="async"></a>
+      <figcaption>Orbe des marées — 512×512.
+        <span class="fichier">captures/atlas-512-orbe_des_marees.png</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="liens">
+  <h2>Autres galeries Tideworn</h2>
+  <div class="liens">
+    <a class="lien-carte" href="../armes-custom/">Armes custom<span>10 armes du Port englouti, textures et écrans en jeu</span></a>
+    <a class="lien-carte" href="../resultat-final/">Résultat final<span>Galerie cumulée du prototype</span></a>
+    <a class="lien-carte" href="../lootboxes/">Lootboxes<span>Coffres, animations et design</span></a>
+    <a class="lien-carte" href="../">Hub des prototypes<span>Toutes les galeries</span></a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Tideworn — galerie <code>armes-3d-hd/</code> · page autonome sans dépendance réseau · Three.js 0.188.0 (MIT) vendorisé localement · <a href="../">retour au hub</a>.
+</footer>
+
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const ITEMS = [
+  { id: 'baton_maree_noire', nom: 'Bâton de la marée noire', glb: './modeles/baton_maree_noire.glb', atlasOctets: 354258 },
+  { id: 'couteau_de_quai', nom: 'Couteau de quai', glb: './modeles/couteau_de_quai.glb', atlasOctets: 343578 },
+  { id: 'orbe_des_marees', nom: 'Orbe des marées', glb: './modeles/orbe_des_marees.glb', atlasOctets: 345391 }
+];
+const ANIMS = ['idle', 'cast', 'attack'];
+const ORDRE_ANIMS = { idle: 0, cast: 1, attack: 2 };
+
+const params = new URLSearchParams(location.search);
+const itemInitial = ITEMS.some(function (i) { return i.id === params.get('item'); }) ? params.get('item') : ITEMS[0].id;
+const animInitiale = ANIMS.indexOf(params.get('anim')) !== -1 ? params.get('anim') : 'idle';
+const tempsInitial = params.has('t') ? Number(params.get('t')) : 0;
+const pauseInitiale = params.get('pause') === '1';
+
+const canvas = document.getElementById('scene');
+const cadre = document.getElementById('scene-cadre');
+const msgWebgl = document.getElementById('msg-webgl');
+const badgeEtat = document.getElementById('etat-chargement');
+
+const etats = {};
+const octetsCharges = {};
+const erreurs = [];
+let pret = false;
+
+let renderer = null;
+let scene = null;
+let camera = null;
+let controls = null;
+let holder = null;
+let mixer = null;
+let actionsCourantes = null;
+let dureesCourantes = null;
+let actionActive = null;
+let itemCourant = null;
+let animCourante = 'idle';
+let lecture = true;
+let boucleSpeciale = false;
+let vitesse = 1;
+let retourIdle = false;
+let tailleForcee = null;
+let webglOk = false;
+
+const composer = document.createElement('canvas');
+
+/* ---------------------------------------------------------------- WebGL */
+function webglDisponible() {
+  try {
+    const c = document.createElement('canvas');
+    return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')));
+  } catch (e) { return false; }
+}
+
+function fmtKo(o) { return (o / 1024).toFixed(1).replace('.', ',') + ' Ko'; }
+function fmtNombre(v, d) { return Number(v).toFixed(d).replace('.', ','); }
+
+function majBadge(texte, classe) {
+  if (!badgeEtat) return;
+  badgeEtat.textContent = texte;
+  badgeEtat.className = 'pastille' + (classe ? ' ' + classe : '');
+}
+
+/* ---------------------------------------------------------------- GLB */
+function analyserGlb(buf) {
+  const vue = new DataView(buf);
+  if (vue.getUint32(0, true) !== 0x46546c67) throw new Error('GLB invalide (signature)');
+  const version = vue.getUint32(4, true);
+  const longueur = vue.getUint32(8, true);
+  const jsonLong = vue.getUint32(12, true);
+  const texte = new TextDecoder('utf-8').decode(new Uint8Array(buf, 20, jsonLong));
+  const j = JSON.parse(texte);
+  const animations = (j.animations || []).map(function (a) {
+    let d = 0;
+    for (const s of (a.samplers || [])) {
+      const acc = j.accessors[s.input];
+      if (acc && acc.max && acc.max[0] > d) d = acc.max[0];
+    }
+    return { nom: a.name, duree: Math.round(d * 1000) / 1000 };
+  });
+  let imageOctets = 0, imageLargeur = null, imageHauteur = null;
+  if (j.images && j.images[0] && j.images[0].bufferView !== undefined) {
+    const bv = j.bufferViews[j.images[0].bufferView];
+    imageOctets = bv.byteLength;
+    const debutBin = 20 + jsonLong + 8;
+    const o = debutBin + (bv.byteOffset || 0);
+    if (buf.byteLength >= o + 24) {
+      const dv = new DataView(buf, o, 24);
+      imageLargeur = dv.getUint32(16, false);
+      imageHauteur = dv.getUint32(20, false);
+    }
+  }
+  return {
+    version: version, octets: longueur,
+    noeuds: (j.nodes || []).length, maillages: (j.meshes || []).length,
+    animations: animations, imageOctets: imageOctets,
+    imageLargeur: imageLargeur, imageHauteur: imageHauteur
+  };
+}
+
+function preparerModele(gltf, analyse, octets) {
+  const modele = gltf.scene;
+  modele.traverse(function (o) {
+    if (o.isMesh) {
+      o.castShadow = true;
+      o.receiveShadow = true;
+      o.frustumCulled = false;
+      if (o.material) o.material.shadowSide = THREE.DoubleSide;
+    }
+  });
+  const enveloppe = new THREE.Group();
+  enveloppe.add(modele);
+  enveloppe.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(modele);
+  const centre = box.getCenter(new THREE.Vector3());
+  const taille = box.getSize(new THREE.Vector3());
+  const dim = Math.max(taille.x, taille.y, taille.z) || 1;
+  const echelle = 1.15 / dim;
+  modele.position.set(-centre.x, -centre.y, -centre.z);
+  enveloppe.scale.setScalar(echelle);
+  enveloppe.updateMatrixWorld(true);
+  const box2 = new THREE.Box3().setFromObject(enveloppe);
+  enveloppe.position.y = -box2.min.y;
+  enveloppe.updateMatrixWorld(true);
+  const m = new THREE.AnimationMixer(modele);
+  const actions = {};
+  const durees = {};
+  const clips = {};
+  for (const clip of gltf.animations) {
+    clips[clip.name] = clip;
+    actions[clip.name] = m.clipAction(clip);
+    const a = analyse.animations.find(function (x) { return x.nom === clip.name; });
+    durees[clip.name] = a ? a.duree : Math.round(clip.duration * 1000) / 1000;
+  }
+  return { enveloppe: enveloppe, modele: modele, mixer: m, actions: actions, durees: durees, clips: clips, analyse: analyse, octets: octets };
+}
+
+/* ---------------------------------------------------------------- scène */
+function fondDegrade() {
+  const c = document.createElement('canvas');
+  c.width = 16;
+  c.height = 256;
+  const g = c.getContext('2d');
+  const grad = g.createLinearGradient(0, 0, 0, 256);
+  grad.addColorStop(0, '#11211d');
+  grad.addColorStop(0.5, '#0a1412');
+  grad.addColorStop(1, '#040908');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 16, 256);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function creerScene() {
+  renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.08;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+
+  scene = new THREE.Scene();
+  scene.background = fondDegrade();
+
+  camera = new THREE.PerspectiveCamera(38, 16 / 9, 0.05, 50);
+
+  const hemi = new THREE.HemisphereLight(0xd6e8ff, 0x1c2a22, 1.05);
+  scene.add(hemi);
+
+  const cle = new THREE.DirectionalLight(0xfff1d0, 2.5);
+  cle.position.set(2.6, 4.2, 3.4);
+  cle.castShadow = true;
+  cle.shadow.mapSize.set(1024, 1024);
+  cle.shadow.camera.near = 0.5;
+  cle.shadow.camera.far = 14;
+  cle.shadow.camera.left = -2;
+  cle.shadow.camera.right = 2;
+  cle.shadow.camera.top = 2.4;
+  cle.shadow.camera.bottom = -1.2;
+  cle.shadow.bias = -0.0006;
+  cle.shadow.normalBias = 0.02;
+  scene.add(cle);
+
+  const contre = new THREE.DirectionalLight(0x7fb8ff, 1.35);
+  contre.position.set(-3.4, 2.2, -2.8);
+  scene.add(contre);
+
+  const remplissage = new THREE.DirectionalLight(0xc9a24a, 0.6);
+  remplissage.position.set(-1.8, 0.8, 3.2);
+  scene.add(remplissage);
+
+  const socle = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.94, 1.02, 0.07, 56),
+    new THREE.MeshStandardMaterial({ color: 0x13211c, roughness: 0.82, metalness: 0.22 })
+  );
+  socle.position.y = -0.035;
+  socle.receiveShadow = true;
+  scene.add(socle);
+
+  const anneau = new THREE.Mesh(
+    new THREE.TorusGeometry(0.955, 0.011, 8, 72),
+    new THREE.MeshStandardMaterial({ color: 0xc9a24a, roughness: 0.3, metalness: 0.85, emissive: 0x2c220d })
+  );
+  anneau.rotation.x = Math.PI / 2;
+  anneau.position.y = 0.002;
+  scene.add(anneau);
+
+  const grille = new THREE.GridHelper(3.6, 18, 0x2a3a34, 0x18241f);
+  grille.position.y = -0.075;
+  grille.material.transparent = true;
+  grille.material.opacity = 0.55;
+  scene.add(grille);
+
+  holder = new THREE.Group();
+  scene.add(holder);
+
+  controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.09;
+  controls.minDistance = 1.5;
+  controls.maxDistance = 7.5;
+  controls.maxPolarAngle = 1.54;
+  controls.enablePan = true;
+  controls.autoRotateSpeed = 1.6;
+
+  positionnerCamera({ theta: 0.62, phi: 1.2, rayon: 3.15, cibleY: 0.58 });
+  webglOk = true;
+}
+
+function positionnerCamera(opts) {
+  const o = Object.assign({ theta: 0.62, phi: 1.2, rayon: 3.15, cibleY: 0.58 }, opts || {});
+  const cible = new THREE.Vector3(0, o.cibleY, 0);
+  const sp = Math.sin(o.phi);
+  const cp = Math.cos(o.phi);
+  camera.position.set(
+    cible.x + o.rayon * sp * Math.sin(o.theta),
+    cible.y + o.rayon * cp,
+    cible.z + o.rayon * sp * Math.cos(o.theta)
+  );
+  camera.lookAt(cible);
+  if (controls) controls.target.copy(cible);
+  camera.updateMatrixWorld();
+}
+
+function appliquerTaille() {
+  if (!renderer || !camera) return;
+  if (tailleForcee) {
+    renderer.setPixelRatio(1);
+    renderer.setSize(tailleForcee.largeur, tailleForcee.hauteur, false);
+    camera.aspect = tailleForcee.largeur / tailleForcee.hauteur;
+    camera.updateProjectionMatrix();
+    return;
+  }
+  const l = Math.max(1, Math.round(cadre.clientWidth));
+  const h = Math.max(1, Math.round(cadre.clientHeight));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(l, h, false);
+  camera.aspect = l / h;
+  camera.updateProjectionMatrix();
+}
+
+/* ---------------------------------------------------------------- animations */
+function dureeCourante() {
+  if (!dureesCourantes) return 0;
+  return dureesCourantes[animCourante] || 0;
+}
+
+function tempsActuel() {
+  if (!actionActive) return 0;
+  const d = dureeCourante();
+  let t = actionActive.time;
+  if (!d) return 0;
+  if (animCourante === 'idle' || boucleSpeciale) {
+    t = ((t % d) + d) % d;
+  }
+  return Math.max(0, Math.min(d, t));
+}
+
+function appliquerBoucle() {
+  if (!actionActive) return;
+  if (animCourante === 'idle' || boucleSpeciale) {
+    actionActive.setLoop(THREE.LoopRepeat, Infinity);
+    actionActive.clampWhenFinished = false;
+  } else {
+    actionActive.setLoop(THREE.LoopOnce, 1);
+    actionActive.clampWhenFinished = true;
+  }
+}
+
+function selectionnerAnimation(nom, opts) {
+  const o = opts || {};
+  if (!etats[itemCourant] || !actionsCourantes || !actionsCourantes[nom]) return false;
+  if (actionActive) actionActive.stop();
+  const action = actionsCourantes[nom];
+  action.reset();
+  action.setEffectiveTimeScale(1);
+  action.setEffectiveWeight(1);
+  actionActive = action;
+  animCourante = nom;
+  retourIdle = false;
+  appliquerBoucle();
+  action.play();
+  const d = dureeCourante();
+  let t = Number.isFinite(o.temps) ? o.temps : 0;
+  if (d > 0) t = Math.max(0, Math.min(d, t));
+  action.time = t;
+  if (mixer) {
+    mixer.timeScale = vitesse;
+    mixer.update(0);
+  }
+  if (!o.silencieux) {
+    majUI();
+    dessinerMaintenant();
+  }
+  return true;
+}
+
+function selectionnerItem(id, opts) {
+  const o = opts || {};
+  const entry = etats[id];
+  if (!entry) return Promise.reject(new Error('item non chargé : ' + id));
+  if (itemCourant && etats[itemCourant]) {
+    const precedente = etats[itemCourant];
+    for (const k of Object.keys(precedente.actions)) precedente.actions[k].stop();
+  }
+  holder.clear();
+  holder.add(entry.enveloppe);
+  mixer = entry.mixer;
+  actionsCourantes = entry.actions;
+  dureesCourantes = entry.durees;
+  itemCourant = id;
+  if (typeof o.pause === 'boolean') lecture = !o.pause;
+  selectionnerAnimation(o.anim && entry.actions[o.anim] ? o.anim : 'idle', {
+    silencieux: true,
+    temps: Number.isFinite(o.temps) ? o.temps : 0
+  });
+  appliquerTaille();
+  majUI();
+  dessinerMaintenant();
+  return Promise.resolve(true);
+}
+
+function dessinerMaintenant() {
+  if (renderer && scene && camera) renderer.render(scene, camera);
+}
+
+function reglerTemps(t) {
+  const d = dureeCourante();
+  const v = Math.max(0, Math.min(d, Number(t) || 0));
+  lecture = false;
+  if (actionActive) {
+    actionActive.time = v;
+    if (mixer) mixer.update(0);
+  }
+  majUI();
+  dessinerMaintenant();
+  return v;
+}
+
+function reglerVitesse(v) {
+  const x = Math.max(0.25, Math.min(2, Number(v) || 1));
+  vitesse = x;
+  if (mixer) mixer.timeScale = vitesse;
+  majUI();
+  return vitesse;
+}
+
+function reglerLecture(actif) {
+  lecture = !!actif;
+  majUI();
+  return lecture;
+}
+
+function reglerBoucle(actif) {
+  boucleSpeciale = !!actif;
+  appliquerBoucle();
+  majUI();
+  return boucleSpeciale;
+}
+
+function reglerRotationAuto(actif) {
+  if (controls) controls.autoRotate = !!actif;
+  majUI();
+  return controls ? controls.autoRotate : false;
+}
+
+function reglerCamera(opts) {
+  const o = opts || {};
+  positionnerCamera({ theta: o.theta, phi: o.phi, rayon: o.rayon, cibleY: o.cibleY });
+  if (controls) {
+    controls.autoRotate = false;
+    controls.update();
+  }
+  dessinerMaintenant();
+  return true;
+}
+
+function tailleCapture(l, h) {
+  if (l === null || l === undefined) {
+    tailleForcee = null;
+  } else {
+    tailleForcee = { largeur: Math.max(16, Math.round(l)), hauteur: Math.max(16, Math.round(h)) };
+  }
+  appliquerTaille();
+  dessinerMaintenant();
+  return tailleForcee ? Object.assign({}, tailleForcee) : null;
+}
+
+function composerLegende(titre, sousTitre) {
+  const l = canvas.width;
+  const h = canvas.height;
+  composer.width = l;
+  composer.height = h;
+  const g = composer.getContext('2d');
+  g.drawImage(canvas, 0, 0, l, h);
+  const haut = h * 0.72;
+  const grad = g.createLinearGradient(0, haut, 0, h);
+  grad.addColorStop(0, 'rgba(5,10,9,0)');
+  grad.addColorStop(1, 'rgba(5,10,9,0.84)');
+  g.fillStyle = grad;
+  g.fillRect(0, haut, l, h - haut);
+  g.fillStyle = '#c9a24a';
+  g.fillRect(30, 28, 5, 52);
+  g.textBaseline = 'top';
+  g.textAlign = 'left';
+  g.fillStyle = '#e8ce80';
+  g.font = '600 32px "Segoe UI", system-ui, sans-serif';
+  g.fillText(String(titre || ''), 48, 28);
+  g.fillStyle = '#c3d0ca';
+  g.font = '20px "Segoe UI", system-ui, sans-serif';
+  g.fillText(String(sousTitre || ''), 48, 67);
+  g.textAlign = 'right';
+  g.fillStyle = '#e8ce80';
+  g.font = '600 18px "Segoe UI", system-ui, sans-serif';
+  g.fillText('Tideworn · Armes 3D HD · POC', l - 30, 32);
+  g.textAlign = 'left';
+  return composer.toDataURL('image/png');
+}
+
+async function rendreFrame(opts) {
+  const o = opts || {};
+  if (o.item && o.item !== itemCourant) {
+    await selectionnerItem(o.item, { silencieux: true });
+  }
+  const entry = etats[itemCourant];
+  const anim = o.anim && entry.actions[o.anim] ? o.anim : 'idle';
+  for (const k of Object.keys(entry.actions)) {
+    const a = entry.actions[k];
+    a.stop();
+    a.enabled = true;
+    a.setEffectiveWeight(1);
+  }
+  const action = entry.actions[anim];
+  action.reset();
+  action.setLoop(THREE.LoopRepeat, Infinity);
+  action.clampWhenFinished = false;
+  action.setEffectiveTimeScale(1);
+  action.play();
+  const d = entry.durees[anim] || 0;
+  let t = Number.isFinite(o.temps) ? o.temps : 0;
+  if (o.boucle !== false && d > 0) t = ((t % d) + d) % d;
+  action.time = Math.max(0, Math.min(d, t));
+  entry.mixer.timeScale = 1;
+  entry.mixer.update(0);
+  // état courant aligné (n'affecte pas la pose posée ci-dessus)
+  itemCourant = o.item || itemCourant;
+  mixer = entry.mixer;
+  actionsCourantes = entry.actions;
+  dureesCourantes = entry.durees;
+  actionActive = action;
+  animCourante = anim;
+  positionnerCamera(o.camera);
+  renderer.render(scene, camera);
+  if (o.legende === false) return canvas.toDataURL('image/png');
+  return composerLegende(o.legende || '', o.sousLegende || '');
+}
+
+/* ---------------------------------------------------------------- UI */
+const boutonsItem = Array.from(document.querySelectorAll('[data-item]'));
+const boutonsAnim = Array.from(document.querySelectorAll('[data-anim]'));
+const btnLecture = document.getElementById('btn-lecture');
+const chkBoucle = document.getElementById('chk-boucle');
+const chkRotation = document.getElementById('chk-rotation');
+const scrub = document.getElementById('scrub');
+const curseurVitesse = document.getElementById('vitesse');
+const valTemps = document.getElementById('val-temps');
+const valVitesse = document.getElementById('val-vitesse');
+const listeClips = document.getElementById('clips');
+const poidsCourant = document.getElementById('poids-courant');
+const poidsListe = document.getElementById('poids-liste');
+
+function activerControles(actif) {
+  boutonsItem.forEach(function (b) { b.disabled = !actif; });
+  boutonsAnim.forEach(function (b) { b.disabled = !actif; });
+  [btnLecture, chkBoucle, chkRotation, scrub, curseurVitesse].forEach(function (el) { if (el) el.disabled = !actif; });
+}
+
+function majUI() {
+  const entry = itemCourant ? etats[itemCourant] : null;
+  boutonsItem.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.item === itemCourant ? 'true' : 'false'); });
+  boutonsAnim.forEach(function (b) {
+    const dispo = !!(entry && entry.actions && entry.actions[b.dataset.anim]);
+    b.disabled = !pret || !dispo;
+    b.setAttribute('aria-pressed', b.dataset.anim === animCourante ? 'true' : 'false');
+  });
+  if (btnLecture) {
+    btnLecture.textContent = lecture ? 'Pause' : 'Lecture';
+    btnLecture.setAttribute('aria-pressed', lecture ? 'true' : 'false');
+    btnLecture.disabled = !pret;
+  }
+  if (chkBoucle) { chkBoucle.checked = boucleSpeciale; chkBoucle.disabled = !pret; }
+  if (chkRotation) { chkRotation.checked = !!(controls && controls.autoRotate); chkRotation.disabled = !pret; }
+  const d = dureeCourante();
+  if (scrub) {
+    scrub.disabled = !pret;
+    scrub.max = d > 0 ? String(d) : '1';
+    scrub.step = '0.005';
+    scrub.value = String(tempsActuel());
+  }
+  if (curseurVitesse) { curseurVitesse.disabled = !pret; curseurVitesse.value = String(vitesse); }
+  if (valVitesse) valVitesse.textContent = fmtNombre(vitesse, 2) + '×';
+  if (valTemps) valTemps.textContent = fmtNombre(tempsActuel(), 2) + ' / ' + fmtNombre(d, 2) + ' s';
+
+  if (listeClips) {
+    listeClips.textContent = '';
+    if (entry) {
+      for (const nom of ANIMS) {
+        if (!entry.actions[nom]) continue;
+        const li = document.createElement('li');
+        const gauche = document.createElement('strong');
+        gauche.textContent = nom;
+        const droite = document.createElement('span');
+        droite.className = 'mono';
+        droite.textContent = fmtNombre(entry.durees[nom], 2) + ' s · ' + (nom === 'idle' ? 'boucle' : 'unique → idle');
+        li.appendChild(gauche);
+        li.appendChild(droite);
+        listeClips.appendChild(li);
+      }
+    }
+  }
+
+  if (poidsCourant) {
+    if (entry) {
+      const it = ITEMS.find(function (i) { return i.id === itemCourant; });
+      const total = entry.octets + it.atlasOctets;
+      poidsCourant.textContent = itemCourant + ' : GLB ' + entry.octets + ' o (' + fmtKo(entry.octets) + ') · texture PNG ' +
+        (entry.analyse.imageLargeur || 512) + '×' + (entry.analyse.imageHauteur || 512) + ' intégrée ' + entry.analyse.imageOctets +
+        ' o (' + fmtKo(entry.analyse.imageOctets) + ') · atlas mod ' + it.atlasOctets + ' o · total ' + total + ' o (' + fmtKo(total) + ')';
+    } else {
+      poidsCourant.textContent = '—';
+    }
+  }
+  if (poidsListe) {
+    poidsListe.textContent = '';
+    for (const it of ITEMS) {
+      const e = etats[it.id];
+      const li = document.createElement('li');
+      if (it.id === itemCourant) li.className = 'courant';
+      const nom = document.createElement('span');
+      nom.className = 'nom-item';
+      nom.textContent = it.nom + ' — ';
+      li.appendChild(nom);
+      li.appendChild(document.createTextNode(
+        e ? ('GLB ' + e.octets + ' o · atlas 512 ' + it.atlasOctets + ' o (' + fmtKo(it.atlasOctets) + ') · ' + e.analyse.noeuds + ' os / ' + e.analyse.maillages + ' maillages')
+          : 'non chargé'
+      ));
+      poidsListe.appendChild(li);
+    }
+  }
+  activerControles(pret);
+  if (pret) {
+    majBadge('Prêt · ' + Object.keys(etats).length + '/' + ITEMS.length + ' modèles chargés · Three.js r' + THREE.REVISION, 'ok');
+  }
+}
+
+boutonsItem.forEach(function (b) {
+  b.addEventListener('click', function () {
+    selectionnerItem(b.dataset.item, { anim: 'idle', temps: 0 }).catch(function (e) { erreurs.push(String(e)); });
+  });
+});
+boutonsAnim.forEach(function (b) {
+  b.addEventListener('click', function () {
+    if (!pret) return;
+    lecture = true;
+    selectionnerAnimation(b.dataset.anim, { temps: 0 });
+  });
+});
+if (btnLecture) btnLecture.addEventListener('click', function () { reglerLecture(!lecture); });
+if (chkBoucle) chkBoucle.addEventListener('change', function () { reglerBoucle(chkBoucle.checked); });
+if (chkRotation) chkRotation.addEventListener('change', function () { reglerRotationAuto(chkRotation.checked); });
+if (scrub) scrub.addEventListener('input', function () { reglerTemps(Number(scrub.value)); });
+if (curseurVitesse) curseurVitesse.addEventListener('input', function () { reglerVitesse(Number(curseurVitesse.value)); });
+
+/* ---------------------------------------------------------------- API de test */
+const api = {
+  pret: false,
+  version: '1.0',
+  selectionnerItem: function (id, opts) { return selectionnerItem(id, opts); },
+  selectionnerAnimation: function (nom, opts) { return selectionnerAnimation(nom, opts); },
+  reglerTemps: function (t) { return reglerTemps(t); },
+  reglerLecture: function (b) { return reglerLecture(b); },
+  reglerVitesse: function (v) { return reglerVitesse(v); },
+  reglerBoucle: function (b) { return reglerBoucle(b); },
+  reglerCamera: function (opts) { return reglerCamera(opts); },
+  rotationAuto: function (b) { return reglerRotationAuto(b); },
+  tailleCapture: function (l, h) { return tailleCapture(l, h); },
+  capturerPNG: function (opts) {
+    const o = opts || {};
+    dessinerMaintenant();
+    if (o.legende === false) return canvas.toDataURL('image/png');
+    return composerLegende(o.legende || '', o.sousLegende || '');
+  },
+  rendreFrame: function (opts) { return rendreFrame(opts); },
+  etat: function () {
+    const entry = itemCourant ? etats[itemCourant] : null;
+    const it = ITEMS.find(function (i) { return i.id === itemCourant; });
+    const clips = {};
+    if (entry) {
+      for (const nom of Object.keys(entry.durees)) clips[nom] = entry.durees[nom];
+    }
+    return {
+      pret: pret,
+      webgl: webglOk,
+      trois: THREE.REVISION,
+      item: itemCourant,
+      animation: animCourante,
+      duree: dureeCourante(),
+      temps: Math.round(tempsActuel() * 1000) / 1000,
+      lecture: lecture,
+      vitesse: vitesse,
+      boucle: boucleSpeciale,
+      rotationAuto: controls ? controls.autoRotate : false,
+      clips: clips,
+      items: ITEMS.map(function (i) {
+        const e = etats[i.id];
+        return {
+          id: i.id,
+          nom: i.nom,
+          charge: !!e,
+          glbOctets: octetsCharges[i.id] !== undefined ? octetsCharges[i.id] : null,
+          atlasOctets: i.atlasOctets,
+          textureIntegreeOctets: e ? e.analyse.imageOctets : null,
+          textureLargeur: e ? e.analyse.imageLargeur : null,
+          textureHauteur: e ? e.analyse.imageHauteur : null,
+          os: e ? e.analyse.noeuds : null,
+          maillages: e ? e.analyse.maillages : null,
+          animations: e ? e.analyse.animations.map(function (a) { return a.nom; }) : []
+        };
+      }),
+      poids: entry && it ? {
+        glb: entry.octets,
+        textureIntegree: entry.analyse.imageOctets,
+        atlas: it.atlasOctets,
+        total: entry.octets + it.atlasOctets
+      } : null,
+      camera: camera ? (function () {
+        const cible = controls ? controls.target : new THREE.Vector3(0, 0.58, 0);
+        const v = camera.position.clone().sub(cible);
+        const r = v.length() || 1;
+        return {
+          theta: Math.round(Math.atan2(v.x, v.z) * 1000) / 1000,
+          phi: Math.round(Math.acos(Math.max(-1, Math.min(1, v.y / r))) * 1000) / 1000,
+          rayon: Math.round(r * 1000) / 1000,
+          cibleY: Math.round(cible.y * 1000) / 1000
+        };
+      })() : null,
+      canvas: { largeur: canvas.width, hauteur: canvas.height },
+      tailleForcee: tailleForcee ? Object.assign({}, tailleForcee) : null,
+      controles: {
+        items: boutonsItem.length,
+        animations: boutonsAnim.length,
+        orbit: !!controls,
+        videos: document.querySelectorAll('#videos video').length
+      },
+      erreurs: erreurs.slice()
+    };
+  }
+};
+window.__twPreview = api;
+
+/* ---------------------------------------------------------------- démarrage */
+function afficherFallbackWebgl() {
+  webglOk = false;
+  api.pret = false;
+  if (msgWebgl) msgWebgl.hidden = false;
+  if (canvas) canvas.style.visibility = 'hidden';
+  majBadge('WebGL indisponible — preview désactivée', 'erreur');
+  activerControles(false);
+}
+
+async function chargerTout() {
+  if (!webglDisponible()) {
+    afficherFallbackWebgl();
+    return;
+  }
+  try {
+    creerScene();
+  } catch (e) {
+    erreurs.push('Initialisation WebGL : ' + (e && e.message ? e.message : String(e)));
+    afficherFallbackWebgl();
+    return;
+  }
+  appliquerTaille();
+  if (window.ResizeObserver) {
+    const ro = new ResizeObserver(function () {
+      if (!tailleForcee) { appliquerTaille(); dessinerMaintenant(); }
+    });
+    ro.observe(cadre);
+  }
+  window.addEventListener('resize', function () {
+    if (!tailleForcee) { appliquerTaille(); dessinerMaintenant(); }
+  });
+
+  const loader = new GLTFLoader();
+  let fait = 0;
+  majBadge('Chargement des modèles… 0/' + ITEMS.length);
+  await Promise.all(ITEMS.map(async function (it) {
+    try {
+      const rep = await fetch(it.glb);
+      if (!rep.ok) throw new Error('réponse ' + rep.status + ' pour ' + it.glb);
+      const buf = await rep.arrayBuffer();
+      const analyse = analyserGlb(buf);
+      const gltf = await new Promise(function (res, rej) {
+        loader.parse(buf, './modeles/', res, rej);
+      });
+      const entry = preparerModele(gltf, analyse, buf.byteLength);
+      entry.mixer.addEventListener('finished', function (ev) {
+        if (ev.action === actionActive && animCourante !== 'idle' && !boucleSpeciale) {
+          retourIdle = true;
+        }
+      });
+      etats[it.id] = entry;
+      octetsCharges[it.id] = buf.byteLength;
+      fait += 1;
+      majBadge('Chargement des modèles… ' + fait + '/' + ITEMS.length);
+    } catch (e) {
+      erreurs.push('Chargement ' + it.id + ' : ' + (e && e.message ? e.message : String(e)));
+    }
+  }));
+
+  if (Object.keys(etats).length === ITEMS.length) {
+    pret = true;
+    api.pret = true;
+    await selectionnerItem(itemInitial, {
+      anim: animInitiale,
+      temps: Number.isFinite(tempsInitial) ? tempsInitial : 0,
+      pause: pauseInitiale,
+      silencieux: true
+    });
+    majUI();
+    dessinerMaintenant();
+  } else {
+    majBadge('Erreur de chargement : ' + (erreurs[0] || 'modèle absent'), 'erreur');
+    if (msgWebgl) {
+      msgWebgl.hidden = false;
+      msgWebgl.textContent = 'Impossible de charger les modèles GLB : ' + (erreurs[0] || 'erreur inconnue');
+    }
+    majUI();
+  }
+}
+
+let dernierTemps = performance.now();
+function boucle(now) {
+  requestAnimationFrame(boucle);
+  const dt = Math.min(0.1, Math.max(0, (now - dernierTemps) / 1000));
+  dernierTemps = now;
+  if (mixer && lecture && !retourIdle) {
+    mixer.timeScale = vitesse;
+    mixer.update(dt);
+  }
+  if (retourIdle) {
+    retourIdle = false;
+    selectionnerAnimation('idle', { silencieux: false });
+  }
+  if (controls) controls.update();
+  if (renderer && scene && camera) renderer.render(scene, camera);
+  if (pret) {
+    const d = dureeCourante();
+    if (scrub && document.activeElement !== scrub) scrub.value = String(tempsActuel());
+    if (valTemps) valTemps.textContent = fmtNombre(tempsActuel(), 2) + ' / ' + fmtNombre(d, 2) + ' s';
+  }
+}
+
+majUI();
+chargerTout().then(function () {
+  requestAnimationFrame(boucle);
+});
+</script>
+</body>
+</html>
