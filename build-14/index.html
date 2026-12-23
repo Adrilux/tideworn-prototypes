@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Preview initiale du build 14 de Tideworn : UI native haute résolution (cible 4K), timeline build 14 / multi-joueurs / monétisation, 18 captures 720p/1080p/1440p/4K, zoom 1:1 et fallback.">
-<title>Tideworn &mdash; Preview build 14 (UI native haute r&eacute;solution, multi-joueurs, lancement)</title>
+<meta name="description" content="Preview mise à jour du build 14 de Tideworn : build 14 testé (launcher isolé, instance build 14/mod 0.1.0/protocole 2, UI native + Caxton via le launcher, multi-joueurs 2 comptes locaux), 27 captures 720p/1080p/1440p/4K et test en jeu, cadre EULA et limites honnêtes.">
+<title>Tideworn &mdash; Preview build 14 mise à jour (launcher isolé, multi-joueurs, EULA)</title>
 <style>
 :root {
   --abysse: #0B1210;
@@ -201,15 +201,15 @@ footer {
 <nav class="retour"><a href="../">&larr; Retour aux prototypes</a></nav>
 
 <header>
-  <h1>Tideworn &mdash; Preview build 14 (UI native haute r&eacute;solution, multi-joueurs, lancement)</h1>
-  <span class="badge-preview">Preview initiale &mdash; mise &agrave; jour aux jalons</span>
-  <p class="sous-titre">Point d&rsquo;&eacute;tape public du chantier <code>build-14-multi-joueurs</code> : UI Java native haute r&eacute;solution (cible 4K) <strong>d&eacute;j&agrave; livr&eacute;e</strong>, build 14 distribu&eacute; via le launcher (<em>en cours</em>), multi-joueurs et mon&eacute;tisation EULA (<em>&agrave; venir / recherche</em>).</p>
-  <p class="date">Date : <strong>2026-12-23</strong> &middot; galerie <code>build-14/</code> &middot; 18 captures <code>ui-native-4k</code> (720p, 1080p, 1440p, 4K, zooms 1:1, fallback)</p>
-  <p class="intro">Cette page est publi&eacute;e <strong>t&ocirc;t</strong>, d&egrave;s la premi&egrave;re &eacute;tape du chantier, pour montrer l&rsquo;&eacute;tat r&eacute;el : l&rsquo;UI native 4K est livr&eacute;e et inclus dans le build 14 ; les captures du launcher build 14, de l&rsquo;instance isol&eacute;e, du multi-joueurs 2 comptes et la synth&egrave;se EULA seront ajout&eacute;es aux jalons suivants. Les images de cette v0 sont les captures <strong>d&eacute;j&agrave; v&eacute;rifi&eacute;es de <code>ui-native-4k</code></strong>, <strong>pas</strong> des captures du launcher build 14.</p>
+  <h1>Tideworn &mdash; Preview build 14 mise &agrave; jour (launcher isol&eacute;, multi-joueurs, EULA)</h1>
+  <span class="badge-preview">Preview mise &agrave; jour &mdash; build 14 test&eacute; (launcher isol&eacute; + multi-joueurs)</span>
+  <p class="sous-titre">Point d&rsquo;&eacute;tape public du chantier <code>build-14-multi-joueurs</code> : UI Java native haute r&eacute;solution (cible 4K) <strong>livr&eacute;e</strong>, manifeste launcher <strong>build 14 sign&eacute;</strong> et app-image reconstruite, <strong>test isol&eacute; du launcher</strong> (instance build 14, mod 0.1.0, protocole 2 ; Caxton install&eacute;, WebGUI absent), <strong>multi-joueurs 2 comptes locaux</strong> (chat + combat) et <strong>cadre mon&eacute;tisation EULA</strong> document&eacute;.</p>
+  <p class="date">Date : <strong>2026-12-23</strong> &middot; galerie <code>build-14/</code> &middot; <strong>27 captures</strong> : 18 PNG <code>ui-native-4k</code> (720p, 1080p, 1440p, 4K, zooms 1:1, fallback) + 9 PNG du test en jeu build 14 (launcher isol&eacute;, client via launcher, multi 2 comptes)</p>
+  <p class="intro">Cette mise &agrave; jour ajoute les captures r&eacute;elles du <strong>build 14 distribu&eacute;</strong> et du <strong>test multi-joueurs</strong> aux 18 captures d&eacute;j&agrave; publi&eacute;es de l&rsquo;&eacute;tat <code>ui-native-4k</code> (inchang&eacute;es). Les captures du client lanc&eacute; par le launcher sont en <strong>854&times;480</strong> (fen&ecirc;tre par d&eacute;faut du launcher, pas du 4K) et le 2e compte <code>Joueur2</code> est un <strong>client de d&eacute;veloppement</strong>, pas un 2e lancement du launcher. Prochaine &eacute;tape annonc&eacute;e : <strong>build 15 &mdash; densit&eacute; E1</strong> (tableau de bord, suppression des portails redondants).</p>
 </header>
 
 <div class="avertissement" role="note">
-  <strong>&Agrave; lire &mdash; preview initiale (v0) :</strong> les 18 captures ci-dessous proviennent du re-test en jeu <code>ui-native-4k</code> du 2026-12-23 (commit <code>63ebf7c</code>, verdict <strong>OK avec r&eacute;serves mineures</strong>), &eacute;tat inclus dans le build 14. Elles ne montrent pas encore le launcher build 14 ni une session multi-joueurs : ces preuves arriveront dans une mise &agrave; jour de cette galerie.
+  <strong>&Agrave; lire &mdash; preview mise &agrave; jour (v1) :</strong> les captures 01 &agrave; 18 restent celles du re-test en jeu <code>ui-native-4k</code> du 2026-12-23 (commit <code>63ebf7c</code>, verdict <strong>OK avec r&eacute;serves mineures</strong>), &eacute;tat inclus dans le build 14. Les 9 nouvelles captures (figures 19 &agrave; 27) proviennent du <strong>test en jeu build 14</strong> (rapport <code>docs/rapports/build-14-multi-joueurs-test-en-jeu.md</code>) : instance et launcher <strong>isol&eacute;s</strong>, jamais le profil utilisateur ; r&eacute;serves de m&eacute;thode d&eacute;taill&eacute;es dans la section &laquo;&nbsp;Limites honn&ecirc;tes&nbsp;&raquo;.
 </div>
 
 <nav class="sommaire" aria-label="Sommaire">
@@ -217,6 +217,11 @@ footer {
   <ul>
     <li><a href="#etat-livre">&Eacute;tat livr&eacute; (rappel)</a></li>
     <li><a href="#timeline">Timeline d&rsquo;avancement</a></li>
+    <li><a href="#launcher-build14">Launcher &amp; instance build 14</a> <span class="compte">(1)</span></li>
+    <li><a href="#ui-caxton-launcher">UI native + Caxton via launcher</a> <span class="compte">(3)</span></li>
+    <li><a href="#multi-joueurs">Multi-joueurs 2 comptes</a> <span class="compte">(5)</span></li>
+    <li><a href="#monetisation-eula">Mon&eacute;tisation EULA</a></li>
+    <li><a href="#apercu">Aper&ccedil;u UI native 4K</a> <span class="compte">(18)</span></li>
     <li><a href="#section-720p">720p</a> <span class="compte">(3)</span></li>
     <li><a href="#section-1080p">1080p</a> <span class="compte">(4)</span></li>
     <li><a href="#section-1440p">1440p</a> <span class="compte">(3)</span></li>
@@ -236,17 +241,18 @@ footer {
       <ul>
         <li><strong>JAR final</strong> <code>tideworn-0.1.0.jar</code> &mdash; <strong>21&nbsp;915&nbsp;864&nbsp;o</strong>, SHA-256 <code>122EF87BD17BBFFFD9A1B4EB2A019A563D49F47F3D05A67C7221DBD544803A40</code> (commit <code>63ebf7c</code>).</li>
         <li><strong>Build</strong> <code>:mod:build --offline</code> : <strong>842 tests verts</strong> (0 &eacute;chec), <code>check-lang</code> 0 violation.</li>
-        <li><strong>Caxton MSDF actif</strong> : police <code>tideworn:ui</code> (Inter OTF) avec <strong>repli propre sur la police vanilla</strong> si Caxton est absent ; Caxton requis c&ocirc;t&eacute; client uniquement (jar <code>caxton-fabric-26.3-1.2.0-alpha.3.jar</code>, 5&nbsp;317&nbsp;424&nbsp;o, licence MIT), ajout au manifeste launcher dans le build 14 (<em>en cours</em>).</li>
+        <li><strong>Caxton MSDF actif</strong> : police <code>tideworn:ui</code> (Inter OTF) avec <strong>repli propre sur la police vanilla</strong> si Caxton est absent ; Caxton requis c&ocirc;t&eacute; client uniquement (jar <code>caxton-fabric-26.3-1.2.0-alpha.3.jar</code>, 5&nbsp;317&nbsp;424&nbsp;o, licence MIT), <strong>ajout&eacute; au manifeste launcher build 14</strong> (15 mods : &minus;WebGUI +Caxton).</li>
+        <li><strong>Manifeste launcher build 14 sign&eacute;</strong> : <code>createdAt</code> 2026-12-23T09:04:48Z, <code>keyId</code> 2026-01, mod&egrave;le suivi SHA-256 <code>B43C5C94&hellip;1CF</code> (6&nbsp;539&nbsp;o) = manifeste appliqu&eacute; par le launcher isol&eacute; ; <code>:launcher:verifyManifest</code> OK, <code>:launcher:test</code> 331 PASSED / 0 FAILED, app-image reconstruite.</li>
         <li><strong>Paliers art du kit port</strong> : 1&times; (720p), &times;2 <code>_hd2</code> (1440p), &times;3 <code>_hd</code> (1080p et 4K) ; art HD = upscale d&eacute;terministe Lanczos-3 (pas de re-rendu natif).</li>
         <li><strong>Mise en page</strong> : canvas logique 1280&times;720 projet&eacute; dans le framebuffer r&eacute;el (<code>UiDensity</code>, <code>pose.scale</code>), souris convertie, snap physique ; v&eacute;rifi&eacute; de 720p jusqu&rsquo;&agrave; <strong>3840&times;2160</strong>.</li>
-        <li><strong>R&eacute;f&eacute;rences internes</strong> (texte, pas de lien externe) : <code>docs/briefs/build-14-multi-joueurs.md</code>, <code>docs/plans/build-14-multi-joueurs.md</code>, <code>docs/rapports/ui-native-4k.md</code>, <code>docs/rapports/ui-native-4k-test-en-jeu.md</code>.</li>
+        <li><strong>R&eacute;f&eacute;rences internes</strong> (texte, pas de lien externe) : <code>docs/briefs/build-14-multi-joueurs.md</code>, <code>docs/plans/build-14-multi-joueurs.md</code>, <code>docs/rapports/ui-native-4k.md</code>, <code>docs/rapports/ui-native-4k-test-en-jeu.md</code>, <code>docs/rapports/build-14-multi-joueurs-test-en-jeu.md</code>, <code>docs/design/monetisation-eula.md</code>, <code>docs/exploitation-multi-joueurs.md</code>.</li>
       </ul>
     </div>
   </section>
 
   <section id="timeline">
     <h2>Timeline d&rsquo;avancement</h2>
-    <p class="section-desc">Statuts honn&ecirc;tes &agrave; l&rsquo;heure de cette preview initiale (2026-12-23). La galerie sera mise &agrave; jour avec les captures launcher/build 14, multi-joueurs et la synth&egrave;se EULA.</p>
+    <p class="section-desc">Statuts honn&ecirc;tes &agrave; l&rsquo;heure de cette preview mise &agrave; jour (2026-12-23). Les jalons build 14, test isol&eacute; launcher et multi-joueurs 2 comptes sont valid&eacute;s ; la mon&eacute;tisation reste un document d&rsquo;&eacute;tude sans aucun paiement.</p>
     <div class="tableau">
       <table>
         <caption>Chantier <code>build-14-multi-joueurs</code> &mdash; avancement par priorit&eacute;</caption>
@@ -260,34 +266,220 @@ footer {
             <td>Chantier <code>ui-native-4k</code> livr&eacute; : JAR 21&nbsp;915&nbsp;864&nbsp;o, 842 tests, Caxton MSDF actif, paliers 1&times;/2&times;/3&times; ; galeries <code>ui-native/</code> et <code>ui-native-4k/</code> publi&eacute;es. Galeries : <a href="../ui-native/">ui-native/</a> et <a href="../ui-native-4k/">ui-native-4k/</a>.</td>
           </tr>
           <tr>
-            <th scope="row">Build 14 distribu&eacute; launcher</th>
-            <td><span class="statut statut-cours">&#128260; En cours</span></td>
-            <td>Manifeste sign&eacute; <code>&minus;WebGUI +Caxton</code> + reconstruction de l&rsquo;app-image launcher. Captures du launcher &agrave; venir dans une prochaine mise &agrave; jour de cette page.</td>
+            <th scope="row">Manifeste launcher build 14 + app-image</th>
+            <td><span class="statut statut-ok">&#9989; Termin&eacute;</span></td>
+            <td>Manifeste <strong>build 14</strong> sign&eacute; : 15 mods (<strong>&minus;WebGUI +Caxton</strong>), <code>createdAt</code> 2026-12-23T09:04:48Z, mod&egrave;le SHA-256 <code>B43C5C94&hellip;1CF</code> ; <code>:launcher:verifyManifest</code> OK ; <code>:launcher:test</code> 331 PASSED / 0 FAILED / 0 SKIPPED ; app-image launcher reconstruite (runtime inchang&eacute;).</td>
           </tr>
           <tr>
-            <th scope="row">Test isol&eacute; launcher / instance &laquo;&nbsp;build 14, mod 0.1.0, protocole 2&nbsp;&raquo;</th>
+            <th scope="row">Test isol&eacute; launcher build 14</th>
+            <td><span class="statut statut-ok">&#9989; Termin&eacute; (r&eacute;serves de m&eacute;thode)</span></td>
+            <td>Instance <strong>isol&eacute;e</strong> (variable <code>LOCALAPPDATA</code> redirig&eacute;e vers un dossier temporaire, jamais le profil utilisateur) : &eacute;cran <strong>&laquo;&nbsp;Instance : build 14, mod 0.1.0, protocole 2&nbsp;&raquo;</strong> ; Caxton install&eacute;, WebGUI absent et mis en quarantaine ; client lanc&eacute; par le launcher (runtime embarqu&eacute;) avec <code>Police MSDF Caxton active : tideworn:ui</code> (1&times;, 0 WARN). Captures 19 &agrave; 22.</td>
+          </tr>
+          <tr>
+            <th scope="row">Multi-joueurs 2 comptes locaux</th>
+            <td><span class="statut statut-ok">&#9989; Termin&eacute; (r&eacute;serves)</span></td>
+            <td>Serveur <code>run\test-server</code> 4 mods (<code>online-mode=false</code>) ; <code>Testeur</code> via le launcher build 14 + <code>Joueur2</code> en client dev ; chat crois&eacute;, visibilit&eacute; mutuelle, combat et d&eacute;g&acirc;ts. Captures 23 &agrave; 27. <code>online-mode=true</code> et comptes Microsoft non test&eacute;s.</td>
+          </tr>
+          <tr>
+            <th scope="row">Mon&eacute;tisation / EULA</th>
+            <td><span class="statut statut-ok">&#9989; Document d&rsquo;&eacute;tude</span></td>
+            <td>Document sourc&eacute; <code>docs/design/monetisation-eula.md</code> : permis/interdit, co&ucirc;ts et sc&eacute;narios indicatifs ; <strong>aucun paiement, aucune d&eacute;pense, aucun compte boutique</strong>. R&eacute;sum&eacute; ci-dessous.</td>
+          </tr>
+          <tr>
+            <th scope="row">Prochaine &eacute;tape : build 15 &mdash; densit&eacute; E1</th>
             <td><span class="statut statut-a-venir">&#9203; &Agrave; venir</span></td>
-            <td>Instance utilisateur isol&eacute;e uniquement (jamais le profil utilisateur) ; preuves et captures &agrave; venir.</td>
-          </tr>
-          <tr>
-            <th scope="row">Multi-joueurs 2 comptes + doc d&rsquo;exploitation</th>
-            <td><span class="statut statut-a-venir">&#9203; &Agrave; venir</span></td>
-            <td>Serveur de test 4 mods et validation 2 comptes (ou limite document&eacute;e) ; documentation d&rsquo;exploitation multi-joueurs &agrave; venir.</td>
-          </tr>
-          <tr>
-            <th scope="row">Mon&eacute;tisation EULA + plan de lancement</th>
-            <td><span class="statut statut-cours">&#128260; Recherche en cours</span></td>
-            <td>Recherche sourc&eacute;e EULA / Commercial Guidelines Mojang-Microsoft, co&ucirc;ts, sc&eacute;narios de prix et pr&eacute;requis avant ouverture ; aucun paiement r&eacute;el. Synth&egrave;se &agrave; venir dans cette page.</td>
+            <td>Densit&eacute; E1 : tableau de bord et suppression des portails redondants (chantier <code>densite-ecrans-natifs</code>).</td>
           </tr>
         </tbody>
       </table>
     </div>
-    <p class="section-desc"><strong>Prochaines mises &agrave; jour de cette galerie :</strong> captures du launcher build 14 et de l&rsquo;instance isol&eacute;e (&laquo;&nbsp;build 14, mod 0.1.0, protocole 2&nbsp;&raquo;), preuves multi-joueurs 2 comptes, puis synth&egrave;se EULA et plan de lancement.</p>
+    <p class="section-desc"><strong>Prochaine mise &agrave; jour de cette galerie :</strong> captures du build 15 (densit&eacute; E1) et arbitrage de l&rsquo;avertissement Caxton/Iris.</p>
+  </section>
+
+  <section id="launcher-build14">
+    <h2>Launcher &amp; instance build 14</h2>
+    <p class="section-desc">Launcher app-image <strong>build 14</strong> lanc&eacute; sur une instance <strong>isol&eacute;e</strong> (<code>LOCALAPPDATA</code> redirig&eacute;&nbsp;; le dossier utilisateur reste intact, v&eacute;rifi&eacute; &agrave; 0 diff&eacute;rence sur 6&nbsp;768 entr&eacute;es). Capture <code>PrintWindow</code> d&rsquo;une fen&ecirc;tre sur un bureau Windows d&eacute;di&eacute; non actif, avec pipeline logiciel JavaFX (<code>-Dprism.order=sw</code>, sans quoi la surface est blanche) &mdash; <strong>976&times;639</strong>.</p>
+    <div class="grille">
+      <figure id="fig-19">
+        <a href="./01-launcher-build14-instance.png"><img src="./01-launcher-build14-instance.png" width="976" height="639" alt="Launcher Tideworn isolé build 14 : profil Testeur, Instance : build 14, mod 0.1.0, protocole 2, serveur local 127.0.0.1:25565, Prêt à jouer, bouton Jouer, bandeau mode test hors ligne." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">19</span> <span class="titre">Launcher build 14 isol&eacute; &mdash; instance &laquo;&nbsp;build 14, mod 0.1.0, protocole 2&nbsp;&raquo;</span>
+          <span class="legende">&Eacute;cran &laquo;&nbsp;Tideworn Accueil&nbsp;&raquo; : profil <code>Testeur</code>, <strong>&laquo;&nbsp;Instance : build 14, mod 0.1.0, protocole 2&nbsp;&raquo;</strong>, serveur local <code>127.0.0.1:25565</code>, &eacute;tat &laquo;&nbsp;Pr&ecirc;t &agrave; jouer&nbsp;&raquo;, bouton &laquo;&nbsp;Jouer&nbsp;&raquo;, bandeau &laquo;&nbsp;Mode test hors ligne activ&eacute;&nbsp;&raquo;, version 1.0.0 Production. Manifeste build 14 accept&eacute; (aucun <code>manifest_invalid</code> ni repli <code>OFFLINE_READY</code>), Caxton install&eacute;, WebGUI absent/mis en quarantaine.</span>
+          <span class="meta">976&times;639 &middot; 21&nbsp;934&nbsp;o</span>
+          <span class="fichier">Image : 01-launcher-build14-instance.png</span>
+          <span class="badge badge-attention">Capture PrintWindow &middot; bureau non actif</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="ui-caxton-launcher">
+    <h2>UI native + Caxton via le launcher</h2>
+    <p class="section-desc">Client build 14 <strong>lanc&eacute; par le launcher</strong> (runtime embarqu&eacute;, <code>Loading 103 mods</code>, Caxton <code>1.2.0-alpha.3</code>, sans WebGUI) : log <code>Police MSDF Caxton active : tideworn:ui</code> (1&times;, 0 WARN police/Caxton), aucune occurrence <code>webgui</code>, 0 <code>Invalid path</code>. Les trois captures sont en <strong>854&times;480</strong> (fen&ecirc;tre par d&eacute;faut du launcher, bureau d&eacute;di&eacute;) : rendu natif correct mais textes plus petits que les captures 720p/1080p/4K ci-dessous &mdash; <strong>pas du 4K</strong>.</p>
+    <div class="grille">
+      <figure id="fig-20">
+        <a href="./02-hud-build14-client-launcher.png"><img src="./02-hud-build14-client-launcher.png" width="854" height="480" alt="HUD natif du client build 14 lancé par le launcher en 854×480 : quête, boussole, mini-carte, vie 20/20, mana 100/100, pièces, Wornium, hotbar, touches V/B/G/X." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">20</span> <span class="titre">HUD natif du client lanc&eacute; par le launcher (854&times;480)</span>
+          <span class="legende">HUD natif complet c&ocirc;t&eacute; <code>Testeur</code> : qu&ecirc;te, boussole, mini-carte, vie 20/20, mana 100/100, pi&egrave;ces et Wornium, hotbar, touches V/B/G/X.</span>
+          <span class="meta">854&times;480 &middot; 276&nbsp;620&nbsp;o &middot; client fen&ecirc;tr&eacute; (pas 4K)</span>
+          <span class="fichier">Image : 02-hud-build14-client-launcher.png</span>
+          <span class="badge badge-ok">Via launcher build 14 &middot; Caxton actif</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-21">
+        <a href="./04-e1-build14-client-launcher.png"><img src="./04-e1-build14-client-launcher.png" width="854" height="480" alt="Écran natif E1 en 854×480 sur le client lancé par le launcher : navigation 8 entrées, carte personnage et 7 portails." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">21</span> <span class="titre">E1 &mdash; hub natif (client launcher, 854&times;480)</span>
+          <span class="legende">Ouvert par commande serveur : navigation 8 entr&eacute;es, carte personnage et 7 portails. M&ecirc;me client lanc&eacute; par le launcher que la figure 20.</span>
+          <span class="meta">854&times;480 &middot; 161&nbsp;764&nbsp;o</span>
+          <span class="fichier">Image : 04-e1-build14-client-launcher.png</span>
+          <span class="badge badge-ok">Via launcher build 14</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-22">
+        <a href="./05-e3-build14-client-launcher.png"><img src="./05-e3-build14-client-launcher.png" width="854" height="480" alt="Écran natif E3 Compétences en 854×480 sur le client lancé par le launcher : 8 onglets, arbre et classes." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">22</span> <span class="titre">E3 &mdash; Comp&eacute;tences (client launcher, 854&times;480)</span>
+          <span class="legende">8 onglets, arbre de comp&eacute;tences et classes, sur le m&ecirc;me client lanc&eacute; par le launcher.</span>
+          <span class="meta">854&times;480 &middot; 186&nbsp;369&nbsp;o</span>
+          <span class="fichier">Image : 05-e3-build14-client-launcher.png</span>
+          <span class="badge badge-ok">Via launcher build 14</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="multi-joueurs">
+    <h2>Multi-joueurs &mdash; 2 comptes locaux</h2>
+    <p class="section-desc">Serveur local <code>run\test-server</code> &agrave; 4 mods (<code>fabric-api</code>, <code>geckolib</code>, <code>lithium</code>, <code>tideworn</code> ; sans <code>webgui</code> ni <code>caxton</code>), port 25565, <code>online-mode=false</code> : 2 connexions protocole 2 accept&eacute;es, chat crois&eacute;, visibilit&eacute; mutuelle, d&eacute;g&acirc;ts serveur et combat. <strong><code>Testeur</code></strong> = client build 14 lanc&eacute; par le launcher isol&eacute; ; <strong><code>Joueur2</code></strong> = client <strong>dev</strong> Loom (56 mods, Caxton actif), <strong>pas</strong> un 2e lancement du launcher (un seul processus de jeu par launcher). Les captures <code>Joueur2</code> sont en <strong>1280&times;720</strong>, celles de <code>Testeur</code> en <strong>854&times;480</strong>.</p>
+    <div class="grille">
+      <figure id="fig-23">
+        <a href="./06-hud-joueur2-dev-client.png"><img src="./06-hud-joueur2-dev-client.png" width="1280" height="720" alt="HUD natif du 2e compte Joueur2 (client dev) en 1280×720 : vie 20/20, mana 100/100, expérience 0/100." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">23</span> <span class="titre">HUD natif de <code>Joueur2</code> &mdash; client dev (1280&times;720)</span>
+          <span class="legende">HUD natif du 2e compte : vie 20/20, mana 100/100, exp&eacute;rience 0/100. Client dev Loom avec Caxton, hors launcher.</span>
+          <span class="meta">1280&times;720 &middot; 530&nbsp;881&nbsp;o</span>
+          <span class="fichier">Image : 06-hud-joueur2-dev-client.png</span>
+          <span class="badge badge-attention">Client dev (pas via launcher)</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-24">
+        <a href="./07-multi-2-joueurs-testeur.png"><img src="./07-multi-2-joueurs-testeur.png" width="854" height="480" alt="Côté Testeur en 854×480, écran E3 resté ouvert avec chat croisé : Joueur2 Salut Testeur recu 5/5, Testeur Salut Joueur2 test multi build 14." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">24</span> <span class="titre">Chat crois&eacute; c&ocirc;t&eacute; <code>Testeur</code> (854&times;480)</span>
+          <span class="legende">C&ocirc;t&eacute; <code>Testeur</code> (client build 14 via launcher), par-dessus l&rsquo;&eacute;cran E3 rest&eacute; ouvert : lignes <code>&lt;Joueur2&gt; Salut Testeur, recu 5/5</code> et <code>&lt;Testeur&gt; Salut Joueur2, test multi build 14</code>.</span>
+          <span class="meta">854&times;480 &middot; 188&nbsp;088&nbsp;o</span>
+          <span class="fichier">Image : 07-multi-2-joueurs-testeur.png</span>
+          <span class="badge badge-ok">Chat crois&eacute; 2 comptes</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-25">
+        <a href="./08-multi-2-joueurs-joueur2.png"><img src="./08-multi-2-joueurs-joueur2.png" width="1280" height="720" alt="Côté Joueur2 en 1280×720 : joueur Testeur visible et nommé devant lui, HUD natif, chat croisé lisible." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">25</span> <span class="titre">Visibilit&eacute; mutuelle c&ocirc;t&eacute; <code>Joueur2</code> (1280&times;720)</span>
+          <span class="legende">C&ocirc;t&eacute; <code>Joueur2</code> (client dev) : le joueur <code>Testeur</code> est <strong>visible et nomm&eacute;</strong> devant lui, HUD natif et chat crois&eacute; dans les deux sens. Le panneau d&rsquo;aides (<code>K</code>, <code>M</code>, <code>&Eacute;chap</code>) appara&icirc;t c&ocirc;t&eacute; <code>Joueur2</code> sans qu&ecirc;te suivie (observation &agrave; confirmer).</span>
+          <span class="meta">1280&times;720 &middot; 233&nbsp;234&nbsp;o</span>
+          <span class="fichier">Image : 08-multi-2-joueurs-joueur2.png</span>
+          <span class="badge badge-ok">Visibilit&eacute; + chat 2 comptes</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-26">
+        <a href="./09-multi-testeur-tue-par-rodeur.png"><img src="./09-multi-testeur-tue-par-rodeur.png" width="854" height="480" alt="Écran de mort natif côté Testeur en 854×480 : Testeur s'est fait tuer par un Rodeur des quais." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">26</span> <span class="titre">&Eacute;cran de mort c&ocirc;t&eacute; <code>Testeur</code> &mdash; Rodeur des quais (854&times;480)</span>
+          <span class="legende">Message natif &laquo;&nbsp;Testeur s&rsquo;est fait tuer par un(e) Rodeur des quais&nbsp;&raquo; : mob invoqu&eacute; par console serveur, combat et mort c&ocirc;t&eacute; serveur.</span>
+          <span class="meta">854&times;480 &middot; 234&nbsp;929&nbsp;o</span>
+          <span class="fichier">Image : 09-multi-testeur-tue-par-rodeur.png</span>
+          <span class="badge badge-ok">Combat serveur</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-27">
+        <a href="./10-multi-joueur2-degats.png"><img src="./10-multi-joueur2-degats.png" width="1280" height="720" alt="HUD de Joueur2 en 1280×720 après dégâts : Vie 17/20 et voile rouge de dégâts." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">27</span> <span class="titre">D&eacute;g&acirc;ts c&ocirc;t&eacute; <code>Joueur2</code> &mdash; Vie 17/20 (1280&times;720)</span>
+          <span class="legende">Apr&egrave;s commande serveur de d&eacute;g&acirc;ts (3 points) : vie <strong>17/20</strong> et voile rouge de d&eacute;g&acirc;ts sur le HUD natif.</span>
+          <span class="meta">1280&times;720 &middot; 392&nbsp;897&nbsp;o</span>
+          <span class="fichier">Image : 10-multi-joueur2-degats.png</span>
+          <span class="badge badge-ok">D&eacute;g&acirc;ts serveur</span>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="notes">
+      <h3>Port&eacute;e exacte du test multi-joueurs</h3>
+      <ul>
+        <li><strong>Couvert</strong> : 2 connexions et handshakes protocole 2, HUD natif des deux c&ocirc;t&eacute;s, visibilit&eacute; mutuelle, chat crois&eacute;, d&eacute;g&acirc;ts serveur et combat contre un mob.</li>
+        <li><strong>Non rejou&eacute;</strong> : pouvoirs et touches V/B/G/X, cooldown d&rsquo;attaque, glisser-d&eacute;poser d&rsquo;inventaire, 3e compte. <code>online-mode=false</code> uniquement (messages <code>[Not Secure]</code> attendus) ; <code>online-mode=true</code> et comptes Microsoft non test&eacute;s.</li>
+        <li><strong>Arr&ecirc;t</strong> : serveur arr&ecirc;t&eacute; proprement (code 0, port 25565 libre) ; clients ferm&eacute;s ; launcher ferm&eacute; par message <code>WM_CLOSE</code> post&eacute; puis arr&ecirc;t cibl&eacute; des processus de test (voir limites).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="monetisation-eula">
+    <h2>Mon&eacute;tisation &mdash; cadre EULA (r&eacute;sum&eacute;)</h2>
+    <p class="section-desc">Synth&egrave;se de <code>docs/design/monetisation-eula.md</code> (sources : EULA et Usage Guidelines Minecraft/Mojang, boutiques types ; consultation 2026-12-23). <strong>Document d&rsquo;&eacute;tude uniquement</strong> : aucun paiement, aucune d&eacute;pense, aucun compte boutique ; <strong>pas un avis juridique</strong> ; les pages Mojang sont &agrave; <strong>reconfirmer avant toute ouverture</strong>.</p>
+    <div class="tableau">
+      <table>
+        <caption>Permis vs interdit (Usage Guidelines, &sect; Servers and hosting) &mdash; &agrave; reconfirmer avant ouverture</caption>
+        <thead>
+          <tr><th scope="col">Action</th><th scope="col">Statut</th><th scope="col">Conditions / port&eacute;e</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Acc&egrave;s payant au serveur</th><td><span class="statut statut-ok">Permis</span></td><td>M&ecirc;me prix pour tous, tous les mods inclus pour les payeurs, serveur poss&eacute;d&eacute;/contr&ocirc;l&eacute; en continu, r&eacute;serv&eacute; aux d&eacute;tenteurs d&rsquo;une copie payante de Minecraft.</td></tr>
+          <tr><th scope="row">Dons sans contrepartie exclusive</th><td><span class="statut statut-ok">Permis</span></td><td>R&eacute;compense &laquo;&nbsp;serveur entier&nbsp;&raquo; admise si un objectif est atteint ; pas d&rsquo;avantage individuel exclusif.</td></tr>
+          <tr><th scope="row">Cosm&eacute;tiques</th><td><span class="statut statut-ok">Permis</span></td><td>Hors capes et hors imitation de cape.</td></tr>
+          <tr><th scope="row">Publicit&eacute; display/vid&eacute;o</th><td><span class="statut statut-ok">Permis</span></td><td>Non invasive.</td></tr>
+          <tr><th scope="row">Avantages comp&eacute;titifs / pay-to-win</th><td><span class="statut statut-cours">Interdit</span></td><td>Aucun avantage de puissance, de loot ou de progression vendu.</td></tr>
+          <tr><th scope="row">Capes / imitation de cape</th><td><span class="statut statut-cours">Interdit</span></td><td>&mdash;</td></tr>
+          <tr><th scope="row">Vente d&rsquo;assets ou de code Mojang</th><td><span class="statut statut-cours">Interdit</span></td><td>Distribution/mon&eacute;tisation sans permission interdite.</td></tr>
+          <tr><th scope="row">Fausse affiliation Mojang/Microsoft</th><td><span class="statut statut-cours">Interdit</span></td><td>Ne pas laisser croire &agrave; une affiliation ou une officialit&eacute;.</td></tr>
+          <tr><th scope="row">Acc&egrave;s vendu aux non-possesseurs / location de Realm</th><td><span class="statut statut-cours">Interdit</span></td><td>R&eacute;serv&eacute; aux d&eacute;tenteurs du jeu ; pas de revente/location d&rsquo;un Realm.</td></tr>
+          <tr><th scope="row">Alt&eacute;rer les prompts EULA</th><td><span class="statut statut-cours">Interdit</span></td><td>&mdash;</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="section-desc"><strong>Zones grises</strong> : entitlements affectant le gameplay (appr&eacute;ciation au cas par cas) et monnaie virtuelle (tr&egrave;s encadr&eacute;e : donn&eacute;es, historique d&rsquo;achats, l&eacute;gal) &mdash; position prudente : rester sur du purement cosm&eacute;tique et des dons au premier lancement.</p>
+    <div class="tableau">
+      <table>
+        <caption>Tarifs indicatifs (relev&eacute;s le 2026-12-23) et cible de travail</caption>
+        <thead>
+          <tr><th scope="col">Poste / plateforme</th><th scope="col">Tarif indicatif</th><th scope="col">Remarque</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Tebex Starter</th><td>0 &euro;/mois + 5 % par transaction</td><td>Merchant of Record (TVA, chargebacks, frais de paiement g&eacute;r&eacute;s) ; frais additionnels possibles.</td></tr>
+          <tr><th scope="row">Ko-fi Standard</th><td>0 &euro;/mois + 5 % + frais processeur</td><td>Dons/tips ; plan Gold 12 $/mois &agrave; 0 % plateforme si volume &eacute;lev&eacute;.</td></tr>
+          <tr><th scope="row">H&eacute;bergement Apex (4&ndash;8 Go)</th><td>~14,99 &agrave; 27,99 $/mois</td><td>4 Go 14,99 $ ; 6 Go 22,49 $ ; 8 Go 27,99 $ (indicatif, USD).</td></tr>
+          <tr><th scope="row">Domaine</th><td>~12 &agrave; 20 $/an</td><td>Namecheap <code>.com</code> : ~12&ndash;16 $ 1re ann&eacute;e, renouvellement ~19,98 $/an.</td></tr>
+          <tr><th scope="row">Cible de travail</th><td><strong>15 &agrave; 40 &euro;/mois</strong></td><td>H&eacute;bergement + domaine amorti + divers, hors commission boutique de 5 %.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tableau">
+      <table>
+        <caption>3 sc&eacute;narios de prix et point mort (cible 15 &euro;/mois)</caption>
+        <thead>
+          <tr><th scope="col">Sc&eacute;nario</th><th scope="col">Offre</th><th scope="col">Recette mensuelle brute</th><th scope="col">Point mort</th><th scope="col">Remarque</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">A &mdash; Acc&egrave;s payant</th><td>5&ndash;10 joueurs &times; 0&ndash;5 &euro;/mois</td><td>0&ndash;50 &euro;</td><td>~5 payeurs &agrave; 3 &euro; ou 3 &agrave; 5 &euro;</td><td>Permis si prix unique, mods inclus, joueurs propri&eacute;taires du jeu ; aucun avantage comp&eacute;titif.</td></tr>
+          <tr><th scope="row">B &mdash; Acc&egrave;s + cosm&eacute;tiques</th><td>20 joueurs &times; 3&ndash;5 &euro;/mois + cosm&eacute;tiques</td><td>60&ndash;100 &euro;</td><td>~4&ndash;10 payeurs</td><td>N&eacute;cessite une base d&rsquo;au moins 20 joueurs actifs.</td></tr>
+          <tr><th scope="row">C &mdash; Dons + cosm&eacute;tiques seuls</th><td>20&ndash;50 joueurs, conversion 2&ndash;5 %</td><td>1&ndash;3 donateurs, souvent 5&ndash;15 &euro;</td><td><strong>Non atteint</strong> sous ~30&ndash;60 joueurs actifs</td><td>Le plus s&ucirc;r c&ocirc;t&eacute; r&egrave;gles.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="notes">
+      <h3>Avertissements &amp; pr&eacute;requis</h3>
+      <ul>
+        <li><strong>Aucun paiement, aucune d&eacute;pense</strong> r&eacute;alis&eacute;s dans le cadre de ce chantier ; aucun compte boutique cr&eacute;&eacute;.</li>
+        <li><strong>Pas un avis juridique</strong> : CGV, confidentialit&eacute;, RGPD et TVA &agrave; valider avec un professionnel ; pages EULA/Usage Guidelines Mojang &agrave; reconfirmer avant ouverture (acc&egrave;s direct bloqu&eacute; lors de l&rsquo;&eacute;tude, contenu issu de recherche).</li>
+        <li><strong>Pr&eacute;requis</strong> : playtest 5&ndash;10 joueurs r&eacute;els, r&eacute;tention mesur&eacute;e, contenu stable, mod&eacute;ration/support, communaut&eacute; de recrutement. Recommandation : gratuit/dons d&rsquo;abord, boutique cosm&eacute;tique seulement avec communaut&eacute; &eacute;tablie (&ge; ~20&ndash;30 joueurs actifs).</li>
+      </ul>
+    </div>
   </section>
 
   <section id="apercu">
     <h2>Aper&ccedil;u UI native 4K (captures <code>ui-native-4k</code>)</h2>
-    <p class="section-desc">S&eacute;lection de <strong>18 captures</strong> de l&rsquo;&eacute;tat livr&eacute; <code>ui-native-4k</code> (re-test final <code>63ebf7c</code>, 2026-12-23, <code>guiScale=1</code>, <code>lang=fr_fr</code>) : 720p (3), 1080p (4), 1440p (3), 4K (4), zooms 1:1 (3) et fallback sans Caxton (1). La 4K provient d&rsquo;une <strong>fen&ecirc;tre cach&eacute;e</strong> sur un &eacute;cran physique 2560&times;1440 : le framebuffer est bien 3840&times;2160 (PNG et <code>win.getWidth/Height</code>).</p>
+    <p class="section-desc">S&eacute;lection de <strong>18 captures</strong> de l&rsquo;&eacute;tat livr&eacute; <code>ui-native-4k</code> (re-test final <code>63ebf7c</code>, 2026-12-23, <code>guiScale=1</code>, <code>lang=fr_fr</code>) : 720p (3), 1080p (4), 1440p (3), 4K (4), zooms 1:1 (3) et fallback sans Caxton (1). La 4K provient d&rsquo;une <strong>fen&ecirc;tre cach&eacute;e</strong> sur un &eacute;cran physique 2560&times;1440 : le framebuffer est bien 3840&times;2160 (PNG et <code>win.getWidth/Height</code>). Les 9 captures du test build 14 ci-dessus s&rsquo;ajoutent &agrave; ces 18, soit <strong>27 PNG</strong> au total.</p>
   </section>
 
   <section id="section-720p">
@@ -497,7 +689,7 @@ footer {
 
   <section id="section-fallback">
     <h2>Fallback sans Caxton (1080p)</h2>
-    <p class="section-desc">Client lanc&eacute; <strong>sans le jar Caxton</strong> (<code>Loading 54 mods</code>) : log &laquo;&nbsp;Police Caxton absente : repli sur la police vanilla&nbsp;&raquo;, aucun crash, aucun <code>Invalid path</code>, textes lisibles en police vanilla.</p>
+    <p class="section-desc">Client lanc&eacute; <strong>sans le jar Caxton</strong> (<code>Loading 54 mods</code>) : log &laquo;&nbsp;Police Caxton absente : repli sur la police vanilla&nbsp;&raquo;, aucun crash, aucun <code>Invalid path</code>, textes lisibles en police vanilla. Le launcher build 14 embarque d&eacute;sormais Caxton (captures 20 &agrave; 22), ce repli reste le filet de s&eacute;curit&eacute;.</p>
     <div class="grille">
       <figure id="fig-18">
         <a href="./fallback-1080p-e1.png"><img src="./fallback-1080p-e1.png" width="1920" height="1080" alt="&Eacute;cran E1 en 1920&times;1080 sans Caxton, police vanilla lisible." loading="lazy" decoding="async"></a>
@@ -514,24 +706,32 @@ footer {
 
   <section id="limites">
     <h2>Limites honn&ecirc;tes</h2>
-    <p class="section-desc">R&eacute;serves et points non v&eacute;rifi&eacute;s de l&rsquo;&eacute;tat <code>ui-native-4k</code> repris tels quels de <code>docs/rapports/ui-native-4k.md</code> (§2 et §6) et du rapport de test (<code>docs/rapports/ui-native-4k-test-en-jeu.md</code>, section F.2) :</p>
+    <p class="section-desc">R&eacute;serves du test en jeu build 14 (<code>docs/rapports/build-14-multi-joueurs-test-en-jeu.md</code>) et limites h&eacute;rit&eacute;es de l&rsquo;&eacute;tat <code>ui-native-4k</code> (<code>docs/rapports/ui-native-4k.md</code> et <code>docs/rapports/ui-native-4k-test-en-jeu.md</code>) :</p>
     <div class="tableau">
       <table>
-        <caption>Limites de l&rsquo;&eacute;tat livr&eacute; <code>ui-native-4k</code> inclus dans le build 14 (2026-12-23)</caption>
+        <caption>Limites de la preview mise &agrave; jour (build 14 test&eacute;, 2026-12-23)</caption>
         <thead>
           <tr><th scope="col">Point</th><th scope="col">Constat / port&eacute;e</th></tr>
         </thead>
         <tbody>
+          <tr><th scope="row">Nature de cette v1</th><td>18 captures = re-test <code>ui-native-4k</code> (commit <code>63ebf7c</code>) + 9 captures du test en jeu build 14 (launcher isol&eacute;, client via launcher, multi 2 comptes). Aucune capture 4K via le launcher.</td></tr>
+          <tr><th scope="row">&laquo;&nbsp;Jouer&nbsp;&raquo; d&eacute;clench&eacute; par handler JavaFX</th><td>Le clic souris post&eacute; n&rsquo;a pas &eacute;t&eacute; trait&eacute; par JavaFX sur le bureau non actif ; le bouton texte &laquo;&nbsp;Jouer&nbsp;&raquo; a &eacute;t&eacute; d&eacute;clench&eacute; par <code>Button.fire()</code> via JDI sur le thread JavaFX (m&ecirc;me handler <code>OrchestrateurParcours.jouer()</code>), pas un clic souris physique. Le clic utilisateur r&eacute;el reste &agrave; confirmer.</td></tr>
+          <tr><th scope="row">Avertissement Caxton/Iris</th><td>Au d&eacute;marrage : <code>Caxton conflicts with Iris</code> (Iris pr&eacute;sent dans le manifeste build 14), sans blocage : le jeu d&eacute;marre et l&rsquo;UI native + Caxton fonctionnent. &Agrave; trancher pour le build 15 (retirer Iris ou v&eacute;rifier la cohabitation).</td></tr>
+          <tr><th scope="row">Fermeture du launcher (<code>WM_CLOSE</code>)</th><td>Fen&ecirc;tre ferm&eacute;e par message <code>WM_CLOSE</code> post&eacute ; processus rest&eacute;s vivants &gt; 20 s, verrou encore tenu, arr&ecirc;t cibl&eacute; des processus de test. Fermeture manuelle par le bouton X &agrave; confirmer (peut &ecirc;tre un artefact du bureau non actif ou un d&eacute;faut de sortie JVM).</td></tr>
+          <tr><th scope="row"><code>Joueur2</code> = client dev</th><td>2e compte sur client dev Loom (56 mods, Caxton actif), <strong>pas</strong> un 2e lancement du launcher (un seul processus de jeu par launcher) ; <code>Testeur</code> est bien le client build 14 de l&rsquo;instance isol&eacute;e lanc&eacute; par le launcher.</td></tr>
+          <tr><th scope="row">Multi : non rejou&eacute; / non test&eacute;</th><td>Non rejou&eacute; : pouvoirs et touches V/B/G/X, cooldown d&rsquo;attaque, glisser-d&eacute;poser d&rsquo;inventaire, 3e compte. <code>online-mode=false</code> uniquement (LAN/test, messages <code>[Not Secure]</code> attendus) ; <code>online-mode=true</code> et comptes Microsoft non test&eacute;s.</td></tr>
+          <tr><th scope="row">Captures client launcher en 854&times;480</th><td>Taille de la fen&ecirc;tre par d&eacute;faut du launcher, bureau d&eacute;di&eacute; : textes natifs plus petits que sur les captures 720p/1080p/4K ; pas de test 4K via le launcher (d&eacute;j&agrave; couvert par <code>ui-native-4k</code>).</td></tr>
+          <tr><th scope="row">Captures launcher</th><td><code>PrintWindow</code> d&rsquo;une fen&ecirc;tre sur bureau d&eacute;di&eacute; non actif avec pipeline logiciel JavaFX (<code>-Dprism.order=sw</code>, sans quoi la surface est blanche) ; 976&times;639.</td></tr>
           <tr><th scope="row"><code>guiScale auto</code></th><td>Non test&eacute; : <code>guiScale=1</code> forc&eacute; dans les options du client de test ; la densit&eacute; <code>UiDensity</code> compense (ppl = 1 / 1,5 / 2 / 3).</td></tr>
-          <tr><th scope="row">Multi-joueurs (2 comptes)</th><td>Non refait dans le chantier <code>ui-native-4k</code> (protocole 2 inchang&eacute;, valid&eacute; auparavant) ; revalidation pr&eacute;vue dans le chantier <code>build-14-multi-joueurs</code> (&agrave; venir).</td></tr>
           <tr><th scope="row">Couverture 4K incompl&egrave;te</th><td>Non captur&eacute;s en 4K : E5, E6, cooldown, d&eacute;g&acirc;ts. Non recaptur&eacute;s &agrave; 720p dans ce passage : cooldown/d&eacute;g&acirc;ts (valid&eacute;s historiquement).</td></tr>
           <tr><th scope="row">Art HD</th><td>Upscale d&eacute;terministe <strong>Lanczos-3</strong> des textures du kit port (pas de re-rendu natif 3&times;) ; HUD, ic&ocirc;nes, coffres et portrait hors kit port restent en 1&times;.</td></tr>
-          <tr><th scope="row">Caxton requis c&ocirc;t&eacute; client</th><td>Le texte MSDF est actif sur le <strong>client de d&eacute;veloppement</strong> (jar Caxton 26.3) ; Caxton est &agrave; ajouter au manifeste launcher dans le build 14 (<em>en cours</em>), et le launcher build 13 actuel ne l&rsquo;embarque pas encore. Sans Caxton, repli propre sur la police vanilla (capture 18).</td></tr>
+          <tr><th scope="row">Caxton requis c&ocirc;t&eacute; client</th><td>Inclus au manifeste build 14 (jar <code>caxton-fabric-26.3-1.2.0-alpha.3.jar</code>) et actif via le launcher (<code>Police MSDF Caxton active : tideworn:ui</code>, 1&times;, 0 WARN) ; sans Caxton, repli propre sur la police vanilla (capture 18).</td></tr>
           <tr><th scope="row">Fen&ecirc;tre 4K</th><td>Framebuffer r&eacute;el 3840&times;2160 obtenu en <strong>fen&ecirc;tre cach&eacute;e</strong> sur un &eacute;cran physique 2560&times;1440 (non affich&eacute; sur un &eacute;cran 4K physique).</td></tr>
           <tr><th scope="row">Protection des blocs</th><td>Refus effectif non rejou&eacute; : seul le log d&rsquo;activation au d&eacute;marrage serveur a &eacute;t&eacute; v&eacute;rifi&eacute;.</td></tr>
-          <tr><th scope="row">Vie apr&egrave;s respawn</th><td>Observation historique <strong>23,17/24</strong> (au lieu de 24/24) non retrait&eacute;e / non rejou&eacute;e ; aucun correctif annonc&eacute;.</td></tr>
+          <tr><th scope="row">Vie apr&egrave;s respawn</th><td>Observation historique <strong>23,17/24</strong> (au lieu de 24/24) non retir&eacute;e / non rejou&eacute;e ; aucun correctif annonc&eacute;.</td></tr>
           <tr><th scope="row"><code>sourceScale()</code> &agrave; 720p</th><td>Non mesur&eacute; par le harnais (attendu 1 par le code) ; mesur&eacute; &agrave; 2 en 1440p, 3 en 1080p/4K.</td></tr>
-          <tr><th scope="row">Nature de cette v0</th><td>Ce sont des captures de l&rsquo;&eacute;tat <code>ui-native-4k</code> livr&eacute; et inclus dans le build 14, <strong>pas</strong> des captures du launcher build 14, de l&rsquo;instance isol&eacute;e ni d&rsquo;une session multi-joueurs ; ces preuves seront ajout&eacute;es aux jalons suivants.</td></tr>
+          <tr><th scope="row">Aides HUD c&ocirc;t&eacute; <code>Joueur2</code></th><td>Panneau <code>K Carnet de survie</code>, <code>M Carte et rep&egrave;res</code>, <code>&Eacute;chap Menu</code> visible c&ocirc;t&eacute; <code>Joueur2</code> sans qu&ecirc;te suivie (capture 25) alors que la doc annonce l&rsquo;ancien carnet K supprim&eacute; : observation &agrave; confirmer pour le build 15.</td></tr>
+          <tr><th scope="row">Erreurs hors-ligne b&eacute;nignes</th><td>Client hors ligne : 401 authlib <code>/player/attributes</code>, &eacute;chec Realms, <code>Couldn&rsquo;t enter fullscreen: DISP_CHANGE_FAILED</code> (bureau d&eacute;di&eacute; cach&eacute;) &mdash; environnement de test, 0 erreur Tideworn/Caxton.</td></tr>
         </tbody>
       </table>
     </div>
@@ -544,12 +744,11 @@ footer {
       <a href="../ui-native-4k/">galerie UI native haute r&eacute;solution (<code>ui-native-4k/</code>, 72 PNG : 720p, 1080p, 1440p, 4K, fallback, comparatifs avant/apr&egrave;s et zooms 1:1)</a>.
     </p>
     <div class="notes">
-      <h3>Mises &agrave; jour pr&eacute;vues de cette galerie <code>build-14/</code></h3>
+      <h3>Prochaines mises &agrave; jour de cette galerie <code>build-14/</code></h3>
       <ul>
-        <li><strong>Jalon build 14 launcher</strong> : captures du manifeste sign&eacute; <code>&minus;WebGUI +Caxton</code> et de l&rsquo;app-image launcher.</li>
-        <li><strong>Jalon instance isol&eacute;e</strong> : capture de l&rsquo;&eacute;cran &laquo;&nbsp;build 14, mod 0.1.0, protocole 2&nbsp;&raquo; et log &laquo;&nbsp;Police MSDF Caxton active&nbsp;&raquo;.</li>
-        <li><strong>Jalon multi-joueurs</strong> : preuves de la validation 2 comptes et r&eacute;sum&eacute; de la documentation d&rsquo;exploitation.</li>
-        <li><strong>Jalon mon&eacute;tisation</strong> : synth&egrave;se EULA sourc&eacute;e et plan de lancement.</li>
+        <li><strong>Build 15 &mdash; densit&eacute; E1</strong> : captures du tableau de bord E1 et de la suppression des portails redondants.</li>
+        <li><strong>Arbitrage Caxton/Iris</strong> et fermeture manuelle du launcher &agrave; confirmer.</li>
+        <li><strong>Mon&eacute;tisation</strong> : tout reste &agrave; l&rsquo;&eacute;tat d&rsquo;&eacute;tude tant qu&rsquo;aucune ouverture n&rsquo;est d&eacute;cid&eacute;e (pages Mojang &agrave; reconfirmer).</li>
       </ul>
     </div>
   </section>
@@ -558,7 +757,7 @@ footer {
 </main>
 
 <footer>
-  <p>Tideworn &mdash; preview initiale du build 14 (chantier <code>build-14-multi-joueurs</code>) &middot; 2026-12-23 &middot; 18 PNG issus de l&rsquo;&eacute;tat livr&eacute; <code>ui-native-4k</code> (commit <code>63ebf7c</code>) &middot; page statique sans JavaScript ni ressource externe.</p>
+  <p>Tideworn &mdash; preview mise &agrave; jour (v1) du build 14 (chantier <code>build-14-multi-joueurs</code>) &middot; 2026-12-23 &middot; 27 PNG : 18 issus de l&rsquo;&eacute;tat livr&eacute; <code>ui-native-4k</code> (commit <code>63ebf7c</code>) + 9 du test en jeu build 14 (launcher isol&eacute;, multi 2 comptes) &middot; page statique sans JavaScript ni ressource externe.</p>
 </footer>
 
 </div>
