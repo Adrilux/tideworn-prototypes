@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Galerie publique du chantier ui-native-4k de Tideworn : UI Java native en haute rÃ©solution (cible 4K) â€” Caxton MSDF, densitÃ© framebuffer, art haute densitÃ©, 72 captures 720p/1080p/1440p/4K, comparatifs avant/aprÃ¨s et fallback.">
+<title>Tideworn &mdash; UI Java native en haute r&eacute;solution (cible 4K) (galerie)</title>
+<style>
+:root {
+  --abysse: #0B1210;
+  --carte: #121C18;
+  --carte-bord: #27362F;
+  --or: #C9A24A;
+  --or-clair: #E8CE80;
+  --cuivre: #D89A5E;
+  --turquoise: #5CC9C2;
+  --violet: #B7A8FF;
+  --brume: #C4D6CC;
+  --texte: #EAF2F7;
+  --texte-doux: #C3D0CA;
+  --bordure: #2A3A34;
+  --danger: #E07A5F;
+  --danger-fond: #2A1713;
+  --ok: #7BD88F;
+  --ok-fond: #14261A;
+  --attention: #E8CE80;
+  --attention-fond: #2A2413;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--abysse);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.page { max-width: 1120px; margin: 0 auto; padding: 14px 14px 36px; }
+a { color: var(--or-clair); }
+a:hover, a:focus { color: #FFFFFF; }
+.retour { font-size: 0.95rem; margin: 0 0 10px; }
+header h1 { font-size: 1.55rem; line-height: 1.25; margin: 0.3rem 0 0.5rem; color: var(--or-clair); }
+.sous-titre { margin: 0 0 0.5rem; color: var(--texte); font-size: 1.02rem; }
+.date { margin: 0 0 0.7rem; color: var(--texte-doux); font-size: 0.88rem; }
+.intro { margin: 0 0 1rem; color: var(--texte-doux); }
+.avertissement {
+  background: var(--attention-fond);
+  border: 1px solid var(--or);
+  border-left: 4px solid var(--or);
+  border-radius: 10px;
+  padding: 10px 14px 12px;
+  margin: 0 0 1.1rem;
+  color: var(--texte);
+  font-size: 0.93rem;
+}
+.avertissement strong { color: var(--or-clair); }
+.fiche {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-left: 3px solid var(--or);
+  border-radius: 10px;
+  padding: 10px 14px 12px;
+  margin: 0 0 1.2rem;
+  font-size: 0.9rem;
+}
+.fiche h2 { margin: 0 0 6px; font-size: 1rem; border: none; padding: 0; }
+.fiche ul { margin: 0; padding-left: 1.15rem; }
+.fiche li { margin: 0 0 4px; color: var(--texte-doux); }
+.fiche strong { color: var(--texte); }
+.sommaire {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  padding: 10px 14px 12px;
+  margin: 0 0 1.2rem;
+}
+.sommaire h2 { margin: 0 0 6px; font-size: 1rem; border: none; padding: 0; }
+.sommaire ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.sommaire a { text-decoration: none; border-bottom: 1px dotted var(--or); }
+.sommaire .compte { color: var(--texte-doux); font-size: 0.85rem; }
+h2 {
+  font-size: 1.22rem;
+  margin: 2rem 0 0.4rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--bordure);
+  color: var(--or-clair);
+}
+h3 {
+  font-size: 1.03rem;
+  margin: 1.4rem 0 0.5rem;
+  color: var(--texte);
+}
+h3 .compte { color: var(--texte-doux); font-weight: 400; font-size: 0.86rem; }
+.section-desc { margin: 0 0 0.9rem; color: var(--texte-doux); font-size: 0.92rem; }
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+figure {
+  margin: 0;
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  overflow: hidden;
+}
+figure:target { scroll-margin-top: 12px; border-color: var(--or); box-shadow: 0 0 0 1px var(--or); }
+figure a { display: block; background: #0A0F0D; }
+img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+figcaption {
+  padding: 10px 13px;
+  font-size: 0.9rem;
+  color: var(--texte);
+  border-top: 1px solid var(--carte-bord);
+  overflow-wrap: anywhere;
+}
+figcaption .num { display: inline-block; min-width: 2.2em; color: var(--or-clair); font-weight: 700; }
+figcaption .titre { font-weight: 600; }
+figcaption .legende { display: block; margin-top: 4px; }
+figcaption .meta { display: block; margin-top: 4px; font-size: 0.8rem; color: var(--texte-doux); }
+figcaption .fichier { display: block; margin-top: 4px; font-size: 0.74rem; color: var(--texte-doux); overflow-wrap: anywhere; }
+.badge {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  border: 1px solid var(--bordure);
+  background: #0F1A16;
+  color: var(--texte-doux);
+}
+.badge-ok { background: var(--ok-fond); border-color: #2D5A3B; color: var(--ok); }
+.badge-attention { background: var(--attention-fond); border-color: #6B5A25; color: var(--attention); }
+code {
+  background: #0F1A16;
+  border: 1px solid var(--bordure);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+.tableau { overflow-x: auto; margin: 0 0 1rem; }
+table { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
+caption { text-align: left; color: var(--texte-doux); font-size: 0.84rem; padding: 0 0 6px; }
+th, td { border: 1px solid var(--bordure); padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: #16231D; color: var(--or-clair); font-weight: 600; }
+tbody th { background: #121C18; color: var(--texte); font-weight: 600; }
+td code, th code { white-space: normal; }
+.notes {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-left: 3px solid var(--or);
+  border-radius: 10px;
+  padding: 10px 14px 12px;
+  margin: 0.6rem 0 1rem;
+  font-size: 0.9rem;
+}
+.notes h3 { margin: 0 0 6px; font-size: 0.98rem; color: var(--or-clair); }
+.notes ul { margin: 0; padding-left: 1.15rem; }
+.notes li { margin: 0 0 4px; color: var(--texte-doux); }
+.notes strong { color: var(--texte); }
+.paire {
+  background: var(--carte);
+  border: 1px dashed var(--or);
+  border-radius: 10px;
+  padding: 10px 14px 14px;
+  margin: 0 0 1rem;
+}
+.paire h3 { margin: 0 0 8px; }
+.note { color: var(--texte-doux); font-size: 0.86rem; }
+.retour-bas { margin: 26px 0 0; font-size: 0.95rem; }
+footer {
+  margin-top: 2.2rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--bordure);
+  color: var(--texte-doux);
+  font-size: 0.84rem;
+}
+@media (min-width: 760px) {
+  .page { padding: 22px 22px 44px; }
+  header h1 { font-size: 1.9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<nav class="retour"><a href="../">&larr; Retour aux prototypes</a></nav>
+
+<header>
+  <h1>Tideworn &mdash; UI Java native en haute r&eacute;solution (cible 4K)</h1>
+  <p class="sous-titre">Galerie du chantier <code>ui-native-4k</code> : texte <strong>Caxton MSDF</strong> (repli police vanilla), mise en page en <strong>pixels framebuffer</strong> (<code>UiDensity</code>, canvas logique 1280&times;720 projet&eacute;), snap physique et <strong>art haute densit&eacute;</strong> (<code>_hd</code> &times;3, <code>_hd2</code> &times;2) &mdash; v&eacute;rifi&eacute;s en jeu de 720p jusqu&rsquo;&agrave; <strong>3840&times;2160</strong>.</p>
+  <p class="date">Derni&egrave;re mise &agrave; jour : 2026-12-23 &middot; 72 PNG (69 captures finales + 3 crops &laquo;&nbsp;avant&nbsp;&raquo; 720p) &middot; build final <strong>842 tests verts</strong>, <code>check-lang</code> 0 violation &middot; JAR final <code>tideworn-0.1.0.jar</code> <strong>21&nbsp;915&nbsp;864&nbsp;o</strong>, SHA-256 <code>122EF87BD17BBFFFD9A1B4EB2A019A563D49F47F3D05A67C7221DBD544803A40</code></p>
+  <p class="intro"><strong>Re-test final du 2026-12-23 (commit <code>63ebf7c</code>, 09:22 &rarr; 09:33)</strong> : verdict <strong>OK avec r&eacute;serves mineures</strong> &mdash; Caxton MSDF actif &agrave; taille align&eacute;e, palier <code>_hd2</code> &times;2 v&eacute;rifi&eacute; &agrave; 1440p (<code>sourceScale()==2</code>), <code>_hd</code> &times;3 &agrave; 1080p/4K, drag &amp; drop clic gauche OK aux 4 r&eacute;solutions, fallback sans Caxton OK, 0 erreur ressource. Les limites honn&ecirc;tes sont list&eacute;es en fin de page (section <a href="#limites">&laquo;&nbsp;Limites honn&ecirc;tes&nbsp;&raquo;</a>).</p>
+</header>
+
+<div class="avertissement" role="note">
+  <strong>Lectures des captures :</strong> les 720p (1280&times;720), 1080p (1920&times;1080), 1440p (2560&times;1440) et 4K (3840&times;2160) sont des captures r&eacute;elles du client de test local (instance isol&eacute;e, harnais JDI sans vol de focus, <code>guiScale=1</code>). La 4K provient d&rsquo;une <strong>fen&ecirc;tre cach&eacute;e</strong> sur un &eacute;cran physique 2560&times;1440 : le framebuffer est bien 3840&times;2160 (PNG et <code>win.getWidth/Height</code>).
+</div>
+
+<nav class="sommaire" aria-label="Sommaire">
+  <h2>Sommaire</h2>
+  <ul>
+    <li><a href="#methode">M&eacute;thode en bref</a></li>
+    <li><a href="#comparatif">Comparatif avant / apr&egrave;s 720p 1:1</a> <span class="compte">(3 paires, 6 crops)</span></li>
+    <li><a href="#section-720p">720p &mdash; non-r&eacute;gression</a> <span class="compte">(14 captures)</span></li>
+    <li><a href="#section-1080p">1080p</a> <span class="compte">(20 captures)</span></li>
+    <li><a href="#section-1440p">1440p</a> <span class="compte">(16 captures)</span></li>
+    <li><a href="#section-4k">4K &mdash; 3840&times;2160</a> <span class="compte">(14 captures)</span></li>
+    <li><a href="#section-fallback">Fallback sans Caxton</a> <span class="compte">(2 captures)</span></li>
+    <li><a href="#limites">Limites honn&ecirc;tes</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <section id="methode">
+    <h2>M&eacute;thode en bref</h2>
+    <div class="fiche">
+      <ul>
+        <li><strong>Texte haute r&eacute;solution &mdash; Caxton</strong> (Fabric 26.3, client uniquement, licence MIT) : polices <em>MSDF</em> nettes &agrave; toute taille ; fournisseur <code>tideworn:ui</code> avec les fournisseurs vanilla en <strong>fallback</strong> si Caxton est absent (aucun crash, texte lisible). <code>scale_factor</code> align&eacute; &agrave; 1,36 pour retrouver la taille visuelle vanilla.</li>
+        <li><strong>Mise en page ind&eacute;pendante de la densit&eacute; &mdash; <code>UiDensity</code></strong> : canvas logique 1280&times;720 projet&eacute; dans le framebuffer r&eacute;el (<code>scale = guiHeight / 720</code>, projection par <code>pose.scale(...)</code>), souris convertie (aller-retour), <strong>snap physique</strong> des bordures/lignes/rectangles (ex. 1080p : pas 2 = 3 pixels physiques).</li>
+        <li><strong>Paliers HD du kit port</strong> : <strong>1&times;</strong> 720p 1:1 ; <strong>&times;3 <code>_hd</code></strong> 1080p r&eacute;duit 2:1 ; <strong>&times;2 <code>_hd2</code></strong> 1440p 1:1 ; <strong>&times;3 <code>_hd</code></strong> 4K 1:1. Art HD = upscale d&eacute;terministe Lanczos des textures du kit (pas de re-rendu natif).</li>
+        <li><strong>Environnement de test</strong> : instance isol&eacute;e <code>run/test-server-ui-native</code> (port 25576), client de d&eacute;v Loom avec <code>caxton 1.2.0-alpha.3</code>, <code>guiScale=1</code>, <code>lang=fr_fr</code>, <code>hud.scale=1.0</code> ; sessions 1280&times;720, 1920&times;1080, 2560&times;1440, 3840&times;2160 et fallback 1920&times;1080 (sans jar Caxton).</li>
+        <li><strong>Build &amp; JAR</strong> : <code>:mod:build --offline</code> &mdash; <strong>842 tests verts</strong> (0 &eacute;chec), <code>check-lang</code> 0 violation ; JAR final <code>tideworn-0.1.0.jar</code> <strong>21&nbsp;915&nbsp;864&nbsp;o</strong>, SHA-256 <code>122EF87BD17BBFFFD9A1B4EB2A019A563D49F47F3D05A67C7221DBD544803A40</code> (branche <code>projet/tideworn</code>, commit <code>63ebf7c</code>).</li>
+        <li><strong>R&eacute;f&eacute;rences versionn&eacute;es</strong> (texte, pas de lien externe) : <code>docs/briefs/ui-native-4k.md</code> (brief), <code>docs/plans/ui-native-4k.md</code> (plan et journal), <code>docs/rapports/ui-native-4k-test-en-jeu.md</code> (rapport de test en jeu, verdicts et r&eacute;serves).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="comparatif">
+    <h2>Comparatif avant / apr&egrave;s 720p 1:1</h2>
+    <p class="section-desc">Trois paires de crops <strong>1:1</strong> (aucun redimensionnement) &agrave; 1280&times;720 : &agrave; gauche l&rsquo;ancienne police <strong>vanilla bitmap</strong> (r&eacute;f&eacute;rence de l&rsquo;existant), &agrave; droite la police <strong>Caxton MSDF</strong> apr&egrave;s alignement de taille (<code>scale_factor</code> 1,36). Objectif : m&ecirc;me gabarit lisible qu&rsquo;avant, sans troncature, avec un texte plus net.</p>
+    <div class="paire" id="paire-hud">
+      <h3>HUD 720p &mdash; avant / apr&egrave;s <span class="compte">(2 crops 1:1)</span></h3>
+      <div class="grille">
+      <figure id="fig-01">
+        <a href="./zoom-avant-720p-hud.png"><img src="./zoom-avant-720p-hud.png" width="385" height="172" alt="Crop 1:1 du HUD 720p avec l'ancienne police vanilla bitmap (avant) : glyphes pixelis&eacute;s de r&eacute;f&eacute;rence." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">01</span> <span class="titre">Avant &mdash; police vanilla</span>
+          <span class="legende">Ancienne police vanilla bitmap (r&eacute;f&eacute;rence 720p 1:1) : glyphes pixelis&eacute;s.</span>
+          <span class="meta">385&times;172 &middot; 24&nbsp;593&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : zoom-avant-720p-hud.png</span>
+          <span class="badge badge-attention">Avant &middot; vanilla bitmap</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-02">
+        <a href="./zoom-apres-720p-hud.png"><img src="./zoom-apres-720p-hud.png" width="385" height="172" alt="Crop 1:1 du HUD 720p avec Caxton MSDF apr&egrave;s alignement de taille : TesteurUINatif complet, 0 pi&egrave;ces d'or, 48 Wornium." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">02</span> <span class="titre">Apr&egrave;s &mdash; Caxton MSDF</span>
+          <span class="legende">Caxton MSDF apr&egrave;s alignement (<code>scale_factor</code> 1,36) : <code>TesteurUINatif</code> complet, <code>0 pi&egrave;ces d&rsquo;or</code>, <code>48 Wornium</code>, texte net &agrave; taille comparable.</span>
+          <span class="meta">385&times;172 &middot; 51&nbsp;934&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : zoom-apres-720p-hud.png</span>
+          <span class="badge badge-ok">Apr&egrave;s &middot; Caxton MSDF</span>
+        </figcaption>
+      </figure>
+      </div>
+    </div>
+    <div class="paire" id="paire-e3-titre">
+      <h3>Titre de l&rsquo;&eacute;cran E3 Comp&eacute;tences &mdash; avant / apr&egrave;s <span class="compte">(2 crops 1:1)</span></h3>
+      <div class="grille">
+      <figure id="fig-03">
+        <a href="./zoom-avant-720p-e3-titre.png"><img src="./zoom-avant-720p-e3-titre.png" width="560" height="110" alt="Crop 1:1 du titre de l'&eacute;cran Comp&eacute;tences E3 en 720p avec l'ancienne police vanilla (avant)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">03</span> <span class="titre">Avant &mdash; police vanilla</span>
+          <span class="legende">Ancienne police vanilla bitmap (r&eacute;f&eacute;rence 720p 1:1).</span>
+          <span class="meta">560&times;110 &middot; 16&nbsp;604&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : zoom-avant-720p-e3-titre.png</span>
+          <span class="badge badge-attention">Avant &middot; vanilla bitmap</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-04">
+        <a href="./zoom-apres-720p-e3-titre.png"><img src="./zoom-apres-720p-e3-titre.png" width="560" height="110" alt="Crop 1:1 du titre de l'&eacute;cran Comp&eacute;tences E3 en 720p avec Caxton MSDF (apr&egrave;s)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">04</span> <span class="titre">Apr&egrave;s &mdash; Caxton MSDF</span>
+          <span class="legende">Caxton MSDF &agrave; taille align&eacute;e : titre net et lisible en 720p 1:1.</span>
+          <span class="meta">560&times;110 &middot; 30&nbsp;217&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : zoom-apres-720p-e3-titre.png</span>
+          <span class="badge badge-ok">Apr&egrave;s &middot; Caxton MSDF</span>
+        </figcaption>
+      </figure>
+      </div>
+    </div>
+    <div class="paire" id="paire-e3-panneau">
+      <h3>Panneau E3 &mdash; avant / apr&egrave;s <span class="compte">(2 crops 1:1)</span></h3>
+      <div class="grille">
+      <figure id="fig-05">
+        <a href="./zoom-avant-720p-e3-panneau.png"><img src="./zoom-avant-720p-e3-panneau.png" width="240" height="230" alt="Crop 1:1 d'un panneau de l'&eacute;cran E3 en 720p avec l'ancienne police vanilla (avant)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">05</span> <span class="titre">Avant &mdash; police vanilla</span>
+          <span class="legende">Ancienne police vanilla bitmap (r&eacute;f&eacute;rence 720p 1:1).</span>
+          <span class="meta">240&times;230 &middot; 14&nbsp;388&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : zoom-avant-720p-e3-panneau.png</span>
+          <span class="badge badge-attention">Avant &middot; vanilla bitmap</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-06">
+        <a href="./zoom-apres-720p-e3-panneau.png"><img src="./zoom-apres-720p-e3-panneau.png" width="240" height="230" alt="Crop 1:1 d'un panneau de l'&eacute;cran E3 en 720p avec Caxton MSDF (apr&egrave;s)." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">06</span> <span class="titre">Apr&egrave;s &mdash; Caxton MSDF</span>
+          <span class="legende">Caxton MSDF &agrave; taille align&eacute;e : panneau et libell&eacute;s nets, arbre HD en 1:1.</span>
+          <span class="meta">240&times;230 &middot; 31&nbsp;824&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : zoom-apres-720p-e3-panneau.png</span>
+          <span class="badge badge-ok">Apr&egrave;s &middot; Caxton MSDF</span>
+        </figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="section-720p">
+    <h2>720p &mdash; non-r&eacute;gression (<code>hud.scale=1.0</code>)</h2>
+    <p class="section-desc"><strong>1280&times;720</strong> (1:1, <code>ppl=1</code>, snap identit&eacute;) : v&eacute;rifie que la haute densit&eacute; ne r&eacute;gresse pas le rendu 720p. Le HUD affiche bien <code>TesteurUINatif</code> complet, <code>0 pi&egrave;ces d&rsquo;or</code> et <code>48 Wornium</code> (session avec <code>hud.scale=1.0</code>).</p>
+    <div class="grille">
+      <figure id="fig-07">
+        <a href="./01-720p-hud.png"><img src="./01-720p-hud.png" width="1280" height="720" alt="HUD natif complet en 1280&times;720 avec TesteurUINatif, 0 pi&egrave;ces d'or, 48 Wornium, Points 1, barres Vie et Mana, hotbar, pouvoirs V/B/G/X, boussole et mini-carte Les quais." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">07</span> <span class="titre">HUD natif 720p (<code>hud.scale=1.0</code>)</span>
+          <span class="legende">HUD complet en 1280&times;720 : nom <code>TesteurUINatif</code> entier, <code>0 pi&egrave;ces d&rsquo;or</code>, <code>48 Wornium</code>, <code>Points : 1</code>, barres Vie 20/20 et Mana 100/100, hotbar 9 cases + case verrouill&eacute;e, pouvoirs V/B/G/X, boussole, mini-carte <code>Les quais</code>.</span>
+          <span class="meta">1280&times;720 &middot; 462&nbsp;589&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 01-720p-hud.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute; &middot; non-r&eacute;gression 720p</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-08">
+        <a href="./02-720p-e1.png"><img src="./02-720p-e1.png" width="1280" height="720" alt="Hub E1 MainMenuScreen en 1280&times;720 : navigation 8 entr&eacute;es, onglet Menu actif, acc&egrave;s E2-E8." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">08</span> <span class="titre">Hub E1 &mdash; menu principal</span>
+          <span class="legende">&Eacute;cran natif <code>MainMenuScreen</code> ouvert par <code>/menu</code> : barre de navigation &agrave; 8 entr&eacute;es, onglet Menu actif, fiche personnage et acc&egrave;s E2&ndash;E8.</span>
+          <span class="meta">1280&times;720 &middot; 287&nbsp;491&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 02-720p-e1.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-09">
+        <a href="./03-720p-e3-hub.png"><img src="./03-720p-e3-hub.png" width="1280" height="720" alt="Arbre g&eacute;n&eacute;raliste E3 en 1280&times;720 : 35 cases, 5 comp&eacute;tences, Points 1." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">09</span> <span class="titre">Comp&eacute;tences E3 &mdash; arbre g&eacute;n&eacute;raliste</span>
+          <span class="legende"><code>SkillsScreen</code> : arbre g&eacute;n&eacute;raliste (35 cases, 5 comp&eacute;tences, <code>Points : 1</code>) et onglets de classe.</span>
+          <span class="meta">1280&times;720 &middot; 356&nbsp;504&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 03-720p-e3-hub.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-10">
+        <a href="./04-720p-e3-classes.png"><img src="./04-720p-e3-classes.png" width="1280" height="720" alt="Vue Classes de l'&eacute;cran E3 en 1280&times;720 listant 4 classes." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">10</span> <span class="titre">Comp&eacute;tences E3 &mdash; vue Classes</span>
+          <span class="legende">Vue &laquo;&nbsp;Classes&nbsp;&raquo; listant les 4 classes disponibles et leur &eacute;tat.</span>
+          <span class="meta">1280&times;720 &middot; 312&nbsp;451&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 04-720p-e3-classes.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-11">
+        <a href="./05-720p-e3-classe-choisie.png"><img src="./05-720p-e3-classe-choisie.png" width="1280" height="720" alt="S&eacute;lection de classe E3 confirm&eacute;e : Guerrier des quais actif, message Classe choisie." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">11</span> <span class="titre">Comp&eacute;tences E3 &mdash; classe Guerrier des quais active</span>
+          <span class="legende">Apr&egrave;s confirmation de la modale : classe <strong>Guerrier des quais</strong> active (<code>activeClassId=guerrier_des_quais</code>), feedback &laquo;&nbsp;Classe choisie&nbsp;: Guerrier des quais.&nbsp;&raquo;</span>
+          <span class="meta">1280&times;720 &middot; 319&nbsp;795&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 05-720p-e3-classe-choisie.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-12">
+        <a href="./06-720p-e8.png"><img src="./06-720p-e8.png" width="1280" height="720" alt="&Eacute;cran Coffres E8 en 1280&times;720 : en-t&ecirc;te de table plat Objet Raret&eacute; Chance Description, table lisible." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">12</span> <span class="titre">Coffres E8 &mdash; en-t&ecirc;te de table plat</span>
+          <span class="legende"><code>LootboxesScreen</code> : en-t&ecirc;te de table plat (Objet / Raret&eacute; / Chance / Description) sans ligne orn&eacute;e traversante, contenu du coffre et journal.</span>
+          <span class="meta">1280&times;720 &middot; 397&nbsp;972&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 06-720p-e8.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute; &middot; en-t&ecirc;te plat</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-13">
+        <a href="./07-720p-menu-e-avant.png"><img src="./07-720p-menu-e-avant.png" width="1280" height="720" alt="Menu E natif en 1280&times;720 avant glisser-d&eacute;poser : grille avec dirt x5 et trident x1." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">13</span> <span class="titre">Menu E natif &mdash; avant drag &amp; drop</span>
+          <span class="legende"><code>NativeInventoryScreen</code> : grille avec <code>dirt &times;5</code> et <code>trident &times;1</code> avant glisser-d&eacute;poser.</span>
+          <span class="meta">1280&times;720 &middot; 273&nbsp;271&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 07-720p-menu-e-avant.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-14">
+        <a href="./08-720p-menu-e-drag.png"><img src="./08-720p-menu-e-drag.png" width="1280" height="720" alt="Menu E natif : glisser-d&eacute;poser au clic gauche, objet suivant le curseur et case cible surlign&eacute;e." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">14</span> <span class="titre">Menu E natif &mdash; drag &amp; drop clic gauche</span>
+          <span class="legende">Glisser-d&eacute;poser au <strong>clic gauche</strong> (bouton 1) : l&rsquo;objet suit le curseur, case cible surlign&eacute;e.</span>
+          <span class="meta">1280&times;720 &middot; 273&nbsp;944&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 08-720p-menu-e-drag.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-15">
+        <a href="./09-720p-menu-e-apres.png"><img src="./09-720p-menu-e-apres.png" width="1280" height="720" alt="Menu E natif apr&egrave;s d&eacute;p&ocirc;t : dirt x5 en case rangement, trident intact, totaux conserv&eacute;s." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">15</span> <span class="titre">Menu E natif &mdash; d&eacute;p&ocirc;t effectu&eacute;</span>
+          <span class="legende"><code>dirt &times;5</code> d&eacute;pos&eacute; dans la case rangement, <code>trident &times;1</code> intact, totaux conserv&eacute;s (0 perte, 0 duplication).</span>
+          <span class="meta">1280&times;720 &middot; 269&nbsp;835&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 09-720p-menu-e-apres.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-16">
+        <a href="./10-720p-e2.png"><img src="./10-720p-e2.png" width="1280" height="720" alt="&Eacute;cran Personnage E2 en 1280&times;720." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">16</span> <span class="titre">Personnage E2</span>
+          <span class="legende"><code>CharacterScreen</code> : fiche personnage, statistiques et &eacute;tat.</span>
+          <span class="meta">1280&times;720 &middot; 329&nbsp;234&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 10-720p-e2.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-17">
+        <a href="./11-720p-e4.png"><img src="./11-720p-e4.png" width="1280" height="720" alt="&Eacute;cran &Eacute;conomie E4 en 1280&times;720." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">17</span> <span class="titre">&Eacute;conomie E4</span>
+          <span class="legende"><code>EconomyScreen</code> : tr&eacute;sorerie, solde et historique.</span>
+          <span class="meta">1280&times;720 &middot; 321&nbsp;443&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 11-720p-e4.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-18">
+        <a href="./12-720p-e5.png"><img src="./12-720p-e5.png" width="1280" height="720" alt="&Eacute;cran Qu&ecirc;tes E5 en 1280&times;720." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">18</span> <span class="titre">Qu&ecirc;tes E5</span>
+          <span class="legende"><code>QuestsScreen</code> : qu&ecirc;tes charg&eacute;es c&ocirc;t&eacute; serveur.</span>
+          <span class="meta">1280&times;720 &middot; 299&nbsp;882&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 12-720p-e5.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-19">
+        <a href="./13-720p-e6.png"><img src="./13-720p-e6.png" width="1280" height="720" alt="&Eacute;cran &Eacute;quipement E6 en 1280&times;720." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">19</span> <span class="titre">&Eacute;quipement E6</span>
+          <span class="legende"><code>GearScreen</code> : &eacute;quipement et emplacements.</span>
+          <span class="meta">1280&times;720 &middot; 285&nbsp;903&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 13-720p-e6.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-20">
+        <a href="./14-720p-e7.png"><img src="./14-720p-e7.png" width="1280" height="720" alt="&Eacute;cran Options E7 en 1280&times;720." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">20</span> <span class="titre">Options E7</span>
+          <span class="legende"><code>OptionsScreen</code> : r&eacute;glages HUD et options avanc&eacute;es.</span>
+          <span class="meta">1280&times;720 &middot; 322&nbsp;991&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 14-720p-e7.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="section-1080p">
+    <h2>1080p &mdash; 1920&times;1080</h2>
+    <p class="section-desc"><strong>1920&times;1080</strong> (&times;1,5) : texte MSDF net, kit <code>_hd</code> &times;3 r&eacute;duit 2:1, <code>ppl=1,5</code>, snap au pas 2 (= 3 pixels physiques), <code>sourceScale=3</code> ; comprend le cooldown d&rsquo;arme et l&rsquo;indicateur de d&eacute;g&acirc;ts <code>&minus;n</code>.</p>
+    <div class="grille">
+      <figure id="fig-21">
+        <a href="./20-1080p-e1.png"><img src="./20-1080p-e1.png" width="1920" height="1080" alt="Hub E1 MainMenuScreen en 1920&times;1080 avec texte MSDF net et panneaux HD." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">21</span> <span class="titre">E1 &mdash; hub (1080p)</span>
+          <span class="legende"><code>MainMenuScreen</code> en 1920&times;1080 : texte MSDF Caxton net, panneaux <code>_hd</code> &times;3 r&eacute;duits 2:1, pas de d&eacute;bordement constat&eacute;.</span>
+          <span class="meta">1920&times;1080 &middot; 964&nbsp;200&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 20-1080p-e1.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-22">
+        <a href="./21-1080p-e3-hub.png"><img src="./21-1080p-e3-hub.png" width="1920" height="1080" alt="Arbre g&eacute;n&eacute;raliste E3 en 1920&times;1080." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">22</span> <span class="titre">E3 &mdash; arbre g&eacute;n&eacute;raliste (1080p)</span>
+          <span class="legende"><code>SkillsScreen</code> : arbre g&eacute;n&eacute;raliste, texte MSDF net.</span>
+          <span class="meta">1920&times;1080 &middot; 973&nbsp;277&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 21-1080p-e3-hub.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-23">
+        <a href="./22-1080p-e3-classes.png"><img src="./22-1080p-e3-classes.png" width="1920" height="1080" alt="Vue Classes E3 en 1920&times;1080." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">23</span> <span class="titre">E3 &mdash; vue Classes (1080p)</span>
+          <span class="legende">Vue Classes de <code>SkillsScreen</code> en 1920&times;1080.</span>
+          <span class="meta">1920&times;1080 &middot; 906&nbsp;114&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 22-1080p-e3-classes.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-24">
+        <a href="./23-1080p-e3-classe-choisie.png"><img src="./23-1080p-e3-classe-choisie.png" width="1920" height="1080" alt="&Eacute;cran E3 apr&egrave;s s&eacute;lection de classe en 1920&times;1080." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">24</span> <span class="titre">E3 &mdash; classe choisie (1080p)</span>
+          <span class="legende">S&eacute;lection de classe confirm&eacute;e (classe Arcaniste &agrave; 1080p d&rsquo;apr&egrave;s le journal de contr&ocirc;le), texte net.</span>
+          <span class="meta">1920&times;1080 &middot; 910&nbsp;032&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 23-1080p-e3-classe-choisie.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-25">
+        <a href="./24-1080p-e8.png"><img src="./24-1080p-e8.png" width="1920" height="1080" alt="&Eacute;cran Coffres E8 en 1920&times;1080, en-t&ecirc;te de table plat." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">25</span> <span class="titre">E8 &mdash; coffres (1080p)</span>
+          <span class="legende"><code>LootboxesScreen</code> : en-t&ecirc;te de table plat, table Contenu du coffre lisible.</span>
+          <span class="meta">1920&times;1080 &middot; 1&nbsp;090&nbsp;280&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 24-1080p-e8.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-26">
+        <a href="./32-1080p-hud.png"><img src="./32-1080p-hud.png" width="1920" height="1080" alt="HUD complet en 1920&times;1080." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">26</span> <span class="titre">HUD (1080p)</span>
+          <span class="legende">HUD complet en 1920&times;1080 : texte MSDF net, panneaux HD.</span>
+          <span class="meta">1920&times;1080 &middot; 939&nbsp;582&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 32-1080p-hud.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-27">
+        <a href="./33-1080p-e2.png"><img src="./33-1080p-e2.png" width="1920" height="1080" alt="&Eacute;cran Personnage E2 en 1920&times;1080." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">27</span> <span class="titre">E2 &mdash; personnage (1080p)</span>
+          <span class="legende"><code>CharacterScreen</code> en 1920&times;1080.</span>
+          <span class="meta">1920&times;1080 &middot; 1&nbsp;017&nbsp;357&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 33-1080p-e2.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-28">
+        <a href="./34-1080p-e4.png"><img src="./34-1080p-e4.png" width="1920" height="1080" alt="&Eacute;cran &Eacute;conomie E4 en 1920&times;1080." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">28</span> <span class="titre">E4 &mdash; &eacute;conomie (1080p)</span>
+          <span class="legende"><code>EconomyScreen</code> en 1920&times;1080.</span>
+          <span class="meta">1920&times;1080 &middot; 966&nbsp;012&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 34-1080p-e4.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-29">
+        <a href="./35-1080p-e5.png"><img src="./35-1080p-e5.png" width="1920" height="1080" alt="&Eacute;cran Qu&ecirc;tes E5 en 1920&times;1080." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">29</span> <span class="titre">E5 &mdash; qu&ecirc;tes (1080p)</span>
+          <span class="legende"><code>QuestsScreen</code> en 1920&times;1080.</span>
+          <span class="meta">1920&times;1080 &middot; 893&nbsp;190&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 35-1080p-e5.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-30">
+        <a href="./36-1080p-e6.png"><img src="./36-1080p-e6.png" width="1920" height="1080" alt="&Eacute;cran &Eacute;quipement E6 en 1920&times;1080." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">30</span> <span class="titre">E6 &mdash; &eacute;quipement (1080p)</span>
+          <span class="legende"><code>GearScreen</code> en 1920&times;1080.</span>
+          <span class="meta">1920&times;1080 &middot; 819&nbsp;232&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 36-1080p-e6.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-31">
+        <a href="./37-1080p-e7.png"><img src="./37-1080p-e7.png" width="1920" height="1080" alt="&Eacute;cran Options E7 en 1920&times;1080." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">31</span> <span class="titre">E7 &mdash; options (1080p)</span>
+          <span class="legende"><code>OptionsScreen</code> en 1920&times;1080.</span>
+          <span class="meta">1920&times;1080 &middot; 960&nbsp;737&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 37-1080p-e7.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-32">
+        <a href="./42-1080p-menu-e-avant.png"><img src="./42-1080p-menu-e-avant.png" width="1920" height="1080" alt="Menu E en 1920&times;1080 avant glisser-d&eacute;poser." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">32</span> <span class="titre">Menu E &mdash; avant drag &amp; drop (1080p)</span>
+          <span class="legende">Grille du menu E avant glisser-d&eacute;poser.</span>
+          <span class="meta">1920&times;1080 &middot; 859&nbsp;934&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 42-1080p-menu-e-avant.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-33">
+        <a href="./43-1080p-menu-e-drag.png"><img src="./43-1080p-menu-e-drag.png" width="1920" height="1080" alt="Menu E en 1920&times;1080 pendant glisser-d&eacute;poser clic gauche." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">33</span> <span class="titre">Menu E &mdash; drag &amp; drop clic gauche (1080p)</span>
+          <span class="legende">Coordonn&eacute;es souris converties (&times;1,5) ; glisser de 678,771 vers 678,567, case cible surlign&eacute;e.</span>
+          <span class="meta">1920&times;1080 &middot; 853&nbsp;438&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 43-1080p-menu-e-drag.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-34">
+        <a href="./44-1080p-menu-e-apres.png"><img src="./44-1080p-menu-e-apres.png" width="1920" height="1080" alt="Menu E en 1920&times;1080 apr&egrave;s d&eacute;p&ocirc;t de l'objet." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">34</span> <span class="titre">Menu E &mdash; d&eacute;p&ocirc;t effectu&eacute; (1080p)</span>
+          <span class="legende">D&eacute;p&ocirc;t effectu&eacute;, totaux conserv&eacute;s (0 perte, 0 duplication).</span>
+          <span class="meta">1920&times;1080 &middot; 838&nbsp;388&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 44-1080p-menu-e-apres.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-35">
+        <a href="./45-1080p-cooldown.png"><img src="./45-1080p-cooldown.png" width="1920" height="1080" alt="HUD 1920&times;1080 avec message Attaque en recharge 19 s et jauge de cooldown." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">35</span> <span class="titre">Cooldown d&rsquo;arme (1080p)</span>
+          <span class="legende">Overlay &laquo;&nbsp;Attaque en recharge&nbsp;: 19&nbsp;s&nbsp;&raquo; visible au-dessus du HUD, mana consomm&eacute;.</span>
+          <span class="meta">1920&times;1080 &middot; 979&nbsp;216&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 45-1080p-cooldown.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-36">
+        <a href="./46-1080p-degats.png"><img src="./46-1080p-degats.png" width="1920" height="1080" alt="HUD 1920&times;1080 avec attaque m&ecirc;l&eacute;e et indicateur de d&eacute;g&acirc;ts n." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">36</span> <span class="titre">D&eacute;g&acirc;ts <code>&minus;n</code> (1080p)</span>
+          <span class="legende">Attaque m&ecirc;l&eacute;e sur un Rodeur des quais (24 &rarr; 14,465 PV) : indicateur <code>&minus;n</code> sur la carte de cible.</span>
+          <span class="meta">1920&times;1080 &middot; 845&nbsp;026&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 46-1080p-degats.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-37">
+        <a href="./zoom-1080p-e1-panneau.png"><img src="./zoom-1080p-e1-panneau.png" width="345" height="435" alt="Crop 1:1 d'un panneau E1 en 1920&times;1080." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">37</span> <span class="titre">Zoom 1:1 &mdash; panneau E1 (1080p)</span>
+          <span class="legende">Crop 1:1 d&rsquo;un panneau E1 &agrave; 1920&times;1080 : texte MSDF net, bords HD.</span>
+          <span class="meta">345&times;435 &middot; 68&nbsp;994&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : zoom-1080p-e1-panneau.png</span>
+          <span class="badge badge-ok">Zoom 1:1</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-38">
+        <a href="./zoom-1080p-e3-titre.png"><img src="./zoom-1080p-e3-titre.png" width="840" height="165" alt="Crop 1:1 du titre E3 en 1920&times;1080." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">38</span> <span class="titre">Zoom 1:1 &mdash; titre E3 (1080p)</span>
+          <span class="legende">Crop 1:1 du titre E3 &agrave; 1920&times;1080.</span>
+          <span class="meta">840&times;165 &middot; 80&nbsp;435&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : zoom-1080p-e3-titre.png</span>
+          <span class="badge badge-ok">Zoom 1:1</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-39">
+        <a href="./zoom-1080p-e8-table.png"><img src="./zoom-1080p-e8-table.png" width="620" height="290" alt="Crop 1:1 de la table E8 en 1920&times;1080." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">39</span> <span class="titre">Zoom 1:1 &mdash; table E8 (1080p)</span>
+          <span class="legende">Crop 1:1 de la table E8 &agrave; 1920&times;1080.</span>
+          <span class="meta">620&times;290 &middot; 72&nbsp;738&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : zoom-1080p-e8-table.png</span>
+          <span class="badge badge-ok">Zoom 1:1</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-40">
+        <a href="./zoom-1080p-menu-e-cases.png"><img src="./zoom-1080p-menu-e-cases.png" width="308" height="300" alt="Crop 1:1 des cases du menu E en 1920&times;1080." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">40</span> <span class="titre">Zoom 1:1 &mdash; cases du menu E (1080p)</span>
+          <span class="legende">Crop 1:1 des cases du menu E &agrave; 1920&times;1080.</span>
+          <span class="meta">308&times;300 &middot; 35&nbsp;691&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : zoom-1080p-menu-e-cases.png</span>
+          <span class="badge badge-ok">Zoom 1:1</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="section-1440p">
+    <h2>1440p &mdash; 2560&times;1440</h2>
+    <p class="section-desc"><strong>2560&times;1440</strong> (fen&ecirc;tre r&eacute;elle, &times;2) : palier <code>_hd2</code> &times;2 en <strong>1:1</strong> (<code>sourceScale()==2</code>), <code>ppl=2,0</code>, snap identit&eacute;, texte MSDF net, proportions 1280&times;720 conserv&eacute;es.</p>
+    <div class="grille">
+      <figure id="fig-41">
+        <a href="./1440p-01-hud.png"><img src="./1440p-01-hud.png" width="2560" height="1440" alt="HUD complet en 2560&times;1440, palier art _hd2 x2 en 1:1." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">41</span> <span class="titre">HUD (1440p)</span>
+          <span class="legende">Fen&ecirc;tre 2560&times;1440 r&eacute;elle, palier <code>_hd2</code> &times;2 en 1:1 (<code>sourceScale()==2</code>), texte MSDF net, proportions conserv&eacute;es.</span>
+          <span class="meta">2560&times;1440 &middot; 1&nbsp;294&nbsp;382&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 1440p-01-hud.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute; 2560&times;1440</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-42">
+        <a href="./1440p-02-e1.png"><img src="./1440p-02-e1.png" width="2560" height="1440" alt="Hub E1 en 2560&times;1440." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">42</span> <span class="titre">E1 &mdash; hub (1440p)</span>
+          <span class="legende"><code>MainMenuScreen</code> en 2560&times;1440, art <code>_hd2</code> &times;2 en 1:1.</span>
+          <span class="meta">2560&times;1440 &middot; 914&nbsp;777&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 1440p-02-e1.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-43">
+        <a href="./1440p-03-e3-hub.png"><img src="./1440p-03-e3-hub.png" width="2560" height="1440" alt="Arbre g&eacute;n&eacute;raliste E3 en 2560&times;1440." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">43</span> <span class="titre">E3 &mdash; arbre g&eacute;n&eacute;raliste (1440p)</span>
+          <span class="legende"><code>SkillsScreen</code>, arbre g&eacute;n&eacute;raliste, 2560&times;1440.</span>
+          <span class="meta">2560&times;1440 &middot; 1&nbsp;014&nbsp;706&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 1440p-03-e3-hub.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-44">
+        <a href="./1440p-04-e3-classes.png"><img src="./1440p-04-e3-classes.png" width="2560" height="1440" alt="Vue Classes E3 en 2560&times;1440." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">44</span> <span class="titre">E3 &mdash; vue Classes (1440p)</span>
+          <span class="legende">Vue Classes de <code>SkillsScreen</code>, 2560&times;1440.</span>
+          <span class="meta">2560&times;1440 &middot; 919&nbsp;428&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 1440p-04-e3-classes.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-45">
+        <a href="./1440p-05-e3-classe-choisie.png"><img src="./1440p-05-e3-classe-choisie.png" width="2560" height="1440" alt="&Eacute;cran E3 apr&egrave;s s&eacute;lection de classe en 2560&times;1440." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">45</span> <span class="titre">E3 &mdash; classe choisie (1440p)</span>
+          <span class="legende">S&eacute;lection de classe confirm&eacute;e (Guerrier des quais &agrave; 1440p d&rsquo;apr&egrave;s le journal de contr&ocirc;le), 2560&times;1440.</span>
+          <span class="meta">2560&times;1440 &middot; 930&nbsp;416&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 1440p-05-e3-classe-choisie.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-46">
+        <a href="./1440p-06-e8.png"><img src="./1440p-06-e8.png" width="2560" height="1440" alt="&Eacute;cran Coffres E8 en 2560&times;1440." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">46</span> <span class="titre">E8 &mdash; coffres (1440p)</span>
+          <span class="legende"><code>LootboxesScreen</code> en 2560&times;1440, en-t&ecirc;te de table plat.</span>
+          <span class="meta">2560&times;1440 &middot; 1&nbsp;172&nbsp;095&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 1440p-06-e8.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-47">
+        <a href="./1440p-07-menu-e-avant.png"><img src="./1440p-07-menu-e-avant.png" width="2560" height="1440" alt="Menu E en 2560&times;1440 avant glisser-d&eacute;poser." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">47</span> <span class="titre">Menu E &mdash; avant drag &amp; drop (1440p)</span>
+          <span class="legende">Grille du menu E avant glisser-d&eacute;poser, 2560&times;1440.</span>
+          <span class="meta">2560&times;1440 &middot; 874&nbsp;297&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 1440p-07-menu-e-avant.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-48">
+        <a href="./1440p-08-menu-e-drag.png"><img src="./1440p-08-menu-e-drag.png" width="2560" height="1440" alt="Menu E en 2560&times;1440 pendant glisser-d&eacute;poser." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">48</span> <span class="titre">Menu E &mdash; drag &amp; drop clic gauche (1440p)</span>
+          <span class="legende">Glisser clic gauche (coordonn&eacute;es converties) en 2560&times;1440.</span>
+          <span class="meta">2560&times;1440 &middot; 873&nbsp;974&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 1440p-08-menu-e-drag.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-49">
+        <a href="./1440p-09-menu-e-apres.png"><img src="./1440p-09-menu-e-apres.png" width="2560" height="1440" alt="Menu E en 2560&times;1440 apr&egrave;s d&eacute;p&ocirc;t." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">49</span> <span class="titre">Menu E &mdash; d&eacute;p&ocirc;t effectu&eacute; (1440p)</span>
+          <span class="legende">D&eacute;p&ocirc;t effectu&eacute;, totaux conserv&eacute;s, 2560&times;1440.</span>
+          <span class="meta">2560&times;1440 &middot; 863&nbsp;850&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 1440p-09-menu-e-apres.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-50">
+        <a href="./1440p-10-e2.png"><img src="./1440p-10-e2.png" width="2560" height="1440" alt="&Eacute;cran Personnage E2 en 2560&times;1440." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">50</span> <span class="titre">E2 &mdash; personnage (1440p)</span>
+          <span class="legende"><code>CharacterScreen</code> en 2560&times;1440.</span>
+          <span class="meta">2560&times;1440 &middot; 1&nbsp;069&nbsp;305&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 1440p-10-e2.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-51">
+        <a href="./1440p-11-e4.png"><img src="./1440p-11-e4.png" width="2560" height="1440" alt="&Eacute;cran &Eacute;conomie E4 en 2560&times;1440." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">51</span> <span class="titre">E4 &mdash; &eacute;conomie (1440p)</span>
+          <span class="legende"><code>EconomyScreen</code> en 2560&times;1440.</span>
+          <span class="meta">2560&times;1440 &middot; 1&nbsp;031&nbsp;056&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 1440p-11-e4.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-52">
+        <a href="./1440p-12-e7.png"><img src="./1440p-12-e7.png" width="2560" height="1440" alt="&Eacute;cran Options E7 en 2560&times;1440." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">52</span> <span class="titre">E7 &mdash; options (1440p)</span>
+          <span class="legende"><code>OptionsScreen</code> en 2560&times;1440.</span>
+          <span class="meta">2560&times;1440 &middot; 994&nbsp;470&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 1440p-12-e7.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-53">
+        <a href="./zoom-1440p-e1-panneau.png"><img src="./zoom-1440p-e1-panneau.png" width="460" height="580" alt="Crop 1:1 d'un panneau E1 en 2560&times;1440." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">53</span> <span class="titre">Zoom 1:1 &mdash; panneau E1 (1440p)</span>
+          <span class="legende">Crop 1:1 d&rsquo;un panneau E1 &agrave; 2560&times;1440, art <code>_hd2</code> 1:1.</span>
+          <span class="meta">460&times;580 &middot; 99&nbsp;839&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : zoom-1440p-e1-panneau.png</span>
+          <span class="badge badge-ok">Zoom 1:1</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-54">
+        <a href="./zoom-1440p-e3-titre.png"><img src="./zoom-1440p-e3-titre.png" width="1120" height="220" alt="Crop 1:1 du titre E3 en 2560&times;1440." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">54</span> <span class="titre">Zoom 1:1 &mdash; titre E3 (1440p)</span>
+          <span class="legende">Crop 1:1 du titre E3 &agrave; 2560&times;1440.</span>
+          <span class="meta">1120&times;220 &middot; 120&nbsp;773&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : zoom-1440p-e3-titre.png</span>
+          <span class="badge badge-ok">Zoom 1:1</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-55">
+        <a href="./zoom-1440p-e8-table.png"><img src="./zoom-1440p-e8-table.png" width="900" height="400" alt="Crop 1:1 de la table E8 en 2560&times;1440." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">55</span> <span class="titre">Zoom 1:1 &mdash; table E8 (1440p)</span>
+          <span class="legende">Crop 1:1 de la table E8 &agrave; 2560&times;1440.</span>
+          <span class="meta">900&times;400 &middot; 113&nbsp;937&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : zoom-1440p-e8-table.png</span>
+          <span class="badge badge-ok">Zoom 1:1</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-56">
+        <a href="./zoom-1440p-menu-e-cases.png"><img src="./zoom-1440p-menu-e-cases.png" width="410" height="400" alt="Crop 1:1 des cases du menu E en 2560&times;1440." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">56</span> <span class="titre">Zoom 1:1 &mdash; cases du menu E (1440p)</span>
+          <span class="legende">Crop 1:1 des cases du menu E &agrave; 2560&times;1440.</span>
+          <span class="meta">410&times;400 &middot; 52&nbsp;805&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : zoom-1440p-menu-e-cases.png</span>
+          <span class="badge badge-ok">Zoom 1:1</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="section-4k">
+    <h2>4K &mdash; 3840&times;2160</h2>
+    <p class="section-desc"><strong>3840&times;2160</strong> en <strong>framebuffer r&eacute;el</strong> (fen&ecirc;tre cach&eacute;e, &eacute;cran physique 2560&times;1440) : <code>scale=3.0</code>, <code>ppl=3.0</code>, art <code>_hd</code> &times;3 en <strong>1:1</strong>, <code>sourceScale=3</code>, snap identit&eacute;. Couverture 4K : E1, E3 (hub/classes), E8, menu E + drag, HUD, E2, E7 ; zooms 1:1.</p>
+    <div class="grille">
+      <figure id="fig-57">
+        <a href="./50-4k-hud.png"><img src="./50-4k-hud.png" width="3840" height="2160" alt="HUD complet en 3840&times;2160, framebuffer r&eacute;el, texte MSDF net." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">57</span> <span class="titre">HUD (4K, 3840&times;2160)</span>
+          <span class="legende">Framebuffer r&eacute;el 3840&times;2160 (fen&ecirc;tre cach&eacute;e, &eacute;cran physique 2560&times;1440) : <code>scale=3.0</code>, <code>ppl=3.0</code>, art <code>_hd</code> &times;3 en 1:1, texte MSDF net.</span>
+          <span class="meta">3840&times;2160 &middot; 2&nbsp;339&nbsp;461&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 50-4k-hud.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute; 3840&times;2160</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-58">
+        <a href="./51-4k-e1.png"><img src="./51-4k-e1.png" width="3840" height="2160" alt="Hub E1 en 3840&times;2160." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">58</span> <span class="titre">E1 &mdash; hub (4K)</span>
+          <span class="legende"><code>MainMenuScreen</code> en 3840&times;2160, art <code>_hd</code> &times;3 en 1:1.</span>
+          <span class="meta">3840&times;2160 &middot; 1&nbsp;667&nbsp;826&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 51-4k-e1.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-59">
+        <a href="./52-4k-e3-hub.png"><img src="./52-4k-e3-hub.png" width="3840" height="2160" alt="Arbre g&eacute;n&eacute;raliste E3 en 3840&times;2160." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">59</span> <span class="titre">E3 &mdash; arbre g&eacute;n&eacute;raliste (4K)</span>
+          <span class="legende"><code>SkillsScreen</code>, arbre g&eacute;n&eacute;raliste, 3840&times;2160.</span>
+          <span class="meta">3840&times;2160 &middot; 1&nbsp;774&nbsp;371&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 52-4k-e3-hub.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-60">
+        <a href="./53-4k-e3-classes.png"><img src="./53-4k-e3-classes.png" width="3840" height="2160" alt="Vue Classes E3 en 3840&times;2160." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">60</span> <span class="titre">E3 &mdash; vue Classes (4K)</span>
+          <span class="legende">Vue Classes de <code>SkillsScreen</code>, 3840&times;2160.</span>
+          <span class="meta">3840&times;2160 &middot; 1&nbsp;647&nbsp;426&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 53-4k-e3-classes.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-61">
+        <a href="./55-4k-e8.png"><img src="./55-4k-e8.png" width="3840" height="2160" alt="&Eacute;cran Coffres E8 en 3840&times;2160." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">61</span> <span class="titre">E8 &mdash; coffres (4K)</span>
+          <span class="legende"><code>LootboxesScreen</code> en 3840&times;2160, en-t&ecirc;te de table plat.</span>
+          <span class="meta">3840&times;2160 &middot; 2&nbsp;050&nbsp;021&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 55-4k-e8.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-62">
+        <a href="./56-4k-menu-e-avant.png"><img src="./56-4k-menu-e-avant.png" width="3840" height="2160" alt="Menu E en 3840&times;2160 avant glisser-d&eacute;poser." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">62</span> <span class="titre">Menu E &mdash; avant drag &amp; drop (4K)</span>
+          <span class="legende">Grille du menu E avant glisser-d&eacute;poser, 3840&times;2160.</span>
+          <span class="meta">3840&times;2160 &middot; 1&nbsp;603&nbsp;748&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 56-4k-menu-e-avant.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-63">
+        <a href="./57-4k-menu-e-drag.png"><img src="./57-4k-menu-e-drag.png" width="3840" height="2160" alt="Menu E en 3840&times;2160 pendant glisser-d&eacute;poser clic gauche." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">63</span> <span class="titre">Menu E &mdash; drag &amp; drop clic gauche (4K)</span>
+          <span class="legende">Coordonn&eacute;es souris converties (&times;3) ; glisser de 1366,5;1534,5 vers 1366,5;1132,5, case cible surlign&eacute;e.</span>
+          <span class="meta">3840&times;2160 &middot; 1&nbsp;604&nbsp;409&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 57-4k-menu-e-drag.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-64">
+        <a href="./58-4k-menu-e-apres.png"><img src="./58-4k-menu-e-apres.png" width="3840" height="2160" alt="Menu E en 3840&times;2160 apr&egrave;s d&eacute;p&ocirc;t." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">64</span> <span class="titre">Menu E &mdash; d&eacute;p&ocirc;t effectu&eacute; (4K)</span>
+          <span class="legende">D&eacute;p&ocirc;t effectu&eacute;, totaux conserv&eacute;s (0 perte, 0 duplication), 3840&times;2160.</span>
+          <span class="meta">3840&times;2160 &middot; 1&nbsp;587&nbsp;749&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 58-4k-menu-e-apres.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-65">
+        <a href="./59-4k-e2.png"><img src="./59-4k-e2.png" width="3840" height="2160" alt="&Eacute;cran Personnage E2 en 3840&times;2160." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">65</span> <span class="titre">E2 &mdash; personnage (4K)</span>
+          <span class="legende"><code>CharacterScreen</code> en 3840&times;2160.</span>
+          <span class="meta">3840&times;2160 &middot; 1&nbsp;909&nbsp;073&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 59-4k-e2.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-66">
+        <a href="./61-4k-e7.png"><img src="./61-4k-e7.png" width="3840" height="2160" alt="&Eacute;cran Options E7 en 3840&times;2160." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">66</span> <span class="titre">E7 &mdash; options (4K)</span>
+          <span class="legende"><code>OptionsScreen</code> en 3840&times;2160.</span>
+          <span class="meta">3840&times;2160 &middot; 1&nbsp;790&nbsp;676&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : 61-4k-e7.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-67">
+        <a href="./zoom-4k-e1-panneau.png"><img src="./zoom-4k-e1-panneau.png" width="690" height="480" alt="Crop 1:1 d'un panneau E1 en 3840&times;2160." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">67</span> <span class="titre">Zoom 1:1 &mdash; panneau E1 (4K)</span>
+          <span class="legende">Crop 1:1 d&rsquo;un panneau E1 &agrave; 3840&times;2160, art <code>_hd</code> &times;3 1:1.</span>
+          <span class="meta">690&times;480 &middot; 100&nbsp;525&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : zoom-4k-e1-panneau.png</span>
+          <span class="badge badge-ok">Zoom 1:1</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-68">
+        <a href="./zoom-4k-e3-titre.png"><img src="./zoom-4k-e3-titre.png" width="1680" height="330" alt="Crop 1:1 du titre E3 en 3840&times;2160." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">68</span> <span class="titre">Zoom 1:1 &mdash; titre E3 (4K)</span>
+          <span class="legende">Crop 1:1 du titre E3 &agrave; 3840&times;2160.</span>
+          <span class="meta">1680&times;330 &middot; 211&nbsp;346&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : zoom-4k-e3-titre.png</span>
+          <span class="badge badge-ok">Zoom 1:1</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-69">
+        <a href="./zoom-4k-e8-table.png"><img src="./zoom-4k-e8-table.png" width="1300" height="560" alt="Crop 1:1 de la table E8 en 3840&times;2160." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">69</span> <span class="titre">Zoom 1:1 &mdash; table E8 (4K)</span>
+          <span class="legende">Crop 1:1 de la table E8 &agrave; 3840&times;2160.</span>
+          <span class="meta">1300&times;560 &middot; 186&nbsp;306&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : zoom-4k-e8-table.png</span>
+          <span class="badge badge-ok">Zoom 1:1</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-70">
+        <a href="./zoom-4k-menu-e-cases.png"><img src="./zoom-4k-menu-e-cases.png" width="615" height="600" alt="Crop 1:1 des cases du menu E en 3840&times;2160." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">70</span> <span class="titre">Zoom 1:1 &mdash; cases du menu E (4K)</span>
+          <span class="legende">Crop 1:1 des cases du menu E &agrave; 3840&times;2160.</span>
+          <span class="meta">615&times;600 &middot; 108&nbsp;595&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : zoom-4k-menu-e-cases.png</span>
+          <span class="badge badge-ok">Zoom 1:1</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="section-fallback">
+    <h2>Fallback sans Caxton (1080p)</h2>
+    <p class="section-desc">Client lanc&eacute; avec l&rsquo;argfile filtr&eacute; <strong>sans le jar Caxton</strong> (<code>Loading 54 mods</code>) : log <code>&laquo;&nbsp;Police Caxton absente : repli sur la police vanilla&nbsp;&raquo;</code>, aucun crash, aucun <code>Invalid path</code>, textes lisibles en police vanilla.</p>
+    <div class="grille">
+      <figure id="fig-71">
+        <a href="./fallback-1080p-hud.png"><img src="./fallback-1080p-hud.png" width="1920" height="1080" alt="HUD en 1920&times;1080 sans Caxton : police vanilla lisible, pas de crash." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">71</span> <span class="titre">HUD sans Caxton &mdash; repli police vanilla (1080p)</span>
+          <span class="legende">Client lanc&eacute; sans le jar Caxton (54 mods) : repli propre sur la police vanilla, HUD lisible, 0 crash, 0 erreur ressource.</span>
+          <span class="meta">1920&times;1080 &middot; 814&nbsp;240&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : fallback-1080p-hud.png</span>
+          <span class="badge badge-ok">Fallback v&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-72">
+        <a href="./fallback-1080p-e1.png"><img src="./fallback-1080p-e1.png" width="1920" height="1080" alt="&Eacute;cran E1 en 1920&times;1080 sans Caxton, police vanilla lisible." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">72</span> <span class="titre">E1 sans Caxton &mdash; repli police vanilla (1080p)</span>
+          <span class="legende">Log &laquo;&nbsp;Police Caxton absente : repli sur la police vanilla&nbsp;&raquo; ; &eacute;cran E1 lisible en police vanilla.</span>
+          <span class="meta">1920&times;1080 &middot; 746&nbsp;349&nbsp;o</span>
+          <span class="fichier">Fichier d'origine : fallback-1080p-e1.png</span>
+          <span class="badge badge-ok">Fallback v&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="limites">
+    <h2>Limites honn&ecirc;tes</h2>
+    <p class="section-desc">R&eacute;serves et points non v&eacute;rifi&eacute;s du re-test final, tels quels (d&eacute;tail complet dans <code>docs/rapports/ui-native-4k-test-en-jeu.md</code>, section F.2) :</p>
+    <div class="tableau">
+      <table>
+        <caption>R&eacute;serves et limites du chantier <code>ui-native-4k</code> (2026-12-23)</caption>
+        <thead>
+          <tr><th scope="col">Point</th><th scope="col">Constat / port&eacute;e</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><code>guiScale auto</code></th><td>Non test&eacute; : <code>guiScale=1</code> forc&eacute; dans les options du client de test ; la densit&eacute; <code>UiDensity</code> compense (ppl = 1 / 1,5 / 2 / 3).</td></tr>
+          <tr><th scope="row">Multi-joueurs (2 clients)</th><td>Non refait dans ce passage (protocole 2 inchang&eacute;, valid&eacute; auparavant ; serveur op&eacute;rationnel).</td></tr>
+          <tr><th scope="row">Protection des blocs</th><td>Refus effectif non rejou&eacute; : seul le log d&rsquo;activation au d&eacute;marrage serveur a &eacute;t&eacute; v&eacute;rifi&eacute;.</td></tr>
+          <tr><th scope="row">Couverture 4K incompl&egrave;te</th><td>Non captur&eacute;s en 4K : E5, E6, cooldown, d&eacute;g&acirc;ts. Non recaptur&eacute;s &agrave; 720p dans ce passage : cooldown/d&eacute;g&acirc;ts (valid&eacute;s historiquement).</td></tr>
+          <tr><th scope="row">Vie apr&egrave;s respawn</th><td>Observation historique <strong>23,17/24</strong> (au lieu de 24/24) non retrait&eacute;e / non rejou&eacute;e dans ce passage ; aucun correctif annonc&eacute;.</td></tr>
+          <tr><th scope="row">Art HD</th><td>Upscale d&eacute;terministe <strong>Lanczos</strong> des textures du kit port (pas de re-rendu natif 3&times;) ; HUD, ic&ocirc;nes, coffres et portrait hors kit port restent en 1&times;.</td></tr>
+          <tr><th scope="row">Launcher</th><td>Pas encore dot&eacute; de Caxton : le texte MSDF est effectif sur le <strong>client de d&eacute;veloppement</strong> (d&eacute;pendance Gradle) uniquement ; ajout au manifeste launcher pour un futur build, hors de ce chantier.</td></tr>
+          <tr><th scope="row">Fen&ecirc;tre 4K</th><td>Framebuffer r&eacute;el 3840&times;2160 obtenu en <strong>fen&ecirc;tre cach&eacute;e</strong> sur un &eacute;cran physique 2560&times;1440 (non affich&eacute; sur un &eacute;cran 4K physique).</td></tr>
+          <tr><th scope="row"><code>sourceScale()</code> &agrave; 720p</th><td>Non mesur&eacute; par le harnais (attendu 1 par le code) ; mesur&eacute; &agrave; 2 en 1440p, 3 en 1080p/4K.</td></tr>
+          <tr><th scope="row">Sessions interm&eacute;diaires</th><td>Les captures des passes ant&eacute;rieures (d&eacute;fauts depuis corrig&eacute;s) ne sont pas publi&eacute;es ici : seules les captures finales <code>63ebf7c</code> et les 3 crops &laquo;&nbsp;avant&nbsp;&raquo; 720p (ancienne police vanilla) sont pr&eacute;sent&eacute;s.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="retour-bas"><a href="../">&larr; Retour aux prototypes</a> &middot; <a href="#methode">Haut de la galerie</a></p>
+</main>
+
+<footer>
+  <p>Tideworn &mdash; galerie du chantier <code>ui-native-4k</code> &middot; UI Java native haute r&eacute;solution (cible 4K) &middot; 72 PNG : 69 captures finales (720p, 1080p, 1440p, 4K, fallback et zooms 1:1) + 3 crops &laquo;&nbsp;avant&nbsp;&raquo; 720p &middot; page statique sans JavaScript ni ressource externe.</p>
+</footer>
+
+</div>
+</body>
+</html>
