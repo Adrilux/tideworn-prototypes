@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tideworn — suivi d'avancement de la nuit du 2026-12-24 : polish visuel UI native (Alpine Noir), audits joueur et chef designer, etapes A et B, arbre E3, build 19.">
+<title>Tideworn &mdash; Avancement de la nuit : polish visuel &amp; audits</title>
+<style>
+:root {
+  --nuit: #0A1424;
+  --nuit2: #0E1A2E;
+  --carte: #101B2E;
+  --carte2: #14243C;
+  --bord: #23374F;
+  --glacier: #6FD3FF;
+  --emeraude: #5AE6B5;
+  --platine: #C9D6E8;
+  --texte: #EAF2F7;
+  --doux: #A9BCD0;
+  --ok: #5AE6B5;
+  --encours: #FFB65C;
+  --avenir: #8FA3B8;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: radial-gradient(circle at 20% 0%, #12233c 0%, var(--nuit) 55%);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.page { max-width: 1060px; margin: 0 auto; padding: 10px 12px 28px; }
+a { color: var(--glacier); }
+a:hover, a:focus { color: #FFFFFF; }
+.retour { font-size: 0.85rem; margin: 0 0 4px; }
+header { margin: 0 0 8px; }
+h1 { font-size: 1.25rem; line-height: 1.2; margin: 0 0 3px; color: var(--platine); }
+.meta { margin: 0 0 6px; color: var(--doux); font-size: 0.8rem; }
+.etat {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px;
+  background: var(--carte); border: 1px solid var(--bord);
+  border-left: 3px solid var(--encours); border-radius: 8px;
+  padding: 7px 10px; margin: 0 0 8px; font-size: 0.98rem; font-weight: 600;
+}
+.etat .badge { color: var(--encours); }
+.etat .suite { color: var(--doux); font-weight: 400; font-size: 0.82rem; }
+.chips {
+  display: flex; flex-wrap: wrap; gap: 5px; list-style: none;
+  margin: 0 0 8px; padding: 0;
+}
+.chips li { margin: 0; }
+.chips a {
+  display: inline-block; text-decoration: none; font-size: 0.78rem;
+  padding: 3px 7px; border-radius: 999px; border: 1px solid var(--bord);
+  background: var(--nuit2); color: var(--texte); white-space: nowrap;
+}
+.chips a:hover, .chips a:focus { border-color: var(--glacier); color: #FFFFFF; }
+.squelette {
+  margin: 0 0 10px; padding: 6px 9px; border-radius: 7px;
+  background: var(--carte); border: 1px dashed var(--bord);
+  color: var(--doux); font-size: 0.78rem;
+}
+h2 { font-size: 1.02rem; margin: 12px 0 5px; color: var(--platine); }
+.avancees { background: var(--carte); border: 1px solid var(--bord); border-radius: 9px; padding: 8px 10px; margin: 0 0 10px; }
+.avancees h2 { margin: 0 0 6px; }
+.avancees ul { margin: 0; padding: 0; list-style: none; }
+.avancees li { margin: 0 0 6px; padding: 6px 8px; border-radius: 7px; background: var(--nuit2); border-left: 3px solid var(--ok); font-size: 0.86rem; }
+.avancees li.encours { border-left-color: var(--encours); }
+.avancees li.avenir { border-left-color: var(--avenir); color: var(--doux); }
+.avancees li strong { color: var(--texte); }
+.avancees .quand { color: var(--doux); font-size: 0.76rem; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: 0.82em; color: var(--platine); background: #0b1626; padding: 0 3px; border-radius: 3px; }
+section { scroll-margin-top: 8px; margin: 0 0 7px; }
+details {
+  background: var(--carte); border: 1px solid var(--bord); border-radius: 9px;
+  padding: 0 9px;
+}
+details[open] { padding-bottom: 9px; }
+summary {
+  cursor: pointer; padding: 7px 0; font-weight: 600; font-size: 0.9rem;
+  color: var(--texte); list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary .st { display: inline-block; margin-right: 5px; }
+summary .cnt { color: var(--doux); font-weight: 400; font-size: 0.78rem; margin-left: 5px; }
+details p, details ul { margin: 5px 0; color: var(--doux); font-size: 0.82rem; }
+details li { margin: 0 0 3px; }
+details table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin: 5px 0; }
+details th, details td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--bord); vertical-align: top; }
+details th { color: var(--platine); font-weight: 600; }
+details td strong { color: var(--texte); }
+.note { color: var(--avenir); font-size: 0.78rem; font-style: italic; }
+.groupe-titre { font-size: 0.82rem; color: var(--platine); margin: 8px 0 4px; font-weight: 600; }
+.grille {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px; align-items: start;
+}
+figure { margin: 0; background: var(--nuit2); border: 1px solid var(--bord); border-radius: 8px; padding: 5px; }
+figure a { display: block; }
+figure img { display: block; width: 100%; max-width: 220px; height: auto; border-radius: 6px; border: 1px solid var(--bord); margin: 0 auto; }
+figcaption { margin-top: 4px; font-size: 0.72rem; color: var(--doux); text-align: center; line-height: 1.3; }
+.pile { display: flex; flex-direction: column; gap: 6px; }
+.pile .paire { background: var(--nuit2); border: 1px solid var(--bord); border-radius: 8px; padding: 5px; }
+.pile .paire h3 { margin: 0 0 4px; font-size: 0.78rem; color: var(--platine); font-weight: 600; }
+.pile .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.pile figure { background: transparent; border: none; padding: 0; }
+.pile img { max-width: 100%; }
+footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+<p class="retour"><a href="../">&larr; Retour aux prototypes</a></p>
+
+<header>
+<h1>Tideworn &mdash; Avancement de la nuit : polish visuel &amp; audits</h1>
+<p class="meta">Date : 2026-12-24 &middot; Dernière mise à jour : 2026-12-24 00:30 (UTC+01:00) &middot; Chantier <code>audit-visuel-polish</code> &middot; branche <code>projet/tideworn</code></p>
+<div class="etat"><span class="badge">&#128260; En cours</span><span>&mdash; étape B (raretés, arbre E3) ; build 19 à venir</span></div>
+</header>
+
+<nav aria-label="Sommaire">
+<ul class="chips">
+<li><a href="#audits">&#9989; Audits</a></li>
+<li><a href="#etape-a">&#9989; Étape A</a></li>
+<li><a href="#etape-b">&#128260; Étape B</a></li>
+<li><a href="#arbre-e3">&#128260; Arbre E3</a></li>
+<li><a href="#corrections">&#9203; Corrections</a></li>
+<li><a href="#build-19">&#9203; Build 19</a></li>
+<li><a href="#limites">&#9203; Limites</a></li>
+</ul>
+</nav>
+
+<p class="squelette">Squelette initial &mdash; sections &#128260;/&#9203; complétées aux jalons suivants (même URL). Captures previewer de l'étape A seulement ; aucune capture jeu ni build 18 ici.</p>
+
+<div class="avancees">
+<h2>Dernières avancées</h2>
+<ul>
+<li><strong>&#9989; Étape A livrée</strong> <span class="quand">(commit <code>d3f43fa</code>)</span> &mdash; titres sans doublons et centrés, hover/focus arrondis 9-slice, accent de page sur toute l'UI, 9<sup>e</sup> onglet « Inventaire » (touches 1&ndash;8 / 9 / 0) et miniatures cliquables.</li>
+<li><strong>&#9989; Audits livrés</strong> &mdash; audit joueur + audit chef designer, note globale <strong>5,8/10</strong>. Top constats : en-têtes en collision, doublons/fantômes, hover rectangle, accent limité, raretés illisibles, E3 « Emplacement réservé », légende collée, inventaire E « Menu » actif.</li>
+<li class="encours"><strong>&#128260; En cours &mdash; étape B</strong> &mdash; raretés lootboxes (gris/vert/bleu/violet/orange) + barre/légende, types de quêtes (orange/bleu/violet), arbre E3 façon prototype (5 branches, connecteurs, rangs, états, détail, clavier/souris) + légende à gauche.</li>
+<li class="avenir"><strong>&#9203; À venir</strong> &mdash; corrections audits / « trouvés en route », previewer 1080p/4K, test en jeu isolé, build 19 + JAR (SHA), limites/reportés.</li>
+</ul>
+</div>
+
+<section id="audits">
+<details>
+<summary><span class="st">&#9989;</span>Audits visuels (joueur + chef designer)<span class="cnt">livrés &mdash; 5,8/10</span></summary>
+<table>
+<thead><tr><th>Audit</th><th>Objet</th><th>Note</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td><strong>Audit joueur</strong></td><td>Parcours E1&ndash;E8 + menu E + HUD, ressenti, lisibilité, ce qui fait « cheap » ; 21 constats priorisés</td><td>Notes par écran 2&ndash;6/10</td><td><code>docs/design/audit-visuel-joueur.md</code></td></tr>
+<tr><td><strong>Audit chef designer</strong></td><td>Typo 6,0 &middot; espacement 5,0 &middot; palette/AA 6,5 &middot; composants 5,0 &middot; profondeur 6,0 &middot; 4K 7,0 &middot; redondances 4,0 &middot; conformité 6,5</td><td><strong>5,8/10</strong></td><td><code>docs/design/audit-visuel-designer.md</code></td></tr>
+</tbody>
+</table>
+<p>Top constats : en-têtes en collision, doublons/fantômes, hover rectangle, accent limité à l'en-tête, raretés illisibles, E3 « Emplacement réservé », légende collée, inventaire E avec « Menu » actif trompeur.</p>
+</details>
+</section>
+
+<section id="etape-a">
+<details open>
+<summary><span class="st">&#9989;</span>Étape A &mdash; polish global<span class="cnt">livrée &middot; commit <code>d3f43fa</code> &middot; previewer</span></summary>
+<ul>
+<li>Titres : suppression des doublons/ombres opaques et des fantômes d'onglets ; libellés mesurés et centrés.</li>
+<li>Hover/focus arrondis 9-slice (même forme que la boîte) ; plus de rectangle cyan.</li>
+<li>Accent de page propagé aux cadres, liserés, séparateurs, actifs et boutons primaires contextuels.</li>
+<li>9<sup>e</sup> onglet « Inventaire » (actif sur l'écran E), « Menu » = menu général ; touches 1&ndash;8 / 9 / 0.</li>
+</ul>
+<div class="groupe-titre">Avant / après (previewer)</div>
+<div class="grille">
+<figure><a href="./a-avant-e1-1080p.png"><img src="./a-avant-e1-1080p.png" alt="Avant étape A : écran E1 Menu 1080p, doublons et fantômes" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>Avant &mdash; E1 Menu 1080p</figcaption></figure>
+<figure><a href="./a-apres-e1-1080p.png"><img src="./a-apres-e1-1080p.png" alt="Après étape A : écran E1 Menu 1080p, titres nets et accent de page" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>Après &mdash; E1 Menu 1080p</figcaption></figure>
+<figure><a href="./a-avant-e8-720p.png"><img src="./a-avant-e8-720p.png" alt="Avant étape A : écran E8 Coffres à butin 720p" width="1280" height="720" loading="lazy" decoding="async"></a><figcaption>Avant &mdash; E8 Coffres à butin 720p</figcaption></figure>
+<figure><a href="./a-apres-e8-1080p.png"><img src="./a-apres-e8-1080p.png" alt="Après étape A : écran E8 Coffres à butin 1080p" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>Après &mdash; E8 Coffres à butin 1080p</figcaption></figure>
+<figure><a href="./a-avant-menu-e-1080p.png"><img src="./a-avant-menu-e-1080p.png" alt="Avant étape A : inventaire E (menu E) 1080p" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>Avant &mdash; Inventaire E 1080p</figcaption></figure>
+<figure><a href="./a-apres-menu-e-1080p.png"><img src="./a-apres-menu-e-1080p.png" alt="Après étape A : inventaire E 1080p, onglet Inventaire actif" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>Après &mdash; Inventaire E 1080p</figcaption></figure>
+<figure><a href="./a-apres-e2-1080p.png"><img src="./a-apres-e2-1080p.png" alt="Après étape A : écran E2 Personnage 1080p, accent corail" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>Après &mdash; E2 Personnage 1080p</figcaption></figure>
+<figure><a href="./a-apres-e6-1080p.png"><img src="./a-apres-e6-1080p.png" alt="Après étape A : écran E6 Équipement 1080p" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>Après &mdash; E6 Équipement 1080p</figcaption></figure>
+<figure><a href="./a-apres-e1-hover-1080p.png"><img src="./a-apres-e1-hover-1080p.png" alt="Après étape A : survol arrondi sur l'écran E1 1080p" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>Après &mdash; E1 survol arrondi 1080p</figcaption></figure>
+<figure><a href="./a-apres-menu-e-hover-1080p.png"><img src="./a-apres-menu-e-hover-1080p.png" alt="Après étape A : survol arrondi dans l'inventaire E 1080p" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>Après &mdash; Inventaire E survol 1080p</figcaption></figure>
+</div>
+</details>
+</section>
+
+<section id="etape-b">
+<details>
+<summary><span class="st">&#128260;</span>Étape B &mdash; contenus<span class="cnt">en cours</span></summary>
+<p>Raretés lootboxes (gris/vert/bleu/violet/orange) avec barre des chances et légende ; types de quêtes (orange/bleu/violet) ; arbre E3 refondu et légende à gauche ; corrections des audits. Captures et détails à compléter au jalon.</p>
+</details>
+</section>
+
+<section id="arbre-e3">
+<details>
+<summary><span class="st">&#128260;</span>Arbre E3 &mdash; façon prototype<span class="cnt">en cours</span></summary>
+<p>Rappel : le prototype de référence est <code>docs/design/prototypes/ecrans/competences.html</code> (branches, connecteurs, rangs, états, détail). Cible : 5 branches (Combat, Défense, Endurance, Exploration, Artisanat), états colorés, détail à droite, clavier/flèches/Entrée + souris, légende déplacée à gauche. Preuves à venir.</p>
+</details>
+</section>
+
+<section id="corrections">
+<details>
+<summary><span class="st">&#9203;</span>Corrections des audits et « trouvés en route »<span class="cnt">à venir</span></summary>
+<p>Liste des corrections retenues et des points reportés à compléter à l'étape B (en-têtes, badges, chevauchements, états vides, libellés, etc.).</p>
+</details>
+</section>
+
+<section id="build-19">
+<details>
+<summary><span class="st">&#9203;</span>Build 19 &mdash; JAR et test en jeu<span class="cnt">à venir</span></summary>
+<p>Test en jeu groupé en instance isolée (E1&ndash;E8, arbre E3, raretés, accents, inventaire E, resize, fallback), puis build 19 : JAR, manifeste signé et SHA-256 à publier ici. Previewer 1080p/4K également à venir.</p>
+</details>
+</section>
+
+<section id="limites">
+<details>
+<summary><span class="st">&#9203;</span>Limites et notes<span class="cnt">squelette initial</span></summary>
+<ul>
+<li>Squelette initial &mdash; sections &#128260;/&#9203; complétées aux jalons suivants, sur la même URL.</li>
+<li>Captures de l'étape A issues du previewer local uniquement ; aucune capture en jeu ni build 18 sur cette page.</li>
+<li>Page statique sans JavaScript, sans URL externe, sans ressource distante.</li>
+<li>Page mise à jour à chaque jalon.</li>
+</ul>
+</details>
+</section>
+
+<footer>Tideworn &mdash; galerie <code>audit-visuel/</code> &middot; sources versionnées dans <code>docs/publication/audit-visuel/</code> &middot; squelette du 2026-12-24.</footer>
+</div>
+</body>
+</html>
