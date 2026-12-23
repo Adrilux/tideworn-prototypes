@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Galerie publique du chantier previewer-ui-java de Tideworn : previewer Java 25 autonome Swing/Java2D hors Minecraft (sources pures partagees ui-shared), captures E1 720p/1080p/1440p/4K + etats vide/offline, ecrans E2-E8 et menu E, parite/diff vs captures Minecraft, ecarts residuels et limites.">
+<title>Tideworn &mdash; Previewer UI Java autonome et parit&eacute; avec Minecraft (galerie)</title>
+<meta name="theme-color" content="#0B1210">
+<style>
+:root {
+  --abysse: #0B1210;
+  --carte: #121C18;
+  --carte-bord: #27362F;
+  --or: #C9A24A;
+  --or-clair: #E8CE80;
+  --turquoise: #5CC9C2;
+  --texte: #EAF2F7;
+  --texte-doux: #C3D0CA;
+  --bordure: #2A3A34;
+  --ok: #7BD88F;
+  --ok-fond: #14261A;
+  --attention: #E8CE80;
+  --attention-fond: #2A2413;
+  --attente: #9FB3C8;
+  --attente-fond: #17222C;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--abysse);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.page { max-width: 1120px; margin: 0 auto; padding: 14px 14px 36px; }
+a { color: var(--or-clair); }
+a:hover, a:focus { color: #FFFFFF; }
+.retour { font-size: 0.95rem; margin: 0 0 10px; }
+header h1 { font-size: 1.55rem; line-height: 1.25; margin: 0.3rem 0 0.5rem; color: var(--or-clair); }
+.sous-titre { margin: 0 0 0.5rem; color: var(--texte); font-size: 1.02rem; }
+.date { margin: 0 0 0.7rem; color: var(--texte-doux); font-size: 0.88rem; }
+.intro { margin: 0 0 1rem; color: var(--texte-doux); }
+.badge-preview {
+  display: inline-block;
+  margin: 0 0 0.8rem;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: var(--attention-fond);
+  border: 1px solid var(--or);
+  color: var(--or-clair);
+}
+.avertissement {
+  background: var(--attention-fond);
+  border: 1px solid var(--or);
+  border-left: 4px solid var(--or);
+  border-radius: 10px;
+  padding: 10px 14px 12px;
+  margin: 0 0 1.1rem;
+  color: var(--texte);
+  font-size: 0.93rem;
+}
+.avertissement strong { color: var(--or-clair); }
+.fiche {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-left: 3px solid var(--or);
+  border-radius: 10px;
+  padding: 10px 14px 12px;
+  margin: 0 0 1.2rem;
+  font-size: 0.9rem;
+}
+.fiche h2 { margin: 0 0 6px; font-size: 1rem; border: none; padding: 0; }
+.fiche ul { margin: 0; padding-left: 1.15rem; }
+.fiche li { margin: 0 0 4px; color: var(--texte-doux); }
+.fiche strong { color: var(--texte); }
+.sommaire {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  padding: 10px 14px 12px;
+  margin: 0 0 1.2rem;
+}
+.sommaire h2 { margin: 0 0 6px; font-size: 1rem; border: none; padding: 0; }
+.sommaire ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.sommaire a { text-decoration: none; border-bottom: 1px dotted var(--or); }
+.sommaire .compte { color: var(--texte-doux); font-size: 0.85rem; }
+h2 {
+  font-size: 1.22rem;
+  margin: 2rem 0 0.4rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--bordure);
+  color: var(--or-clair);
+}
+h3 {
+  font-size: 1.03rem;
+  margin: 1.4rem 0 0.5rem;
+  color: var(--texte);
+}
+h3 .compte { color: var(--texte-doux); font-weight: 400; font-size: 0.86rem; }
+.section-desc { margin: 0 0 0.9rem; color: var(--texte-doux); font-size: 0.92rem; }
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+figure {
+  margin: 0;
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  overflow: hidden;
+}
+figure:target { scroll-margin-top: 12px; border-color: var(--or); box-shadow: 0 0 0 1px var(--or); }
+figure a { display: block; background: #0A0F0D; }
+img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+figcaption {
+  padding: 10px 13px;
+  font-size: 0.9rem;
+  color: var(--texte);
+  border-top: 1px solid var(--carte-bord);
+  overflow-wrap: anywhere;
+}
+figcaption .num { display: inline-block; min-width: 2.2em; color: var(--or-clair); font-weight: 700; }
+figcaption .titre { font-weight: 600; }
+figcaption .legende { display: block; margin-top: 4px; }
+figcaption .meta { display: block; margin-top: 4px; font-size: 0.8rem; color: var(--texte-doux); }
+figcaption .fichier { display: block; margin-top: 4px; font-size: 0.74rem; color: var(--texte-doux); overflow-wrap: anywhere; }
+.badge {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  border: 1px solid var(--bordure);
+  background: #0F1A16;
+  color: var(--texte-doux);
+}
+.badge-ok { background: var(--ok-fond); border-color: #2D5A3B; color: var(--ok); }
+.badge-attention { background: var(--attention-fond); border-color: #6B5A25; color: var(--attention); }
+.badge-attente { background: var(--attente-fond); border-color: #3A5068; color: var(--attente); }
+code {
+  background: #0F1A16;
+  border: 1px solid var(--bordure);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+.tableau { overflow-x: auto; margin: 0 0 1rem; }
+table { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
+caption { text-align: left; color: var(--texte-doux); font-size: 0.84rem; padding: 0 0 6px; }
+th, td { border: 1px solid var(--bordure); padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: #16231D; color: var(--or-clair); font-weight: 600; }
+tbody th { background: #121C18; color: var(--texte); font-weight: 600; }
+td code, th code { white-space: normal; }
+.statut { white-space: nowrap; font-weight: 700; }
+.statut-ok { color: var(--ok); }
+.statut-cours { color: var(--attention); }
+.statut-a-venir { color: var(--attente); }
+.notes {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-left: 3px solid var(--or);
+  border-radius: 10px;
+  padding: 10px 14px 12px;
+  margin: 0.6rem 0 1rem;
+  font-size: 0.9rem;
+}
+.notes h3 { margin: 0 0 6px; font-size: 0.98rem; color: var(--or-clair); }
+.notes ul { margin: 0; padding-left: 1.15rem; }
+.notes li { margin: 0 0 4px; color: var(--texte-doux); }
+.notes strong { color: var(--texte); }
+.liens { margin: 0 0 1rem; color: var(--texte-doux); font-size: 0.92rem; }
+.retour-bas { margin: 26px 0 0; font-size: 0.95rem; }
+footer {
+  margin-top: 2.2rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--bordure);
+  color: var(--texte-doux);
+  font-size: 0.84rem;
+}
+@media (min-width: 760px) {
+  .page { padding: 22px 22px 44px; }
+  header h1 { font-size: 1.9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+.summary {
+  background: #0F1A16;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 0 0 1rem;
+  overflow-x: auto;
+  font-size: 0.78rem;
+  color: var(--texte-doux);
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  white-space: pre;
+}
+.cmd {
+  background: #0F1A16;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 0 0 0.8rem;
+  overflow-x: auto;
+  font-size: 0.82rem;
+  color: var(--texte);
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  white-space: pre;
+}
+.paire h3 { margin-top: 1.1rem; }</style>
+</head>
+<body>
+<div class="page">
+
+<nav class="retour"><a href="../">&larr; Retour aux prototypes</a></nav>
+
+<header>
+  <h1>Tideworn &mdash; Previewer UI Java 25 autonome et parit&eacute; avec Minecraft</h1>
+  <p class="sous-titre">Galerie du chantier <code>previewer-ui-java</code> : un programme <strong>Java 25 autonome</strong> (Swing/Java2D, z&eacute;ro Minecraft, z&eacute;ro d&eacute;pendance externe runtime) qui rend les menus natifs Tideworn &mdash; E1 tableau de bord, E2&ndash;E8 et menu E &mdash; avec les <strong>m&ecirc;mes layouts, mod&egrave;les, constantes et assets</strong> que le mod via les sources pures partag&eacute;es <code>ui-shared</code>.</p>
+  <p class="date">Derni&egrave;re mise &agrave; jour : 2026-12-23 &middot; 43 PNG (40&nbsp;893&nbsp;053 o d&rsquo;images : 19&nbsp;082&nbsp;701 o de captures + 21&nbsp;810&nbsp;352 o de parit&eacute;) + <code>summary.txt</code> &middot; JAR build 15 <code>tideworn-0.1.0.jar</code> <strong>21 937 281 o</strong>, SHA-256 <code>38E0373D389440277BCB651B29B23E58136DC4994FF7508A8E9D21698BF8212C</code></p>
+  <p class="intro"><strong>La validation finale en jeu reste la r&eacute;f&eacute;rence ; build 15 test&eacute;</strong> (retest badges PASS aux 4 r&eacute;solutions, boot serveur PASS, <code>:mod:build</code> 842 tests verts, <code>:ui-preview:installDist</code> OK, HEAD <code>faed027</code>). Le previewer sert &agrave; it&eacute;rer rapidement sur les menus sans lancer de client Minecraft ; il ne remplace pas le test en jeu (rendu MSDF Caxton, monde, ic&ocirc;nes 3D).</p>
+</header>
+
+<div class="avertissement" role="note">
+  <strong>Parit&eacute; mesur&eacute;e, pas pixel-perfect :</strong> les captures du previewer sont compar&eacute;es aux captures Minecraft r&eacute;elles du chantier <code>densite-ecrans-natifs</code> (apr&egrave;s correctif badges). Sur E1, l&rsquo;&eacute;cart panneau est de <strong>3,33 &agrave; 3,99&nbsp;%</strong> &agrave; 720p/1440p/4K (15,87&nbsp;% nearest / 9,95&nbsp;% linear &agrave; 1080p) ; le pourcentage global est plus &eacute;lev&eacute; car le <strong>fond monde Minecraft est absent</strong> du previewer. Les &eacute;carts r&eacute;siduels et limites sont d&eacute;taill&eacute;s plus bas.
+</div>
+
+<nav class="sommaire" aria-label="Sommaire">
+  <h2>Sommaire</h2>
+  <ul>
+    <li><a href="#outil">L&rsquo;outil</a></li>
+    <li><a href="#commandes">Commandes et temps</a></li>
+    <li><a href="#captures-e1">Captures E1</a> <span class="compte">(7 captures)</span></li>
+    <li><a href="#captures-ecrans">Autres &eacute;crans E2&ndash;E8 et menu E</a> <span class="compte">(15 captures)</span></li>
+    <li><a href="#parite">Parit&eacute;, diff et &eacute;carts</a> <span class="compte">(21 images)</span></li>
+    <li><a href="#limites">Limites honn&ecirc;tes</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <section id="outil">
+    <h2>L&rsquo;outil</h2>
+    <div class="fiche">
+      <ul>
+        <li><strong>Java 25 uniquement, autonome</strong> : sous-projet Gradle <code>ui-preview/</code> (plugin <code>application</code>), JDK seulement &mdash; <strong>Swing/Java2D/BufferedImage/ImageIO</strong>, aucune d&eacute;pendance externe runtime, <strong>z&eacute;ro classe Minecraft</strong>, hors JAR mod/launcher. Lancement par <code>tools\ui-preview.ps1</code> (compilation <code>javac</code> rapide par d&eacute;faut, ou <code>-Gradle</code> / <code>:ui-preview:run</code> / <code>:ui-preview:installDist</code>).</li>
+        <li><strong>Sources pures partag&eacute;es <code>ui-shared</code></strong> : 22 classes pures d&eacute;plac&eacute;es hors du mod (layouts, mod&egrave;les, th&egrave;me, densit&eacute;, formats, <code>PortKit</code>&hellip;) consomm&eacute;es &agrave; la fois par le mod et le previewer, m&ecirc;mes packages &mdash; aucune recopie de valeurs dans l&rsquo;outil. <code>PortSkin</code> reste c&ocirc;t&eacute; mod avec ses API/constantes publiques (voir <a href="#limites">limites</a>).</li>
+        <li><strong>Rendu au framebuffer r&eacute;el</strong> : 1280&times;720, 1920&times;1080, 2560&times;1440, 3840&times;2160 (ou <code>--width/--height</code>) ; m&ecirc;mes r&egrave;gles <code>UiDensity</code> et snap physique, paliers HD du kit <code>port</code> (<code>_hd</code> &times;3, <code>_hd2</code> &times;2), police <strong>Inter OTF</strong> avec AA Java2D.</li>
+        <li><strong>&Eacute;crans</strong> : <code>e1</code>&hellip;<code>e8</code>, <code>menu-e</code> &mdash; E1 en <strong>parit&eacute; maximale</strong> (tableau de bord : Profil/&Eacute;tat, Qu&ecirc;te suivie, Classe &amp; pouvoirs V/B/G/X, &Eacute;quipement) ; E2 Personnage, E3 Comp&eacute;tences, E4 &Eacute;conomie, E5 Qu&ecirc;tes, E6 &Eacute;quipement, E7 Options, E8 Coffres, menu E inventaire.</li>
+        <li><strong>&Eacute;tats</strong> : <code>demo</code> (donn&eacute;es d&rsquo;exemple r&eacute;alistes, <em>uniquement dans l&rsquo;outil</em>), <code>empty</code> (aucune classe, aucune qu&ecirc;te suivie, &eacute;quipement vide), <code>offline</code> (session indisponible).</li>
+        <li><strong>Diff / parit&eacute;</strong> : <code>tools\ui-preview-diff.ps1</code> compare les PNG du previewer aux captures Minecraft (dimensions, % pixels diff&eacute;rents &gt; 16, &eacute;cart moyen global et zone panneau) et produit c&ocirc;te-&agrave;-c&ocirc;t&eacute;, diff et overlay.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="commandes">
+    <h2>Commandes et temps</h2>
+    <p class="section-desc">Export headless d&rsquo;un &eacute;cran, fen&ecirc;tre interactive, filtrage lin&eacute;aire et lot multi-r&eacute;solutions :</p>
+<pre class="cmd">.\tools\ui-preview.ps1 --screen e1 --resolution 1080p --out docs\rapports\captures\previewer-ui\e1-1080p.png
+.\tools\ui-preview.ps1 --window
+.\tools\ui-preview.ps1 --screen e1 --resolution 1080p --filter linear --out docs\rapports\captures\previewer-ui\e1-1080p-linear.png
+.\tools\ui-preview.ps1 -Gradle --screen e1 --all --outdir docs\rapports\captures\previewer-ui</pre>
+    <div class="tableau">
+      <table>
+        <caption>Options CLI (extraites de <code>--help</code>) et temps mesur&eacute;s</caption>
+        <thead><tr><th scope="col">Option / mesure</th><th scope="col">Valeur</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>--screen</code></th><td><code>e1</code>&hellip;<code>e8</code> | <code>menu-e</code> (d&eacute;faut <code>e1</code>).</td></tr>
+          <tr><th scope="row"><code>--resolution</code></th><td><code>720p</code> (1280&times;720), <code>1080p</code> (1920&times;1080), <code>1440p</code> (2560&times;1440), <code>4k</code> (3840&times;2160) ; ou <code>--width W --height H</code>.</td></tr>
+          <tr><th scope="row"><code>--state</code></th><td><code>demo</code> | <code>empty</code> | <code>offline</code> (d&eacute;faut <code>demo</code>) ; <code>--states a,b</code> pour <code>--all</code>.</td></tr>
+          <tr><th scope="row"><code>--filter</code></th><td><code>nearest</code> (d&eacute;faut) | <code>linear</code>.</td></tr>
+          <tr><th scope="row"><code>--out</code> / <code>--outdir</code> / <code>--all</code></th><td>Export PNG headless ; lot <code>&lt;ecran&gt;-&lt;resolution&gt;.png</code> sur les 4 r&eacute;solutions.</td></tr>
+          <tr><th scope="row"><code>--window</code></th><td>Fen&ecirc;tre Swing interactive (touches 1&ndash;8/0, &Eacute;chap, clic rail, F12 export).</td></tr>
+          <tr><th scope="row">Temps E1</th><td><strong>362&ndash;506 ms par r&eacute;solution</strong> ; <strong>1,46 s</strong> pour le lot des 4 r&eacute;solutions (sans serveur ni client Minecraft).</td></tr>
+          <tr><th scope="row">Build Gradle</th><td><code>:ui-preview:installDist</code> &rarr; <code>BUILD SUCCESSFUL</code> en 2 s (4 t&acirc;ches) ; <code>:ui-preview:run</code> &rarr; <code>BUILD SUCCESSFUL</code> en 1 s.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="captures-e1">
+    <h2>Captures E1 &mdash; tableau de bord</h2>
+    <p class="section-desc">&Eacute;cran E1 &laquo;&nbsp;Menu&nbsp;&raquo; refondu (grille de portails redondante supprim&eacute;e, tableau de bord &agrave; donn&eacute;es r&eacute;elles) rendu par le previewer Java aux 4 r&eacute;solutions, avec l&rsquo;option <code>--filter linear</code> et les &eacute;tats <code>empty</code> / <code>offline</code>.</p>
+    <div class="grille">
+      <figure id="fig-01">
+        <a href="./e1-720p.png"><img src="./e1-720p.png" width="1280" height="720" alt="E1 720p &mdash; &eacute;tat d&eacute;mo" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">01</span> <span class="titre">E1 720p &mdash; &eacute;tat d&eacute;mo</span>
+          <span class="legende">Tableau de bord complet (Profil/&Eacute;tat, Qu&ecirc;te suivie, Classe &amp; pouvoirs, &Eacute;quipement), 1280&times;720 (ppl 1), filtrage nearest.</span>
+          <span class="meta">1280&times;720 &middot; 230&nbsp;301 o</span>
+          <span class="fichier">Fichier d'origine : e1-720p.png</span>
+          <span class="badge badge-ok">E1 &middot; 720p</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-02">
+        <a href="./e1-1080p.png"><img src="./e1-1080p.png" width="1920" height="1080" alt="E1 1080p &mdash; &eacute;tat d&eacute;mo (nearest)" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">02</span> <span class="titre">E1 1080p &mdash; &eacute;tat d&eacute;mo (nearest)</span>
+          <span class="legende">1920&times;1080 (ppl 1,5), filtrage nearest par d&eacute;faut ; m&ecirc;me layout partag&eacute; que le mod.</span>
+          <span class="meta">1920&times;1080 &middot; 752&nbsp;848 o</span>
+          <span class="fichier">Fichier d'origine : e1-1080p.png</span>
+          <span class="badge badge-ok">E1 &middot; 1080p</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-03">
+        <a href="./e1-1080p-linear.png"><img src="./e1-1080p-linear.png" width="1920" height="1080" alt="E1 1080p &mdash; filtr&eacute; linear" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">03</span> <span class="titre">E1 1080p &mdash; filtr&eacute; linear</span>
+          <span class="legende">M&ecirc;me capture avec <code>--filter linear</code> : textures liss&eacute;es ; &eacute;cart panneau r&eacute;duit (9,95&nbsp;% linear vs 15,87&nbsp;% nearest).</span>
+          <span class="meta">1920&times;1080 &middot; 1&nbsp;056&nbsp;461 o</span>
+          <span class="fichier">Fichier d'origine : e1-1080p-linear.png</span>
+          <span class="badge badge-ok">E1 &middot; linear</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-04">
+        <a href="./e1-1440p.png"><img src="./e1-1440p.png" width="2560" height="1440" alt="E1 1440p &mdash; &eacute;tat d&eacute;mo" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">04</span> <span class="titre">E1 1440p &mdash; &eacute;tat d&eacute;mo</span>
+          <span class="legende">2560&times;1440 (ppl 2), palier <code>_hd2</code> &times;2.</span>
+          <span class="meta">2560&times;1440 &middot; 972&nbsp;819 o</span>
+          <span class="fichier">Fichier d'origine : e1-1440p.png</span>
+          <span class="badge badge-ok">E1 &middot; 1440p</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-05">
+        <a href="./e1-4k.png"><img src="./e1-4k.png" width="3840" height="2160" alt="E1 4K &mdash; &eacute;tat d&eacute;mo" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">05</span> <span class="titre">E1 4K &mdash; &eacute;tat d&eacute;mo</span>
+          <span class="legende">3840&times;2160 (ppl 3), palier <code>_hd</code> &times;3.</span>
+          <span class="meta">3840&times;2160 &middot; 1&nbsp;806&nbsp;624 o</span>
+          <span class="fichier">Fichier d'origine : e1-4k.png</span>
+          <span class="badge badge-ok">E1 &middot; 4K</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-06">
+        <a href="./e1-1080p-empty.png"><img src="./e1-1080p-empty.png" width="1920" height="1080" alt="E1 1080p &mdash; &eacute;tat vide (empty)" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">06</span> <span class="titre">E1 1080p &mdash; &eacute;tat vide (empty)</span>
+          <span class="legende">Sans classe, sans qu&ecirc;te suivie ni &eacute;quipement : &eacute;tats vides explicites (ex. &laquo;&nbsp;Aucune qu&ecirc;te suivie&nbsp;&raquo;), aucune fausse donn&eacute;e.</span>
+          <span class="meta">1920&times;1080 &middot; 700&nbsp;508 o</span>
+          <span class="fichier">Fichier d'origine : e1-1080p-empty.png</span>
+          <span class="badge badge-attention">&Eacute;tat vide</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-07">
+        <a href="./e1-1080p-offline.png"><img src="./e1-1080p-offline.png" width="1920" height="1080" alt="E1 1080p &mdash; &eacute;tat hors-ligne (offline)" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">07</span> <span class="titre">E1 1080p &mdash; &eacute;tat hors-ligne (offline)</span>
+          <span class="legende">Session indisponible : &eacute;tats hors-ligne honn&ecirc;tes.</span>
+          <span class="meta">1920&times;1080 &middot; 767&nbsp;630 o</span>
+          <span class="fichier">Fichier d'origine : e1-1080p-offline.png</span>
+          <span class="badge badge-attention">Hors-ligne</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="captures-ecrans">
+    <h2>Autres &eacute;crans E2&ndash;E8 et menu E</h2>
+    <p class="section-desc">Captures 720p de tous les &eacute;crans (E2&ndash;E8 et menu E), compl&eacute;t&eacute;es par des exemples 1440p (E2, E8) et 4K (E2, E3, E7, E8, menu E). Niveau de fid&eacute;lit&eacute; visuelle indiqu&eacute; par badge (estimations, hors E1 mesur&eacute; en diff).</p>
+    <div class="grille">
+      <figure id="fig-08">
+        <a href="./e2-720p.png"><img src="./e2-720p.png" width="1280" height="720" alt="E2 Personnage &mdash; 720p" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">08</span> <span class="titre">E2 Personnage &mdash; 720p</span>
+          <span class="legende">&Eacute;cran Personnage (cadre, rail, carte et panneaux partag&eacute;s) ; fid&eacute;lit&eacute; visuelle estim&eacute;e ~85&nbsp;%.</span>
+          <span class="meta">1280&times;720 &middot; 228&nbsp;843 o</span>
+          <span class="fichier">Fichier d'origine : e2-720p.png</span>
+          <span class="badge badge-attention">~85&nbsp;% de fid&eacute;lit&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-09">
+        <a href="./e3-720p.png"><img src="./e3-720p.png" width="1280" height="720" alt="E3 Comp&eacute;tences &mdash; 720p" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">09</span> <span class="titre">E3 Comp&eacute;tences &mdash; 720p</span>
+          <span class="legende">Hub des classes et cadre partag&eacute;s ; arbre de talents non rendu ; fid&eacute;lit&eacute; ~75&ndash;80&nbsp;%.</span>
+          <span class="meta">1280&times;720 &middot; 190&nbsp;889 o</span>
+          <span class="fichier">Fichier d'origine : e3-720p.png</span>
+          <span class="badge badge-attention">~75&ndash;80&nbsp;% de fid&eacute;lit&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-10">
+        <a href="./e4-720p.png"><img src="./e4-720p.png" width="1280" height="720" alt="E4 &Eacute;conomie &mdash; 720p" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">10</span> <span class="titre">E4 &Eacute;conomie &mdash; 720p</span>
+          <span class="legende">&Eacute;cran &Eacute;conomie ; fid&eacute;lit&eacute; visuelle estim&eacute;e ~85&nbsp;%.</span>
+          <span class="meta">1280&times;720 &middot; 206&nbsp;570 o</span>
+          <span class="fichier">Fichier d'origine : e4-720p.png</span>
+          <span class="badge badge-attention">~85&nbsp;% de fid&eacute;lit&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-11">
+        <a href="./e5-720p.png"><img src="./e5-720p.png" width="1280" height="720" alt="E5 Qu&ecirc;tes &mdash; 720p" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">11</span> <span class="titre">E5 Qu&ecirc;tes &mdash; 720p</span>
+          <span class="legende">&Eacute;cran Qu&ecirc;tes (cadre, filtres et badges) ; fid&eacute;lit&eacute; ~75&ndash;80&nbsp;%.</span>
+          <span class="meta">1280&times;720 &middot; 201&nbsp;474 o</span>
+          <span class="fichier">Fichier d'origine : e5-720p.png</span>
+          <span class="badge badge-attention">~75&ndash;80&nbsp;% de fid&eacute;lit&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-12">
+        <a href="./e6-720p.png"><img src="./e6-720p.png" width="1280" height="720" alt="E6 &Eacute;quipement &mdash; 720p" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">12</span> <span class="titre">E6 &Eacute;quipement &mdash; 720p</span>
+          <span class="legende">&Eacute;cran &Eacute;quipement ; fid&eacute;lit&eacute; ~75&ndash;80&nbsp;%.</span>
+          <span class="meta">1280&times;720 &middot; 208&nbsp;286 o</span>
+          <span class="fichier">Fichier d'origine : e6-720p.png</span>
+          <span class="badge badge-attention">~75&ndash;80&nbsp;% de fid&eacute;lit&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-13">
+        <a href="./e7-720p.png"><img src="./e7-720p.png" width="1280" height="720" alt="E7 Options &mdash; 720p" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">13</span> <span class="titre">E7 Options &mdash; 720p</span>
+          <span class="legende">&Eacute;cran Options ; fid&eacute;lit&eacute; visuelle estim&eacute;e ~85&nbsp;%.</span>
+          <span class="meta">1280&times;720 &middot; 212&nbsp;043 o</span>
+          <span class="fichier">Fichier d'origine : e7-720p.png</span>
+          <span class="badge badge-attention">~85&nbsp;% de fid&eacute;lit&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-14">
+        <a href="./e8-720p.png"><img src="./e8-720p.png" width="1280" height="720" alt="E8 Coffres &mdash; 720p" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">14</span> <span class="titre">E8 Coffres &mdash; 720p</span>
+          <span class="legende">&Eacute;cran Coffres &agrave; butin ; fid&eacute;lit&eacute; ~75&ndash;80&nbsp;%.</span>
+          <span class="meta">1280&times;720 &middot; 266&nbsp;181 o</span>
+          <span class="fichier">Fichier d'origine : e8-720p.png</span>
+          <span class="badge badge-attention">~75&ndash;80&nbsp;% de fid&eacute;lit&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-15">
+        <a href="./menu-e-720p.png"><img src="./menu-e-720p.png" width="1280" height="720" alt="Menu E (inventaire) &mdash; 720p" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">15</span> <span class="titre">Menu E (inventaire) &mdash; 720p</span>
+          <span class="legende">Grille d&rsquo;inventaire et cadre ; drag &amp; drop non interactif dans le previewer ; fid&eacute;lit&eacute; ~85&nbsp;%.</span>
+          <span class="meta">1280&times;720 &middot; 157&nbsp;278 o</span>
+          <span class="fichier">Fichier d'origine : menu-e-720p.png</span>
+          <span class="badge badge-attention">~85&nbsp;% de fid&eacute;lit&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-16">
+        <a href="./e2-1440p.png"><img src="./e2-1440p.png" width="2560" height="1440" alt="E2 Personnage &mdash; 1440p" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">16</span> <span class="titre">E2 Personnage &mdash; 1440p</span>
+          <span class="legende">2560&times;1440, palier <code>_hd2</code> &times;2 ; ~85&nbsp;%.</span>
+          <span class="meta">2560&times;1440 &middot; 1&nbsp;033&nbsp;212 o</span>
+          <span class="fichier">Fichier d'origine : e2-1440p.png</span>
+          <span class="badge badge-attention">~85&nbsp;% de fid&eacute;lit&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-17">
+        <a href="./e8-1440p.png"><img src="./e8-1440p.png" width="2560" height="1440" alt="E8 Coffres &mdash; 1440p" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">17</span> <span class="titre">E8 Coffres &mdash; 1440p</span>
+          <span class="legende">2560&times;1440 ; ~75&ndash;80&nbsp;%.</span>
+          <span class="meta">2560&times;1440 &middot; 1&nbsp;111&nbsp;954 o</span>
+          <span class="fichier">Fichier d'origine : e8-1440p.png</span>
+          <span class="badge badge-attention">~75&ndash;80&nbsp;% de fid&eacute;lit&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-18">
+        <a href="./e2-4k.png"><img src="./e2-4k.png" width="3840" height="2160" alt="E2 Personnage &mdash; 4K" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">18</span> <span class="titre">E2 Personnage &mdash; 4K</span>
+          <span class="legende">3840&times;2160, palier <code>_hd</code> &times;3 ; ~85&nbsp;%.</span>
+          <span class="meta">3840&times;2160 &middot; 1&nbsp;933&nbsp;269 o</span>
+          <span class="fichier">Fichier d'origine : e2-4k.png</span>
+          <span class="badge badge-attention">~85&nbsp;% de fid&eacute;lit&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-19">
+        <a href="./e3-4k.png"><img src="./e3-4k.png" width="3840" height="2160" alt="E3 Comp&eacute;tences &mdash; 4K" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">19</span> <span class="titre">E3 Comp&eacute;tences &mdash; 4K</span>
+          <span class="legende">3840&times;2160 ; arbre non rendu ; ~75&ndash;80&nbsp;%.</span>
+          <span class="meta">3840&times;2160 &middot; 1&nbsp;551&nbsp;490 o</span>
+          <span class="fichier">Fichier d'origine : e3-4k.png</span>
+          <span class="badge badge-attention">~75&ndash;80&nbsp;% de fid&eacute;lit&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-20">
+        <a href="./e7-4k.png"><img src="./e7-4k.png" width="3840" height="2160" alt="E7 Options &mdash; 4K" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">20</span> <span class="titre">E7 Options &mdash; 4K</span>
+          <span class="legende">3840&times;2160 ; ~85&nbsp;%.</span>
+          <span class="meta">3840&times;2160 &middot; 1&nbsp;863&nbsp;466 o</span>
+          <span class="fichier">Fichier d'origine : e7-4k.png</span>
+          <span class="badge badge-attention">~85&nbsp;% de fid&eacute;lit&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-21">
+        <a href="./e8-4k.png"><img src="./e8-4k.png" width="3840" height="2160" alt="E8 Coffres &mdash; 4K" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">21</span> <span class="titre">E8 Coffres &mdash; 4K</span>
+          <span class="legende">3840&times;2160 ; ~75&ndash;80&nbsp;%.</span>
+          <span class="meta">3840&times;2160 &middot; 2&nbsp;041&nbsp;146 o</span>
+          <span class="fichier">Fichier d'origine : e8-4k.png</span>
+          <span class="badge badge-attention">~75&ndash;80&nbsp;% de fid&eacute;lit&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-22">
+        <a href="./menu-e-4k.png"><img src="./menu-e-4k.png" width="3840" height="2160" alt="Menu E (inventaire) &mdash; 4K" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">22</span> <span class="titre">Menu E (inventaire) &mdash; 4K</span>
+          <span class="legende">3840&times;2160 ; drag &amp; drop non interactif ; ~85&nbsp;%.</span>
+          <span class="meta">3840&times;2160 &middot; 1&nbsp;589&nbsp;409 o</span>
+          <span class="fichier">Fichier d'origine : menu-e-4k.png</span>
+          <span class="badge badge-attention">~85&nbsp;% de fid&eacute;lit&eacute;</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="parite">
+    <h2>Parit&eacute;, diff et &eacute;carts r&eacute;siduels</h2>
+    <p class="section-desc">Mesure pixel &agrave; pixel du previewer Java contre les captures Minecraft r&eacute;elles (<code>docs/rapports/captures/densite-ecrans-natifs/</code>, apr&egrave;s correctif badges ; E2 et E5 720p en indicatif). Seuil de diff&eacute;rence : &eacute;cart maximal par canal &gt; 16 ; la &laquo;&nbsp;zone panneau&nbsp;&raquo; isole le contenu de l&rsquo;interface (centre 59&nbsp;% &times; 95,6&nbsp;% du framebuffer) du fond monde absent.</p>
+    <div class="tableau">
+      <table>
+        <caption>Parit&eacute; finale previewer vs Minecraft &mdash; % panneau / % global (et &eacute;cart moyen)</caption>
+        <thead><tr><th scope="col">Configuration</th><th scope="col">Panneau (%)</th><th scope="col">Global (%)</th><th scope="col">&Eacute;cart moyen panneau</th><th scope="col">&Eacute;cart moyen global</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">E1 720p</th><td><strong>3,99</strong></td><td>4,39</td><td>1,98</td><td>2,51</td></tr>
+          <tr><th scope="row">E1 1080p nearest</th><td><strong>15,87</strong></td><td>27,39</td><td>5,60</td><td>9,32</td></tr>
+          <tr><th scope="row">E1 1080p linear</th><td><strong>9,95</strong></td><td>23,97</td><td>4,29</td><td>8,52</td></tr>
+          <tr><th scope="row">E1 1440p</th><td><strong>3,33</strong></td><td>36,40</td><td>1,71</td><td>10,20</td></tr>
+          <tr><th scope="row">E1 4K</th><td><strong>3,79</strong></td><td>36,67</td><td>2,31</td><td>10,56</td></tr>
+          <tr><th scope="row">E2 720p (indicatif)</th><td>38,77</td><td>24,02</td><td>22,33</td><td>13,99</td></tr>
+          <tr><th scope="row">E5 720p (indicatif)</th><td>18,39</td><td>12,49</td><td>11,62</td><td>7,94</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Sortie brute <code>summary.txt</code></h3>
+<pre class="summary">e1-720p : 1280x720 | pixels differents (&gt; 16) = 4.39 % global, 3.99 % zone panneau | ecart moyen = 2.51 global, 1.98 panneau | PNG: e1-720p-side-by-side.png, e1-720p-diff.png, e1-720p-overlay.png
+e1-1080p : 1920x1080 | pixels differents (&gt; 16) = 27.39 % global, 15.87 % zone panneau | ecart moyen = 9.32 global, 5.60 panneau | PNG: e1-1080p-side-by-side.png, e1-1080p-diff.png, e1-1080p-overlay.png
+e1-1080p-linear : 1920x1080 | pixels differents (&gt; 16) = 23.97 % global, 9.95 % zone panneau | ecart moyen = 8.52 global, 4.29 panneau | PNG: e1-1080p-linear-side-by-side.png, e1-1080p-linear-diff.png, e1-1080p-linear-overlay.png
+e1-1440p : 2560x1440 | pixels differents (&gt; 16) = 36.40 % global, 3.33 % zone panneau | ecart moyen = 10.20 global, 1.71 panneau | PNG: e1-1440p-side-by-side.png, e1-1440p-diff.png, e1-1440p-overlay.png
+e1-4k : 3840x2160 | pixels differents (&gt; 16) = 36.67 % global, 3.79 % zone panneau | ecart moyen = 10.56 global, 2.31 panneau | PNG: e1-4k-side-by-side.png, e1-4k-diff.png, e1-4k-overlay.png
+e2-720p : 1280x720 | pixels differents (&gt; 16) = 24.02 % global, 38.77 % zone panneau | ecart moyen = 13.99 global, 22.33 panneau | PNG: e2-720p-side-by-side.png, e2-720p-diff.png, e2-720p-overlay.png
+e5-720p : 1280x720 | pixels differents (&gt; 16) = 12.49 % global, 18.39 % zone panneau | ecart moyen = 7.94 global, 11.62 panneau | PNG: e5-720p-side-by-side.png, e5-720p-diff.png, e5-720p-overlay.png</pre>
+
+    <h3>Images de parit&eacute;</h3>
+    <p class="section-desc">Les 21 PNG de parit&eacute; sont publi&eacute;s int&eacute;gralement (c&ocirc;te-&agrave;-c&ocirc;t&eacute;, diff et overlay pour les 5 configurations E1 &mdash; y compris les side-by-side 1440p et 4K &mdash; plus E2 et E5 720p en indicatif). C&ocirc;t&eacute; &agrave; c&ocirc;t&eacute; : previewer Java &agrave; gauche, capture Minecraft &agrave; droite.</p>
+    <div class="paire" id="diff-e1-720p">
+      <h3>E1 720p <span class="compte">(3 images)</span></h3>
+      <div class="grille">
+      <figure id="fig-23">
+        <a href="./e1-720p-side-by-side.png"><img src="./e1-720p-side-by-side.png" width="2568" height="720" alt="C&ocirc;t&eacute; &agrave; c&ocirc;t&eacute; &mdash; E1 720p" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">23</span> <span class="titre">C&ocirc;t&eacute; &agrave; c&ocirc;t&eacute; &mdash; E1 720p</span>
+          <span class="legende">&Agrave; gauche le previewer Java, &agrave; droite la capture Minecraft correspondante (densite-ecrans-natifs, apr&egrave;s correctif badges) ; chaque moiti&eacute; limit&eacute;e &agrave; 1920&nbsp;px de large ; source 1280&times;720.</span>
+          <span class="meta">2568&times;720 &middot; 571&nbsp;574 o</span>
+          <span class="fichier">Fichier d'origine : e1-720p-side-by-side.png</span>
+          <span class="badge badge-ok">Side-by-side &middot; E1 720p</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-24">
+        <a href="./e1-720p-diff.png"><img src="./e1-720p-diff.png" width="1280" height="720" alt="Diff &mdash; E1 720p" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">24</span> <span class="titre">Diff &mdash; E1 720p</span>
+          <span class="legende">Carte d&rsquo;&eacute;cart pixel &agrave; pixel (seuil &gt; 16 niveaux par canal) : blanc = proche, rouge = &eacute;cart ; pourcentages panneau/global dans le tableau et <code>summary.txt</code> ; source 1280&times;720.</span>
+          <span class="meta">1280&times;720 &middot; 170&nbsp;235 o</span>
+          <span class="fichier">Fichier d'origine : e1-720p-diff.png</span>
+          <span class="badge badge-attention">Diff &middot; E1 720p</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-25">
+        <a href="./e1-720p-overlay.png"><img src="./e1-720p-overlay.png" width="1280" height="720" alt="Overlay 50/50 &mdash; E1 720p" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">25</span> <span class="titre">Overlay 50/50 &mdash; E1 720p</span>
+          <span class="legende">Moyenne 50/50 des pixels previewer et Minecraft : contr&ocirc;le visuel de superposition (g&eacute;om&eacute;trie, textes, couleurs) ; source 1280&times;720.</span>
+          <span class="meta">1280&times;720 &middot; 310&nbsp;511 o</span>
+          <span class="fichier">Fichier d'origine : e1-720p-overlay.png</span>
+          <span class="badge badge-ok">Overlay &middot; E1 720p</span>
+        </figcaption>
+      </figure>
+      </div>
+    </div>
+    <div class="paire" id="diff-e1-1080p">
+      <h3>E1 1080p (nearest) <span class="compte">(3 images)</span></h3>
+      <div class="grille">
+      <figure id="fig-26">
+        <a href="./e1-1080p-side-by-side.png"><img src="./e1-1080p-side-by-side.png" width="3848" height="1080" alt="C&ocirc;t&eacute; &agrave; c&ocirc;t&eacute; &mdash; E1 1080p (nearest)" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">26</span> <span class="titre">C&ocirc;t&eacute; &agrave; c&ocirc;t&eacute; &mdash; E1 1080p (nearest)</span>
+          <span class="legende">&Agrave; gauche le previewer Java, &agrave; droite la capture Minecraft correspondante (densite-ecrans-natifs, apr&egrave;s correctif badges) ; chaque moiti&eacute; limit&eacute;e &agrave; 1920&nbsp;px de large ; source 1920&times;1080.</span>
+          <span class="meta">3848&times;1080 &middot; 1&nbsp;910&nbsp;080 o</span>
+          <span class="fichier">Fichier d'origine : e1-1080p-side-by-side.png</span>
+          <span class="badge badge-ok">Side-by-side &middot; E1 1080p (nearest)</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-27">
+        <a href="./e1-1080p-diff.png"><img src="./e1-1080p-diff.png" width="1920" height="1080" alt="Diff &mdash; E1 1080p (nearest)" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">27</span> <span class="titre">Diff &mdash; E1 1080p (nearest)</span>
+          <span class="legende">Carte d&rsquo;&eacute;cart pixel &agrave; pixel (seuil &gt; 16 niveaux par canal) : blanc = proche, rouge = &eacute;cart ; pourcentages panneau/global dans le tableau et <code>summary.txt</code> ; source 1920&times;1080.</span>
+          <span class="meta">1920&times;1080 &middot; 541&nbsp;957 o</span>
+          <span class="fichier">Fichier d'origine : e1-1080p-diff.png</span>
+          <span class="badge badge-attention">Diff &middot; E1 1080p (nearest)</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-28">
+        <a href="./e1-1080p-overlay.png"><img src="./e1-1080p-overlay.png" width="1920" height="1080" alt="Overlay 50/50 &mdash; E1 1080p (nearest)" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">28</span> <span class="titre">Overlay 50/50 &mdash; E1 1080p (nearest)</span>
+          <span class="legende">Moyenne 50/50 des pixels previewer et Minecraft : contr&ocirc;le visuel de superposition (g&eacute;om&eacute;trie, textes, couleurs) ; source 1920&times;1080.</span>
+          <span class="meta">1920&times;1080 &middot; 1&nbsp;017&nbsp;865 o</span>
+          <span class="fichier">Fichier d'origine : e1-1080p-overlay.png</span>
+          <span class="badge badge-ok">Overlay &middot; E1 1080p (nearest)</span>
+        </figcaption>
+      </figure>
+      </div>
+    </div>
+    <div class="paire" id="diff-e1-1080p-linear">
+      <h3>E1 1080p (linear) <span class="compte">(3 images)</span></h3>
+      <div class="grille">
+      <figure id="fig-29">
+        <a href="./e1-1080p-linear-side-by-side.png"><img src="./e1-1080p-linear-side-by-side.png" width="3848" height="1080" alt="C&ocirc;t&eacute; &agrave; c&ocirc;t&eacute; &mdash; E1 1080p (linear)" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">29</span> <span class="titre">C&ocirc;t&eacute; &agrave; c&ocirc;t&eacute; &mdash; E1 1080p (linear)</span>
+          <span class="legende">&Agrave; gauche le previewer Java, &agrave; droite la capture Minecraft correspondante (densite-ecrans-natifs, apr&egrave;s correctif badges) ; chaque moiti&eacute; limit&eacute;e &agrave; 1920&nbsp;px de large ; source 1920&times;1080.</span>
+          <span class="meta">3848&times;1080 &middot; 2&nbsp;253&nbsp;610 o</span>
+          <span class="fichier">Fichier d'origine : e1-1080p-linear-side-by-side.png</span>
+          <span class="badge badge-ok">Side-by-side &middot; E1 1080p (linear)</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-30">
+        <a href="./e1-1080p-linear-diff.png"><img src="./e1-1080p-linear-diff.png" width="1920" height="1080" alt="Diff &mdash; E1 1080p (linear)" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">30</span> <span class="titre">Diff &mdash; E1 1080p (linear)</span>
+          <span class="legende">Carte d&rsquo;&eacute;cart pixel &agrave; pixel (seuil &gt; 16 niveaux par canal) : blanc = proche, rouge = &eacute;cart ; pourcentages panneau/global dans le tableau et <code>summary.txt</code> ; source 1920&times;1080.</span>
+          <span class="meta">1920&times;1080 &middot; 750&nbsp;831 o</span>
+          <span class="fichier">Fichier d'origine : e1-1080p-linear-diff.png</span>
+          <span class="badge badge-attention">Diff &middot; E1 1080p (linear)</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-31">
+        <a href="./e1-1080p-linear-overlay.png"><img src="./e1-1080p-linear-overlay.png" width="1920" height="1080" alt="Overlay 50/50 &mdash; E1 1080p (linear)" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">31</span> <span class="titre">Overlay 50/50 &mdash; E1 1080p (linear)</span>
+          <span class="legende">Moyenne 50/50 des pixels previewer et Minecraft : contr&ocirc;le visuel de superposition (g&eacute;om&eacute;trie, textes, couleurs) ; source 1920&times;1080.</span>
+          <span class="meta">1920&times;1080 &middot; 1&nbsp;264&nbsp;967 o</span>
+          <span class="fichier">Fichier d'origine : e1-1080p-linear-overlay.png</span>
+          <span class="badge badge-ok">Overlay &middot; E1 1080p (linear)</span>
+        </figcaption>
+      </figure>
+      </div>
+    </div>
+    <div class="paire" id="diff-e1-1440p">
+      <h3>E1 1440p <span class="compte">(3 images)</span></h3>
+      <div class="grille">
+      <figure id="fig-32">
+        <a href="./e1-1440p-side-by-side.png"><img src="./e1-1440p-side-by-side.png" width="3848" height="1080" alt="C&ocirc;t&eacute; &agrave; c&ocirc;t&eacute; &mdash; E1 1440p" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">32</span> <span class="titre">C&ocirc;t&eacute; &agrave; c&ocirc;t&eacute; &mdash; E1 1440p</span>
+          <span class="legende">&Agrave; gauche le previewer Java, &agrave; droite la capture Minecraft correspondante (densite-ecrans-natifs, apr&egrave;s correctif badges) ; chaque moiti&eacute; limit&eacute;e &agrave; 1920&nbsp;px de large ; source 2560&times;1440.</span>
+          <span class="meta">3848&times;1080 &middot; 2&nbsp;181&nbsp;713 o</span>
+          <span class="fichier">Fichier d'origine : e1-1440p-side-by-side.png</span>
+          <span class="badge badge-ok">Side-by-side &middot; E1 1440p</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-33">
+        <a href="./e1-1440p-diff.png"><img src="./e1-1440p-diff.png" width="2560" height="1440" alt="Diff &mdash; E1 1440p" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">33</span> <span class="titre">Diff &mdash; E1 1440p</span>
+          <span class="legende">Carte d&rsquo;&eacute;cart pixel &agrave; pixel (seuil &gt; 16 niveaux par canal) : blanc = proche, rouge = &eacute;cart ; pourcentages panneau/global dans le tableau et <code>summary.txt</code> ; source 2560&times;1440.</span>
+          <span class="meta">2560&times;1440 &middot; 698&nbsp;436 o</span>
+          <span class="fichier">Fichier d'origine : e1-1440p-diff.png</span>
+          <span class="badge badge-attention">Diff &middot; E1 1440p</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-34">
+        <a href="./e1-1440p-overlay.png"><img src="./e1-1440p-overlay.png" width="2560" height="1440" alt="Overlay 50/50 &mdash; E1 1440p" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">34</span> <span class="titre">Overlay 50/50 &mdash; E1 1440p</span>
+          <span class="legende">Moyenne 50/50 des pixels previewer et Minecraft : contr&ocirc;le visuel de superposition (g&eacute;om&eacute;trie, textes, couleurs) ; source 2560&times;1440.</span>
+          <span class="meta">2560&times;1440 &middot; 1&nbsp;380&nbsp;738 o</span>
+          <span class="fichier">Fichier d'origine : e1-1440p-overlay.png</span>
+          <span class="badge badge-ok">Overlay &middot; E1 1440p</span>
+        </figcaption>
+      </figure>
+      </div>
+    </div>
+    <div class="paire" id="diff-e1-4k">
+      <h3>E1 4K <span class="compte">(3 images)</span></h3>
+      <div class="grille">
+      <figure id="fig-35">
+        <a href="./e1-4k-side-by-side.png"><img src="./e1-4k-side-by-side.png" width="3848" height="1080" alt="C&ocirc;t&eacute; &agrave; c&ocirc;t&eacute; &mdash; E1 4K" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">35</span> <span class="titre">C&ocirc;t&eacute; &agrave; c&ocirc;t&eacute; &mdash; E1 4K</span>
+          <span class="legende">&Agrave; gauche le previewer Java, &agrave; droite la capture Minecraft correspondante (densite-ecrans-natifs, apr&egrave;s correctif badges) ; chaque moiti&eacute; limit&eacute;e &agrave; 1920&nbsp;px de large ; source 3840&times;2160.</span>
+          <span class="meta">3848&times;1080 &middot; 2&nbsp;452&nbsp;275 o</span>
+          <span class="fichier">Fichier d'origine : e1-4k-side-by-side.png</span>
+          <span class="badge badge-ok">Side-by-side &middot; E1 4K</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-36">
+        <a href="./e1-4k-diff.png"><img src="./e1-4k-diff.png" width="3840" height="2160" alt="Diff &mdash; E1 4K" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">36</span> <span class="titre">Diff &mdash; E1 4K</span>
+          <span class="legende">Carte d&rsquo;&eacute;cart pixel &agrave; pixel (seuil &gt; 16 niveaux par canal) : blanc = proche, rouge = &eacute;cart ; pourcentages panneau/global dans le tableau et <code>summary.txt</code> ; source 3840&times;2160.</span>
+          <span class="meta">3840&times;2160 &middot; 1&nbsp;316&nbsp;114 o</span>
+          <span class="fichier">Fichier d'origine : e1-4k-diff.png</span>
+          <span class="badge badge-attention">Diff &middot; E1 4K</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-37">
+        <a href="./e1-4k-overlay.png"><img src="./e1-4k-overlay.png" width="3840" height="2160" alt="Overlay 50/50 &mdash; E1 4K" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">37</span> <span class="titre">Overlay 50/50 &mdash; E1 4K</span>
+          <span class="legende">Moyenne 50/50 des pixels previewer et Minecraft : contr&ocirc;le visuel de superposition (g&eacute;om&eacute;trie, textes, couleurs) ; source 3840&times;2160.</span>
+          <span class="meta">3840&times;2160 &middot; 2&nbsp;637&nbsp;492 o</span>
+          <span class="fichier">Fichier d'origine : e1-4k-overlay.png</span>
+          <span class="badge badge-ok">Overlay &middot; E1 4K</span>
+        </figcaption>
+      </figure>
+      </div>
+    </div>
+    <div class="paire" id="diff-e2-720p">
+      <h3>E2 720p (indicatif) <span class="compte">(3 images)</span></h3>
+      <div class="grille">
+      <figure id="fig-38">
+        <a href="./e2-720p-side-by-side.png"><img src="./e2-720p-side-by-side.png" width="2568" height="720" alt="C&ocirc;t&eacute; &agrave; c&ocirc;t&eacute; &mdash; E2 720p (indicatif)" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">38</span> <span class="titre">C&ocirc;t&eacute; &agrave; c&ocirc;t&eacute; &mdash; E2 720p (indicatif)</span>
+          <span class="legende">&Agrave; gauche le previewer Java, &agrave; droite la capture Minecraft correspondante (densite-ecrans-natifs, apr&egrave;s correctif badges) ; chaque moiti&eacute; limit&eacute;e &agrave; 1920&nbsp;px de large ; source 1280&times;720.</span>
+          <span class="meta">2568&times;720 &middot; 592&nbsp;454 o</span>
+          <span class="fichier">Fichier d'origine : e2-720p-side-by-side.png</span>
+          <span class="badge badge-ok">Side-by-side &middot; E2 720p (indicatif)</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-39">
+        <a href="./e2-720p-diff.png"><img src="./e2-720p-diff.png" width="1280" height="720" alt="Diff &mdash; E2 720p (indicatif)" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">39</span> <span class="titre">Diff &mdash; E2 720p (indicatif)</span>
+          <span class="legende">Carte d&rsquo;&eacute;cart pixel &agrave; pixel (seuil &gt; 16 niveaux par canal) : blanc = proche, rouge = &eacute;cart ; pourcentages panneau/global dans le tableau et <code>summary.txt</code> ; source 1280&times;720.</span>
+          <span class="meta">1280&times;720 &middot; 270&nbsp;468 o</span>
+          <span class="fichier">Fichier d'origine : e2-720p-diff.png</span>
+          <span class="badge badge-attention">Diff &middot; E2 720p (indicatif)</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-40">
+        <a href="./e2-720p-overlay.png"><img src="./e2-720p-overlay.png" width="1280" height="720" alt="Overlay 50/50 &mdash; E2 720p (indicatif)" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">40</span> <span class="titre">Overlay 50/50 &mdash; E2 720p (indicatif)</span>
+          <span class="legende">Moyenne 50/50 des pixels previewer et Minecraft : contr&ocirc;le visuel de superposition (g&eacute;om&eacute;trie, textes, couleurs) ; source 1280&times;720.</span>
+          <span class="meta">1280&times;720 &middot; 418&nbsp;534 o</span>
+          <span class="fichier">Fichier d'origine : e2-720p-overlay.png</span>
+          <span class="badge badge-ok">Overlay &middot; E2 720p (indicatif)</span>
+        </figcaption>
+      </figure>
+      </div>
+    </div>
+    <div class="paire" id="diff-e5-720p">
+      <h3>E5 720p (indicatif) <span class="compte">(3 images)</span></h3>
+      <div class="grille">
+      <figure id="fig-41">
+        <a href="./e5-720p-side-by-side.png"><img src="./e5-720p-side-by-side.png" width="2568" height="720" alt="C&ocirc;t&eacute; &agrave; c&ocirc;t&eacute; &mdash; E5 720p (indicatif)" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">41</span> <span class="titre">C&ocirc;t&eacute; &agrave; c&ocirc;t&eacute; &mdash; E5 720p (indicatif)</span>
+          <span class="legende">&Agrave; gauche le previewer Java, &agrave; droite la capture Minecraft correspondante (densite-ecrans-natifs, apr&egrave;s correctif badges) ; chaque moiti&eacute; limit&eacute;e &agrave; 1920&nbsp;px de large ; source 1280&times;720.</span>
+          <span class="meta">2568&times;720 &middot; 526&nbsp;677 o</span>
+          <span class="fichier">Fichier d'origine : e5-720p-side-by-side.png</span>
+          <span class="badge badge-ok">Side-by-side &middot; E5 720p (indicatif)</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-42">
+        <a href="./e5-720p-diff.png"><img src="./e5-720p-diff.png" width="1280" height="720" alt="Diff &mdash; E5 720p (indicatif)" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">42</span> <span class="titre">Diff &mdash; E5 720p (indicatif)</span>
+          <span class="legende">Carte d&rsquo;&eacute;cart pixel &agrave; pixel (seuil &gt; 16 niveaux par canal) : blanc = proche, rouge = &eacute;cart ; pourcentages panneau/global dans le tableau et <code>summary.txt</code> ; source 1280&times;720.</span>
+          <span class="meta">1280&times;720 &middot; 214&nbsp;435 o</span>
+          <span class="fichier">Fichier d'origine : e5-720p-diff.png</span>
+          <span class="badge badge-attention">Diff &middot; E5 720p (indicatif)</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-43">
+        <a href="./e5-720p-overlay.png"><img src="./e5-720p-overlay.png" width="1280" height="720" alt="Overlay 50/50 &mdash; E5 720p (indicatif)" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">43</span> <span class="titre">Overlay 50/50 &mdash; E5 720p (indicatif)</span>
+          <span class="legende">Moyenne 50/50 des pixels previewer et Minecraft : contr&ocirc;le visuel de superposition (g&eacute;om&eacute;trie, textes, couleurs) ; source 1280&times;720.</span>
+          <span class="meta">1280&times;720 &middot; 329&nbsp;386 o</span>
+          <span class="fichier">Fichier d'origine : e5-720p-overlay.png</span>
+          <span class="badge badge-ok">Overlay &middot; E5 720p (indicatif)</span>
+        </figcaption>
+      </figure>
+      </div>
+    </div>
+
+    <h3>&Eacute;carts r&eacute;siduels document&eacute;s</h3>
+    <div class="notes">
+      <ul>
+        <li><strong>AA TTF vs MSDF</strong> : le previewer rast&eacute;rise la police Inter OTF en TTF Java2D (antialiasing + <code>FractionalMetrics</code>, tailles calibr&eacute;es sur <code>scale_factor</code> 1,36) alors que le client utilise <strong>Caxton MSDF</strong> : &eacute;cart de rasterisation des glyphes, sans &eacute;cart de contenu ni de g&eacute;om&eacute;trie.</li>
+        <li><strong>Ombres</strong> : ombre port&eacute;e texte d&eacute;cal&eacute;e d&rsquo;environ 1&nbsp;px logique c&ocirc;t&eacute; previewer ; rendu l&eacute;g&egrave;rement diff&eacute;rent de Caxton.</li>
+        <li><strong>Fond monde absent</strong> : le previewer ne rend pas le monde Minecraft derri&egrave;re le voile/vignette, d&rsquo;o&ugrave; un pourcentage <strong>global</strong> &eacute;lev&eacute; (23,97 &agrave; 36,67&nbsp;%) alors que la <strong>zone panneau</strong> reste &agrave; 3,33&ndash;3,99&nbsp;% sur E1 720p/1440p/4K. Le 1080p est plus haut (15,87&nbsp;% nearest / 9,95&nbsp;% linear) : filtrage des textures + AA.</li>
+        <li><strong>Ic&ocirc;nes 2D vs 3D</strong> : les ic&ocirc;nes d&rsquo;objets sont des sprites 2D dans le previewer, contre des mod&egrave;les 3D rendus en jeu.</li>
+        <li><strong>DemoData vie 18/32 vs 20/32</strong> : la donn&eacute;e de d&eacute;mo du previewer affiche une vie de 18/32 l&agrave; o&ugrave; la capture en jeu montre 20/32 &mdash; &eacute;cart de donn&eacute;es de d&eacute;mo, pas de layout (les donn&eacute;es de d&eacute;mo restent confin&eacute;es &agrave; l&rsquo;outil).</li>
+        <li><strong>Filtrage</strong> : <code>nearest</code> par d&eacute;faut comme le mod ; <code>--filter linear</code> est une option de comparaison qui r&eacute;duit l&rsquo;&eacute;cart panneau 1080p (15,87 &rarr; 9,95&nbsp;%).</li>
+      </ul>
+    </div>
+
+    <h3>Fid&eacute;lit&eacute; par &eacute;cran</h3>
+    <div class="tableau">
+      <table>
+        <caption>Niveau de fid&eacute;lit&eacute; visuelle du previewer par &eacute;cran (2026-12-23)</caption>
+        <thead><tr><th scope="col">&Eacute;cran</th><th scope="col">Fid&eacute;lit&eacute;</th><th scope="col">Commentaire</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">E1 Menu</th><td><strong>Parit&eacute; maximale</strong></td><td>Mesur&eacute;e en diff : panneau 3,99&nbsp;% (720p), 15,87&nbsp;% nearest / 9,95&nbsp;% linear (1080p), 3,33&nbsp;% (1440p), 3,79&nbsp;% (4K) ; aucun &eacute;cart de contenu/g&eacute;om&eacute;trie.</td></tr>
+          <tr><th scope="row">E2 Personnage</th><td>~85&nbsp;%</td><td>Cadre, rail, carte et panneaux partag&eacute;s ; mesures indicatives 720p : 38,77&nbsp;% panneau (22,33 d&rsquo;&eacute;cart moyen).</td></tr>
+          <tr><th scope="row">E4 &Eacute;conomie</th><td>~85&nbsp;%</td><td>Structure et contenus principaux rendus depuis les mod&egrave;les purs partag&eacute;s.</td></tr>
+          <tr><th scope="row">E7 Options</th><td>~85&nbsp;%</td><td>Options et libell&eacute;s ; liste de r&eacute;glages simul&eacute;e.</td></tr>
+          <tr><th scope="row">Menu E (inventaire)</th><td>~85&nbsp;%</td><td>Grille et cadre rendus ; drag &amp; drop non interactif.</td></tr>
+          <tr><th scope="row">E3 Comp&eacute;tences</th><td>~75&ndash;80&nbsp;%</td><td>Hub des classes et cadre ; arbre de talents non rendu.</td></tr>
+          <tr><th scope="row">E5 Qu&ecirc;tes</th><td>~75&ndash;80&nbsp;%</td><td>Liste, filtres et badges ; mesures indicatives 720p : 18,39&nbsp;% panneau (11,62 d&rsquo;&eacute;cart moyen).</td></tr>
+          <tr><th scope="row">E6 &Eacute;quipement</th><td>~75&ndash;80&nbsp;%</td><td>&Eacute;quipement port&eacute; et cadre ; d&eacute;tails d&rsquo;emplacements simplifi&eacute;s.</td></tr>
+          <tr><th scope="row">E8 Coffres</th><td>~75&ndash;80&nbsp;%</td><td>Coffres &agrave; butin et tableau ; animations de roulette non simul&eacute;es.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="limites">
+    <h2>Limites honn&ecirc;tes</h2>
+    <div class="tableau">
+      <table>
+        <caption>Limites du previewer et de la parit&eacute; (2026-12-23)</caption>
+        <thead><tr><th scope="col">Point</th><th scope="col">Constat / port&eacute;e</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Arbre E3 non rendu</th><td>L&rsquo;&eacute;cran E3 Comp&eacute;tences affiche le hub et les classes, mais l&rsquo;<strong>arbre de talents n&rsquo;est pas rendu</strong> dans le previewer.</td></tr>
+          <tr><th scope="row">Drag menu E non interactif</th><td>Le <strong>glisser-d&eacute;poser</strong> du menu E (inventaire) n&rsquo;est pas interactif dans le previewer ; la grille et le cadre sont rendus, l&rsquo;interaction n&rsquo;est pas simul&eacute;e.</td></tr>
+          <tr><th scope="row"><code>PortKit</code> / <code>PortSkin</code> non alias&eacute;s</th><td><code>PortKit</code> a &eacute;t&eacute; extrait en classe pure partag&eacute;e, mais <code>PortSkin</code> n&rsquo;est pas encore alias&eacute; vers <code>PortKit</code> c&ocirc;t&eacute; mod : ses constantes/API publiques sont conserv&eacute;es, ce qui laisse une duplication r&eacute;siduelle &agrave; nettoyer dans un refactor ult&eacute;r&eacute;.</td></tr>
+          <tr><th scope="row">&Eacute;carts de r&eacute;ndu</th><td>AA TTF vs Caxton MSDF, ombres, fond monde absent, ic&ocirc;nes 2D vs 3D, DemoData vie 18/32 vs 20/32 : d&eacute;taill&eacute;s dans <a href="#parite">&Eacute;carts r&eacute;siduels</a> ; aucun &eacute;cart de contenu ou de g&eacute;om&eacute;trie constat&eacute; sur E1.</td></tr>
+          <tr><th scope="row">Fid&eacute;lit&eacute; E2&ndash;E8 / menu E</th><td>Estimations visuelles (~85&nbsp;% pour E2/E4/E7/menu E, ~75&ndash;80&nbsp;% pour E3/E5/E6/E8) ; seules E2 et E5 720p ont un diff chiffr&eacute; (indicatif).</td></tr>
+          <tr><th scope="row">Validation finale en jeu</th><td><strong>La validation finale en jeu reste la r&eacute;f&eacute;rence ; build 15 test&eacute;</strong> &mdash; retest badges PASS (4 r&eacute;solutions), boot serveur PASS (<code>Done (0.241s)</code>, 0 exception, arr&ecirc;t propre), <code>:mod:build</code> 842 tests verts, JAR build 15 <code>21 937 281 o</code> SHA-256 <code>38E0373D&hellip;212C</code>. Le previewer ne remplace pas le rendu Caxton MSDF, le monde ni les mod&egrave;les 3D.</td></tr>
+          <tr><th scope="row">Donn&eacute;es de d&eacute;mo</th><td>Les donn&eacute;es <code>demo</code> r&eacute;sident <strong>uniquement dans l&rsquo;outil</strong> (jamais inject&eacute;es en jeu) ; les &eacute;tats <code>empty</code>/<code>offline</code> sont des &eacute;tats simul&eacute;s.</td></tr>
+          <tr><th scope="row">Page statique</th><td>HTML5 + CSS embarqu&eacute;, sans JavaScript ni URL externe ; captures et images de parit&eacute; copi&eacute;es &agrave; l&rsquo;identique depuis <code>docs/rapports/captures/previewer-ui/</code> et son sous-dossier <code>diff/</code> (noms et SHA-256 inchang&eacute;s).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="retour-bas"><a href="../">&larr; Retour aux prototypes</a> &middot; <a href="../densite-ecrans-natifs/">Galerie densite-ecrans-natifs/</a> &middot; <a href="#outil">Haut de la galerie</a></p>
+</main>
+
+<footer>
+  <p>Tideworn &mdash; galerie du chantier <code>previewer-ui-java</code> &middot; 43 PNG (40&nbsp;893&nbsp;053 o d&rsquo;images : 22 captures + 21 images de parit&eacute;) + <code>summary.txt</code> &middot; sources versionn&eacute;es : <code>docs/briefs/previewer-ui-java.md</code>, <code>docs/plans/previewer-ui-java.md</code>, <code>ui-preview/</code>, <code>ui-shared/</code>, <code>tools/ui-preview.ps1</code>, <code>tools/ui-preview-diff.ps1</code>, captures <code>docs/rapports/captures/previewer-ui/</code> et <code>diff/summary.txt</code> ; preuves de publication <code>docs/rapports/captures/previewer-ui/publication-preuves.json</code> et <code>publication-http.txt</code> &middot; page statique sans JavaScript ni ressource externe.</p>
+</footer>
+
+</div>
+</body>
+</html>
