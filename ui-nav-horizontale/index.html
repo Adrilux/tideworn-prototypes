@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Tideworn — UI native Alpine Noir, previewer v0 : barre de navigation horizontale en haut, accents par page (8 couleurs), inventaire E séparé de la barre d'action et redimensionnement fiable. Captures avant/après au previewer ; captures en jeu et build 18 à venir (v1).">
-<title>Tideworn — UI native : navigation horizontale, accents par page, inventaire séparé, resize fiable (previewer v0)</title>
+<meta name="description" content="Tideworn — UI native Alpine Noir, implémenté build 18 : barre de navigation horizontale en haut, accents par page (8 couleurs), inventaire E séparé de la barre d'action et redimensionnement fiable. Captures avant/après au previewer (v0) et captures en jeu build 18 : resize réel, HUD, 9 écrans, drag &amp; drop, fallback.">
+<title>Tideworn — UI native : navigation horizontale, accents par page, inventaire séparé, resize fiable (implémenté — build 18)</title>
 <style>
 :root {
   --nuit: #070D17;
@@ -316,21 +316,22 @@ footer {
 <nav class="retour" aria-label="Navigation"><a href="../">&larr; Retour aux prototypes</a></nav>
 
 <header id="entete">
-  <p class="surtitre">Tideworn &middot; UI native &middot; Alpine Noir &middot; Previewer v0</p>
+  <p class="surtitre">Tideworn &middot; UI native &middot; Alpine Noir &middot; Implémenté — build 18</p>
   <h1>Tideworn &mdash; UI native : <span class="accent">navigation horizontale, accents par page, inventaire séparé, resize fiable</span></h1>
-  <p class="sous-titre">Previewer avant/après des 4 demandes sur l'UI native <strong>Alpine Noir</strong> : barre de navigation <strong>horizontale en haut</strong> (8 onglets icône + libellé), <strong>couleur d'accent propre à chaque page</strong>, <strong>inventaire E séparé</strong> de la barre d'action (27 cases + 9 cases) et <strong>redimensionnement recalculé à chaud</strong> (densité, layouts, hitboxes, HUD). Les captures en jeu et le build 18 restent à venir (v1).</p>
+  <p class="sous-titre">Les 4 demandes sur l'UI native <strong>Alpine Noir</strong> sont <strong>implémentées et vérifiées en jeu (build 18)</strong> : barre de navigation <strong>horizontale en haut</strong> (8 onglets icône + libellé), <strong>couleur d'accent propre à chaque page</strong>, <strong>inventaire E séparé</strong> de la barre d'action (27 cases + 9 cases) et <strong>redimensionnement recalculé à chaud</strong> (densité, layouts, hitboxes, HUD). La page conserve l'avant/après du previewer (v0) et ajoute les captures en jeu : barre + accents, resize réel (avant/après correctif), HUD, inventaire + drag &amp; drop, fallback sans Caxton.</p>
   <p class="badges">
     <span class="badge badge-date">Date 2026-12-23</span>
-    <span class="badge badge-previewer">Previewer &mdash; captures en jeu et build 18 à venir (v1)</span>
-    <span class="badge badge-avant">Avant / Après</span>
+    <span class="badge badge-apres">Implémenté — build 18</span>
+    <span class="badge badge-avant">Avant / Après previewer</span>
+    <span class="badge badge-previewer">Captures en jeu — build 18</span>
   </p>
   <ul class="essentiel">
-    <li><strong>JAR en cours</strong> : <code>tideworn-0.1.0.jar</code>, 21 675 103 o &mdash; <strong>build 18 en cours</strong> (SHA et manifeste signé pas encore livrés)</li>
-    <li><strong>Contenu</strong> : 31 PNG (14 <code>avant-*</code>, 16 <code>apres-*</code>, 1 <code>avant-menu-e-1080p</code> pour la paire zoom 1080p) + cette page</li>
-    <li><strong>Previewer Java local</strong> : mêmes composants <code>ui-shared</code> que le mod (<code>TopNavLayout</code>, <code>PortAccents</code>)</li>
-    <li><strong>Base conservée</strong> : verre / ardoise Alpine Noir, sémantique vie / mana / XP inchangée, zéro violet, jaune ou marron</li>
-    <li><strong>À venir (v1)</strong> : captures en jeu (resize réel, HUD, 9 écrans + accents, drag &amp; drop, fallback) et build 18 (JAR + manifeste)</li>
-    <li><strong>Preuves</strong> : captures sources <code>docs/rapports/captures/ui-nav-horizontale/{avant,apres}</code>, copies à l'identique dans <code>docs/publication/ui-nav-horizontale/</code></li>
+    <li><strong>JAR final</strong> : <code>tideworn-0.1.0.jar</code>, 21 675 465 o, SHA-256 <code>4BDF7D1108357812BF373291612439845F79C0266FADBF17A70C4DE1E02E3313</code> (<code>4BDF7D11&hellip;3313</code>) &mdash; build 18 signé (<code>4e14242</code>), livré dans <code>run\test-server\mods</code></li>
+    <li><strong>Tests</strong> : 847 PASSED / 0 FAILED, <code>check-lang</code> 0</li>
+    <li><strong>Contenu</strong> : 68 PNG &mdash; 31 PNG previewer v0 (14 <code>avant-*</code>, 16 <code>apres-*</code>, 1 <code>avant-menu-e-1080p</code>) + 37 captures en jeu <code>jeu-*</code> (resize, HUD, 9 écrans + accents, inventaire/drag, fallback) + cette page</li>
+    <li><strong>Rappel des 4 demandes</strong> : (1) resize fiable, (2) barre de navigation horizontale en haut, (3) accent par page (8 couleurs), (4) inventaire E séparé de la barre d'action</li>
+    <li><strong>Correctif clé</strong> : <code>0cda596</code> (snap sûr pour résolutions non entières), re-testé en 1700&times;1000, 1000&times;800, 1366&times;768 et 1080p</li>
+    <li><strong>Preuves</strong> : rapport <code>docs/rapports/ui-nav-horizontale-couleurs-test-en-jeu.md</code>, captures sources <code>docs/rapports/captures/ui-nav-horizontale/{avant,apres,jeu}</code>, copies à l'identique dans <code>docs/publication/ui-nav-horizontale/</code></li>
   </ul>
 </header>
 
@@ -342,7 +343,12 @@ footer {
     <li><a href="#avant-apres-e1">Avant / Après E1</a></li>
     <li><a href="#autres-ecrans">Avant / Après E2&ndash;E8 et menu E</a></li>
     <li><a href="#zoom-menu-e">Zoom menu E (1080p)</a></li>
-    <li><a href="#a-venir">À venir (v1)</a></li>
+    <li><a href="#jeu">En jeu — build 18</a></li>
+    <li><a href="#jeu-nav-accents">Jeu : barre + accents</a></li>
+    <li><a href="#jeu-resize">Jeu : resize réel</a></li>
+    <li><a href="#jeu-inventaire">Jeu : inventaire + drag</a></li>
+    <li><a href="#jeu-fallback">Jeu : fallback</a></li>
+    <li><a href="#timeline">Timeline</a></li>
     <li><a href="#limites">Limites</a></li>
     <li><a href="#galeries">Galeries existantes</a></li>
   </ul>
@@ -350,18 +356,18 @@ footer {
 
 <main>
 <section id="demandes">
-  <h2>Les 4 demandes &mdash; état au previewer (v0)</h2>
-  <p class="section-desc">Les quatre demandes de l'utilisateur sont implémentées dans le previewer (mêmes classes partagées que le mod) et illustrées ci-dessous avant / après. <strong>La validation en jeu reste à faire</strong> (v1) : c'est elle qui prouvera le resize réel, le HUD et le drag &amp; drop.</p>
+  <h2>Les 4 demandes &mdash; previewer (v0) et vérification en jeu (v1)</h2>
+  <p class="section-desc">Les quatre demandes de l'utilisateur sont implémentées dans le previewer (mêmes classes partagées que le mod) et illustrées ci-dessous avant / après. <strong>Toutes ont été vérifiées en jeu</strong> sur le build 18 (847 tests) : barre, accents au pixel, resize réel, HUD, inventaire séparé + drag &amp; drop et fallback sans Caxton ; voir la section <a href="#jeu">En jeu — build 18</a>.</p>
   <div class="table-cadre">
     <table>
-      <caption>Demandes, avant, après previewer, reste à prouver en jeu (v1)</caption>
+      <caption>Demandes, avant, après previewer, vérification en jeu (build 18)</caption>
       <thead>
         <tr>
           <th scope="col">#</th>
           <th scope="col">Demande</th>
           <th scope="col">Avant</th>
           <th scope="col">Après (previewer v0)</th>
-          <th scope="col">Reste à prouver (v1)</th>
+          <th scope="col">Vérifié en jeu (build 18)</th>
         </tr>
       </thead>
       <tbody>
@@ -370,28 +376,28 @@ footer {
           <td>Resize qui casse (fenêtre, plein écran)</td>
           <td>UI désalignée, éléments géants ou tronqués, HUD figé à la taille précédente</td>
           <td><strong>Corrigé</strong> : densité (<code>UiDensity</code>), layouts, hitboxes et HUD recalculés à chaud au changement de taille ; drag &amp; drop conservé</td>
-          <td>Resize réel 720p / 1080p / 1700&times;1000 / compact / 4K en jeu, HUD recalculé, clics corrects</td>
+          <td><strong>Vérifié</strong> : resize live 720p / 1080p / 1700&times;1000 / 1000&times;800 / 1366&times;768 / 4K / 2560&times;1440 ; bug D1 des résolutions non entières corrigé (<code>0cda596</code>) et re-testé, HUD recalculé sur 4 tailles, clics et drag justes (<a href="#jeu-resize">captures</a>)</td>
         </tr>
         <tr>
           <td><strong>2</strong></td>
           <td>Navigation verticale à gauche</td>
           <td>Rail vertical <code>PortNav</code> à gauche sur tous les écrans</td>
           <td><strong>Barre horizontale en haut</strong> (<code>PortTopNav</code>, <code>TopNavLayout</code>) : 8 onglets icône + libellé, onglet actif clairement marqué, compact en fenêtre étroite (icônes seules), touches 1&ndash;8 / 0 + Échap</td>
-          <td>Barre en jeu sur E1&ndash;E8 + menu E, clics et clavier 1&ndash;8 / 0, Échap, fenêtre étroite</td>
+          <td><strong>Vérifié</strong> : barre 8 onglets en jeu sur E1&ndash;E8 + menu E, clics réels, touches 1&ndash;8 / 0 et Échap, mode compact 1000&times;800 (<a href="#jeu-nav-accents">captures</a>)</td>
         </tr>
         <tr>
           <td><strong>3</strong></td>
           <td>Couleur d'accent par page</td>
           <td>Accent global glacier / émeraude unique</td>
           <td><strong>8 accents distincts</strong> (voir tableau ci-dessous, source <code>PortAccents.java</code>) appliqués à l'onglet actif (texte / soulignement / glow / fond) et à l'en-tête (eyebrow / titre / liseré / filet) ; base verre / ardoise et sémantique vie / mana / XP inchangées</td>
-          <td>Les 9 écrans + accents en jeu, contraste et lisibilité réels</td>
+          <td><strong>Vérifié</strong> : les 8 accents exacts au pixel dans l'onglet actif et l'en-tête des 9 écrans 1080p ; lisibilité en fallback vanilla (<a href="#jeu-nav-accents">captures</a>)</td>
         </tr>
         <tr>
           <td><strong>4</strong></td>
           <td>Inventaire E : 27 cases + 9 cases sans séparation</td>
           <td>Grille 9&times;4 continue, seule la bordure de sélection distingue la barre d'action</td>
           <td><strong>27 cases</strong> + <strong>espace net</strong> + libellé <strong>« Barre d'action »</strong> + <strong>cadre distinct</strong> pour les 9 cases ; drag &amp; drop et clavier conservés</td>
-          <td>Drag &amp; drop et clavier en jeu, y compris après resize</td>
+          <td><strong>Vérifié</strong> : 3 rangées + gap + « Barre d'action » + cadre distinct en jeu, drag &amp; drop réel avant et après resize, totaux conservés (<a href="#jeu-inventaire">captures</a>)</td>
         </tr>
       </tbody>
     </table>
@@ -666,26 +672,239 @@ footer {
   </div>
 </section>
 
-<section id="a-venir">
-  <h2>À venir (v1)</h2>
-  <p class="section-desc">Cette page est la <strong>v0 « previewer »</strong>. Elle sera complétée sur la même URL après la passe en jeu et le build 18, sans nouvelle galerie.</p>
+<section id="jeu">
+  <h2>En jeu &mdash; build 18</h2>
+  <p class="section-desc">Captures réelles prises en <strong>instance isolée</strong> (port 25576, serveur utilisateur 25565 intact) avec le client Fabric + Caxton, sur le JAR final <code>tideworn-0.1.0.jar</code> <strong>21 675 465 o</strong>, SHA-256 <code>4BDF7D1108357812BF373291612439845F79C0266FADBF17A70C4DE1E02E3313</code> (<code>4BDF7D11&hellip;3313</code>, build 847 PASSED). Le rapport de test est versionné dans <code>docs/rapports/ui-nav-horizontale-couleurs-test-en-jeu.md</code>. Les captures <code>jeu-e*-1080p</code>, <code>jeu-hud-*</code>, <code>jeu-menu-e-*</code> et <code>jeu-resize-*</code> datent du <strong>1ᵉʳ passage</strong> (JAR <code>6F1BCBC4&hellip;</code>, build 845) ; les captures <code>jeu-fix-*</code> et <code>jeu-fallback-*</code> viennent du <strong>re-test</strong> après correctif <code>0cda596</code> (JAR <code>4BDF7D11&hellip;</code>, build 847).</p>
+
+  <h3 id="jeu-nav-accents">Barre horizontale + accents par page <span class="compte">(9 écrans, 1080p)</span></h3>
+  <p class="section-desc">8 onglets en haut sur chaque écran, onglet actif coloré + en-tête assorti. Couleurs vérifiées au pixel sur les captures : Menu <span class="accent-menu">#6FD3FF</span>, Personnage <span class="accent-personnage">#FF7A8A</span>, Compétences <span class="accent-competences">#5AE6B5</span>, Argent <span class="accent-argent">#C9D6E8</span>, Quêtes <span class="accent-quetes">#3ED6D6</span>, Équipement <span class="accent-equipement">#8FB3FF</span>, Coffres <span class="accent-coffres">#FF9E6B</span>, Réglages <span class="accent-reglages">#A8B6C8</span>. Touches 1&ndash;8 / 0 et Échap vérifiées (1 Menu, 2 Personnage, 3 Compétences, 4 Argent, 5 Quêtes, 6 Équipement, 7 Coffres, 8 Réglages, 0 Menu, Échap ferme).</p>
+  <div class="grille">
+    <figure id="fig-jeu-e1-1080p">
+      <a href="./jeu-e1-1080p.png"><img src="./jeu-e1-1080p.png" alt="En jeu — E1 Menu 1080p : barre horizontale de 8 onglets en haut, onglet Menu actif glacier #6FD3FF et en-tête assorti" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-apres">En jeu</span> E1 Menu &mdash; 1080p, 8 onglets en haut, onglet actif et en-tête glacier <code>#6FD3FF</code><span class="nom">jeu-e1-1080p.png</span><span class="detail">Accent vérifié au pixel dans l'onglet actif (1920 px).</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-e2-1080p">
+      <a href="./jeu-e2-1080p.png"><img src="./jeu-e2-1080p.png" alt="En jeu — E2 Personnage 1080p : barre horizontale de 8 onglets, onglet Personnage actif corail #FF7A8A et en-tête corail" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-apres">En jeu</span> E2 Personnage &mdash; 1080p, onglet actif et en-tête corail <code>#FF7A8A</code><span class="nom">jeu-e2-1080p.png</span><span class="detail">Accent vérifié au pixel (546 px).</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-e3-1080p">
+      <a href="./jeu-e3-1080p.png"><img src="./jeu-e3-1080p.png" alt="En jeu — E3 Compétences 1080p : barre horizontale de 8 onglets, onglet Compétences actif émeraude #5AE6B5 et en-tête émeraude" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-apres">En jeu</span> E3 Compétences &mdash; 1080p, onglet actif et en-tête émeraude <code>#5AE6B5</code><span class="nom">jeu-e3-1080p.png</span><span class="detail">Accent vérifié au pixel (875 px).</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-e4-1080p">
+      <a href="./jeu-e4-1080p.png"><img src="./jeu-e4-1080p.png" alt="En jeu — E4 Argent 1080p : barre horizontale de 8 onglets, onglet Argent actif platine #C9D6E8 et en-tête platine" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-apres">En jeu</span> E4 Argent &mdash; 1080p, onglet actif et en-tête platine <code>#C9D6E8</code><span class="nom">jeu-e4-1080p.png</span><span class="detail">Accent vérifié au pixel (808 px).</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-e5-1080p">
+      <a href="./jeu-e5-1080p.png"><img src="./jeu-e5-1080p.png" alt="En jeu — E5 Quêtes 1080p : barre horizontale de 8 onglets, onglet Quêtes actif teal #3ED6D6 et en-tête teal" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-apres">En jeu</span> E5 Quêtes &mdash; 1080p, onglet actif et en-tête teal <code>#3ED6D6</code><span class="nom">jeu-e5-1080p.png</span><span class="detail">Accent vérifié au pixel (412 px).</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-e6-1080p">
+      <a href="./jeu-e6-1080p.png"><img src="./jeu-e6-1080p.png" alt="En jeu — E6 Équipement 1080p : barre horizontale de 8 onglets, onglet Équipement actif bleu acier #8FB3FF et en-tête bleu acier" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-apres">En jeu</span> E6 Équipement &mdash; 1080p, onglet actif et en-tête bleu acier <code>#8FB3FF</code><span class="nom">jeu-e6-1080p.png</span><span class="detail">Accent vérifié au pixel (492 px).</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-e7-1080p">
+      <a href="./jeu-e7-1080p.png"><img src="./jeu-e7-1080p.png" alt="En jeu — E7 Réglages 1080p : barre horizontale de 8 onglets, onglet Réglages actif ardoise #A8B6C8 et en-tête ardoise" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-apres">En jeu</span> E7 Réglages &mdash; 1080p, onglet actif et en-tête ardoise <code>#A8B6C8</code><span class="nom">jeu-e7-1080p.png</span><span class="detail">Accent vérifié au pixel (383 px).</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-e8-1080p">
+      <a href="./jeu-e8-1080p.png"><img src="./jeu-e8-1080p.png" alt="En jeu — E8 Coffres à butin 1080p : barre horizontale de 8 onglets, onglet Coffres à butin actif orange doux #FF9E6B et en-tête orange doux" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-apres">En jeu</span> E8 Coffres à butin &mdash; 1080p, onglet actif et en-tête orange doux <code>#FF9E6B</code><span class="nom">jeu-e8-1080p.png</span><span class="detail">Accent vérifié au pixel (573 px).</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-menu-e-1080p">
+      <a href="./jeu-menu-e-1080p.png"><img src="./jeu-menu-e-1080p.png" alt="En jeu — menu E inventaire 1080p : barre horizontale de 8 onglets, accent Menu glacier #6FD3FF, grille d'inventaire séparée de la barre d'action" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-apres">En jeu</span> Menu E inventaire &mdash; 1080p, barre horizontale 8 onglets, accent Menu glacier <code>#6FD3FF</code><span class="nom">jeu-menu-e-1080p.png</span><span class="detail">Même barre et mêmes accents sur l'écran inventaire.</span></figcaption>
+    </figure>
+  </div>
+  <p class="note"><strong>Inchangé</strong> en jeu : base verre / ardoise Alpine Noir, sémantique vie / mana / XP, icônes d'objets et de coffres ; aucun violet, jaune ou marron.</p>
+
+  <h3 id="jeu-resize">Resize réel &mdash; avant / après correctif <span class="compte">(D1)</span></h3>
+  <p class="section-desc">Resize <strong>live</strong> de la fenêtre avec un écran ouvert : 1280&times;720, 1920&times;1080, 1700&times;1000, 1000&times;800, 3840&times;2160 et 2560&times;1440 (plein écran). Le 1ᵉʳ passage a révélé le bug <strong>D1</strong> aux résolutions non entières (1700&times;1000, 1000&times;800) : rendu cassé, panneaux géants superposés, grille débordante. Le correctif <code>0cda596</code> (re-test OK) applique un <strong>snap logique &gt; 1 seulement pour les densités entières / demi</strong> : 1080p ne passe pas à 2 (snap 2 pour &times;1,5), 1700&times;1000, 1000&times;800 et 1366&times;768 restent en identité ; grille d'inventaire bornée, hitboxes et drag &amp; drop recalés.</p>
+
+  <h3 id="jeu-resize-avant">1ᵉʳ passage &mdash; avant correctif <span class="compte">(JAR <code>6F1BCBC4&hellip;</code>)</span></h3>
+  <div class="paire">
+    <figure id="fig-jeu-resize-1-720p-e1">
+      <a href="./jeu-resize-1-720p-e1.png"><img src="./jeu-resize-1-720p-e1.png" alt="En jeu — E1 Menu 1280×720 après resize live : barre horizontale et panneaux propres, échelle 1,0" width="1280" height="720" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-apres">En jeu</span> Resize 1 &mdash; 720p, E1 propre (échelle 1,0), écran conservé<span class="nom">jeu-resize-1-720p-e1.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-resize-2-1080p-e1">
+      <a href="./jeu-resize-2-1080p-e1.png"><img src="./jeu-resize-2-1080p-e1.png" alt="En jeu — E1 Menu 1920×1080 après resize live 720p vers 1080p : écran conservé, barre horizontale et en-tête glacier propres" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-apres">En jeu</span> Resize 2 &mdash; resize live 720p&rarr;1080p, écran E1 conservé, rendu propre (snap 2, échelle 1,5)<span class="nom">jeu-resize-2-1080p-e1.png</span></figcaption>
+    </figure>
+  </div>
+  <div class="paire">
+    <figure id="fig-jeu-resize-3-1700x1000-e1">
+      <a href="./jeu-resize-3-1700x1000-e1.png"><img src="./jeu-resize-3-1700x1000-e1.png" alt="En jeu — E1 Menu 1700×1000 après resize live, 1er passage cassé (D1) : encadrés géants superposés, textes tronqués, panneaux débordants" width="1700" height="1000" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-avant">Cassé — D1</span> Resize 3 &mdash; 1700&times;1000 (non entier), 1ᵉʳ passage : encadrés géants superposés, <code>Commande : /menu</code> chevauché, <code>Expérience</code> coupée<span class="nom">jeu-resize-3-1700x1000-e1.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-menu-e-resize-1700x1000">
+      <a href="./jeu-menu-e-resize-1700x1000.png"><img src="./jeu-menu-e-resize-1700x1000.png" alt="En jeu — menu E inventaire 1700×1000 après resize live, 1er passage cassé (D1) : grille débordante avec 10e colonne hors panneau et libellé Barre d'action masqué" width="1700" height="1000" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-avant">Cassé — D1</span> Menu E après resize 1700&times;1000, 1ᵉʳ passage : grille débordante (10ᵉ colonne hors panneau), libellé « Barre d'action » masqué<span class="nom">jeu-menu-e-resize-1700x1000.png</span></figcaption>
+    </figure>
+  </div>
+  <div class="paire">
+    <figure id="fig-jeu-resize-4-1000x800-e1-compact">
+      <a href="./jeu-resize-4-1000x800-e1-compact.png"><img src="./jeu-resize-4-1000x800-e1-compact.png" alt="En jeu — E1 Menu 1000×800 compact après resize live, 1er passage cassé (D1) : blocs bleus géants superposés, libellés tronqués" width="1000" height="800" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-avant">Cassé — D1</span> Resize 4 &mdash; 1000&times;800 (compact), 1ᵉʳ passage : blocs bleus géants sur la barre compacte, pied et libellés tronqués<span class="nom">jeu-resize-4-1000x800-e1-compact.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-resize-5-4k-e1">
+      <a href="./jeu-resize-5-4k-e1.png"><img src="./jeu-resize-5-4k-e1.png" alt="En jeu — E1 Menu 3840×2160 après resize live 4K : rendu propre, barre horizontale et en-tête glacier" width="3840" height="2160" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-apres">En jeu</span> Resize 5 &mdash; 4K fenêtré 3840&times;2160, rendu propre (échelle 3,0)<span class="nom">jeu-resize-5-4k-e1.png</span></figcaption>
+    </figure>
+  </div>
+  <div class="paire">
+    <figure id="fig-jeu-resize-6-fullscreen-e1">
+      <a href="./jeu-resize-6-fullscreen-e1.png"><img src="./jeu-resize-6-fullscreen-e1.png" alt="En jeu — E1 Menu 2560×1440 après bascule plein écran : rendu propre, barre horizontale et panneaux alignés" width="2560" height="1440" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-apres">En jeu</span> Resize 6 &mdash; plein écran 2560&times;1440, rendu propre (échelle 2,0)<span class="nom">jeu-resize-6-fullscreen-e1.png</span><span class="detail">Bascule <code>Window.setFullscreen(true)</code> ; obtenu en bordure 2560&times;1440 sans mode d'affichage dédié (voir Limites).</span></figcaption>
+    </figure>
+  </div>
+
+  <h3 id="jeu-resize-fix">Après correctif <code>0cda596</code> &mdash; re-test OK <span class="compte">(JAR <code>4BDF7D11&hellip;3313</code>, 847 tests)</span></h3>
+  <p class="section-desc">Même scénario rejoué avec le JAR final : 1700&times;1000, 1000&times;800, 1366&times;768 et 1080p propres, en-tête / panneaux / pied / barre horizontale alignés, grille d'inventaire bornée dans le panneau et hitboxes de drag &amp; drop justes après resize.</p>
+  <div class="paire">
+    <figure id="fig-jeu-fix-1700x1000-e1">
+      <a href="./jeu-fix-1700x1000-e1.png"><img src="./jeu-fix-1700x1000-e1.png" alt="En jeu après correctif — E1 Menu 1700×1000 : en-tête, panneaux, pied et barre horizontale alignés, aucun chevauchement" width="1700" height="1000" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-apres">Corrigé</span> E1 Menu &mdash; 1700&times;1000, échelle 1,3889, snap 1 (logique 1224&times;720) : en-tête, panneaux et pied propres<span class="nom">jeu-fix-1700x1000-e1.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-fix-1700x1000-menu-e">
+      <a href="./jeu-fix-1700x1000-menu-e.png"><img src="./jeu-fix-1700x1000-menu-e.png" alt="En jeu après correctif — menu E inventaire 1700×1000 : grille 9×3 complète dans le panneau, libellé Barre d'action, 9 cases hotbar dans un cadre distinct, stats lisibles" width="1700" height="1000" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-apres">Corrigé</span> Menu E &mdash; 1700&times;1000 : grille 9&times;3 complète (slot 80, 9 colonnes dans le panneau), « Barre d'action » + 9 cases hotbar, stats lisibles<span class="nom">jeu-fix-1700x1000-menu-e.png</span></figcaption>
+    </figure>
+  </div>
+  <div class="paire">
+    <figure id="fig-jeu-fix-1000x800-e1-compact">
+      <a href="./jeu-fix-1000x800-e1-compact.png"><img src="./jeu-fix-1000x800-e1-compact.png" alt="En jeu après correctif — E1 Menu 1000×800 compact : barre horizontale en icônes seules, panneaux dans le cadre, pied complet" width="1000" height="800" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-apres">Corrigé</span> E1 Menu &mdash; 1000&times;800, barre compacte icônes seules, panneaux complets, <code>Commande : /menu</code><span class="nom">jeu-fix-1000x800-e1-compact.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-fix-1000x800-menu-e">
+      <a href="./jeu-fix-1000x800-menu-e.png"><img src="./jeu-fix-1000x800-menu-e.png" alt="En jeu après correctif — menu E inventaire 1000×800 : barre compacte en icônes, grille 9×3 centrée, Barre d'action et 9 cases hotbar, stats 2×4 lisibles" width="1000" height="800" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-apres">Corrigé</span> Menu E &mdash; 1000×800 : barre compacte, grille 9&times;3 centrée, « Barre d'action » + 9 cases, stats 2&times;4 lisibles<span class="nom">jeu-fix-1000x800-menu-e.png</span></figcaption>
+    </figure>
+  </div>
+  <div class="paire">
+    <figure id="fig-jeu-fix-1366x768-e1">
+      <a href="./jeu-fix-1366x768-e1.png"><img src="./jeu-fix-1366x768-e1.png" alt="En jeu après correctif — E1 Menu 1366×768 : alignement propre de l'en-tête, des panneaux et de la barre horizontale" width="1366" height="768" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-apres">Corrigé</span> E1 Menu &mdash; 1366&times;768, échelle 1,0667, snap 1 : alignement propre<span class="nom">jeu-fix-1366x768-e1.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-fix-1080p-e1">
+      <a href="./jeu-fix-1080p-e1.png"><img src="./jeu-fix-1080p-e1.png" alt="En jeu après correctif — E1 Menu 1920×1080 : non-régression, rendu identique au 1er passage" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-apres">Corrigé</span> E1 Menu &mdash; 1920&times;1080, non-régression identique au 1ᵉʳ passage (snap 2, échelle 1,5)<span class="nom">jeu-fix-1080p-e1.png</span></figcaption>
+    </figure>
+  </div>
+
+  <h3 id="jeu-hud">HUD recalculé sur 4 tailles <span class="compte">(1ᵉʳ passage)</span></h3>
+  <p class="section-desc">HUD en jeu après changement de taille : minimap en haut à droite, boussole en haut au centre, quête en haut à gauche, carte de personnage en bas à gauche, hotbar + pouvoirs + barre XP en bas centrés, raccourcis en bas à droite ; positions recalculées entre tailles, aucun élément géant, coupé ou débordant. Le HUD n'est pas rendu par le previewer.</p>
+  <div class="paire">
+    <figure id="fig-jeu-hud-720p">
+      <a href="./jeu-hud-720p.png"><img src="./jeu-hud-720p.png" alt="En jeu — HUD 1280×720 : minimap, boussole, quête, carte, hotbar et raccourcis recalculés pour 720p" width="1280" height="720" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-apres">En jeu</span> HUD &mdash; 720p, éléments recalculés, aucun débordement<span class="nom">jeu-hud-720p.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-hud-1080p">
+      <a href="./jeu-hud-1080p.png"><img src="./jeu-hud-1080p.png" alt="En jeu — HUD 1920×1080 : minimap, boussole, quête, carte, hotbar et raccourcis recalculés pour 1080p" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-apres">En jeu</span> HUD &mdash; 1080p, éléments recalculés<span class="nom">jeu-hud-1080p.png</span></figcaption>
+    </figure>
+  </div>
+  <div class="paire">
+    <figure id="fig-jeu-hud-1700x1000">
+      <a href="./jeu-hud-1700x1000.png"><img src="./jeu-hud-1700x1000.png" alt="En jeu — HUD 1700×1000 : minimap, boussole, quête, carte, hotbar et raccourcis recalculés pour 1700×1000" width="1700" height="1000" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-apres">En jeu</span> HUD &mdash; 1700&times;1000, éléments recalculés<span class="nom">jeu-hud-1700x1000.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-hud-4k">
+      <a href="./jeu-hud-4k.png"><img src="./jeu-hud-4k.png" alt="En jeu — HUD 3840×2160 : minimap, boussole, quête, carte, hotbar et raccourcis recalculés pour 4K" width="3840" height="2160" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-apres">En jeu</span> HUD &mdash; 4K (3840&times;2160), éléments recalculés<span class="nom">jeu-hud-4k.png</span></figcaption>
+    </figure>
+  </div>
+
+  <h3 id="jeu-inventaire">Inventaire E séparé + drag &amp; drop <span class="compte">(1080p puis resize 1700&times;1000 / 1000&times;800)</span></h3>
+  <p class="section-desc">Inventaire E en jeu : <strong>3 rangées</strong> (27 cases) + <strong>gap</strong> + libellé <strong>« Barre d'action »</strong> + <strong>cadre distinct</strong> pour les 9 cases. Drag &amp; drop réel avant resize : dirt <strong>slot 9 &rarr; slot 10</strong> puis vers la <strong>barre d'action</strong> (slot 27, <code>inv[0]</code>). Après resize 1700&times;1000 (1ᵉʳ passage) : dirt <strong>slot 27 &rarr; slot 5</strong> (<code>inv[14]</code>) ; après correctif <code>0cda596</code> : dirt <code>inv[14] &rarr; inv[19]</code> en 1700&times;1000, puis <code>inv[19] &rarr; inv[3]</code> (barre d'action case 4) après resize 1000&times;800 ; <strong>totaux conservés</strong> (dirt 5, trident 1) à chaque étape.</p>
+  <div class="paire">
+    <figure id="fig-jeu-menu-e-separe-1080p">
+      <a href="./jeu-menu-e-separe-1080p.png"><img src="./jeu-menu-e-separe-1080p.png" alt="En jeu — menu E inventaire 1080p : 3 rangées de 27 cases, gap de 25 px logiques, libellé Barre d'action et cadre distinct pour les 9 cases" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-apres">En jeu</span> Menu E séparé &mdash; 1080p : 3 rangées + gap + libellé « Barre d'action » + cadre distinct<span class="nom">jeu-menu-e-separe-1080p.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-menu-e-drag-1-prise">
+      <a href="./jeu-menu-e-drag-1-prise.png"><img src="./jeu-menu-e-drag-1-prise.png" alt="En jeu — menu E 1080p, drag & drop : dirt pris en case 9 (inv 18) avant dépôt en case 10" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-apres">Drag</span> Prise 1 &mdash; 1080p : dirt pris au slot 9 (<code>inv[18]</code>), tenu par le curseur<span class="nom">jeu-menu-e-drag-1-prise.png</span></figcaption>
+    </figure>
+  </div>
+  <div class="paire">
+    <figure id="fig-jeu-menu-e-drag-2-prise">
+      <a href="./jeu-menu-e-drag-2-prise.png"><img src="./jeu-menu-e-drag-2-prise.png" alt="En jeu — menu E 1080p, drag & drop : dirt repris au slot 10 (inv 19) pour aller vers la barre d'action" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-apres">Drag</span> Prise 2 &mdash; 1080p : dirt repris au slot 10 (<code>inv[19]</code>) vers la barre d'action<span class="nom">jeu-menu-e-drag-2-prise.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-menu-e-drag-2-depose">
+      <a href="./jeu-menu-e-drag-2-depose.png"><img src="./jeu-menu-e-drag-2-depose.png" alt="En jeu — menu E 1080p, drag & drop : dirt déposé dans la barre d'action, slot 27 (inv 0), totaux conservés" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-apres">Drag</span> Dépôt 2 &mdash; 1080p : dirt déposé dans la barre d'action (slot 27 = <code>inv[0]</code>), totaux dirt 5 / trident 1 conservés<span class="nom">jeu-menu-e-drag-2-depose.png</span></figcaption>
+    </figure>
+  </div>
+  <div class="paire">
+    <figure id="fig-jeu-menu-e-resize-drag-prise">
+      <a href="./jeu-menu-e-resize-drag-prise.png"><img src="./jeu-menu-e-resize-drag-prise.png" alt="En jeu — menu E 1700×1000 (1er passage) après resize, drag & drop : dirt pris au slot 27, inv 0" width="1700" height="1000" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-avant">1ᵉʳ passage</span> Prise après resize 1700&times;1000 : dirt pris au slot 27 (<code>inv[0]</code>), hitboxes 1ᵉʳ passage<span class="nom">jeu-menu-e-resize-drag-prise.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-menu-e-resize-drag-depose">
+      <a href="./jeu-menu-e-resize-drag-depose.png"><img src="./jeu-menu-e-resize-drag-depose.png" alt="En jeu — menu E 1700×1000 (1er passage) après resize, drag & drop : dirt déposé au slot 5, inv 14, totaux conservés" width="1700" height="1000" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-avant">1ᵉʳ passage</span> Dépôt après resize 1700&times;1000 : dirt déposé au slot 5 (<code>inv[14]</code>), totaux dirt 5 / trident 1 conservés<span class="nom">jeu-menu-e-resize-drag-depose.png</span></figcaption>
+    </figure>
+  </div>
+  <div class="paire">
+    <figure id="fig-jeu-fix-1700x1000-menu-e-drag-prise">
+      <a href="./jeu-fix-1700x1000-menu-e-drag-prise.png"><img src="./jeu-fix-1700x1000-menu-e-drag-prise.png" alt="En jeu après correctif — menu E 1700×1000, drag & drop réel : dirt pris au slot 5 (inv 14)" width="1700" height="1000" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-apres">Corrigé</span> Drag 1700&times;1000 (après <code>0cda596</code>) &mdash; prise : dirt pris au slot 5 (<code>inv[14]</code>, 1ʳᵉ rangée col. 6)<span class="nom">jeu-fix-1700x1000-menu-e-drag-prise.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-fix-1700x1000-menu-e-drag-depose">
+      <a href="./jeu-fix-1700x1000-menu-e-drag-depose.png"><img src="./jeu-fix-1700x1000-menu-e-drag-depose.png" alt="En jeu après correctif — menu E 1700×1000, drag & drop réel : dirt déposé au slot 10 (inv 19), case visée = case reçue, totaux 5 et 1" width="1700" height="1000" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-apres">Corrigé</span> Drag 1700&times;1000 &mdash; dépôt : dirt au slot 10 (<code>inv[19]</code>), case visée = case reçue, totaux 5 / 1<span class="nom">jeu-fix-1700x1000-menu-e-drag-depose.png</span></figcaption>
+    </figure>
+  </div>
+  <div class="paire">
+    <figure id="fig-jeu-fix-1000x800-menu-e-drag-prise">
+      <a href="./jeu-fix-1000x800-menu-e-drag-prise.png"><img src="./jeu-fix-1000x800-menu-e-drag-prise.png" alt="En jeu après correctif — menu E 1000×800, drag & drop réel après resize : dirt pris au slot 10 (inv 19)" width="1000" height="800" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-apres">Corrigé</span> Drag après resize 1000&times;800 &mdash; prise : dirt pris au slot 10 (<code>inv[19]</code>, 2ᵉ rangée col. 1)<span class="nom">jeu-fix-1000x800-menu-e-drag-prise.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-fix-1000x800-menu-e-drag-depose">
+      <a href="./jeu-fix-1000x800-menu-e-drag-depose.png"><img src="./jeu-fix-1000x800-menu-e-drag-depose.png" alt="En jeu après correctif — menu E 1000×800, drag & drop réel après resize : dirt déposé dans la barre d'action case 4 (slot 30, inv 3), totaux 5 et 1" width="1000" height="800" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-apres">Corrigé</span> Drag après resize 1000&times;800 &mdash; dépôt : dirt dans la barre d'action case 4 (slot 30 = <code>inv[3]</code>), hitboxes recalés, totaux 5 / 1<span class="nom">jeu-fix-1000x800-menu-e-drag-depose.png</span></figcaption>
+    </figure>
+  </div>
+
+  <h3 id="jeu-fallback">Fallback sans Caxton <span class="compte">(1080p, re-test <code>0cda596</code>)</span></h3>
+  <p class="section-desc">Client relancé sans Caxton ni WebGUI : <code>Police Caxton absente : repli sur la police vanilla</code>. Le menu <code>/menu</code> s'ouvre, la barre horizontale et les accents restent lisibles, la police vanilla est pixelisée (attendu), aucun crash. Seul écart : libellé « Coffres à b&hellip; » tronqué (D6).</p>
+  <div class="paire">
+    <figure id="fig-jeu-fallback-e1-1080p">
+      <a href="./jeu-fallback-e1-1080p.png"><img src="./jeu-fallback-e1-1080p.png" alt="En jeu sans Caxton — E1 Menu 1080p : barre horizontale et accents lisibles en police vanilla pixelisée, panneaux complets, aucun crash" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-apres">Fallback</span> E1 Menu sans Caxton &mdash; 1080p : barre + accents lisibles, police vanilla pixelisée, pas de crash ; onglet 6 tronqué « Coffres à b&hellip; »<span class="nom">jeu-fallback-e1-1080p.png</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="timeline">
+  <h2>Timeline de la livraison</h2>
   <ul class="timeline">
-    <li><strong>Captures en jeu</strong> : resize réel 720p, 1080p, 1700&times;1000 (non 16:9), fenêtre compacte et 4K ; HUD recalculé (barres, minimap, toasts, indicateur <code>&minus;n</code>) ; 9 écrans + accents par page ; drag &amp; drop du menu E après resize ; fallback sans Caxton.</li>
-    <li><strong>Build 18</strong> : JAR final (manifeste signé, mêmes 15 mods, pas d'app-image), SHA-256, lignes de re-test collectionnées.</li>
-    <li><strong>Preuves</strong> : rapport de test en jeu versionné et preuves de publication v1.</li>
+    <li><strong>4 demandes</strong> : brief et plan ; previewer v0 conservé ci-dessus (barre horizontale, accents, inventaire séparé, resize).</li>
+    <li><strong>Resize R</strong> &mdash; commit <code>263a735</code> : hook <code>PortScreen.resize</code>, garde par frame, invalidation des caches du HUD, test pur de densité.</li>
+    <li><strong>Nav / accents / inventaire</strong> &mdash; commit <code>5bd9de8</code> : <code>TopNavLayout</code>, <code>PortAccents</code>, <code>PortTopNav</code>, <code>InventoryGridLayout</code>, <code>NativeInventoryScreen</code>, previewer raccordé ; build <strong>845 tests</strong>, JAR 21 675 103 o.</li>
+    <li><strong>Test en jeu (1ᵉʳ passage)</strong> : barre horizontale, 8 accents exacts au pixel et inventaire séparé OK ; mais <strong>D1 &mdash; résolutions non entières cassées</strong> (1700&times;1000, 1000&times;800).</li>
+    <li><strong>Correctif snap</strong> &mdash; commit <code>0cda596</code> : snap sûr pour densités non entières ; build <strong>847 tests</strong>, JAR 21 675 465 o SHA <code>4BDF7D11&hellip;3313</code>.</li>
+    <li><strong>Re-test correctif</strong> : 1700&times;1000, 1000&times;800, 1366&times;768, 1080p, drag &amp; drop, fallback sans Caxton : OK.</li>
+    <li><strong>Build 18 signé</strong> &mdash; commit <code>4e14242</code> : manifeste launcher vérifié, JAR livré dans <code>run\test-server\mods</code>.</li>
+    <li><strong>Galerie complétée</strong> : v0 &rarr; v1 sur la même URL, 31 + 37 = <strong>68 PNG</strong> (previewer + jeu).</li>
   </ul>
-  <p class="note note-emeraude"><strong>État actuel</strong> : JAR en cours <code>tideworn-0.1.0.jar</code>, 21 675 103 o &mdash; build 18 en cours ; aucun SHA ni manifeste signé publié à ce stade ; aucune capture en jeu dans cette v0.</p>
+  <p class="note note-emeraude"><strong>État livré</strong> : build 18 signé, JAR <code>tideworn-0.1.0.jar</code> 21 675 465 o, SHA-256 <code>4BDF7D1108357812BF373291612439845F79C0266FADBF17A70C4DE1E02E3313</code>, 847 tests PASSED, validé en jeu en instance isolée (0 échec sur les 13 critères après correctif, défauts résiduels esthétiques préexistants).</p>
 </section>
 
 <section id="limites">
   <h2>Limites</h2>
   <ul class="limites">
-    <li><strong>Previewer seulement pour l'instant</strong> : captures issues du previewer Java local (mêmes composants <code>ui-shared</code> que le mod), pas du serveur de jeu ; le build 18 et les captures en jeu arrivent en v1.</li>
-    <li><strong>Icônes de navigation non teintées</strong> : textures conservées ; le texte, la lueur et le soulignement sont pilotés par l'accent de page.</li>
-    <li><strong>Boutons primaires</strong> : ils restent glacier (pas de recoloration par page).</li>
-    <li><strong>Défauts préexistants E1 / E8 inchangés</strong> : chevauchements ou densités déjà présents avant la passe, identiques avant / après, hors périmètre.</li>
-    <li><strong>Validation en jeu à venir</strong> : resize réel pendant un écran ouvert, HUD, hitboxes après resize, drag &amp; drop et clavier du menu E, fallback sans Caxton.</li>
-    <li><strong>Paire menu E 1080p</strong> : la série <code>avant/</code> ne contenait que le 720p ; la capture avant 1080p vient d'une capture previewer 1080p antérieure de la même base Alpine Noir (rail vertical).</li>
+    <li><strong>Icônes d'onglets non teintées</strong> : les icônes gardent leur texture neutre ; le texte, la lueur et le soulignement de l'onglet actif sont pilotés par l'accent de la page.</li>
+    <li><strong>Boutons primaires</strong> : ils restent bleu glacier <code>#6FD3FF</code> sur toutes les pages (pas de recoloration par page).</li>
+    <li><strong>Troncatures / chevauchements préexistants</strong> : défauts E3 / E5 / E6 / E8 (en-têtes et descriptions serrés, noms d'équipement tronqués, info-bulle superposée au panneau détail) déjà présents avant la passe, hors périmètre.</li>
+    <li><strong>Fallback sans Caxton</strong> : police vanilla pixelisée et libellé de l'onglet 6 tronqué en « Coffres à b&hellip; » (D6).</li>
+    <li><strong>Plein écran</strong> : testé via bordure 2560&times;1440 sans mode d'affichage dédié (selon le rapport de test) ; le 4K a été testé en fenêtré 3840&times;2160.</li>
+    <li><strong>HUD</strong> : non rendu par le previewer ; captures <code>jeu-hud-*</code> prises au 1ᵉʳ passage (JAR <code>6F1BCBC4&hellip;</code>) et non re-capturées après le correctif de snap (qui ne touche que la densité UI).</li>
+    <li><strong><code>PortKit</code> / <code>PortSkin</code> non aliasés</strong> : aucun alias ajouté, le kit existant est conservé tel quel.</li>
+    <li><strong>Validation utilisateur</strong> : la pleine validation utilisateur reste à refaire via le launcher build 18 (test en instance isolée 25576 uniquement, serveur utilisateur 25565 intact).</li>
+    <li><strong>Paire menu E 1080p (previewer)</strong> : la capture avant 1080p provient d'une capture previewer antérieure de la même base Alpine Noir (rail vertical).</li>
   </ul>
 </section>
 
@@ -702,7 +921,7 @@ footer {
 </main>
 
 <footer>
-  <p>Tideworn &mdash; galerie <code>ui-nav-horizontale/</code> (v0 &mdash; previewer avant/après), 2026-12-23. Sources versionnées : <code>docs/publication/ui-nav-horizontale/index.html</code> et 31 PNG copiés à l'identique depuis <code>docs/rapports/captures/ui-nav-horizontale/{avant,apres}</code> (et une capture previewer 1080p pour la paire menu E). HTML5 + CSS embarqué, sans JavaScript ni ressource externe. Captures en jeu et build 18 à venir (v1).</p>
+  <p>Tideworn &mdash; galerie <code>ui-nav-horizontale/</code> (v1 &mdash; previewer avant/après + captures en jeu build 18), 2026-12-23. Sources versionnées : <code>docs/publication/ui-nav-horizontale/index.html</code> et 68 PNG copiés à l'identique depuis <code>docs/rapports/captures/ui-nav-horizontale/{avant,apres,jeu}</code> (31 previewer v0 dont une capture 1080p pour la paire menu E, 37 captures en jeu <code>jeu-*</code>). HTML5 + CSS embarqué, sans JavaScript ni ressource externe. Build 18 : JAR 21 675 465 o, SHA-256 <code>4BDF7D11&hellip;3313</code>, 847 tests.</p>
 </footer>
 </div>
 </body>
