@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Tideworn — suivi d'avancement de la nuit du 2026-12-24 : polish visuel UI native (Alpine Noir), audits joueur et chef designer, etapes A et B, arbre E3, build 19.">
+<meta name="description" content="Tideworn — suivi d'avancement de la nuit du 2026-12-24 : polish visuel UI native (Alpine Noir), audits joueur et chef designer, etapes A et B livrees, arbre E3 livre, test en jeu et build 19 en cours.">
 <title>Tideworn &mdash; Avancement de la nuit : polish visuel &amp; audits</title>
 <style>
 :root {
@@ -71,7 +71,9 @@ h2 { font-size: 1.02rem; margin: 12px 0 5px; color: var(--platine); }
 .avancees li.avenir { border-left-color: var(--avenir); color: var(--doux); }
 .avancees li strong { color: var(--texte); }
 .avancees .quand { color: var(--doux); font-size: 0.76rem; }
+.avancees .grille { margin-top: 6px; }
 code { font-family: ui-monospace, Consolas, monospace; font-size: 0.82em; color: var(--platine); background: #0b1626; padding: 0 3px; border-radius: 3px; }
+.pal { display: inline-block; width: 10px; height: 10px; border-radius: 2px; border: 1px solid var(--bord); vertical-align: -1px; margin: 0 2px 0 0; }
 section { scroll-margin-top: 8px; margin: 0 0 7px; }
 details {
   background: var(--carte); border: 1px solid var(--bord); border-radius: 9px;
@@ -116,31 +118,43 @@ footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
 
 <header>
 <h1>Tideworn &mdash; Avancement de la nuit : polish visuel &amp; audits</h1>
-<p class="meta">Date : 2026-12-24 &middot; Dernière mise à jour : 2026-12-24 00:30 (UTC+01:00) &middot; Chantier <code>audit-visuel-polish</code> &middot; branche <code>projet/tideworn</code></p>
-<div class="etat"><span class="badge">&#128260; En cours</span><span>&mdash; étape B (raretés, arbre E3) ; build 19 à venir</span></div>
+<p class="meta">Date : 2026-12-24 &middot; Dernière mise à jour : 2026-12-24 01:15 (UTC+01:00) &middot; Chantier <code>audit-visuel-polish</code> &middot; branche <code>projet/tideworn</code></p>
+<div class="etat"><span class="badge">&#128260; Étape B &amp; arbre E3 livrés (previewer, 848 tests)</span><span class="suite">&mdash; test en jeu et build 19 en cours</span></div>
 </header>
 
 <nav aria-label="Sommaire">
 <ul class="chips">
 <li><a href="#audits">&#9989; Audits</a></li>
 <li><a href="#etape-a">&#9989; Étape A</a></li>
-<li><a href="#etape-b">&#128260; Étape B</a></li>
-<li><a href="#arbre-e3">&#128260; Arbre E3</a></li>
-<li><a href="#corrections">&#9203; Corrections</a></li>
+<li><a href="#etape-b">&#9989; Étape B</a></li>
+<li><a href="#arbre-e3">&#9989; Arbre E3</a></li>
+<li><a href="#corrections">&#9989; Corrections (partiel)</a></li>
+<li><a href="#test-jeu">&#128260; Test en jeu</a></li>
 <li><a href="#build-19">&#9203; Build 19</a></li>
-<li><a href="#limites">&#9203; Limites</a></li>
+<li><a href="#limites">&#128260; Limites</a></li>
 </ul>
 </nav>
 
-<p class="squelette">Squelette initial &mdash; sections &#128260;/&#9203; complétées aux jalons suivants (même URL). Captures previewer de l'étape A seulement ; aucune capture jeu ni build 18 ici.</p>
+<p class="squelette">Page statique sans JavaScript ni ressource externe &mdash; mise à jour aux jalons suivants (même URL). Captures previewer 1080p / 720p / 4K des étapes A (préfixe <code>a-</code>) et B (préfixe <code>b-apres-</code>) ; aucune capture en jeu ni build 19 sur cette page.</p>
 
 <div class="avancees">
 <h2>Dernières avancées</h2>
 <ul>
+<li><strong>&#9989; Étape B + arbre E3 livrés</strong> <span class="quand">(commit <code>bd51eea</code>, 848 tests, JAR <code>21 698 199 o</code>, SHA <code>E93E9CB5&hellip;2DB7</code>, attendu build 19)</span> &mdash; raretés lootboxes (5 couleurs) et types de quêtes (3 couleurs), barre empilée + légende lisible, arbre E3 refondu (5 branches, connecteurs, états, détail, légende à gauche), corrections d'audits.
+<div class="grille">
+<figure><a href="./b-apres-e3-1080p.png"><img src="./b-apres-e3-1080p.png" alt="Étape B : arbre E3 refondu 1080p, 5 branches colorées, connecteurs et détail" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>B &mdash; Arbre E3 1080p</figcaption></figure>
+<figure><a href="./b-apres-e3-4k.png"><img src="./b-apres-e3-4k.png" alt="Étape B : arbre E3 refondu 4K, légende verticale à gauche" width="3840" height="2160" loading="lazy" decoding="async"></a><figcaption>B &mdash; Arbre E3 4K</figcaption></figure>
+<figure><a href="./b-apres-e8-1080p.png"><img src="./b-apres-e8-1080p.png" alt="Étape B : coffres à butin E8 1080p, raretés colorées, barre empilée et légende" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>B &mdash; E8 raretés 1080p</figcaption></figure>
+<figure><a href="./b-apres-e5-1080p.png"><img src="./b-apres-e5-1080p.png" alt="Étape B : quêtes E5 1080p, types Principale, Secondaire et Secrète colorés" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>B &mdash; E5 quêtes 1080p</figcaption></figure>
+<figure><a href="./b-apres-e2-1080p.png"><img src="./b-apres-e2-1080p.png" alt="Étape B : personnage E2 1080p, libellés élargis" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>B &mdash; E2 1080p</figcaption></figure>
+<figure><a href="./b-apres-e6-1080p.png"><img src="./b-apres-e6-1080p.png" alt="Étape B : équipement E6 1080p, nom d'objet complet" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>B &mdash; E6 1080p</figcaption></figure>
+<figure><a href="./b-apres-e7-1080p.png"><img src="./b-apres-e7-1080p.png" alt="Étape B : écran E7 1080p, aperçu HUD décalé" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>B &mdash; E7 1080p</figcaption></figure>
+</div>
+</li>
 <li><strong>&#9989; Étape A livrée</strong> <span class="quand">(commit <code>d3f43fa</code>)</span> &mdash; titres sans doublons et centrés, hover/focus arrondis 9-slice, accent de page sur toute l'UI, 9<sup>e</sup> onglet « Inventaire » (touches 1&ndash;8 / 9 / 0) et miniatures cliquables.</li>
 <li><strong>&#9989; Audits livrés</strong> &mdash; audit joueur + audit chef designer, note globale <strong>5,8/10</strong>. Top constats : en-têtes en collision, doublons/fantômes, hover rectangle, accent limité, raretés illisibles, E3 « Emplacement réservé », légende collée, inventaire E « Menu » actif.</li>
-<li class="encours"><strong>&#128260; En cours &mdash; étape B</strong> &mdash; raretés lootboxes (gris/vert/bleu/violet/orange) + barre/légende, types de quêtes (orange/bleu/violet), arbre E3 façon prototype (5 branches, connecteurs, rangs, états, détail, clavier/souris) + légende à gauche.</li>
-<li class="avenir"><strong>&#9203; À venir</strong> &mdash; corrections audits / « trouvés en route », previewer 1080p/4K, test en jeu isolé, build 19 + JAR (SHA), limites/reportés.</li>
+<li class="encours"><strong>&#128260; En cours</strong> &mdash; test en jeu groupé en instance isolée (captures à venir) ; build 19 : manifeste/JAR à venir.</li>
+<li class="avenir"><strong>&#9203; À venir</strong> &mdash; limites/reportés complétés, rapport final et clôture.</li>
 </ul>
 </div>
 
@@ -184,46 +198,82 @@ footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
 </section>
 
 <section id="etape-b">
-<details>
-<summary><span class="st">&#128260;</span>Étape B &mdash; contenus<span class="cnt">en cours</span></summary>
-<p>Raretés lootboxes (gris/vert/bleu/violet/orange) avec barre des chances et légende ; types de quêtes (orange/bleu/violet) ; arbre E3 refondu et légende à gauche ; corrections des audits. Captures et détails à compléter au jalon.</p>
+<details open>
+<summary><span class="st">&#9989;</span>Étape B &mdash; contenus<span class="cnt">livrée &middot; commit <code>bd51eea</code> &middot; previewer &middot; 848 tests</span></summary>
+<ul>
+<li><strong>Raretés lootboxes</strong> (5 existantes, pas de mythique) : <span class="pal" style="background:#B6C2D1"></span>common <code>#B6C2D1</code> gris &middot; <span class="pal" style="background:#56D68A"></span>uncommon <code>#56D68A</code> vert &middot; <span class="pal" style="background:#4E9FFF"></span>rare <code>#4E9FFF</code> bleu &middot; <span class="pal" style="background:#B07CFF"></span>epic <code>#B07CFF</code> violet &middot; <span class="pal" style="background:#FF9A3D"></span>legendary <code>#FF9A3D</code> orange &mdash; libellés/lignes/badges colorés, <strong>barre empilée agrégée par rareté</strong> avec séparations + <strong>légende pastille+nom+%</strong> lisible, « Solde insuffisant. » contenue dans la carte.</li>
+<li><strong>Types de quêtes</strong> : <span class="pal" style="background:#FF9A3D"></span>Principale orange <code>#FF9A3D</code> &middot; <span class="pal" style="background:#4E9FFF"></span>Secondaire bleu <code>#4E9FFF</code> &middot; <span class="pal" style="background:#B07CFF"></span>Secrète violet <code>#B07CFF</code> sur titres/lignes/badges/filtres (statuts « En cours » / « Suivie » distincts ; accent de page Quêtes teal conservé).</li>
+</ul>
+<div class="groupe-titre">Captures étape B (previewer)</div>
+<div class="grille">
+<figure><a href="./b-apres-e8-1080p.png"><img src="./b-apres-e8-1080p.png" alt="Étape B : coffres à butin E8 1080p, raretés colorées, barre empilée et légende" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>B &mdash; E8 Coffres à butin 1080p</figcaption></figure>
+<figure><a href="./b-apres-e8-720p.png"><img src="./b-apres-e8-720p.png" alt="Étape B : coffres à butin E8 720p, raretés et légende" width="1280" height="720" loading="lazy" decoding="async"></a><figcaption>B &mdash; E8 Coffres à butin 720p</figcaption></figure>
+<figure><a href="./b-apres-e5-1080p.png"><img src="./b-apres-e5-1080p.png" alt="Étape B : quêtes E5 1080p, types Principale, Secondaire et Secrète colorés" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>B &mdash; E5 Quêtes 1080p</figcaption></figure>
+</div>
 </details>
 </section>
 
 <section id="arbre-e3">
-<details>
-<summary><span class="st">&#128260;</span>Arbre E3 &mdash; façon prototype<span class="cnt">en cours</span></summary>
-<p>Rappel : le prototype de référence est <code>docs/design/prototypes/ecrans/competences.html</code> (branches, connecteurs, rangs, états, détail). Cible : 5 branches (Combat, Défense, Endurance, Exploration, Artisanat), états colorés, détail à droite, clavier/flèches/Entrée + souris, légende déplacée à gauche. Preuves à venir.</p>
+<details open>
+<summary><span class="st">&#9989;</span>Arbre E3 &mdash; façon prototype<span class="cnt">livré &middot; 5 branches &middot; commit <code>bd51eea</code></span></summary>
+<ul>
+<li><strong>5 branches colorées</strong> : Combat, Défense, Endurance, Exploration, Artisanat ; <strong>connecteurs</strong>/liens de prérequis et rangs.</li>
+<li><strong>États</strong> : débloquée, disponible, verrouillée, à venir (discret), sélectionnée ; placeholders discrets (plus de « Emplacement réservé » envahissant ni de traits rouges massifs).</li>
+<li><strong>Panneau détail</strong> + bouton « Débloquer » ; <strong>légende verticale à gauche hors panneau</strong> ; aide clavier en pied discret ; clavier/souris conservés ; vue Classes conservée.</li>
+</ul>
+<div class="groupe-titre">Captures arbre E3 (previewer)</div>
+<div class="grille">
+<figure><a href="./b-apres-e3-1080p.png"><img src="./b-apres-e3-1080p.png" alt="Étape B : arbre E3 refondu 1080p, 5 branches colorées, connecteurs et panneau détail" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>B &mdash; Arbre E3 1080p</figcaption></figure>
+<figure><a href="./b-apres-e3-4k.png"><img src="./b-apres-e3-4k.png" alt="Étape B : arbre E3 refondu 4K, légende verticale à gauche" width="3840" height="2160" loading="lazy" decoding="async"></a><figcaption>B &mdash; Arbre E3 4K</figcaption></figure>
+<figure><a href="./b-apres-e3-720p.png"><img src="./b-apres-e3-720p.png" alt="Étape B : arbre E3 refondu 720p, vue compacte" width="1280" height="720" loading="lazy" decoding="async"></a><figcaption>B &mdash; Arbre E3 720p</figcaption></figure>
+</div>
 </details>
 </section>
 
 <section id="corrections">
+<details open>
+<summary><span class="st">&#9989;</span>Corrections des audits et « trouvés en route »<span class="cnt">partiel &middot; commit <code>bd51eea</code></span></summary>
+<ul>
+<li><strong>Corrigés</strong> : <code>renderLabelValue</code> élargi (noms tronqués E2/E5/E6/E7), E6 nom d'objet complet, E7 aperçu HUD décalé (+3 px), badges à cheval et chevauchements d'en-têtes, « Solde insuffisant. » contenue dans la carte, statuts de quêtes distincts des types, hover/focus arrondis et accent de page propagé.</li>
+<li><strong>Reportés</strong> : HUD/minimap en jeu, rééquilibrage des vides E2/E4/E6, icônes d'onglets teintées, emblème 4K.</li>
+</ul>
+<div class="groupe-titre">Captures étape B (previewer)</div>
+<div class="grille">
+<figure><a href="./b-apres-e2-1080p.png"><img src="./b-apres-e2-1080p.png" alt="Étape B : personnage E2 1080p, libellés élargis" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>B &mdash; E2 Personnage 1080p</figcaption></figure>
+<figure><a href="./b-apres-e4-1080p.png"><img src="./b-apres-e4-1080p.png" alt="Étape B : écran E4 1080p" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>B &mdash; E4 1080p</figcaption></figure>
+<figure><a href="./b-apres-e6-1080p.png"><img src="./b-apres-e6-1080p.png" alt="Étape B : équipement E6 1080p, nom d'objet complet" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>B &mdash; E6 Équipement 1080p</figcaption></figure>
+<figure><a href="./b-apres-e7-1080p.png"><img src="./b-apres-e7-1080p.png" alt="Étape B : écran E7 1080p, aperçu HUD décalé" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>B &mdash; E7 1080p</figcaption></figure>
+</div>
+</details>
+</section>
+
+<section id="test-jeu">
 <details>
-<summary><span class="st">&#9203;</span>Corrections des audits et « trouvés en route »<span class="cnt">à venir</span></summary>
-<p>Liste des corrections retenues et des points reportés à compléter à l'étape B (en-têtes, badges, chevauchements, états vides, libellés, etc.).</p>
+<summary><span class="st">&#128260;</span>Test en jeu groupé (instance isolée)<span class="cnt">en cours &middot; captures à venir</span></summary>
+<p>Test en jeu groupé en cours en instance isolée (captures à venir) : E1&ndash;E8, arbre E3 clavier/souris, raretés lootboxes et quêtes, accents de page, inventaire E, resize et fallback, 0 erreur attendue.</p>
 </details>
 </section>
 
 <section id="build-19">
 <details>
-<summary><span class="st">&#9203;</span>Build 19 &mdash; JAR et test en jeu<span class="cnt">à venir</span></summary>
-<p>Test en jeu groupé en instance isolée (E1&ndash;E8, arbre E3, raretés, accents, inventaire E, resize, fallback), puis build 19 : JAR, manifeste signé et SHA-256 à publier ici. Previewer 1080p/4K également à venir.</p>
+<summary><span class="st">&#9203;</span>Build 19 &mdash; JAR et manifeste<span class="cnt">à venir</span></summary>
+<p>Manifeste/JAR à venir (autre agent) &mdash; build final <strong>848 tests PASSED</strong>, JAR <code>mod/build/libs</code> <strong>21 698 199 o</strong>, SHA-256 <code>E93E9CB5FAAD64E9DAE4FCA080411AAD4788F132817293887F05F3519F672DB7</code> ; manifeste launcher build 19 en cours/à venir.</p>
 </details>
 </section>
 
 <section id="limites">
 <details>
-<summary><span class="st">&#9203;</span>Limites et notes<span class="cnt">squelette initial</span></summary>
+<summary><span class="st">&#128260;</span>Limites et notes<span class="cnt">reportés à compléter</span></summary>
 <ul>
-<li>Squelette initial &mdash; sections &#128260;/&#9203; complétées aux jalons suivants, sur la même URL.</li>
-<li>Captures de l'étape A issues du previewer local uniquement ; aucune capture en jeu ni build 18 sur cette page.</li>
+<li><strong>Reportés</strong> : HUD/minimap en jeu, rééquilibrage des vides E2/E4/E6, icônes d'onglets teintées, emblème 4K.</li>
 <li>Page statique sans JavaScript, sans URL externe, sans ressource distante.</li>
-<li>Page mise à jour à chaque jalon.</li>
+<li>Captures previewer (étapes A et B) uniquement sur cette page ; aucune capture en jeu ni build 19 ici.</li>
+<li>Page mise à jour aux jalons suivants (même URL).</li>
 </ul>
 </details>
 </section>
 
-<footer>Tideworn &mdash; galerie <code>audit-visuel/</code> &middot; sources versionnées dans <code>docs/publication/audit-visuel/</code> &middot; squelette du 2026-12-24.</footer>
+<footer>Tideworn &mdash; galerie <code>audit-visuel/</code> &middot; sources versionnées dans <code>docs/publication/audit-visuel/</code> &middot; page mise à jour le 2026-12-24 (étape B, arbre E3).</footer>
 </div>
 </body>
 </html>
