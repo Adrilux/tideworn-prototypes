@@ -1,0 +1,7 @@
+﻿e1-720p : 1280x720 | pixels differents (> 16) = 4.39 % global, 3.99 % zone panneau | ecart moyen = 2.51 global, 1.98 panneau | PNG: e1-720p-side-by-side.png, e1-720p-diff.png, e1-720p-overlay.png
+e1-1080p : 1920x1080 | pixels differents (> 16) = 27.39 % global, 15.87 % zone panneau | ecart moyen = 9.32 global, 5.60 panneau | PNG: e1-1080p-side-by-side.png, e1-1080p-diff.png, e1-1080p-overlay.png
+e1-1080p-linear : 1920x1080 | pixels differents (> 16) = 23.97 % global, 9.95 % zone panneau | ecart moyen = 8.52 global, 4.29 panneau | PNG: e1-1080p-linear-side-by-side.png, e1-1080p-linear-diff.png, e1-1080p-linear-overlay.png
+e1-1440p : 2560x1440 | pixels differents (> 16) = 36.40 % global, 3.33 % zone panneau | ecart moyen = 10.20 global, 1.71 panneau | PNG: e1-1440p-side-by-side.png, e1-1440p-diff.png, e1-1440p-overlay.png
+e1-4k : 3840x2160 | pixels differents (> 16) = 36.67 % global, 3.79 % zone panneau | ecart moyen = 10.56 global, 2.31 panneau | PNG: e1-4k-side-by-side.png, e1-4k-diff.png, e1-4k-overlay.png
+e2-720p : 1280x720 | pixels differents (> 16) = 24.02 % global, 38.77 % zone panneau | ecart moyen = 13.99 global, 22.33 panneau | PNG: e2-720p-side-by-side.png, e2-720p-diff.png, e2-720p-overlay.png
+e5-720p : 1280x720 | pixels differents (> 16) = 12.49 % global, 18.39 % zone panneau | ecart moyen = 7.94 global, 11.62 panneau | PNG: e5-720p-side-by-side.png, e5-720p-diff.png, e5-720p-overlay.png
