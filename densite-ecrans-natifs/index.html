@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Galerie publique du chantier densite-ecrans-natifs de Tideworn : ecran E1 avant/apres refonte (grille de portails redondante supprimee, tableau de bord Profil/Quete/Pouvoirs/Equipement), correctif badges Caxton marges 5/2, E5/E2, build 15 et parite previewer Java, 23 PNG 720p/1080p/1440p/4K.">
+<title>Tideworn &mdash; Densit&eacute; des &eacute;crans natifs : E1 avant/apr&egrave;s et badges Caxton (galerie)</title>
+<meta name="theme-color" content="#0B1210">
+<style>
+:root {
+  --abysse: #0B1210;
+  --carte: #121C18;
+  --carte-bord: #27362F;
+  --or: #C9A24A;
+  --or-clair: #E8CE80;
+  --turquoise: #5CC9C2;
+  --texte: #EAF2F7;
+  --texte-doux: #C3D0CA;
+  --bordure: #2A3A34;
+  --ok: #7BD88F;
+  --ok-fond: #14261A;
+  --attention: #E8CE80;
+  --attention-fond: #2A2413;
+  --attente: #9FB3C8;
+  --attente-fond: #17222C;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--abysse);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.page { max-width: 1120px; margin: 0 auto; padding: 14px 14px 36px; }
+a { color: var(--or-clair); }
+a:hover, a:focus { color: #FFFFFF; }
+.retour { font-size: 0.95rem; margin: 0 0 10px; }
+header h1 { font-size: 1.55rem; line-height: 1.25; margin: 0.3rem 0 0.5rem; color: var(--or-clair); }
+.sous-titre { margin: 0 0 0.5rem; color: var(--texte); font-size: 1.02rem; }
+.date { margin: 0 0 0.7rem; color: var(--texte-doux); font-size: 0.88rem; }
+.intro { margin: 0 0 1rem; color: var(--texte-doux); }
+.badge-preview {
+  display: inline-block;
+  margin: 0 0 0.8rem;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: var(--attention-fond);
+  border: 1px solid var(--or);
+  color: var(--or-clair);
+}
+.avertissement {
+  background: var(--attention-fond);
+  border: 1px solid var(--or);
+  border-left: 4px solid var(--or);
+  border-radius: 10px;
+  padding: 10px 14px 12px;
+  margin: 0 0 1.1rem;
+  color: var(--texte);
+  font-size: 0.93rem;
+}
+.avertissement strong { color: var(--or-clair); }
+.fiche {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-left: 3px solid var(--or);
+  border-radius: 10px;
+  padding: 10px 14px 12px;
+  margin: 0 0 1.2rem;
+  font-size: 0.9rem;
+}
+.fiche h2 { margin: 0 0 6px; font-size: 1rem; border: none; padding: 0; }
+.fiche ul { margin: 0; padding-left: 1.15rem; }
+.fiche li { margin: 0 0 4px; color: var(--texte-doux); }
+.fiche strong { color: var(--texte); }
+.sommaire {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  padding: 10px 14px 12px;
+  margin: 0 0 1.2rem;
+}
+.sommaire h2 { margin: 0 0 6px; font-size: 1rem; border: none; padding: 0; }
+.sommaire ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.sommaire a { text-decoration: none; border-bottom: 1px dotted var(--or); }
+.sommaire .compte { color: var(--texte-doux); font-size: 0.85rem; }
+h2 {
+  font-size: 1.22rem;
+  margin: 2rem 0 0.4rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--bordure);
+  color: var(--or-clair);
+}
+h3 {
+  font-size: 1.03rem;
+  margin: 1.4rem 0 0.5rem;
+  color: var(--texte);
+}
+h3 .compte { color: var(--texte-doux); font-weight: 400; font-size: 0.86rem; }
+.section-desc { margin: 0 0 0.9rem; color: var(--texte-doux); font-size: 0.92rem; }
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+figure {
+  margin: 0;
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  overflow: hidden;
+}
+figure:target { scroll-margin-top: 12px; border-color: var(--or); box-shadow: 0 0 0 1px var(--or); }
+figure a { display: block; background: #0A0F0D; }
+img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+figcaption {
+  padding: 10px 13px;
+  font-size: 0.9rem;
+  color: var(--texte);
+  border-top: 1px solid var(--carte-bord);
+  overflow-wrap: anywhere;
+}
+figcaption .num { display: inline-block; min-width: 2.2em; color: var(--or-clair); font-weight: 700; }
+figcaption .titre { font-weight: 600; }
+figcaption .legende { display: block; margin-top: 4px; }
+figcaption .meta { display: block; margin-top: 4px; font-size: 0.8rem; color: var(--texte-doux); }
+figcaption .fichier { display: block; margin-top: 4px; font-size: 0.74rem; color: var(--texte-doux); overflow-wrap: anywhere; }
+.badge {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  border: 1px solid var(--bordure);
+  background: #0F1A16;
+  color: var(--texte-doux);
+}
+.badge-ok { background: var(--ok-fond); border-color: #2D5A3B; color: var(--ok); }
+.badge-attention { background: var(--attention-fond); border-color: #6B5A25; color: var(--attention); }
+.badge-attente { background: var(--attente-fond); border-color: #3A5068; color: var(--attente); }
+code {
+  background: #0F1A16;
+  border: 1px solid var(--bordure);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+.tableau { overflow-x: auto; margin: 0 0 1rem; }
+table { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
+caption { text-align: left; color: var(--texte-doux); font-size: 0.84rem; padding: 0 0 6px; }
+th, td { border: 1px solid var(--bordure); padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: #16231D; color: var(--or-clair); font-weight: 600; }
+tbody th { background: #121C18; color: var(--texte); font-weight: 600; }
+td code, th code { white-space: normal; }
+.statut { white-space: nowrap; font-weight: 700; }
+.statut-ok { color: var(--ok); }
+.statut-cours { color: var(--attention); }
+.statut-a-venir { color: var(--attente); }
+.notes {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-left: 3px solid var(--or);
+  border-radius: 10px;
+  padding: 10px 14px 12px;
+  margin: 0.6rem 0 1rem;
+  font-size: 0.9rem;
+}
+.notes h3 { margin: 0 0 6px; font-size: 0.98rem; color: var(--or-clair); }
+.notes ul { margin: 0; padding-left: 1.15rem; }
+.notes li { margin: 0 0 4px; color: var(--texte-doux); }
+.notes strong { color: var(--texte); }
+.liens { margin: 0 0 1rem; color: var(--texte-doux); font-size: 0.92rem; }
+.retour-bas { margin: 26px 0 0; font-size: 0.95rem; }
+footer {
+  margin-top: 2.2rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--bordure);
+  color: var(--texte-doux);
+  font-size: 0.84rem;
+}
+@media (min-width: 760px) {
+  .page { padding: 22px 22px 44px; }
+  header h1 { font-size: 1.9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+.summary {
+  background: #0F1A16;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 0 0 1rem;
+  overflow-x: auto;
+  font-size: 0.78rem;
+  color: var(--texte-doux);
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  white-space: pre;
+}
+.cmd {
+  background: #0F1A16;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 0 0 0.8rem;
+  overflow-x: auto;
+  font-size: 0.82rem;
+  color: var(--texte);
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  white-space: pre;
+}
+.paire h3 { margin-top: 1.1rem; }</style>
+</head>
+<body>
+<div class="page">
+
+<nav class="retour"><a href="../">&larr; Retour aux prototypes</a></nav>
+
+<header>
+  <h1>Tideworn &mdash; Densit&eacute; des &eacute;crans natifs : E1 avant/apr&egrave;s et badges Caxton</h1>
+  <p class="sous-titre">Galerie du chantier <code>densite-ecrans-natifs</code> : suppression de la grille de portails redondante de l&rsquo;&eacute;cran E1 &laquo;&nbsp;Menu&nbsp;&raquo; au profit d&rsquo;un <strong>tableau de bord</strong> (Profil/&Eacute;tat, Qu&ecirc;te suivie, Classe &amp; pouvoirs V/B/G/X, &Eacute;quipement) &agrave; donn&eacute;es r&eacute;elles, puis <strong>correctif des badges Caxton</strong> (marges 5/2) v&eacute;rifi&eacute; aux 4 r&eacute;solutions, build 15 et boot serveur.</p>
+  <p class="date">Derni&egrave;re mise &agrave; jour : 2026-12-23 &middot; 23 PNG (14 723 692 o d&rsquo;images) &middot; JAR build 15 <code>tideworn-0.1.0.jar</code> <strong>21 937 281 o</strong>, SHA-256 <code>38E0373D389440277BCB651B29B23E58136DC4994FF7508A8E9D21698BF8212C</code> &middot; <code>:mod:build</code> <strong>842 tests verts</strong></p>
+  <p class="intro"><strong>Verdict du retest badges (2026-12-23) : PASS</strong> &mdash; les libell&eacute;s cibl&eacute;s (<code>Principale</code>, <code>En cours</code>, <code>Suivie</code>, <code>Qu&ecirc;tes</code>, <code>Voir les comp&eacute;tences</code>, <code>Voir l&rsquo;&eacute;quipement</code>) sont contenus dans leurs cadres avec marges aux 4 r&eacute;solutions ; 0 exception Tideworn/rendu/mixin/protocole, 0 WebGUI/HTTP/SSE/Chromium, arr&ecirc;t propre. R&eacute;serve esth&eacute;tique document&eacute;e : pastilles d&rsquo;&eacute;tat E5 serr&eacute;es. Les limites honn&ecirc;tes sont list&eacute;es en fin de page (section <a href="#limites">&laquo;&nbsp;Limites honn&ecirc;tes&nbsp;&raquo;</a>).</p>
+</header>
+
+<div class="avertissement" role="note">
+  <strong>Nature des captures :</strong> captures r&eacute;elles du client de test local isol&eacute; (<code>run\test-server-ui-native</code>, <code>guiScale=1</code>, Caxton MSDF actif, client sans WebGUI), obtenues par harnais JDI sans vol de focus. Les captures <strong>avant</strong> montrent l&rsquo;ancien &eacute;cran E1 (grille de portails redondante) ; les captures <strong>apr&egrave;s</strong> montrent le tableau de bord apr&egrave;s le correctif des badges (marges 5/2). Le <strong>previewer Java</strong> (outil dev hors Minecraft) est pr&eacute;sent&eacute; dans la galerie <a href="../previewer-ui/">previewer-ui/</a> ; la validation finale en jeu reste la r&eacute;f&eacute;rence.
+</div>
+
+<nav class="sommaire" aria-label="Sommaire">
+  <h2>Sommaire</h2>
+  <ul>
+    <li><a href="#resume">R&eacute;sum&eacute; et timeline</a></li>
+    <li><a href="#avant-apres">Avant / apr&egrave;s E1 (4 r&eacute;solutions)</a> <span class="compte">(9 captures)</span></li>
+    <li><a href="#badges">D&eacute;tail badges Caxton</a> <span class="compte">(6 crops)</span></li>
+    <li><a href="#e5-e2">E5 et E2 apr&egrave;s correctif</a> <span class="compte">(8 captures)</span></li>
+    <li><a href="#previewer">Previewer Java et parit&eacute;</a></li>
+    <li><a href="#limites">Limites honn&ecirc;tes</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <section id="resume">
+    <h2>R&eacute;sum&eacute; et timeline</h2>
+    <p class="section-desc">Du constat &laquo;&nbsp;il y a beaucoup de vide&nbsp;&raquo; sur E1 jusqu&rsquo;au build 15 et &agrave; la parit&eacute; du previewer Java : les &eacute;tapes v&eacute;rifi&eacute;es le 2026-12-23.</p>
+    <div class="fiche">
+      <ul>
+        <li><strong>Probl&egrave;me</strong> : sur E1 &laquo;&nbsp;Menu&nbsp;&raquo;, le rail de navigation gauche (<code>PortNav</code>) et la grille de 7 portails &agrave; droite disaient deux fois la m&ecirc;me chose ; la zone basse restait vide (tuiles plafonn&eacute;es &agrave; <code>MAX_TILE_HEIGHT = 104</code>).</li>
+        <li><strong>D&eacute;cision</strong> : rail conserv&eacute; (homog&eacute;n&eacute;it&eacute; tous &eacute;crans), grille de portails supprim&eacute;e, remplac&eacute;e par un tableau de bord &agrave; donn&eacute;es r&eacute;elles en cache (<code>PlayerStateCache</code>, <code>ClassCache</code>, <code>QuestCache</code>, <code>SkillCache</code>, <code>GearModel</code>, &eacute;quipement joueur) &mdash; z&eacute;ro nouvelle donn&eacute;e serveur, z&eacute;ro nouveau payload.</li>
+        <li><strong>Disposition</strong> : <code>MainMenuLayout</code> pur 2 colonnes pleine hauteur (Profil 37&nbsp;%, Qu&ecirc;te 32&nbsp;%, Pouvoirs 33&nbsp;%, &Eacute;quipement reste ; bandes d&rsquo;acc&egrave;s 18&nbsp;px) ; bandeau XP en t&ecirc;te, barre d&rsquo;aide en bas ; clics sur bandes de titre vers E5/E3/E6 ; palier compact empil&eacute;.</li>
+        <li><strong>E2&ndash;E8</strong> : audit fait, aucun &eacute;cran retouch&eacute; par la refonte de densit&eacute; (voir <a href="#limites">limites</a>) ; seul le correctif g&eacute;n&eacute;ral des marges de badges Caxton s&rsquo;applique aux &eacute;crans qui en affichent (E1, E5, E2).</li>
+      </ul>
+    </div>
+    <div class="tableau">
+      <table>
+        <caption>Timeline d&rsquo;avancement du chantier <code>densite-ecrans-natifs</code> (2026-12-23)</caption>
+        <thead>
+          <tr><th scope="col">&Eacute;tape</th><th scope="col">Statut</th><th scope="col">D&eacute;tail / preuves</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">UI native 4K livr&eacute;e</th><td><span class="statut statut-ok">OK</span></td><td>JAR <code>tideworn-0.1.0.jar</code> 21&nbsp;915&nbsp;864&nbsp;o, SHA-256 <code>122EF87BD17BBFFFD9A1B4EB2A019A563D49F47F3D05A67C7221DBD544803A40</code>, 842 tests verts, Caxton MSDF ; galerie <code>ui-native-4k/</code> (72 PNG).</td></tr>
+          <tr><th scope="row">Build 14 distribu&eacute;</th><td><span class="statut statut-ok">OK</span></td><td>Manifeste launcher build 14 sign&eacute;, app-image reconstruite ; test en jeu launcher isol&eacute; + multi-joueurs 2 comptes locaux ; preview <code>build-14/</code> (27 PNG).</td></tr>
+          <tr><th scope="row">Densit&eacute; E1 (refonte)</th><td><span class="statut statut-ok">OK</span></td><td>Commits <code>72cf362</code> (tableau de bord E1) et <code>47840a8</code> (&eacute;tats pouvoirs compact) : grille de portails redondante supprim&eacute;e, tableau de bord Profil / Qu&ecirc;te / Pouvoirs / &Eacute;quipement en 2 colonnes pleine hauteur ; test cibl&eacute; layout 7 PASSED ; <code>:mod:build</code> 842 PASSED / 0 FAILED, <code>check-lang</code> 0 ; JAR interm&eacute;diaire 21&nbsp;928&nbsp;112&nbsp;o SHA <code>EDFF6F8E&hellip;AD92</code>.</td></tr>
+          <tr><th scope="row">Test en jeu densit&eacute;</th><td><span class="statut statut-ok">PASS avec r&eacute;serve mineure</span></td><td>720p/1080p/1440p/4K r&eacute;els (<code>sourceScale</code> 1/3/2/3) ; clics bandes Qu&ecirc;te/Pouvoirs/&Eacute;quipement vers E5/E3/E6 valid&eacute;s aux 4 r&eacute;solutions ; hors-bande sans effet ; rail/&Eacute;chap ; respawn/<code>/menu</code> + <code>keepInventory</code> ; HUD inchang&eacute; ; 0 exception/WebGUI. <strong>D&eacute;faut n&deg;1</strong> : libell&eacute;s badges/boutons d&eacute;bordant leur cadre.</td></tr>
+          <tr><th scope="row">Correctif badges Caxton (marges 5/2)</th><td><span class="statut statut-ok">OK</span></td><td>Commit <code>54065b7</code> : largeur mesur&eacute;e Caxton (~&times;1,36) prise en compte, marges badges 5/2 ; <code>:mod:build</code> final 842 PASSED / 0 FAILED, <code>check-lang</code> 0 ; JAR <strong>21 937 281 o</strong>, SHA-256 <code>38E0373D389440277BCB651B29B23E58136DC4994FF7508A8E9D21698BF8212C</code>.</td></tr>
+          <tr><th scope="row">Retest badges</th><td><span class="statut statut-ok">PASS</span></td><td>Libell&eacute;s cibl&eacute;s contenus avec marges aux 4 r&eacute;solutions (E1 720p/1080p/1440p/4K, E5 4 r&eacute;solutions, E2 720p) ; 0 exception/WebGUI ; arr&ecirc;t propre, ports libres, profil local de l&rsquo;utilisateur intact ; r&eacute;serve esth&eacute;tique : pastilles E5 serr&eacute;es (+2&nbsp;px sugg&eacute;r&eacute;s).</td></tr>
+          <tr><th scope="row">Manifeste launcher build 15</th><td><span class="statut statut-ok">OK</span></td><td>Commit <code>faed027</code> : m&ecirc;mes 15 mods, <code>createdAt</code> 2026-12-23T11:22:00Z ; mod&egrave;le suivi 6&nbsp;539&nbsp;o SHA-256 <code>7F81FE47&hellip;5A92</code> = dist ; <code>.sig</code> 89&nbsp;o (non lu) SHA <code>3639978D&hellip;CEC9</code> ; <code>:launcher:verifyManifest</code> OK ; pas de reconstruction app-image.</td></tr>
+          <tr><th scope="row">Boot serveur build 15</th><td><span class="statut statut-ok">PASS</span></td><td><code>run\test-server</code> : 4 mods (fabric-api, geckolib, lithium, tideworn 21&nbsp;937&nbsp;281&nbsp;o SHA <code>38E0373D&hellip;212C</code>), <code>Done (0.241s)</code>, 47 mods charg&eacute;s, 0 exception, arr&ecirc;t propre code 0, SQLite ferm&eacute;e, ports/verrous libres, profil local de l&rsquo;utilisateur intact.</td></tr>
+          <tr><th scope="row">Previewer Java 25 autonome</th><td><span class="statut statut-ok">OK</span></td><td>Rendu E1 (tableau de bord) + E2&ndash;E8 + menu E hors Minecraft (Swing/Java2D, sources pures partag&eacute;es <code>ui-shared</code>) ; parit&eacute; mesur&eacute;e vs captures en jeu ; galerie <a href="../previewer-ui/">previewer-ui/</a>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="avant-apres">
+    <h2>Avant / apr&egrave;s refonte E1 aux 4 r&eacute;solutions</h2>
+    <p class="section-desc">M&ecirc;mes &eacute;crans E1 &laquo;&nbsp;Menu&nbsp;&raquo; avant la refonte (rail + grille de 7 portails redondante, contenu tass&eacute; en haut) et apr&egrave;s la refonte + correctif badges (tableau de bord 2 colonnes pleine hauteur). Captures 1280&times;720, 1920&times;1080, 2560&times;1440 et 3840&times;2160 ; la 4K provient d&rsquo;une fen&ecirc;tre cach&eacute;e sur un &eacute;cran physique 2560&times;1440 (framebuffer r&eacute;el 3840&times;2160).</p>
+    <div class="grille">
+      <figure id="fig-01">
+        <a href="./avant-720p-e1.png"><img src="./avant-720p-e1.png" width="1280" height="720" alt="Avant &mdash; E1 720p : grille de portails redondante" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">01</span> <span class="titre">Avant &mdash; E1 720p : grille de portails redondante</span>
+          <span class="legende">Avant la refonte : rail de navigation gauche + grille de 7 portails redondante, panneau &laquo;&nbsp;Menu&nbsp;&raquo; court et grand vide sous les cartes (bas de panneau vide ~150&nbsp;px en 720p).</span>
+          <span class="meta">1280&times;720 &middot; 287&nbsp;491 o</span>
+          <span class="fichier">Fichier d'origine : avant-720p-e1.png</span>
+          <span class="badge badge-attention">Avant &middot; grille de portails</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-02">
+        <a href="./apres-fix-720p-e1.png"><img src="./apres-fix-720p-e1.png" width="1280" height="720" alt="Apr&egrave;s &mdash; E1 720p : tableau de bord" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">02</span> <span class="titre">Apr&egrave;s &mdash; E1 720p : tableau de bord</span>
+          <span class="legende">Apr&egrave;s refonte et correctif badges : colonne gauche &Eacute;tat du personnage (Profil, Vie/Mana/XP, soldes), colonne droite Qu&ecirc;te suivie, Classe &amp; pouvoirs V/B/G/X et &Eacute;quipement en pleine hauteur ; grille de portails supprim&eacute;e ; &eacute;tat sans qu&ecirc;te suivie.</span>
+          <span class="meta">1280&times;720 &middot; 293&nbsp;589 o</span>
+          <span class="fichier">Fichier d'origine : apres-fix-720p-e1.png</span>
+          <span class="badge badge-ok">Apr&egrave;s &middot; tableau de bord</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-03">
+        <a href="./apres-fix-720p-e1-suivie.png"><img src="./apres-fix-720p-e1-suivie.png" width="1280" height="720" alt="Apr&egrave;s &mdash; E1 720p avec qu&ecirc;te suivie" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">03</span> <span class="titre">Apr&egrave;s &mdash; E1 720p avec qu&ecirc;te suivie</span>
+          <span class="legende">M&ecirc;me &eacute;cran avec la qu&ecirc;te suivie &laquo;&nbsp;Le sel des mares&nbsp;&raquo; : badge Principale et bouton Qu&ecirc;tes contenus dans leur cadre apr&egrave;s correctif.</span>
+          <span class="meta">1280&times;720 &middot; 295&nbsp;393 o</span>
+          <span class="fichier">Fichier d'origine : apres-fix-720p-e1-suivie.png</span>
+          <span class="badge badge-ok">Apr&egrave;s &middot; marges 5/2</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-04">
+        <a href="./avant-1080p-e1.png"><img src="./avant-1080p-e1.png" width="1920" height="1080" alt="Avant &mdash; E1 1080p" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">04</span> <span class="titre">Avant &mdash; E1 1080p</span>
+          <span class="legende">Avant refonte en 1920&times;1080 (ppl 1,5) : m&ecirc;me grille de portails redondante et panneau trop court.</span>
+          <span class="meta">1920&times;1080 &middot; 964&nbsp;200 o</span>
+          <span class="fichier">Fichier d'origine : avant-1080p-e1.png</span>
+          <span class="badge badge-attention">Avant &middot; 1080p</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-05">
+        <a href="./apres-fix-1080p-e1.png"><img src="./apres-fix-1080p-e1.png" width="1920" height="1080" alt="Apr&egrave;s &mdash; E1 1080p" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">05</span> <span class="titre">Apr&egrave;s &mdash; E1 1080p</span>
+          <span class="legende">Tableau de bord en 1920&times;1080 : Profil/&Eacute;tat, Qu&ecirc;te suivie, Classe &amp; pouvoirs, &Eacute;quipement ; libell&eacute;s contenus avec marges.</span>
+          <span class="meta">1920&times;1080 &middot; 987&nbsp;787 o</span>
+          <span class="fichier">Fichier d'origine : apres-fix-1080p-e1.png</span>
+          <span class="badge badge-ok">Apr&egrave;s &middot; 1080p</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-06">
+        <a href="./avant-1440p-e1.png"><img src="./avant-1440p-e1.png" width="2560" height="1440" alt="Avant &mdash; E1 1440p" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">06</span> <span class="titre">Avant &mdash; E1 1440p</span>
+          <span class="legende">Avant refonte en 2560&times;1440 (ppl 2) : colonne droite en grille de portails, vide en bas.</span>
+          <span class="meta">2560&times;1440 &middot; 914&nbsp;777 o</span>
+          <span class="fichier">Fichier d'origine : avant-1440p-e1.png</span>
+          <span class="badge badge-attention">Avant &middot; 1440p</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-07">
+        <a href="./apres-fix-1440p-e1.png"><img src="./apres-fix-1440p-e1.png" width="2560" height="1440" alt="Apr&egrave;s &mdash; E1 1440p" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">07</span> <span class="titre">Apr&egrave;s &mdash; E1 1440p</span>
+          <span class="legende">Apr&egrave;s refonte et correctif (classe Guerrier des quais, &eacute;quipement 6/6, qu&ecirc;te Le sel des mares) : hauteur remplie, badges contenus.</span>
+          <span class="meta">2560&times;1440 &middot; 1&nbsp;225&nbsp;499 o</span>
+          <span class="fichier">Fichier d'origine : apres-fix-1440p-e1.png</span>
+          <span class="badge badge-ok">Apr&egrave;s &middot; 1440p</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-08">
+        <a href="./avant-4k-e1.png"><img src="./avant-4k-e1.png" width="3840" height="2160" alt="Avant &mdash; E1 4K" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">08</span> <span class="titre">Avant &mdash; E1 4K</span>
+          <span class="legende">Avant refonte en 3840&times;2160 (ppl 3) : grille de portails redondante et zones vides.</span>
+          <span class="meta">3840&times;2160 &middot; 1&nbsp;667&nbsp;826 o</span>
+          <span class="fichier">Fichier d'origine : avant-4k-e1.png</span>
+          <span class="badge badge-attention">Avant &middot; 4K</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-09">
+        <a href="./apres-fix-4k-e1.png"><img src="./apres-fix-4k-e1.png" width="3840" height="2160" alt="Apr&egrave;s &mdash; E1 4K" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">09</span> <span class="titre">Apr&egrave;s &mdash; E1 4K</span>
+          <span class="legende">Apr&egrave;s refonte et correctif en 3840&times;2160 : tableau de bord pleine hauteur, badges contenus avec marges.</span>
+          <span class="meta">3840&times;2160 &middot; 2&nbsp;198&nbsp;240 o</span>
+          <span class="fichier">Fichier d'origine : apres-fix-4k-e1.png</span>
+          <span class="badge badge-ok">Apr&egrave;s &middot; 4K</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="badges">
+    <h2>D&eacute;tail badges Caxton &mdash; avant / apr&egrave;s correctif</h2>
+    <p class="section-desc">D&eacute;faut n&deg;1 du test en jeu : les libell&eacute;s de badges de qu&ecirc;te (<code>Principale</code>, <code>En cours</code>, <code>Suivie</code>, <code>Secondaire</code>) et de boutons/badges d&rsquo;en-t&ecirc;te (<code>Qu&ecirc;tes</code>, <code>Voir les comp&eacute;tences</code>, <code>Voir l&rsquo;&eacute;quipement</code>) d&eacute;bordaient de leur cadre (largeur mesur&eacute;e sans le facteur Caxton ~&times;1,36). Correctif : marges badges <strong>5/2</strong> (commit <code>54065b7</code>). Les crops ci-dessous sont des extraits 1:1 de la colonne droite.</p>
+    <div class="grille">
+      <figure id="fig-10">
+        <a href="./04-720p-e1-quete-suivie.png"><img src="./04-720p-e1-quete-suivie.png" width="1280" height="720" alt="Avant correctif &mdash; E1 720p avec qu&ecirc;te suivie" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">10</span> <span class="titre">Avant correctif &mdash; E1 720p avec qu&ecirc;te suivie</span>
+          <span class="legende">&Eacute;tat interm&eacute;diaire apr&egrave;s la refonte, avant le correctif des badges : libell&eacute;s Principale / En cours / Suivie et boutons d&rsquo;acc&egrave;s d&eacute;bordant de leur cadre (d&eacute;faut n&deg;1 du test en jeu).</span>
+          <span class="meta">1280&times;720 &middot; 274&nbsp;376 o</span>
+          <span class="fichier">Fichier d'origine : 04-720p-e1-quete-suivie.png</span>
+          <span class="badge badge-attention">Avant correctif</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-11">
+        <a href="./zoom-720p-e1-entete-quete.png"><img src="./zoom-720p-e1-entete-quete.png" width="1101" height="168" alt="Avant correctif &mdash; zoom en-t&ecirc;te de qu&ecirc;te (720p)" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">11</span> <span class="titre">Avant correctif &mdash; zoom en-t&ecirc;te de qu&ecirc;te (720p)</span>
+          <span class="legende">Zoom de l&rsquo;en-t&ecirc;te de qu&ecirc;te en 720p : les libell&eacute;s d&eacute;bordent et se chevauchent (largeur mesur&eacute;e sans le facteur Caxton).</span>
+          <span class="meta">1101&times;168 &middot; 16&nbsp;693 o</span>
+          <span class="fichier">Fichier d'origine : zoom-720p-e1-entete-quete.png</span>
+          <span class="badge badge-attention">Avant correctif</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-12">
+        <a href="./crop-apres-fix-720p-e1-colonne-droite.png"><img src="./crop-apres-fix-720p-e1-colonne-droite.png" width="365" height="600" alt="Apr&egrave;s correctif &mdash; colonne droite E1 720p (crop 1:1)" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">12</span> <span class="titre">Apr&egrave;s correctif &mdash; colonne droite E1 720p (crop 1:1)</span>
+          <span class="legende">Crop 1:1 : badges Principale / En cours / Suivie et boutons Qu&ecirc;tes / Voir les comp&eacute;tences / Voir l&rsquo;&eacute;quipement contenus dans leur cadre avec marges.</span>
+          <span class="meta">365&times;600 &middot; 67&nbsp;602 o</span>
+          <span class="fichier">Fichier d'origine : crop-apres-fix-720p-e1-colonne-droite.png</span>
+          <span class="badge badge-ok">Apr&egrave;s &middot; marges 5/2</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-13">
+        <a href="./crop-apres-fix-1080p-e1-colonne-droite.png"><img src="./crop-apres-fix-1080p-e1-colonne-droite.png" width="548" height="898" alt="Apr&egrave;s correctif &mdash; colonne droite E1 1080p (crop 1:1)" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">13</span> <span class="titre">Apr&egrave;s correctif &mdash; colonne droite E1 1080p (crop 1:1)</span>
+          <span class="legende">Crop 1:1 en 1080p : m&ecirc;mes libell&eacute;s contenus dans leur cadre, marges visibles.</span>
+          <span class="meta">548&times;898 &middot; 187&nbsp;572 o</span>
+          <span class="fichier">Fichier d'origine : crop-apres-fix-1080p-e1-colonne-droite.png</span>
+          <span class="badge badge-ok">Apr&egrave;s &middot; 1080p</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-14">
+        <a href="./crop-apres-fix-1440p-e1-colonne-droite.png"><img src="./crop-apres-fix-1440p-e1-colonne-droite.png" width="745" height="1225" alt="Apr&egrave;s correctif &mdash; colonne droite E1 1440p (crop 1:1)" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">14</span> <span class="titre">Apr&egrave;s correctif &mdash; colonne droite E1 1440p (crop 1:1)</span>
+          <span class="legende">Crop 1:1 en 1440p : aucun d&eacute;bordement des badges et boutons.</span>
+          <span class="meta">745&times;1225 &middot; 274&nbsp;606 o</span>
+          <span class="fichier">Fichier d'origine : crop-apres-fix-1440p-e1-colonne-droite.png</span>
+          <span class="badge badge-ok">Apr&egrave;s &middot; 1440p</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-15">
+        <a href="./crop-apres-fix-4k-e1-colonne-droite.png"><img src="./crop-apres-fix-4k-e1-colonne-droite.png" width="1117" height="1837" alt="Apr&egrave;s correctif &mdash; colonne droite E1 4K (crop 1:1)" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">15</span> <span class="titre">Apr&egrave;s correctif &mdash; colonne droite E1 4K (crop 1:1)</span>
+          <span class="legende">Crop 1:1 en 4K : libell&eacute;s contenus avec marges.</span>
+          <span class="meta">1117&times;1837 &middot; 478&nbsp;647 o</span>
+          <span class="fichier">Fichier d'origine : crop-apres-fix-4k-e1-colonne-droite.png</span>
+          <span class="badge badge-ok">Apr&egrave;s &middot; 4K</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="e5-e2">
+    <h2>E5 et E2 apr&egrave;s correctif</h2>
+    <p class="section-desc">&Eacute;cran E5 Qu&ecirc;tes aux 4 r&eacute;solutions et &Eacute;cran E2 Comp&eacute;tences (720p) apr&egrave;s le correctif des marges : badges, filtres et boutons contenus. Les pastilles d&rsquo;&eacute;tat E5 (<code>6 active</code>, <code>1 &agrave; r&eacute;clamer</code>, <code>9 &agrave; venir</code>) restent serr&eacute;es contre les crochets d&eacute;coratifs (lisible, dans le cadre) : r&eacute;serve esth&eacute;tique signal&eacute;e dans le rapport de retest.</p>
+    <div class="grille">
+      <figure id="fig-16">
+        <a href="./zoom-720p-e5-badges.png"><img src="./zoom-720p-e5-badges.png" width="800" height="72" alt="Avant correctif &mdash; badges E5 720p (ancien zoom)" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">16</span> <span class="titre">Avant correctif &mdash; badges E5 720p (ancien zoom)</span>
+          <span class="legende">Ancien zoom des badges E5 avant correctif : le texte des libell&eacute;s d&eacute;borde de son cadre.</span>
+          <span class="meta">800&times;72 &middot; 5&nbsp;385 o</span>
+          <span class="fichier">Fichier d'origine : zoom-720p-e5-badges.png</span>
+          <span class="badge badge-attention">Avant correctif</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-17">
+        <a href="./apres-fix-720p-e5.png"><img src="./apres-fix-720p-e5.png" width="1280" height="720" alt="Apr&egrave;s &mdash; E5 Qu&ecirc;tes 720p" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">17</span> <span class="titre">Apr&egrave;s &mdash; E5 Qu&ecirc;tes 720p</span>
+          <span class="legende">Liste des qu&ecirc;tes apr&egrave;s correctif : filtres (Toutes 16, Principales 4, Secondaires 10, Secr&egrave;tes 2, &Eacute;v&eacute;nement &Agrave; venir) et badges contenus ; pastilles d&rsquo;&eacute;tat serr&eacute;es contre les crochets d&eacute;coratifs.</span>
+          <span class="meta">1280&times;720 &middot; 260&nbsp;215 o</span>
+          <span class="fichier">Fichier d'origine : apres-fix-720p-e5.png</span>
+          <span class="badge badge-ok">Apr&egrave;s &middot; E5</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-18">
+        <a href="./apres-fix-1080p-e5.png"><img src="./apres-fix-1080p-e5.png" width="1920" height="1080" alt="Apr&egrave;s &mdash; E5 Qu&ecirc;tes 1080p" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">18</span> <span class="titre">Apr&egrave;s &mdash; E5 Qu&ecirc;tes 1080p</span>
+          <span class="legende">E5 en 1920&times;1080 : badges et filtres contenus apr&egrave;s correctif.</span>
+          <span class="meta">1920&times;1080 &middot; 885&nbsp;874 o</span>
+          <span class="fichier">Fichier d'origine : apres-fix-1080p-e5.png</span>
+          <span class="badge badge-ok">Apr&egrave;s &middot; 1080p</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-19">
+        <a href="./apres-fix-1440p-e5.png"><img src="./apres-fix-1440p-e5.png" width="2560" height="1440" alt="Apr&egrave;s &mdash; E5 Qu&ecirc;tes 1440p" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">19</span> <span class="titre">Apr&egrave;s &mdash; E5 Qu&ecirc;tes 1440p</span>
+          <span class="legende">E5 en 2560&times;1440 : badges et filtres contenus apr&egrave;s correctif.</span>
+          <span class="meta">2560&times;1440 &middot; 1&nbsp;093&nbsp;778 o</span>
+          <span class="fichier">Fichier d'origine : apres-fix-1440p-e5.png</span>
+          <span class="badge badge-ok">Apr&egrave;s &middot; 1440p</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-20">
+        <a href="./apres-fix-4k-e5.png"><img src="./apres-fix-4k-e5.png" width="3840" height="2160" alt="Apr&egrave;s &mdash; E5 Qu&ecirc;tes 4K" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">20</span> <span class="titre">Apr&egrave;s &mdash; E5 Qu&ecirc;tes 4K</span>
+          <span class="legende">E5 en 3840&times;2160 : badges et filtres contenus apr&egrave;s correctif.</span>
+          <span class="meta">3840&times;2160 &middot; 1&nbsp;984&nbsp;208 o</span>
+          <span class="fichier">Fichier d'origine : apres-fix-4k-e5.png</span>
+          <span class="badge badge-ok">Apr&egrave;s &middot; 4K</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-21">
+        <a href="./crop-apres-fix-720p-e5-badges.png"><img src="./crop-apres-fix-720p-e5-badges.png" width="326" height="68" alt="Apr&egrave;s &mdash; badges E5 720p (crop 1:1)" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">21</span> <span class="titre">Apr&egrave;s &mdash; badges E5 720p (crop 1:1)</span>
+          <span class="legende">Badges Principale / En cours / Suivie contenus ; pastilles d&rsquo;&eacute;tat (6 active, 1 &agrave; r&eacute;clamer, 9 &agrave; venir) serr&eacute;es contre les crochets d&eacute;coratifs &mdash; lisible et dans le cadre (r&eacute;serve esth&eacute;tique).</span>
+          <span class="meta">326&times;68 &middot; 14&nbsp;351 o</span>
+          <span class="fichier">Fichier d'origine : crop-apres-fix-720p-e5-badges.png</span>
+          <span class="badge badge-attention">Apr&egrave;s &middot; pastilles serr&eacute;es (r&eacute;serve)</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-22">
+        <a href="./crop-apres-fix-1080p-e5-badges.png"><img src="./crop-apres-fix-1080p-e5-badges.png" width="492" height="104" alt="Apr&egrave;s &mdash; badges E5 1080p (crop 1:1)" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">22</span> <span class="titre">Apr&egrave;s &mdash; badges E5 1080p (crop 1:1)</span>
+          <span class="legende">Crop 1:1 en 1080p : badges contenus dans leur cadre ; m&ecirc;me r&eacute;serve esth&eacute;tique sur les pastilles d&rsquo;&eacute;tat.</span>
+          <span class="meta">492&times;104 &middot; 33&nbsp;962 o</span>
+          <span class="fichier">Fichier d'origine : crop-apres-fix-1080p-e5-badges.png</span>
+          <span class="badge badge-ok">Apr&egrave;s &middot; 1080p</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-23">
+        <a href="./apres-fix-720p-e2.png"><img src="./apres-fix-720p-e2.png" width="1280" height="720" alt="Apr&egrave;s &mdash; E2 Comp&eacute;tences 720p" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">23</span> <span class="titre">Apr&egrave;s &mdash; E2 Comp&eacute;tences 720p</span>
+          <span class="legende">&Eacute;cran E2 (SkillsScreen) : bouton D&eacute;bloquer contenu avec marges ; E2&ndash;E8 non retouch&eacute;s par la refonte de densit&eacute;.</span>
+          <span class="meta">1280&times;720 &middot; 311&nbsp;621 o</span>
+          <span class="fichier">Fichier d'origine : apres-fix-720p-e2.png</span>
+          <span class="badge badge-ok">Apr&egrave;s &middot; E2</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="previewer">
+    <h2>Previewer Java et parit&eacute;</h2>
+    <p class="section-desc">Le <strong>previewer UI Tideworn</strong> est un programme <strong>Java 25 autonome</strong> (Swing/Java2D, z&eacute;ro Minecraft, z&eacute;ro d&eacute;pendance externe runtime) qui rend les m&ecirc;mes &eacute;crans avec les m&ecirc;mes layouts/mod&egrave;les/constantes/assets partag&eacute;s (<code>ui-shared</code>). Il sert &agrave; it&eacute;rer sur les menus sans lancer de client Minecraft ; <strong>la validation finale en jeu reste la r&eacute;f&eacute;rence</strong>. Galerie d&eacute;di&eacute;e (captures, commandes, temps, diff, limites) : <a href="../previewer-ui/">galerie previewer-ui/</a>.</p>
+    <div class="tableau">
+      <table>
+        <caption>Parit&eacute; previewer Java vs captures Minecraft (apr&egrave;s correctif badges) &mdash; % de pixels diff&eacute;rents (seuil &gt; 16 par canal) et &eacute;cart moyen, zone panneau vs global</caption>
+        <thead>
+          <tr><th scope="col">Configuration</th><th scope="col">Panneau (%)</th><th scope="col">Global (%)</th><th scope="col">&Eacute;cart moyen panneau</th><th scope="col">Lecture</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">E1 720p</th><td><strong>3,99</strong></td><td>4,39</td><td>1,98</td><td>Parit&eacute; maximale ; &eacute;cart r&eacute;siduel AA TTF vs MSDF.</td></tr>
+          <tr><th scope="row">E1 1080p (nearest)</th><td><strong>15,87</strong></td><td>27,39</td><td>5,60</td><td>Filtrage nearest par d&eacute;faut ; &eacute;cart accentu&eacute; par l&rsquo;&eacute;chantillonnage et le fond monde absent.</td></tr>
+          <tr><th scope="row">E1 1080p (linear)</th><td><strong>9,95</strong></td><td>23,97</td><td>4,29</td><td>Option <code>--filter linear</code> : &eacute;cart panneau r&eacute;duit (textures liss&eacute;es).</td></tr>
+          <tr><th scope="row">E1 1440p</th><td><strong>3,33</strong></td><td>36,40</td><td>1,71</td><td>Parit&eacute; maximale ; global &eacute;lev&eacute; = fond monde Minecraft absent dans le previewer.</td></tr>
+          <tr><th scope="row">E1 4K</th><td><strong>3,79</strong></td><td>36,67</td><td>2,31</td><td>Parit&eacute; maximale ; m&ecirc;me origine pour le global.</td></tr>
+          <tr><th scope="row">E2 720p (indicatif)</th><td>38,77</td><td>24,02</td><td>22,33</td><td>Indicatif : &eacute;cran non optimis&eacute; en parit&eacute; fine (~85&nbsp;% de fid&eacute;lit&eacute; visuelle).</td></tr>
+          <tr><th scope="row">E5 720p (indicatif)</th><td>18,39</td><td>12,49</td><td>11,62</td><td>Indicatif : ~75&ndash;80&nbsp;% de fid&eacute;lit&eacute; visuelle.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">D&eacute;tail des &eacute;carts, captures du previewer et images side-by-side / diff / overlay : <a href="../previewer-ui/">galerie <code>previewer-ui/</code></a> et <code>../previewer-ui/#parite</code>.</p>
+  </section>
+
+  <section id="limites">
+    <h2>Limites honn&ecirc;tes</h2>
+    <div class="tableau">
+      <table>
+        <caption>Limites et r&eacute;serves du chantier <code>densite-ecrans-natifs</code> (2026-12-23)</caption>
+        <thead>
+          <tr><th scope="col">Point</th><th scope="col">Constat / port&eacute;e</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">E2&ndash;E8 non retouch&eacute;s</th><td>La refonte de densit&eacute; porte sur <strong>E1 seul</strong> ; l&rsquo;audit d&rsquo;E2&ndash;E8 a &eacute;t&eacute; fait mais aucun &eacute;cran n&rsquo;a &eacute;t&eacute; retouch&eacute; (vides r&eacute;siduels document&eacute;s comme limites). Seul le correctif g&eacute;n&eacute;ral des marges de badges Caxton s&rsquo;applique aux &eacute;crans qui affichent ces libell&eacute;s.</td></tr>
+          <tr><th scope="row">Pastilles E5 serr&eacute;es</th><td>Texte des pastilles d&rsquo;&eacute;tat E5 (<code>6 active</code>, <code>1 &agrave; r&eacute;clamer</code>, <code>9 &agrave; venir</code>) coll&eacute; aux crochets d&eacute;coratifs &agrave; toutes les r&eacute;solutions ; lisible et dans le cadre, mais r&eacute;serve esth&eacute;tique (padding ~2&nbsp;px sugg&eacute;r&eacute;, non appliqu&eacute;).</td></tr>
+          <tr><th scope="row">E1 compact non test&eacute;</th><td>La passe UI compacte n&rsquo;a pas &eacute;t&eacute; jou&eacute;e lors du test ; l&rsquo;option compte neuf <code>Neuf</code> a &eacute;t&eacute; abandonn&eacute;e (non n&eacute;cessaire, <code>apres-fix-720p-e1.png</code> couvre l&rsquo;&eacute;tat sans qu&ecirc;te suivie avec classe et &eacute;quipement r&eacute;els).</td></tr>
+          <tr><th scope="row">Badge <code>Secondaire</code> non observ&eacute;</th><td>Aucune qu&ecirc;te secondaire ouverte &agrave; l&rsquo;&eacute;cran lors du test ; cooldown hors p&eacute;rim&egrave;tre du retest.</td></tr>
+          <tr><th scope="row">Captures 720p/1080p r&eacute;utilis&eacute;es</th><td>Produites au passage pr&eacute;c&eacute;dent (12:24&ndash;12:31) et r&eacute;utilis&eacute;es ; seules 1440p et 4K (E1 + E5) ont &eacute;t&eacute; refaites dans la reprise (12:35&ndash;12:36). Les logs client 1080p/1440p ont &eacute;t&eacute; &eacute;cras&eacute;s par les relances successives (preuves : captures + <code>ctl.log</code> <code>winfo density</code>).</td></tr>
+          <tr><th scope="row">Fen&ecirc;tre 4K cach&eacute;e</th><td>Framebuffer r&eacute;el 3840&times;2160 obtenu en fen&ecirc;tre cach&eacute;e sur un &eacute;cran physique 2560&times;1440 (non affich&eacute; sur un &eacute;cran 4K physique).</td></tr>
+          <tr><th scope="row">Harnais JDI local</th><td>Outils craftwire non expos&eacute;s lors du test : pilotage par harnais JDI local (<code>UiJdi</code>, <code>uictl.ps1</code>), aucune modification de code pendant le test ; instance isol&eacute;e <code>run\test-server-ui-native</code> (port 25576, <code>online-mode=false</code>).</td></tr>
+          <tr><th scope="row">CSS et rendu</th><td>Cette page est statique (HTML5 + CSS embarqu&eacute;, sans JavaScript ni URL externe) ; les captures sont copi&eacute;es &agrave; l&rsquo;identique depuis <code>docs/rapports/captures/densite-ecrans-natifs/</code> (noms et SHA-256 inchang&eacute;s).</td></tr>
+          <tr><th scope="row">Validation finale</th><td>La validation en jeu reste la r&eacute;f&eacute;rence ; le previewer Java est un outil d&rsquo;it&eacute;ration (voir <a href="../previewer-ui/">previewer-ui/</a>).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="retour-bas"><a href="../">&larr; Retour aux prototypes</a> &middot; <a href="../previewer-ui/">Galerie previewer-ui/</a> &middot; <a href="#resume">Haut de la galerie</a></p>
+</main>
+
+<footer>
+  <p>Tideworn &mdash; galerie du chantier <code>densite-ecrans-natifs</code> &middot; 23 PNG (14 723 692 o d&rsquo;images) : 9 avant/apr&egrave;s E1, 6 d&eacute;tails badges, 8 E5/E2 &middot; sources versionn&eacute;es : <code>docs/briefs/densite-ecrans-natifs.md</code>, <code>docs/plans/densite-ecrans-natifs.md</code>, <code>docs/rapports/densite-ecrans-natifs-test-en-jeu.md</code>, <code>docs/rapports/densite-ecrans-natifs-retest-badges.md</code>, captures <code>docs/rapports/captures/densite-ecrans-natifs/</code> ; preuves de publication <code>docs/rapports/captures/densite-ecrans-natifs/publication-preuves.json</code> et <code>publication-http.txt</code> &middot; page statique sans JavaScript ni ressource externe.</p>
+</footer>
+
+</div>
+</body>
+</html>
