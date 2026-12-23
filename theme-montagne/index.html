@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tideworn - Thème Montagne moderne (structure conservée) : palette bleu nuit, acier, glacier, émeraude et argent, paires avant/après du previewer Java, captures en jeu du build 16, correctif des noms d'objets sans or, timeline et limites honnêtes.">
+<title>Tideworn — Thème Montagne moderne (structure conservée) — Avant / Après</title>
+<style>
+:root {
+  --nuit: #0B1220;
+  --ardoise: #111A2B;
+  --acier: #16233A;
+  --acier2: #1C2C46;
+  --acier3: #254063;
+  --argent: #C9D6E8;
+  --glacier: #7FD3FF;
+  --glacier-clair: #A9E4FF;
+  --emeraude: #54E0B0;
+  --ivoire: #EAF1F8;
+  --secondaire: #A9B8CC;
+  --desactive: #6F8098;
+  --vie: #E5484D;
+  --mana: #6EC6FF;
+  --xp: #54E0B0;
+  --danger: #FF6B81;
+  --bord: #263A56;
+  --bord-fort: #3E5A7C;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 12% 0%, #16233A 0%, rgba(22, 35, 58, 0) 42%),
+    radial-gradient(circle at 88% 8%, #1C2C46 0%, rgba(28, 44, 70, 0) 38%),
+    linear-gradient(180deg, #0B1220 0%, #111A2B 55%, #0B1220 100%);
+  background-attachment: fixed;
+  color: var(--ivoire);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.page { max-width: 1160px; margin: 0 auto; padding: 16px 16px 40px; }
+a { color: var(--glacier-clair); text-decoration-color: rgba(127, 211, 255, 0.55); text-underline-offset: 2px; }
+a:hover, a:focus { color: #FFFFFF; text-decoration-color: #FFFFFF; }
+a:focus-visible { outline: 2px solid var(--glacier); outline-offset: 2px; border-radius: 3px; }
+code {
+  background: #0D1829;
+  border: 1px solid var(--bord);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 0.86em;
+  color: var(--argent);
+  overflow-wrap: anywhere;
+}
+.retour { font-size: 0.93rem; margin: 0 0 14px; }
+.retour a { display: inline-block; padding: 4px 10px; border: 1px solid var(--bord); border-radius: 8px; background: rgba(22, 35, 58, 0.75); text-decoration: none; color: var(--argent); }
+.retour a:hover { border-color: var(--glacier); color: var(--ivoire); }
+header {
+  position: relative;
+  background: linear-gradient(160deg, #16233A 0%, #111A2B 62%, #0B1220 100%);
+  border: 1px solid var(--bord-fort);
+  border-top: 3px solid var(--argent);
+  border-radius: 14px;
+  padding: 20px 22px 18px;
+  margin: 0 0 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 34px rgba(3, 8, 16, 0.5);
+}
+header::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  width: 22px;
+  height: 22px;
+  transform: rotate(45deg);
+  border: 1px solid var(--glacier);
+  background: linear-gradient(135deg, rgba(201, 214, 232, 0.35), rgba(127, 211, 255, 0.15));
+  box-shadow: 0 0 14px rgba(127, 211, 255, 0.35);
+}
+header::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(201, 214, 232, 0), rgba(201, 214, 232, 0.65), rgba(127, 211, 255, 0.65), rgba(201, 214, 232, 0));
+}
+.surtitre { margin: 0 0 6px; color: var(--secondaire); font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; }
+header h1 {
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  line-height: 1.2;
+  margin: 0 0 8px;
+  color: var(--ivoire);
+  padding-right: 42px;
+}
+header h1 .conserved { color: var(--glacier); font-weight: 600; }
+.sous-titre { margin: 0 0 12px; color: var(--secondaire); font-size: 1.02rem; max-width: 82ch; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--bord-fort);
+  background: #0E1A2C;
+  color: var(--argent);
+  white-space: nowrap;
+}
+.badge-avant-apres { border-color: var(--glacier); color: var(--glacier-clair); background: rgba(127, 211, 255, 0.1); }
+.badge-date { border-color: var(--argent); color: var(--ivoire); }
+.badge-build { border-color: var(--emeraude); color: #9FF0D3; background: rgba(84, 224, 176, 0.1); }
+.badge-avant { border-color: var(--argent); color: var(--argent); }
+.badge-apres { border-color: var(--emeraude); color: #9FF0D3; background: rgba(84, 224, 176, 0.1); }
+.badge-fix { border-color: var(--glacier); color: var(--glacier-clair); background: rgba(127, 211, 255, 0.1); }
+.essentiel {
+  list-style: none;
+  margin: 0;
+  padding: 12px 0 0;
+  border-top: 1px dashed var(--bord-fort);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 6px 22px;
+  font-size: 0.92rem;
+  color: var(--secondaire);
+}
+.essentiel li::before { content: "◆ "; color: var(--glacier); font-size: 0.72em; vertical-align: 1px; }
+.essentiel strong { color: var(--ivoire); }
+.sommaire {
+  background: linear-gradient(180deg, rgba(22, 35, 58, 0.85), rgba(17, 26, 43, 0.85));
+  border: 1px solid var(--bord);
+  border-left: 3px solid var(--argent);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin: 0 0 22px;
+}
+.sommaire h2 { margin: 0 0 8px; font-size: 0.95rem; color: var(--argent); border: none; padding: 0; }
+.sommaire ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.sommaire a {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--bord-fort);
+  border-radius: 8px;
+  background: #0D1829;
+  color: var(--ivoire);
+  font-size: 0.86rem;
+  text-decoration: none;
+}
+.sommaire a:hover, .sommaire a:focus { border-color: var(--glacier); color: #FFFFFF; }
+h2 {
+  font-size: 1.24rem;
+  margin: 2.1rem 0 0.45rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--bord-fort);
+  color: var(--ivoire);
+  position: relative;
+}
+h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 9px;
+  height: 9px;
+  transform: rotate(45deg);
+  background: var(--glacier);
+  box-shadow: 0 0 10px rgba(127, 211, 255, 0.6);
+}
+h3 { font-size: 1.03rem; margin: 1.4rem 0 0.5rem; color: var(--argent); }
+h3 .compte { color: var(--secondaire); font-weight: 400; font-size: 0.86rem; }
+.section-desc { margin: 0 0 1rem; color: var(--secondaire); font-size: 0.94rem; max-width: 95ch; }
+.section-desc strong { color: var(--ivoire); }
+.palette {
+  list-style: none;
+  margin: 0 0 6px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 8px;
+}
+.palette li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  background: var(--acier);
+  border: 1px solid var(--bord);
+  border-radius: 9px;
+  padding: 7px 10px;
+  font-size: 0.88rem;
+  color: var(--secondaire);
+}
+.palette strong { color: var(--ivoire); }
+.pastille {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid rgba(234, 241, 248, 0.55);
+  flex: 0 0 auto;
+  box-shadow: inset 0 0 0 2px rgba(11, 18, 32, 0.35);
+}
+.c-nuit { background: #0B1220; }
+.c-acier { background: #16233A; }
+.c-acier2 { background: #1C2C46; }
+.c-acier3 { background: #254063; }
+.c-argent { background: #C9D6E8; }
+.c-glacier { background: #7FD3FF; }
+.c-emeraude { background: #54E0B0; }
+.c-ivoire { background: #EAF1F8; }
+.c-secondaire { background: #A9B8CC; }
+.c-vie { background: #E5484D; }
+.c-mana { background: #6EC6FF; }
+.c-xp { background: #54E0B0; }
+.c-danger { background: #FF6B81; }
+.note-palette {
+  margin: 10px 0 0;
+  padding: 10px 13px;
+  border: 1px solid var(--bord-fort);
+  border-left: 3px solid var(--emeraude);
+  border-radius: 9px;
+  background: rgba(22, 35, 58, 0.7);
+  color: var(--ivoire);
+  font-size: 0.92rem;
+}
+.motifs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 12px;
+}
+.motifs li {
+  background: linear-gradient(150deg, var(--acier2), var(--acier));
+  border: 1px solid var(--bord-fort);
+  border-radius: 11px;
+  padding: 11px 13px;
+  font-size: 0.9rem;
+  color: var(--secondaire);
+}
+.motifs strong { display: block; color: var(--ivoire); margin-bottom: 2px; }
+.motifs .picto { display: inline-block; color: var(--glacier); margin-right: 4px; }
+.grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: 16px; align-items: start; }
+.paire {
+  background: rgba(22, 35, 58, 0.68);
+  border: 1px solid var(--bord);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 0 0 16px;
+}
+.paire h3 { margin: 0 0 2px; color: var(--ivoire); }
+.paire .legende-paire { margin: 0 0 9px; color: var(--secondaire); font-size: 0.84rem; }
+.duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px; align-items: start; }
+figure {
+  margin: 0;
+  background: var(--acier);
+  border: 1px solid var(--bord);
+  border-radius: 10px;
+  overflow: hidden;
+}
+figure:target { border-color: var(--glacier); box-shadow: 0 0 0 1px var(--glacier); }
+figure a { display: block; background: #070D16; }
+img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+figcaption {
+  padding: 8px 10px 10px;
+  font-size: 0.85rem;
+  color: var(--ivoire);
+  border-top: 1px solid var(--bord);
+  overflow-wrap: anywhere;
+}
+figcaption .nom { display: block; margin-top: 4px; font-size: 0.76rem; color: var(--secondaire); }
+figcaption .detail { display: block; margin-top: 3px; color: var(--secondaire); font-size: 0.8rem; }
+.timeline { list-style: none; margin: 0 0 6px; padding: 0 0 0 18px; border-left: 2px solid var(--bord-fort); }
+.timeline li { position: relative; margin: 0 0 10px; padding: 0 0 0 16px; color: var(--secondaire); font-size: 0.93rem; }
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -25px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+  background: var(--glacier);
+  border: 1px solid #D9F2FF;
+}
+.timeline strong { color: var(--ivoire); }
+.limites { margin: 0; padding-left: 1.2rem; color: var(--secondaire); font-size: 0.93rem; }
+.limites li { margin: 0 0 6px; }
+.limites strong { color: var(--ivoire); }
+.liens { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 10px 0 0; padding: 0; }
+.liens a {
+  display: inline-block;
+  padding: 4px 11px;
+  border: 1px solid var(--bord-fort);
+  border-radius: 8px;
+  background: #0D1829;
+  text-decoration: none;
+  color: var(--argent);
+  font-size: 0.87rem;
+}
+.liens a:hover, .liens a:focus { border-color: var(--glacier); color: #FFFFFF; }
+footer {
+  margin: 2.4rem 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--bord-fort);
+  color: var(--secondaire);
+  font-size: 0.84rem;
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="page">
+<nav class="retour" aria-label="Navigation"><a href="../">&larr; Retour aux prototypes</a></nav>
+
+<header id="entete">
+  <p class="surtitre">Tideworn &middot; UI native &middot; Thème Montagne</p>
+  <h1>Tideworn — Thème Montagne moderne <span class="conserved">(structure conservée)</span></h1>
+  <p class="sous-titre">Reskin complet de l'UI native E1–E8, du menu E et du HUD : bleu nuit, acier, glacier, émeraude et argent. Mêmes écrans, mêmes positions, mêmes tailles, mêmes parcours — seule la peau change.</p>
+  <p class="badges">
+    <span class="badge badge-avant-apres">Avant / Après</span>
+    <span class="badge badge-date">Date 2026-12-23</span>
+    <span class="badge badge-build">Build 16 livré</span>
+  </p>
+  <ul class="essentiel">
+    <li><strong>JAR build 16</strong> : <code>tideworn-0.1.0.jar</code> — <strong>21 976 587 o</strong>, SHA-256 <code>BB553D7D…9466B</code></li>
+    <li><strong>Tests</strong> : <strong>842 tests verts</strong> (0 échec, 0 ignoré), <code>check-lang</code> 0 violation</li>
+    <li><strong>Kit</strong> : 389 assets régénérés 1×/<code>_hd</code>/<code>_hd2</code>, mêmes dimensions et 9-slice</li>
+    <li><strong>Re-test noms</strong> : PASS — aucun texte doré résiduel</li>
+  </ul>
+</header>
+
+<nav class="sommaire" id="sommaire" aria-label="Sommaire">
+  <h2>Sommaire</h2>
+  <ul>
+    <li><a href="#palette">Palette</a></li>
+    <li><a href="#motifs">Motifs montagne</a></li>
+    <li><a href="#avant-apres">Avant / Après (previewer Java)</a></li>
+    <li><a href="#jeu">Captures en jeu (build 16)</a></li>
+    <li><a href="#sans-or">Noms d'objets sans or</a></li>
+    <li><a href="#timeline">Timeline</a></li>
+    <li><a href="#limites">Limites honnêtes</a></li>
+  </ul>
+</nav>
+
+<main>
+<section id="palette">
+  <h2>Palette — bleu nuit, acier, glacier, émeraude, argent</h2>
+  <p class="section-desc">Direction moderne, propre et noble, avec une fantaisie légère. <strong>Zéro violet, zéro jaune, zéro marron dans l'interface.</strong> Les libellés restent inchangés (« Pièces d'or » est rendu en argent/cristal, jamais en doré).</p>
+  <ul class="palette">
+    <li><span class="pastille c-nuit" aria-hidden="true"></span><strong>Nuit</strong> <code>#0B1220</code> — fond, champs, cartes creusées</li>
+    <li><span class="pastille c-acier" aria-hidden="true"></span><strong>Acier</strong> <code>#16233A</code> — panneaux, boutons</li>
+    <li><span class="pastille c-acier2" aria-hidden="true"></span><strong>Acier clair</strong> <code>#1C2C46</code> — panneaux, onglets</li>
+    <li><span class="pastille c-acier3" aria-hidden="true"></span><strong>Acier hover</strong> <code>#254063</code> — survol, focus doux</li>
+    <li><span class="pastille c-argent" aria-hidden="true"></span><strong>Argent</strong> <code>#C9D6E8</code> — filets, bordures fines</li>
+    <li><span class="pastille c-glacier" aria-hidden="true"></span><strong>Glacier</strong> <code>#7FD3FF</code> — accent principal</li>
+    <li><span class="pastille c-emeraude" aria-hidden="true"></span><strong>Émeraude</strong> <code>#54E0B0</code> — succès, accents froids</li>
+    <li><span class="pastille c-ivoire" aria-hidden="true"></span><strong>Ivoire</strong> <code>#EAF1F8</code> — texte principal</li>
+    <li><span class="pastille c-secondaire" aria-hidden="true"></span><strong>Secondaire</strong> <code>#A9B8CC</code> — texte secondaire</li>
+    <li><span class="pastille c-vie" aria-hidden="true"></span><strong>Vie</strong> <code>#E5484D</code> — barre de vie</li>
+    <li><span class="pastille c-mana" aria-hidden="true"></span><strong>Mana</strong> <code>#6EC6FF</code> — barre de mana</li>
+    <li><span class="pastille c-xp" aria-hidden="true"></span><strong>XP</strong> <code>#54E0B0</code> — barre d'expérience</li>
+    <li><span class="pastille c-danger" aria-hidden="true"></span><strong>Danger</strong> <code>#FF6B81</code> — alertes, dégâts</li>
+  </ul>
+  <p class="note-palette">Phrase de garde : <strong>zéro violet, zéro jaune, zéro marron dans l'UI</strong> ; libellés inchangés (« Pièces d'or » en argent/cristal).</p>
+</section>
+
+<section id="motifs">
+  <h2>Motifs montagne — pics, neige, cristal, étoile</h2>
+  <p class="section-desc">Les motifs du port et des marais sont remplacés à dimensions, transparences et marges identiques.</p>
+  <ul class="motifs">
+    <li><strong><span class="picto">▲</span>Emblème E1</strong>Ancre → pics enneigés + cristal/étoile de givre (écusson argent-ardoise).</li>
+    <li><strong><span class="picto">◆</span>Rail</strong>Cristal / pic facetté argent-glacier à la place de l'ornement d'ancre.</li>
+    <li><strong><span class="picto">✧</span>Coins</strong>Éclat de givre fin argent/glacier sur les panneaux et cadres.</li>
+    <li><strong><span class="picto">✦</span>Boussole</strong>Étoile polaire fine argent/glacier (médaillon acier/argent).</li>
+    <li><strong><span class="picto">═</span>Filets</strong>Filets fins argent + losange de givre (séparateurs, titres, rubans acier).</li>
+  </ul>
+</section>
+
+<section id="avant-apres">
+  <h2>Avant / Après — previewer Java</h2>
+  <p class="section-desc">14 paires côte à côte (avant puis après) : E1 aux 4 résolutions, E2–E8 et menu E en 720p, états vide et hors-ligne. <strong>Structure/positions identiques, seule la peau change.</strong></p>
+
+  <article class="paire" id="paire-e1-720p">
+    <h3>E1 — 720p <span class="compte">(1280×720)</span></h3>
+    <p class="legende-paire">Structure/positions identiques, seule la peau change.</p>
+    <div class="duo">
+      <figure id="fig-avant-e1-720p">
+        <a href="./avant-e1-720p.png"><img src="./avant-e1-720p.png" alt="Avant — E1 720p, thème Port englouti (ancre, dorures, marais)" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-avant">Avant</span> E1 — 720p<span class="nom">avant-e1-720p.png</span></figcaption>
+      </figure>
+      <figure id="fig-apres-e1-720p">
+        <a href="./apres-e1-720p.png"><img src="./apres-e1-720p.png" alt="Après — E1 720p, thème Montagne moderne (bleu nuit, acier, glacier, émeraude, argent)" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-apres">Après</span> E1 — 720p<span class="nom">apres-e1-720p.png</span></figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="paire" id="paire-e1-1080p">
+    <h3>E1 — 1080p <span class="compte">(1920×1080)</span></h3>
+    <p class="legende-paire">Structure/positions identiques, seule la peau change.</p>
+    <div class="duo">
+      <figure id="fig-avant-e1-1080p">
+        <a href="./avant-e1-1080p.png"><img src="./avant-e1-1080p.png" alt="Avant — E1 1080p, thème Port englouti" width="1920" height="1080" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-avant">Avant</span> E1 — 1080p<span class="nom">avant-e1-1080p.png</span></figcaption>
+      </figure>
+      <figure id="fig-apres-e1-1080p">
+        <a href="./apres-e1-1080p.png"><img src="./apres-e1-1080p.png" alt="Après — E1 1080p, thème Montagne moderne" width="1920" height="1080" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-apres">Après</span> E1 — 1080p<span class="nom">apres-e1-1080p.png</span></figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="paire" id="paire-e1-1440p">
+    <h3>E1 — 1440p <span class="compte">(2560×1440)</span></h3>
+    <p class="legende-paire">Structure/positions identiques, seule la peau change.</p>
+    <div class="duo">
+      <figure id="fig-avant-e1-1440p">
+        <a href="./avant-e1-1440p.png"><img src="./avant-e1-1440p.png" alt="Avant — E1 1440p, thème Port englouti" width="2560" height="1440" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-avant">Avant</span> E1 — 1440p<span class="nom">avant-e1-1440p.png</span></figcaption>
+      </figure>
+      <figure id="fig-apres-e1-1440p">
+        <a href="./apres-e1-1440p.png"><img src="./apres-e1-1440p.png" alt="Après — E1 1440p, thème Montagne moderne" width="2560" height="1440" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-apres">Après</span> E1 — 1440p<span class="nom">apres-e1-1440p.png</span></figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="paire" id="paire-e1-4k">
+    <h3>E1 — 4K <span class="compte">(3840×2160)</span></h3>
+    <p class="legende-paire">Structure/positions identiques, seule la peau change.</p>
+    <div class="duo">
+      <figure id="fig-avant-e1-4k">
+        <a href="./avant-e1-4k.png"><img src="./avant-e1-4k.png" alt="Avant — E1 4K, thème Port englouti" width="3840" height="2160" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-avant">Avant</span> E1 — 4K<span class="nom">avant-e1-4k.png</span></figcaption>
+      </figure>
+      <figure id="fig-apres-e1-4k">
+        <a href="./apres-e1-4k.png"><img src="./apres-e1-4k.png" alt="Après — E1 4K, thème Montagne moderne" width="3840" height="2160" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-apres">Après</span> E1 — 4K<span class="nom">apres-e1-4k.png</span></figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="paire" id="paire-e2-720p">
+    <h3>E2 Personnage — 720p <span class="compte">(1280×720)</span></h3>
+    <p class="legende-paire">Structure/positions identiques, seule la peau change.</p>
+    <div class="duo">
+      <figure id="fig-avant-e2-720p">
+        <a href="./avant-e2-720p.png"><img src="./avant-e2-720p.png" alt="Avant — E2 Personnage 720p, thème Port englouti" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-avant">Avant</span> E2 — 720p<span class="nom">avant-e2-720p.png</span></figcaption>
+      </figure>
+      <figure id="fig-apres-e2-720p">
+        <a href="./apres-e2-720p.png"><img src="./apres-e2-720p.png" alt="Après — E2 Personnage 720p, thème Montagne moderne" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-apres">Après</span> E2 — 720p<span class="nom">apres-e2-720p.png</span></figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="paire" id="paire-e3-720p">
+    <h3>E3 Compétences — 720p <span class="compte">(1280×720)</span></h3>
+    <p class="legende-paire">Structure/positions identiques, seule la peau change.</p>
+    <div class="duo">
+      <figure id="fig-avant-e3-720p">
+        <a href="./avant-e3-720p.png"><img src="./avant-e3-720p.png" alt="Avant — E3 Compétences 720p, thème Port englouti" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-avant">Avant</span> E3 — 720p<span class="nom">avant-e3-720p.png</span></figcaption>
+      </figure>
+      <figure id="fig-apres-e3-720p">
+        <a href="./apres-e3-720p.png"><img src="./apres-e3-720p.png" alt="Après — E3 Compétences 720p, thème Montagne moderne" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-apres">Après</span> E3 — 720p<span class="nom">apres-e3-720p.png</span></figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="paire" id="paire-e4-720p">
+    <h3>E4 — 720p <span class="compte">(1280×720)</span></h3>
+    <p class="legende-paire">Structure/positions identiques, seule la peau change.</p>
+    <div class="duo">
+      <figure id="fig-avant-e4-720p">
+        <a href="./avant-e4-720p.png"><img src="./avant-e4-720p.png" alt="Avant — E4 720p, thème Port englouti" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-avant">Avant</span> E4 — 720p<span class="nom">avant-e4-720p.png</span></figcaption>
+      </figure>
+      <figure id="fig-apres-e4-720p">
+        <a href="./apres-e4-720p.png"><img src="./apres-e4-720p.png" alt="Après — E4 720p, thème Montagne moderne" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-apres">Après</span> E4 — 720p<span class="nom">apres-e4-720p.png</span></figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="paire" id="paire-e5-720p">
+    <h3>E5 Quêtes — 720p <span class="compte">(1280×720)</span></h3>
+    <p class="legende-paire">Structure/positions identiques, seule la peau change.</p>
+    <div class="duo">
+      <figure id="fig-avant-e5-720p">
+        <a href="./avant-e5-720p.png"><img src="./avant-e5-720p.png" alt="Avant — E5 Quêtes 720p, thème Port englouti" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-avant">Avant</span> E5 — 720p<span class="nom">avant-e5-720p.png</span></figcaption>
+      </figure>
+      <figure id="fig-apres-e5-720p">
+        <a href="./apres-e5-720p.png"><img src="./apres-e5-720p.png" alt="Après — E5 Quêtes 720p, thème Montagne moderne" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-apres">Après</span> E5 — 720p<span class="nom">apres-e5-720p.png</span></figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="paire" id="paire-e6-720p">
+    <h3>E6 Équipement — 720p <span class="compte">(1280×720)</span></h3>
+    <p class="legende-paire">Structure/positions identiques, seule la peau change.</p>
+    <div class="duo">
+      <figure id="fig-avant-e6-720p">
+        <a href="./avant-e6-720p.png"><img src="./avant-e6-720p.png" alt="Avant — E6 Équipement 720p, thème Port englouti" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-avant">Avant</span> E6 — 720p<span class="nom">avant-e6-720p.png</span></figcaption>
+      </figure>
+      <figure id="fig-apres-e6-720p">
+        <a href="./apres-e6-720p.png"><img src="./apres-e6-720p.png" alt="Après — E6 Équipement 720p, thème Montagne moderne" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-apres">Après</span> E6 — 720p<span class="nom">apres-e6-720p.png</span></figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="paire" id="paire-e7-720p">
+    <h3>E7 Options — 720p <span class="compte">(1280×720)</span></h3>
+    <p class="legende-paire">Structure/positions identiques, seule la peau change.</p>
+    <div class="duo">
+      <figure id="fig-avant-e7-720p">
+        <a href="./avant-e7-720p.png"><img src="./avant-e7-720p.png" alt="Avant — E7 Options 720p, thème Port englouti" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-avant">Avant</span> E7 — 720p<span class="nom">avant-e7-720p.png</span></figcaption>
+      </figure>
+      <figure id="fig-apres-e7-720p">
+        <a href="./apres-e7-720p.png"><img src="./apres-e7-720p.png" alt="Après — E7 Options 720p, thème Montagne moderne" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-apres">Après</span> E7 — 720p<span class="nom">apres-e7-720p.png</span></figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="paire" id="paire-e8-720p">
+    <h3>E8 Coffres — 720p <span class="compte">(1280×720)</span></h3>
+    <p class="legende-paire">Structure/positions identiques, seule la peau change.</p>
+    <div class="duo">
+      <figure id="fig-avant-e8-720p">
+        <a href="./avant-e8-720p.png"><img src="./avant-e8-720p.png" alt="Avant — E8 Coffres 720p, thème Port englouti" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-avant">Avant</span> E8 — 720p<span class="nom">avant-e8-720p.png</span></figcaption>
+      </figure>
+      <figure id="fig-apres-e8-720p">
+        <a href="./apres-e8-720p.png"><img src="./apres-e8-720p.png" alt="Après — E8 Coffres 720p, thème Montagne moderne" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-apres">Après</span> E8 — 720p<span class="nom">apres-e8-720p.png</span></figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="paire" id="paire-menu-e-720p">
+    <h3>Menu E Inventaire — 720p <span class="compte">(1280×720)</span></h3>
+    <p class="legende-paire">Structure/positions identiques, seule la peau change.</p>
+    <div class="duo">
+      <figure id="fig-avant-menu-e-720p">
+        <a href="./avant-menu-e-720p.png"><img src="./avant-menu-e-720p.png" alt="Avant — Menu E Inventaire 720p, thème Port englouti" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-avant">Avant</span> Menu E — 720p<span class="nom">avant-menu-e-720p.png</span></figcaption>
+      </figure>
+      <figure id="fig-apres-menu-e-720p">
+        <a href="./apres-menu-e-720p.png"><img src="./apres-menu-e-720p.png" alt="Après — Menu E Inventaire 720p, thème Montagne moderne" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-apres">Après</span> Menu E — 720p<span class="nom">apres-menu-e-720p.png</span></figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="paire" id="paire-e1-1080p-empty">
+    <h3>E1 — 1080p état vide <span class="compte">(1920×1080)</span></h3>
+    <p class="legende-paire">Structure/positions identiques, seule la peau change.</p>
+    <div class="duo">
+      <figure id="fig-avant-e1-1080p-empty">
+        <a href="./avant-e1-1080p-empty.png"><img src="./avant-e1-1080p-empty.png" alt="Avant — E1 1080p état vide, thème Port englouti" width="1920" height="1080" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-avant">Avant</span> E1 — 1080p vide<span class="nom">avant-e1-1080p-empty.png</span></figcaption>
+      </figure>
+      <figure id="fig-apres-e1-1080p-empty">
+        <a href="./apres-e1-1080p-empty.png"><img src="./apres-e1-1080p-empty.png" alt="Après — E1 1080p état vide, thème Montagne moderne" width="1920" height="1080" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-apres">Après</span> E1 — 1080p vide<span class="nom">apres-e1-1080p-empty.png</span></figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="paire" id="paire-e1-1080p-offline">
+    <h3>E1 — 1080p état hors-ligne <span class="compte">(1920×1080)</span></h3>
+    <p class="legende-paire">Structure/positions identiques, seule la peau change.</p>
+    <div class="duo">
+      <figure id="fig-avant-e1-1080p-offline">
+        <a href="./avant-e1-1080p-offline.png"><img src="./avant-e1-1080p-offline.png" alt="Avant — E1 1080p état hors-ligne, thème Port englouti" width="1920" height="1080" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-avant">Avant</span> E1 — 1080p hors-ligne<span class="nom">avant-e1-1080p-offline.png</span></figcaption>
+      </figure>
+      <figure id="fig-apres-e1-1080p-offline">
+        <a href="./apres-e1-1080p-offline.png"><img src="./apres-e1-1080p-offline.png" alt="Après — E1 1080p état hors-ligne, thème Montagne moderne" width="1920" height="1080" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-apres">Après</span> E1 — 1080p hors-ligne<span class="nom">apres-e1-1080p-offline.png</span></figcaption>
+      </figure>
+    </div>
+  </article>
+</section>
+
+<section id="jeu">
+  <h2>Captures en jeu — build 16</h2>
+  <p class="section-desc">E1 aux 4 résolutions + crops 1:1, E3, E8, menu E, E2, E5, HUD 720p/1080p et repli sans Caxton. Mêmes structures et positions qu'avant, thème montagne lisible à tous les paliers.</p>
+  <div class="grille">
+    <figure id="fig-jeu-e1-720p">
+      <a href="./jeu-e1-720p.png"><img src="./jeu-e1-720p.png" alt="En jeu — E1 720p, thème Montagne moderne" width="1280" height="720" loading="lazy" decoding="async"></a>
+      <figcaption>E1 — 720p<span class="detail">Emblème montagne/cristal, badges contenus, rail acier.</span><span class="nom">jeu-e1-720p.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-e1-1080p">
+      <a href="./jeu-e1-1080p.png"><img src="./jeu-e1-1080p.png" alt="En jeu — E1 1080p, thème Montagne moderne" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption>E1 — 1080p<span class="detail">Structure et positions identiques, peau montagne.</span><span class="nom">jeu-e1-1080p.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-e1-1440p">
+      <a href="./jeu-e1-1440p.png"><img src="./jeu-e1-1440p.png" alt="En jeu — E1 1440p, thème Montagne moderne" width="2560" height="1440" loading="lazy" decoding="async"></a>
+      <figcaption>E1 — 1440p<span class="detail">Lisibilité et contrastes conservés.</span><span class="nom">jeu-e1-1440p.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-e1-4k">
+      <a href="./jeu-e1-4k.png"><img src="./jeu-e1-4k.png" alt="En jeu — E1 4K, thème Montagne moderne" width="3840" height="2160" loading="lazy" decoding="async"></a>
+      <figcaption>E1 — 4K<span class="detail">Rendu net aux plus grands paliers.</span><span class="nom">jeu-e1-4k.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-crop-e1-720p">
+      <a href="./jeu-crop-e1-720p.png"><img src="./jeu-crop-e1-720p.png" alt="En jeu — crop 1:1 de E1 720p" width="595" height="590" loading="lazy" decoding="async"></a>
+      <figcaption>Crop 1:1 — E1 720p<span class="detail">Détail des panneaux et filets argent.</span><span class="nom">jeu-crop-e1-720p.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-crop-e1-4k">
+      <a href="./jeu-crop-e1-4k.png"><img src="./jeu-crop-e1-4k.png" alt="En jeu — crop 1:1 de E1 4K" width="1785" height="1770" loading="lazy" decoding="async"></a>
+      <figcaption>Crop 1:1 — E1 4K<span class="detail">Détail des motifs montagne et du cristal.</span><span class="nom">jeu-crop-e1-4k.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-e3-1080p">
+      <a href="./jeu-e3-1080p.png"><img src="./jeu-e3-1080p.png" alt="En jeu — E3 Compétences 1080p" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption>E3 Compétences — 1080p<span class="detail">Grille et arbre bleu nuit/acier, bordures sémantiques.</span><span class="nom">jeu-e3-1080p.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-e8-1080p">
+      <a href="./jeu-e8-1080p.png"><img src="./jeu-e8-1080p.png" alt="En jeu — E8 Coffres 1080p" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption>E8 Coffres — 1080p<span class="detail">Cartes acier, badges froids, icônes de coffres conservées.</span><span class="nom">jeu-e8-1080p.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-menu-e-1080p">
+      <a href="./jeu-menu-e-1080p.png"><img src="./jeu-menu-e-1080p.png" alt="En jeu — menu E Inventaire 1080p" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption>Menu E Inventaire — 1080p<span class="detail">Cadre, grille et rail bleu acier ; icônes d'objets conservées.</span><span class="nom">jeu-menu-e-1080p.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-e2-1080p">
+      <a href="./jeu-e2-1080p.png"><img src="./jeu-e2-1080p.png" alt="En jeu — E2 Personnage 1080p" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption>E2 Personnage — 1080p<span class="detail">Identité, statistiques et compétences recolorées.</span><span class="nom">jeu-e2-1080p.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-e5-720p">
+      <a href="./jeu-e5-720p.png"><img src="./jeu-e5-720p.png" alt="En jeu — E5 Quêtes 720p" width="1280" height="720" loading="lazy" decoding="async"></a>
+      <figcaption>E5 Quêtes — 720p<span class="detail">Filtres et onglets glacier/argent, badges verts/bleus.</span><span class="nom">jeu-e5-720p.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-hud-720p">
+      <a href="./jeu-hud-720p.png"><img src="./jeu-hud-720p.png" alt="En jeu — HUD harmonisé 720p" width="1280" height="720" loading="lazy" decoding="async"></a>
+      <figcaption>HUD — 720p<span class="detail">Vie rouge froid, mana bleu glacé, barres et minimap harmonisées.</span><span class="nom">jeu-hud-720p.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-hud-1080p">
+      <a href="./jeu-hud-1080p.png"><img src="./jeu-hud-1080p.png" alt="En jeu — HUD harmonisé 1080p" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption>HUD — 1080p<span class="detail">Mêmes positions et tailles, couleurs du thème uniquement.</span><span class="nom">jeu-hud-1080p.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-fallback-e1-1080p">
+      <a href="./jeu-fallback-e1-1080p.png"><img src="./jeu-fallback-e1-1080p.png" alt="En jeu — repli sans Caxton, E1 1080p" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption>Repli sans Caxton — E1 1080p<span class="detail">Police vanilla, thème et structure identiques, aucun crash.</span><span class="nom">jeu-fallback-e1-1080p.png</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="sans-or">
+  <h2>Noms d'objets sans or — correctif et re-test PASS</h2>
+  <p class="section-desc">Après le correctif « noms d'objets aux couleurs du thème » : plus aucun texte doré ; les pixels bronze/or restants sont strictement confinés aux <strong>icônes d'objets conservées</strong>. Re-test ciblé : E1, E6, E2 et E8 sans régression visuelle ni layout.</p>
+  <div class="grille">
+    <figure id="fig-jeu-fix-e1-1080p">
+      <a href="./jeu-fix-e1-1080p.png"><img src="./jeu-fix-e1-1080p.png" alt="Correctif — E1 1080p, noms d'armures sans or" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption>E1 — noms d'armures sans or<span class="detail">Casque/Plastron/Jambières/Bottes du roi noyé en tons clairs ; 0 texte doré.</span><span class="nom">jeu-fix-e1-1080p.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-fix-crop-e1-equipement-1080p">
+      <a href="./jeu-fix-crop-e1-equipement-1080p.png"><img src="./jeu-fix-crop-e1-equipement-1080p.png" alt="Correctif — crop 1:1 de la zone équipement E1 1080p" width="545" height="275" loading="lazy" decoding="async"></a>
+      <figcaption>Crop 1:1 — équipement E1<span class="detail">Pixels dorés limités aux seules icônes d'objets.</span><span class="nom">jeu-fix-crop-e1-equipement-1080p.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-fix-e6-1080p">
+      <a href="./jeu-fix-e6-1080p.png"><img src="./jeu-fix-e6-1080p.png" alt="Correctif — E6 Équipement 1080p, noms sans or" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption>E6 Équipement — noms et fiche sans or<span class="detail">Tuiles, détail d'objet et info-bulle en tons thème.</span><span class="nom">jeu-fix-e6-1080p.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-fix-e2-1080p">
+      <a href="./jeu-fix-e2-1080p.png"><img src="./jeu-fix-e2-1080p.png" alt="Correctif — E2 Personnage 1080p, panneau équipement sans or" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption>E2 Personnage — panneau équipement sans or<span class="detail">Aperçu équipement recolorié, statistiques inchangées.</span><span class="nom">jeu-fix-e2-1080p.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-fix-e8-1080p">
+      <a href="./jeu-fix-e8-1080p.png"><img src="./jeu-fix-e8-1080p.png" alt="Correctif — E8 Coffres 1080p, aucun nom doré résiduel" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption>E8 Coffres — contrôle sans nom doré<span class="detail">Or résiduel confiné aux icônes de coffres, strictement identique à avant.</span><span class="nom">jeu-fix-e8-1080p.png</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="timeline">
+  <h2>Timeline</h2>
+  <ol class="timeline">
+    <li><strong>Thème conçu, kit régénéré</strong> — 389 assets en 1×/<code>_hd</code>/<code>_hd2</code> (mêmes dimensions, 9-slice et marges), <code>VerifyOnly</code> OK ; palette bleu nuit/acier, motifs montagne/cristal/étoile, HUD harmonisé.</li>
+    <li><strong>Previewer Java</strong> — 38 + 38 PNG avant/après (E1 4 résolutions, E2–E8 et menu E 720p, états vide/hors-ligne) ; structure identique, zéro violet/jaune/marron.</li>
+    <li><strong>Build final</strong> — 842 tests PASSED (0 FAILED, 0 SKIPPED), <code>check-lang</code> 0 violation.</li>
+    <li><strong>Test en jeu</strong> — E1/E3/E8/menu E/HUD/fallback sans Caxton ; PASS avec une réserve mineure : noms des armures encore dorés.</li>
+    <li><strong>Correctif noms sans or</strong> — noms d'objets aux couleurs du thème, re-test ciblé PASS (E1/E6/E2/E8).</li>
+    <li><strong>Build 16 signé</strong> — manifeste <code>17B6C7FA…78A5</code>, JAR livré <code>tideworn-0.1.0.jar</code> (21 976 587 o, SHA-256 <code>BB553D7D…9466B</code>), boot propre.</li>
+    <li><strong>Publication de la galerie</strong> — dossier <code>theme-montagne/</code> : 47 PNG + cette page, preuves HTTP/SHA-256 et registre.</li>
+  </ol>
+</section>
+
+<section id="limites">
+  <h2>Limites honnêtes</h2>
+  <ul class="limites">
+    <li><strong>Coffres et icônes conservés</strong> : les icônes d'objets, de classes et d'armures, ainsi que les coffres, gardent leurs pixels bronze/or d'origine — aucun texte doré, mais ces pixels d'icônes subsistent.</li>
+    <li><strong>Menu E</strong> : les libellés de tuiles chevauchent légèrement la bordure supérieure des cadres (défaut préexistant, identique avant/après).</li>
+    <li><strong>XP 0/100</strong> lors du test : le remplissage émeraude de la barre d'XP n'a pas été observé en jeu (fond et barre visibles).</li>
+    <li><strong>E7</strong> non capturé en jeu (couvert par le previewer Java).</li>
+    <li><strong>HUD</strong> non rendu par le previewer Java ; il est capturé en jeu à 720p et 1080p.</li>
+    <li><strong><code>PortKit</code> / <code>PortSkin</code></strong> non aliasés (noms historiques conservés).</li>
+    <li><strong>Phases B/C des effets 3D</strong> en pause (hors périmètre de ce thème).</li>
+  </ul>
+  <p class="section-desc">Galeries et pages liées (liens relatifs) :</p>
+  <ul class="liens">
+    <li><a href="../ui-native-4k/">ui-native-4k/</a></li>
+    <li><a href="../densite-ecrans-natifs/">densite-ecrans-natifs/</a></li>
+    <li><a href="../previewer-ui/">previewer-ui/</a></li>
+    <li><a href="../build-14/">build-14/</a></li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <p>Tideworn — Thème Montagne moderne (structure conservée) · Galerie statique sans JavaScript ni ressource externe · 47 PNG (28 avant/après previewer + 19 captures en jeu) · Date 2026-12-23.</p>
+</footer>
+</div>
+</body>
+</html>
