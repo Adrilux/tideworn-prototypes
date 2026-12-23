@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Tideworn — Thème v2 : 3 directions premium (Alpine Noir, Cristal noble, Aube alpine) rendues sur l'écran E1 via le previewer Java, comparées au thème Montagne moderne (build 16), avec palettes, typographies, limites honnêtes et liens vers les galeries existantes.">
-<title>Tideworn — Thème v2 : 3 directions premium (prototype previewer Java)</title>
+<meta name="description" content="Tideworn — Thème v2 Alpine Noir implémenté (build 17, 842 tests, JAR 21 664 129 o) : 3 directions premium v0, implémentation avant/après au previewer (même structure), captures en jeu 720p/1080p/1440p/4K, correctif bar_frame transparent, timeline, limites honnêtes et liens vers les galeries existantes.">
+<title>Tideworn — Thème v2 : Alpine Noir implémenté (build 17)</title>
 <style>
 :root {
   --nuit: #070D17;
@@ -118,10 +118,12 @@ header h1 .accent { color: var(--glacier); }
   white-space: normal;
 }
 .badge-date { border-color: var(--bord-fort); color: var(--ivoire); }
-.badge-prototype { border-color: var(--emeraude); color: #BDF7E4; background: rgba(90, 230, 181, 0.12); }
+.badge-implemente { border-color: var(--emeraude); color: #BDF7E4; background: rgba(90, 230, 181, 0.12); }
 .badge-a { border-color: var(--glacier); color: var(--glacier-clair); background: rgba(111, 211, 255, 0.12); }
 .badge-b { border-color: var(--argent); color: var(--argent); background: rgba(220, 231, 243, 0.1); }
 .badge-c { border-color: var(--bleu-vert2); color: #9EE8DC; background: rgba(23, 169, 140, 0.14); }
+.badge-avant { border-color: var(--bord-fort); color: var(--secondaire); background: rgba(12, 22, 38, 0.85); }
+.badge-apres { border-color: var(--emeraude); color: #BDF7E4; background: rgba(90, 230, 181, 0.12); }
 .essentiel {
   list-style: none;
   margin: 0;
@@ -194,6 +196,7 @@ h3 .compte { color: var(--secondaire); font-weight: 400; font-size: 0.86rem; fon
 }
 .cadre p { margin: 0 0 8px; color: var(--secondaire); font-size: 0.92rem; }
 .cadre p:last-child { margin-bottom: 0; }
+.cadre h3 { margin-top: 0; }
 .palette {
   list-style: none;
   margin: 0 0 6px;
@@ -263,6 +266,7 @@ h3 .compte { color: var(--secondaire); font-weight: 400; font-size: 0.86rem; fon
   font-weight: 600;
 }
 .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 16px; align-items: start; }
+.paire { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(430px, 100%), 1fr)); gap: 16px; align-items: start; }
 figure {
   margin: 0;
   background: rgba(16, 27, 46, 0.72);
@@ -284,6 +288,8 @@ figcaption {
 figcaption .nom { display: block; margin-top: 4px; font-size: 0.76rem; color: var(--secondaire); }
 figcaption .detail { display: block; margin-top: 3px; color: var(--secondaire); font-size: 0.8rem; }
 .crop-cadre { max-width: 390px; }
+.crop-moyen { max-width: 560px; }
+.crop-petit { max-width: 326px; }
 .note {
   margin: 12px 0 0;
   padding: 11px 14px;
@@ -339,18 +345,21 @@ footer {
 <nav class="retour" aria-label="Navigation"><a href="../">&larr; Retour aux prototypes</a></nav>
 
 <header id="entete">
-  <p class="surtitre">Tideworn &middot; UI native &middot; Thème v2</p>
-  <h1>Tideworn — Thème v2 : <span class="accent">3 directions premium</span> (prototype previewer Java)</h1>
-  <p class="sous-titre">Le thème Montagne (build 16) a changé la palette mais restait jugé fade et daté. Cette galerie montre 3 directions artistiques haute fidélité sur l'écran E1, rendues par le previewer Java : <strong>structure, positions et textes inchangés</strong>, seule la peau change. Zéro violet, zéro jaune, zéro marron.</p>
+  <p class="surtitre">Tideworn &middot; UI native &middot; Thème v2 &middot; Alpine Noir</p>
+  <h1>Tideworn — Thème v2 : <span class="accent">Alpine Noir implémenté</span> (build 17)</h1>
+  <p class="sous-titre">La direction <strong>A — Alpine Noir</strong> est implémentée dans le mod : kit v2 premium en verre arrondi, boutons primaires remplis en dégradé glacier, titres Sora via Caxton, décor topographique discret <code>PortBackdrop</code> et HUD harmonisé. <strong>Structure, positions et textes inchangés</strong> ; zéro violet, zéro jaune, zéro marron dans l'UI. Les directions B et C restent des alternatives non implémentées.</p>
   <p class="badges">
     <span class="badge badge-date">Date 2026-12-23</span>
-    <span class="badge badge-prototype">Prototype — galerie complétée après implémentation et test en jeu</span>
+    <span class="badge badge-implemente">Implémenté — build 17</span>
+    <span class="badge badge-a">Direction retenue : A — Alpine Noir</span>
   </p>
   <ul class="essentiel">
-    <li><strong>Périmètre</strong> : exploration haut de gamme, previewer Java uniquement (aucun déploiement dans le mod à ce stade)</li>
-    <li><strong>Rendu</strong> : E1 1080p pour les 3 directions, 4K + survol + crop 1:1 pour la direction A</li>
-    <li><strong>Comparaison</strong> : le thème actuel (build 16) présenté avant les 3 directions</li>
-    <li><strong>Structure conservée</strong> : mêmes boîtes, mêmes positions, mêmes textes et données réelles/démo</li>
+    <li><strong>JAR final build 17</strong> : <code>tideworn-0.1.0.jar</code>, 21 664 129 o, SHA-256 <code>C60D2469&hellip;A015</code></li>
+    <li><strong>Build</strong> : <code>:mod:build</code> 842 tests PASSED, 0 FAILED ; <code>check-lang</code> 0</li>
+    <li><strong>Contenu</strong> : 56 PNG — 7 directions v0 + 28 previewer avant/après + 21 captures jeu</li>
+    <li><strong>Direction retenue</strong> : A — Alpine Noir (B et C alternatives non implémentées)</li>
+    <li><strong>Structure conservée</strong> : mêmes boîtes, mêmes positions, mêmes textes, icônes d'objets intactes</li>
+    <li><strong>Preuves</strong> : rapports de test en jeu et de re-test des barres versionnés dans le dépôt local</li>
   </ul>
 </header>
 
@@ -362,7 +371,10 @@ footer {
     <li><a href="#direction-a">Direction A — Alpine Noir</a></li>
     <li><a href="#direction-b">Direction B — Cristal noble</a></li>
     <li><a href="#direction-c">Direction C — Aube alpine</a></li>
-    <li><a href="#suite">Ce qui va suivre</a></li>
+    <li><a href="#avant-apres">Implémentation avant / après</a></li>
+    <li><a href="#jeu">En jeu — build 17</a></li>
+    <li><a href="#barres">Correctif barres</a></li>
+    <li><a href="#timeline">Timeline</a></li>
     <li><a href="#limites">Limites honnêtes</a></li>
     <li><a href="#galeries">Galeries existantes</a></li>
   </ul>
@@ -371,7 +383,7 @@ footer {
 <main>
 <section id="contexte">
   <h2>Contexte — pourquoi explorer un thème v2</h2>
-  <p class="section-desc">Le thème Montagne moderne (build 16) a remplacé le thème Port/marais par bleu nuit, acier, glacier, émeraude et argent, sans violet, jaune ni marron. Le rendu reste toutefois perçu comme <strong>fade et daté</strong> : reskin prudent en 9-slice plats, beaucoup de bordures uniformes, petite typographie. Le thème v2 explore le plafond du rendu Java natif : hiérarchie typographique forte, chiffres géants, panneaux en verre translucide, ombres douces, glow accent, coins arrondis, décor montagne discret. Contraintes de goût : <strong>moderne, propre, noble, fantaisie légère</strong>, zéro violet, zéro jaune, zéro marron ; structure et positions inchangées ; noms et icônes d'objets inchangés.</p>
+  <p class="section-desc">Le thème Montagne moderne (build 16) a remplacé le thème Port/marais par bleu nuit, acier, glacier, émeraude et argent, sans violet, jaune ni marron. Le rendu reste toutefois perçu comme <strong>fade et daté</strong> : reskin prudent en 9-slice plats, beaucoup de bordures uniformes, petite typographie. Le thème v2 explore le plafond du rendu Java natif : hiérarchie typographique forte, chiffres géants, panneaux en verre translucide, ombres douces, glow accent, coins arrondis, décor montagne discret. La direction <strong>A — Alpine Noir</strong> a été retenue puis implémentée ; les directions B et C conservent leur statut d'alternatives.</p>
 </section>
 
 <section id="actuel">
@@ -386,7 +398,7 @@ footer {
 </section>
 
 <section id="direction-a">
-  <h2>Direction A — Alpine Noir</h2>
+  <h2>Direction A — Alpine Noir <span class="compte">(retenue et implémentée)</span></h2>
   <p class="section-desc">Dark moderne premium : fond bleu nuit profond, panneaux en verre dépoli simulé, accent bleu glacier lumineux, émeraude mesurée, chiffres géants, ombres douces, très peu de bordures, lignes topographiques et snowline discrètes en fond.</p>
   <ul class="mots-cles">
     <li>verre nocturne</li>
@@ -406,9 +418,9 @@ footer {
     <li><span class="pastille c-a-secondaire" aria-hidden="true"></span><strong>Secondaire</strong> <code>#9FB2C9</code> — texte secondaire</li>
   </ul>
   <div class="cadre">
-    <p><strong>Typographie</strong> : Sora pour les titres et chiffres, Inter pour le corps.</p>
+    <p><strong>Typographie</strong> : Sora pour les titres et chiffres (active en jeu via Caxton <code>tideworn:display</code>, repli vanilla si Caxton absent), Inter pour le corps.</p>
     <p><strong>Leviers</strong> : verre translucide arrondi, glow accent, ombres douces, peu de bordures, topo et snowline discrètes, état hover simulé sur le rail et la bande Journal.</p>
-    <p><strong>Recommandation</strong> : direction par défaut si pas d'autre choix.</p>
+    <p><strong>Statut</strong> : direction retenue et implémentée dans le mod (build 17) ; rendus ci-dessous = prototype previewer d'origine (v0).</p>
   </div>
   <div class="grille">
     <figure id="fig-a-1080p">
@@ -431,7 +443,7 @@ footer {
 </section>
 
 <section id="direction-b">
-  <h2>Direction B — Cristal noble</h2>
+  <h2>Direction B — Cristal noble <span class="compte">(alternative non implémentée)</span></h2>
   <p class="section-desc">Noble et fantaisie assumée mais sobre : bleu nuit et argent/platine, titres en serif noble, fins ornements cristallins et étoile polaire, emblème riche, accents émeraude et glacier discrets.</p>
   <ul class="mots-cles">
     <li>serif noble</li>
@@ -450,6 +462,7 @@ footer {
   <div class="cadre">
     <p><strong>Typographie</strong> : Cinzel et Cormorant Garamond pour les titres, le nom et les chiffres, Inter pour le corps.</p>
     <p><strong>Motifs</strong> : ornements cristallins fins, constellations et étoile polaire à 8 branches, emblème riche montagne et cristal, badge commande en dégradé platine.</p>
+    <p><strong>Statut</strong> : prototype previewer uniquement ; non implémentée dans le mod.</p>
   </div>
   <figure id="fig-b-1080p">
     <a href="./b-e1-1080p.png"><img src="./b-e1-1080p.png" alt="Direction B Cristal noble — E1 1080p, bleu nuit et argent, titres serif Cinzel, étoile polaire" width="1920" height="1080" loading="lazy" decoding="async"></a>
@@ -458,7 +471,7 @@ footer {
 </section>
 
 <section id="direction-c">
-  <h2>Direction C — Aube alpine</h2>
+  <h2>Direction C — Aube alpine <span class="compte">(alternative non implémentée)</span></h2>
   <p class="section-desc">UI claire lumineuse et moderne : panneaux ivoire/neige translucides à ombre portée douce, texte ardoise, accents bleu-vert montagne, pour tester la lisibilité sur le monde.</p>
   <ul class="mots-cles">
     <li>lumière froide</li>
@@ -477,6 +490,7 @@ footer {
   <div class="cadre">
     <p><strong>Typographie</strong> : Sora pour les titres et chiffres, Inter pour le corps.</p>
     <p><strong>Motifs</strong> : montagnes froides en 3 plans et neiges derrière le panneau, onglet actif en dégradé bleu-vert, badges pills bleu-vert, états hover et actif en teinte et halo bleu-vert.</p>
+    <p><strong>Statut</strong> : prototype previewer uniquement ; non implémentée dans le mod.</p>
   </div>
   <figure id="fig-c-1080p">
     <a href="./c-e1-1080p.png"><img src="./c-e1-1080p.png" alt="Direction C Aube alpine — E1 1080p, panneaux ivoire et neige translucides, texte ardoise, accents bleu-vert" width="1920" height="1080" loading="lazy" decoding="async"></a>
@@ -484,26 +498,328 @@ footer {
   </figure>
 </section>
 
-<section id="suite">
-  <h2>Ce qui va suivre</h2>
-  <p class="section-desc">La direction retenue (A « Alpine Noir » par défaut si pas d'autre choix) sera implémentée dans le mod puis documentée dans cette même galerie.</p>
+<section id="avant-apres">
+  <h2>Implémentation Alpine Noir — avant / après (previewer, même structure)</h2>
+  <p class="section-desc">Rendus du previewer Java, <strong>mêmes boîtes, mêmes positions et mêmes textes</strong> avant (thème Montagne, build 16) et après (kit v2 premium Alpine Noir). Légende commune : panneaux en <strong>verre arrondi</strong>, <strong>boutons primaires remplis en dégradé glacier</strong>, <strong>barres, onglets et slots arrondis</strong>, <strong>topo discrète</strong> (<code>PortBackdrop</code>), <strong>titres Sora via Caxton</strong> (repli vanilla si absent) ; aucune boîte déplacée, aucun texte modifié.</p>
+  <div class="cadre">
+    <h3>E1 — 720p <span class="compte">(1280×720)</span></h3>
+    <div class="paire">
+      <figure id="fig-pa-e1-720p-avant">
+        <a href="./previewer-avant-e1-720p.png"><img src="./previewer-avant-e1-720p.png" alt="Avant implémentation — E1 720p, thème Montagne build 16" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-avant">Avant</span> E1 720p — thème Montagne<span class="nom">previewer-avant-e1-720p.png</span></figcaption>
+      </figure>
+      <figure id="fig-pa-e1-720p-apres">
+        <a href="./previewer-apres-e1-720p.png"><img src="./previewer-apres-e1-720p.png" alt="Après implémentation — E1 720p, kit v2 Alpine Noir" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-apres">Après</span> E1 720p — Alpine Noir<span class="nom">previewer-apres-e1-720p.png</span></figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="cadre">
+    <h3>E1 — 1080p <span class="compte">(1920×1080)</span></h3>
+    <div class="paire">
+      <figure id="fig-pa-e1-1080p-avant">
+        <a href="./previewer-avant-e1-1080p.png"><img src="./previewer-avant-e1-1080p.png" alt="Avant implémentation — E1 1080p, thème Montagne build 16" width="1920" height="1080" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-avant">Avant</span> E1 1080p — thème Montagne<span class="nom">previewer-avant-e1-1080p.png</span></figcaption>
+      </figure>
+      <figure id="fig-pa-e1-1080p-apres">
+        <a href="./previewer-apres-e1-1080p.png"><img src="./previewer-apres-e1-1080p.png" alt="Après implémentation — E1 1080p, kit v2 Alpine Noir" width="1920" height="1080" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-apres">Après</span> E1 1080p — Alpine Noir<span class="nom">previewer-apres-e1-1080p.png</span></figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="cadre">
+    <h3>E1 — 1440p <span class="compte">(2560×1440)</span></h3>
+    <div class="paire">
+      <figure id="fig-pa-e1-1440p-avant">
+        <a href="./previewer-avant-e1-1440p.png"><img src="./previewer-avant-e1-1440p.png" alt="Avant implémentation — E1 1440p, thème Montagne build 16" width="2560" height="1440" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-avant">Avant</span> E1 1440p — thème Montagne<span class="nom">previewer-avant-e1-1440p.png</span></figcaption>
+      </figure>
+      <figure id="fig-pa-e1-1440p-apres">
+        <a href="./previewer-apres-e1-1440p.png"><img src="./previewer-apres-e1-1440p.png" alt="Après implémentation — E1 1440p, kit v2 Alpine Noir" width="2560" height="1440" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-apres">Après</span> E1 1440p — Alpine Noir<span class="nom">previewer-apres-e1-1440p.png</span></figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="cadre">
+    <h3>E1 — 4K <span class="compte">(3840×2160)</span></h3>
+    <div class="paire">
+      <figure id="fig-pa-e1-4k-avant">
+        <a href="./previewer-avant-e1-4k.png"><img src="./previewer-avant-e1-4k.png" alt="Avant implémentation — E1 4K, thème Montagne build 16" width="3840" height="2160" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-avant">Avant</span> E1 4K — thème Montagne<span class="nom">previewer-avant-e1-4k.png</span></figcaption>
+      </figure>
+      <figure id="fig-pa-e1-4k-apres">
+        <a href="./previewer-apres-e1-4k.png"><img src="./previewer-apres-e1-4k.png" alt="Après implémentation — E1 4K, kit v2 Alpine Noir" width="3840" height="2160" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-apres">Après</span> E1 4K — Alpine Noir<span class="nom">previewer-apres-e1-4k.png</span></figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="cadre">
+    <h3>E2 — 720p <span class="compte">(1280×720)</span></h3>
+    <div class="paire">
+      <figure id="fig-pa-e2-720p-avant">
+        <a href="./previewer-avant-e2-720p.png"><img src="./previewer-avant-e2-720p.png" alt="Avant implémentation — E2 Personnage 720p, thème Montagne build 16" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-avant">Avant</span> E2 720p — thème Montagne<span class="nom">previewer-avant-e2-720p.png</span></figcaption>
+      </figure>
+      <figure id="fig-pa-e2-720p-apres">
+        <a href="./previewer-apres-e2-720p.png"><img src="./previewer-apres-e2-720p.png" alt="Après implémentation — E2 Personnage 720p, kit v2 Alpine Noir" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-apres">Après</span> E2 720p — Alpine Noir<span class="nom">previewer-apres-e2-720p.png</span></figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="cadre">
+    <h3>E3 — 720p <span class="compte">(1280×720)</span></h3>
+    <div class="paire">
+      <figure id="fig-pa-e3-720p-avant">
+        <a href="./previewer-avant-e3-720p.png"><img src="./previewer-avant-e3-720p.png" alt="Avant implémentation — E3 Compétences 720p, thème Montagne build 16" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-avant">Avant</span> E3 720p — thème Montagne<span class="nom">previewer-avant-e3-720p.png</span></figcaption>
+      </figure>
+      <figure id="fig-pa-e3-720p-apres">
+        <a href="./previewer-apres-e3-720p.png"><img src="./previewer-apres-e3-720p.png" alt="Après implémentation — E3 Compétences 720p, kit v2 Alpine Noir" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-apres">Après</span> E3 720p — Alpine Noir<span class="nom">previewer-apres-e3-720p.png</span></figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="cadre">
+    <h3>E4 — 720p <span class="compte">(1280×720)</span></h3>
+    <div class="paire">
+      <figure id="fig-pa-e4-720p-avant">
+        <a href="./previewer-avant-e4-720p.png"><img src="./previewer-avant-e4-720p.png" alt="Avant implémentation — E4 Argent 720p, thème Montagne build 16" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-avant">Avant</span> E4 720p — thème Montagne<span class="nom">previewer-avant-e4-720p.png</span></figcaption>
+      </figure>
+      <figure id="fig-pa-e4-720p-apres">
+        <a href="./previewer-apres-e4-720p.png"><img src="./previewer-apres-e4-720p.png" alt="Après implémentation — E4 Argent 720p, kit v2 Alpine Noir" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-apres">Après</span> E4 720p — Alpine Noir<span class="nom">previewer-apres-e4-720p.png</span></figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="cadre">
+    <h3>E5 — 720p <span class="compte">(1280×720)</span></h3>
+    <div class="paire">
+      <figure id="fig-pa-e5-720p-avant">
+        <a href="./previewer-avant-e5-720p.png"><img src="./previewer-avant-e5-720p.png" alt="Avant implémentation — E5 Quêtes 720p, thème Montagne build 16" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-avant">Avant</span> E5 720p — thème Montagne<span class="nom">previewer-avant-e5-720p.png</span></figcaption>
+      </figure>
+      <figure id="fig-pa-e5-720p-apres">
+        <a href="./previewer-apres-e5-720p.png"><img src="./previewer-apres-e5-720p.png" alt="Après implémentation — E5 Quêtes 720p, kit v2 Alpine Noir" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-apres">Après</span> E5 720p — Alpine Noir<span class="nom">previewer-apres-e5-720p.png</span></figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="cadre">
+    <h3>E6 — 720p <span class="compte">(1280×720)</span></h3>
+    <div class="paire">
+      <figure id="fig-pa-e6-720p-avant">
+        <a href="./previewer-avant-e6-720p.png"><img src="./previewer-avant-e6-720p.png" alt="Avant implémentation — E6 Équipement 720p, thème Montagne build 16" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-avant">Avant</span> E6 720p — thème Montagne<span class="nom">previewer-avant-e6-720p.png</span></figcaption>
+      </figure>
+      <figure id="fig-pa-e6-720p-apres">
+        <a href="./previewer-apres-e6-720p.png"><img src="./previewer-apres-e6-720p.png" alt="Après implémentation — E6 Équipement 720p, kit v2 Alpine Noir" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-apres">Après</span> E6 720p — Alpine Noir<span class="nom">previewer-apres-e6-720p.png</span></figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="cadre">
+    <h3>E7 — 720p <span class="compte">(1280×720)</span></h3>
+    <div class="paire">
+      <figure id="fig-pa-e7-720p-avant">
+        <a href="./previewer-avant-e7-720p.png"><img src="./previewer-avant-e7-720p.png" alt="Avant implémentation — E7 720p, thème Montagne build 16" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-avant">Avant</span> E7 720p — thème Montagne<span class="nom">previewer-avant-e7-720p.png</span></figcaption>
+      </figure>
+      <figure id="fig-pa-e7-720p-apres">
+        <a href="./previewer-apres-e7-720p.png"><img src="./previewer-apres-e7-720p.png" alt="Après implémentation — E7 720p, kit v2 Alpine Noir" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-apres">Après</span> E7 720p — Alpine Noir<span class="nom">previewer-apres-e7-720p.png</span></figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="cadre">
+    <h3>E8 — 720p <span class="compte">(1280×720)</span></h3>
+    <div class="paire">
+      <figure id="fig-pa-e8-720p-avant">
+        <a href="./previewer-avant-e8-720p.png"><img src="./previewer-avant-e8-720p.png" alt="Avant implémentation — E8 Coffres 720p, thème Montagne build 16" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-avant">Avant</span> E8 720p — thème Montagne<span class="nom">previewer-avant-e8-720p.png</span></figcaption>
+      </figure>
+      <figure id="fig-pa-e8-720p-apres">
+        <a href="./previewer-apres-e8-720p.png"><img src="./previewer-apres-e8-720p.png" alt="Après implémentation — E8 Coffres 720p, kit v2 Alpine Noir" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-apres">Après</span> E8 720p — Alpine Noir<span class="nom">previewer-apres-e8-720p.png</span></figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="cadre">
+    <h3>Menu E — 720p <span class="compte">(1280×720)</span></h3>
+    <div class="paire">
+      <figure id="fig-pa-menu-e-720p-avant">
+        <a href="./previewer-avant-menu-e-720p.png"><img src="./previewer-avant-menu-e-720p.png" alt="Avant implémentation — Menu E inventaire joueur 720p, thème Montagne build 16" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-avant">Avant</span> Menu E 720p — thème Montagne<span class="nom">previewer-avant-menu-e-720p.png</span></figcaption>
+      </figure>
+      <figure id="fig-pa-menu-e-720p-apres">
+        <a href="./previewer-apres-menu-e-720p.png"><img src="./previewer-apres-menu-e-720p.png" alt="Après implémentation — Menu E inventaire joueur 720p, kit v2 Alpine Noir" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-apres">Après</span> Menu E 720p — Alpine Noir<span class="nom">previewer-apres-menu-e-720p.png</span></figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="cadre">
+    <h3>E1 — état vide <span class="compte">(1080p, 1920×1080)</span></h3>
+    <div class="paire">
+      <figure id="fig-pa-e1-1080p-empty-avant">
+        <a href="./previewer-avant-e1-1080p-empty.png"><img src="./previewer-avant-e1-1080p-empty.png" alt="Avant implémentation — E1 1080p état vide, thème Montagne build 16" width="1920" height="1080" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-avant">Avant</span> E1 1080p état vide — thème Montagne<span class="nom">previewer-avant-e1-1080p-empty.png</span></figcaption>
+      </figure>
+      <figure id="fig-pa-e1-1080p-empty-apres">
+        <a href="./previewer-apres-e1-1080p-empty.png"><img src="./previewer-apres-e1-1080p-empty.png" alt="Après implémentation — E1 1080p état vide, kit v2 Alpine Noir" width="1920" height="1080" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-apres">Après</span> E1 1080p état vide — Alpine Noir<span class="nom">previewer-apres-e1-1080p-empty.png</span></figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="cadre">
+    <h3>E1 — état hors ligne <span class="compte">(1080p, 1920×1080)</span></h3>
+    <div class="paire">
+      <figure id="fig-pa-e1-1080p-offline-avant">
+        <a href="./previewer-avant-e1-1080p-offline.png"><img src="./previewer-avant-e1-1080p-offline.png" alt="Avant implémentation — E1 1080p état hors ligne, thème Montagne build 16" width="1920" height="1080" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-avant">Avant</span> E1 1080p hors ligne — thème Montagne<span class="nom">previewer-avant-e1-1080p-offline.png</span></figcaption>
+      </figure>
+      <figure id="fig-pa-e1-1080p-offline-apres">
+        <a href="./previewer-apres-e1-1080p-offline.png"><img src="./previewer-apres-e1-1080p-offline.png" alt="Après implémentation — E1 1080p état hors ligne, kit v2 Alpine Noir" width="1920" height="1080" loading="lazy" decoding="async"></a>
+        <figcaption><span class="badge badge-apres">Après</span> E1 1080p hors ligne — Alpine Noir<span class="nom">previewer-apres-e1-1080p-offline.png</span></figcaption>
+      </figure>
+    </div>
+  </div>
+  <p class="note">14 paires avant/après (28 PNG) : E1 720p/1080p/1440p/4K, E2–E8 et menu E en 720p, états vide et hors ligne. Seule la peau (kit v2, palette, typographie, arrondis, topo) change ; la structure des écrans reste identique.</p>
+</section>
+
+<section id="jeu">
+  <h2>En jeu — build 17</h2>
+  <p class="section-desc">Captures réelles du client de dev Fabric (Caxton 1.2.0-alpha.3, <code>guiScale=1</code>, <code>fr_fr</code>, joueur <code>TesteurUINatif</code>) sur le serveur de test local isolé (monde plat, 4 mods, port 25576), sessions 1280×720, 1920×1080, 2560×1440 et 3840×2160. Les <strong>14 captures initiales</strong> ci-dessous ont été prises avant le correctif <code>bar_frame</code> (JAR intermédiaire 21 663 842 o, SHA <code>95194A96&hellip;B077</code>) : rendu moderne confirmé, Sora active dans les logs, <strong>mais barres de statut vides en E1/E2</strong> (défaut D1). Le <strong>JAR final build 17</strong> (<code>21 664 129 o</code>, SHA-256 <code>C60D2469&hellip;A015</code>) et les 7 captures du correctif sont dans la section suivante.</p>
+  <h3>E1 — 4 résolutions et crops 1:1</h3>
+  <div class="grille">
+    <figure id="fig-jeu-e1-720p">
+      <a href="./jeu-e1-720p.png"><img src="./jeu-e1-720p.png" alt="En jeu build 17 — E1 menu 720p, panneaux verre arrondis et titres Sora" width="1280" height="720" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-a">E1 &middot; 720p</span> E1 <code>/menu</code> — 720p <span class="compte">(1280×720)</span><span class="nom">jeu-e1-720p.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-e1-1080p">
+      <a href="./jeu-e1-1080p.png"><img src="./jeu-e1-1080p.png" alt="En jeu build 17 — E1 menu 1080p, panneaux verre arrondis et titres Sora" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-a">E1 &middot; 1080p</span> E1 <code>/menu</code> — 1080p <span class="compte">(1920×1080)</span><span class="nom">jeu-e1-1080p.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-e1-1440p">
+      <a href="./jeu-e1-1440p.png"><img src="./jeu-e1-1440p.png" alt="En jeu build 17 — E1 menu 1440p, densité native confirmée" width="2560" height="1440" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-a">E1 &middot; 1440p</span> E1 <code>/menu</code> — 1440p <span class="compte">(2560×1440)</span><span class="nom">jeu-e1-1440p.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-e1-4k">
+      <a href="./jeu-e1-4k.png"><img src="./jeu-e1-4k.png" alt="En jeu build 17 — E1 menu 4K, rendu net des panneaux et textes Sora" width="3840" height="2160" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-a">E1 &middot; 4K</span> E1 <code>/menu</code> — 4K <span class="compte">(3840×2160)</span><span class="nom">jeu-e1-4k.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-crop-e1-1080p" class="crop-moyen">
+      <a href="./jeu-crop-e1-1080p.png"><img src="./jeu-crop-e1-1080p.png" alt="En jeu build 17 — crop 1:1 880×780 de E1 1080p : emblème, libellés Sora, colonne Journal" width="880" height="780" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-a">Crop 1:1 &middot; 1080p</span> Emblème et colonne droite <span class="compte">(880×780)</span><span class="nom">jeu-crop-e1-1080p.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-crop-e1-4k" class="crop-moyen">
+      <a href="./jeu-crop-e1-4k.png"><img src="./jeu-crop-e1-4k.png" alt="En jeu build 17 — crop 1:1 1760×1560 de E1 4K : blason montagne/cristal et textes Sora" width="1760" height="1560" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-a">Crop 1:1 &middot; 4K</span> Blason et textes Sora <span class="compte">(1760×1560)</span><span class="nom">jeu-crop-e1-4k.png</span></figcaption>
+    </figure>
+  </div>
+  <h3>Écrans E2, E3, E5, E8 et menu E — 1080p</h3>
+  <div class="grille">
+    <figure id="fig-jeu-e3-1080p">
+      <a href="./jeu-e3-1080p.png"><img src="./jeu-e3-1080p.png" alt="En jeu build 17 — E3 Compétences 1080p, arbre 35 cases, en-têtes Sora" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-a">E3</span> <code>/competences</code> — 1080p<span class="nom">jeu-e3-1080p.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-e8-1080p">
+      <a href="./jeu-e8-1080p.png"><img src="./jeu-e8-1080p.png" alt="En jeu build 17 — E8 Coffres 1080p, 4 cartes arrondies et tableau de butin" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-a">E8</span> <code>/coffres</code> — 1080p<span class="nom">jeu-e8-1080p.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-menu-e-1080p">
+      <a href="./jeu-menu-e-1080p.png"><img src="./jeu-menu-e-1080p.png" alt="En jeu build 17 — menu E inventaire natif 1080p, grille de slots arrondie et cartes de stats en verre" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-a">Menu E</span> Inventaire natif — 1080p<span class="nom">jeu-menu-e-1080p.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-e2-1080p">
+      <a href="./jeu-e2-1080p.png"><img src="./jeu-e2-1080p.png" alt="En jeu build 17 — E2 Personnage 1080p, panneau Identité et État du personnage" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-a">E2</span> <code>/personnage</code> — 1080p<span class="nom">jeu-e2-1080p.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-e5-1080p-clic">
+      <a href="./jeu-e5-1080p-clic.png"><img src="./jeu-e5-1080p-clic.png" alt="En jeu build 17 — E5 Quêtes 1080p atteint par un clic réel sur la bande Quêtes de E1" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-a">E5 &middot; clic réel</span> E1 → Quêtes puis Échap — 1080p<span class="nom">jeu-e5-1080p-clic.png</span></figcaption>
+    </figure>
+  </div>
+  <h3>HUD en jeu et fallback sans Caxton</h3>
+  <div class="grille">
+    <figure id="fig-jeu-hud-720p">
+      <a href="./jeu-hud-720p.png"><img src="./jeu-hud-720p.png" alt="En jeu build 17 — HUD 720p, panneaux verre arrondis, barres Vie rouge froid, Mana bleu glacé, XP émeraude" width="1280" height="720" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-a">HUD &middot; 720p</span> HUD en jeu <span class="compte">(1280×720)</span><span class="nom">jeu-hud-720p.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-hud-1080p">
+      <a href="./jeu-hud-1080p.png"><img src="./jeu-hud-1080p.png" alt="En jeu build 17 — HUD 1080p, quête, boussole, personnage, hotbar, pouvoir et barres" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-a">HUD &middot; 1080p</span> HUD en jeu <span class="compte">(1920×1080)</span><span class="nom">jeu-hud-1080p.png</span></figcaption>
+    </figure>
+    <figure id="fig-jeu-fallback-e1-1080p">
+      <a href="./jeu-fallback-e1-1080p.png"><img src="./jeu-fallback-e1-1080p.png" alt="En jeu build 17 — fallback sans Caxton, E1 1080p avec police vanilla pixelisée" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge">Fallback sans Caxton</span> E1 1080p — repli police vanilla<span class="nom">jeu-fallback-e1-1080p.png</span><span class="detail">Aucun crash, texte lisible ; repli pixelisé et une ligne tronquée dans E1.</span></figcaption>
+    </figure>
+  </div>
+  <p class="note">Le thème v2 est un vrai saut moderne par rapport au build 16 : panneaux verre arrondis, boutons primaires remplis en dégradé glacier, titres Sora actifs (logs Caxton <code>tideworn:display</code>), structure, positions, textes et valeurs identiques, zéro violet/jaune/marron dans l'UI.</p>
+</section>
+
+<section id="barres">
+  <h2>Correctif barres — <code>bar_frame</code> rendu transparent (re-test, JAR final build 17)</h2>
+  <p class="section-desc"><code>bar_frame</code> est rendu transparent : les remplissages des barres de statut ne sont plus masqués. <strong>Vie 20/32 (~62,5 %) et Mana 90/90 (100 %) visibles, XP 0/100 vide</strong> ; cadre fin liseré conservé ; aucune régression sur E1, E2, E3, E8 et HUD. <strong>Preuve pixels</strong> : E1 1080p Vie 188 px / piste 299 px = 62,9 %, Mana 299 px = 100 %, XP vide ; E1 4K Vie 371 px / piste 595 px = 62,4 %, Mana 100 % ; E2 1080p Vie 308 px / piste 491 px = 62,7 % (E2 n'affiche pas de barre Mana).</p>
+  <div class="grille">
+    <figure id="fig-barres-crop-e1-1080p" class="crop-petit">
+      <a href="./jeu-fix-barres-crop-e1-1080p.png"><img src="./jeu-fix-barres-crop-e1-1080p.png" alt="Re-test barres — crop 1:1 326×172 de E1 1080p : Vie rouge partielle, Mana bleu glacé pleine, XP vide" width="326" height="172" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-implemente">Crop 1:1</span> Barres E1 1080p <span class="compte">(326×172)</span><span class="nom">jeu-fix-barres-crop-e1-1080p.png</span><span class="detail">Vie 20/32 (~62,5 %), Mana 90/90 (100 %), XP 0/100 vide.</span></figcaption>
+    </figure>
+    <figure id="fig-barres-e1-1080p">
+      <a href="./jeu-fix-barres-e1-1080p.png"><img src="./jeu-fix-barres-e1-1080p.png" alt="Re-test barres — E1 menu 1080p, barres Vie et Mana remplies et lisibles" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-implemente">E1 &middot; 1080p</span> Barres remplies — E1 1080p<span class="nom">jeu-fix-barres-e1-1080p.png</span></figcaption>
+    </figure>
+    <figure id="fig-barres-e1-4k">
+      <a href="./jeu-fix-barres-e1-4k.png"><img src="./jeu-fix-barres-e1-4k.png" alt="Re-test barres — E1 menu 4K, barres remplies nettes" width="3840" height="2160" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-implemente">E1 &middot; 4K</span> Barres remplies — E1 4K <span class="compte">(3840×2160)</span><span class="nom">jeu-fix-barres-e1-4k.png</span></figcaption>
+    </figure>
+    <figure id="fig-barres-e2-1080p">
+      <a href="./jeu-fix-barres-e2-1080p.png"><img src="./jeu-fix-barres-e2-1080p.png" alt="Re-test barres — E2 Personnage 1080p, barre Vie 20/32 remplie" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-implemente">E2 &middot; 1080p</span> Barre Vie remplie — E2<span class="nom">jeu-fix-barres-e2-1080p.png</span></figcaption>
+    </figure>
+    <figure id="fig-barres-e8-1080p">
+      <a href="./jeu-fix-barres-e8-1080p.png"><img src="./jeu-fix-barres-e8-1080p.png" alt="Re-test barres — E8 Coffres 1080p, non-régression" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-implemente">E8 &middot; 1080p</span> Non-régression — E8<span class="nom">jeu-fix-barres-e8-1080p.png</span></figcaption>
+    </figure>
+    <figure id="fig-barres-e3-1080p">
+      <a href="./jeu-fix-barres-e3-1080p.png"><img src="./jeu-fix-barres-e3-1080p.png" alt="Re-test barres — E3 Compétences 1080p, non-régression" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-implemente">E3 &middot; 1080p</span> Non-régression — E3<span class="nom">jeu-fix-barres-e3-1080p.png</span></figcaption>
+    </figure>
+    <figure id="fig-barres-hud-1080p">
+      <a href="./jeu-fix-barres-hud-1080p.png"><img src="./jeu-fix-barres-hud-1080p.png" alt="Re-test barres — HUD 1080p, Vie 20/32, Mana 90/90, XP 0/100, bonus non-régression" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <figcaption><span class="badge badge-implemente">HUD &middot; 1080p</span> HUD non-régression (bonus)<span class="nom">jeu-fix-barres-hud-1080p.png</span></figcaption>
+    </figure>
+  </div>
+  <p class="note note-emeraude">Re-test ciblé du 2026-12-23 sur le JAR final <code>21 664 129 o</code> SHA-256 <code>C60D2469&hellip;A015</code> : logs serveur et client propres, Caxton MSDF et display activés une fois par session, 0 WebGUI, arrêt propre.</p>
+</section>
+
+<section id="timeline">
+  <h2>Timeline du chantier</h2>
   <ol class="timeline">
-    <li><strong>Implémentation de la direction retenue (A par défaut)</strong> sur les écrans E1–E8, le menu E et le HUD : kit premium aux mêmes noms, dimensions et marges, typographie display via Caxton ou fallback vanilla, états hover/actif/glow.</li>
-    <li><strong>Captures avant/après</strong> via le previewer et <strong>captures en jeu</strong> (720p, 1080p, 1440p, 4K) : E1, E3, E8, menu E, HUD, fallback sans Caxton.</li>
-    <li><strong>Build 17</strong> livré après re-test en jeu groupé (0 erreur, arrêt propre).</li>
-    <li><strong>Cette page sera complétée</strong> avec les preuves d'implémentation et de jeu ; l'URL reste inchangée.</li>
+    <li><strong>3 directions previewer</strong> — A « Alpine Noir », B « Cristal noble », C « Aube alpine » rendues sur E1 (structure, positions et textes identiques) ; galerie <code>theme-v2/</code> v0 publiée avec 7 PNG.</li>
+    <li><strong>Implémentation de la direction A</strong> — kit v2 premium généré (38 PNG + variantes <code>_hd</code>/<code>_hd2</code>, <code>VerifyOnly</code> OK), titres Sora via Caxton <code>tideworn:display</code> avec repli, décor <code>PortBackdrop</code> topographique, HUD harmonisé, écrans E1–E8 et menu E reskinés ; previewer avant/après 14 + 14 PNG.</li>
+    <li><strong>Build final</strong> — <code>:mod:build</code> 842 tests PASSED, 0 FAILED, <code>check-lang</code> 0 ; JAR intermédiaire 21 663 842 o (SHA <code>95194A96&hellip;B077</code>).</li>
+    <li><strong>Test en jeu</strong> — vrai saut moderne vs build 16, Sora active confirmée dans les logs, structure/positions/textes inchangés ; mais défaut D1 : barres de statut vides en E1 et E2.</li>
+    <li><strong>Correctif <code>bar_frame</code> transparent</strong> — les remplissages des barres redeviennent visibles (<code>fix(theme-v2)</code>).</li>
+    <li><strong>Build 17 réaligné</strong> — JAR final 21 664 129 o, SHA-256 <code>C60D2469&hellip;A015</code>, manifeste launcher vérifié.</li>
+    <li><strong>Re-test barres OK</strong> — Vie 20/32 (~62,5 %) et Mana 90/90 (100 %) visibles, XP 0/100 vide, aucune régression E1/E2/E3/E8/HUD.</li>
+    <li><strong>Galerie complétée (v1)</strong> — 56 PNG (7 directions v0 + 28 previewer avant/après + 21 jeu), page mise à jour, URL inchangée.</li>
   </ol>
-  <p class="note note-emeraude">Galerie v0 : elle est publiée dès maintenant pour permettre le choix visuel entre les 3 directions, avant toute implémentation dans le mod.</p>
 </section>
 
 <section id="limites">
   <h2>Limites honnêtes</h2>
   <ul class="limites">
-    <li><strong>Prototypes dans le previewer Java uniquement</strong> : aucune direction n'est déployée dans le mod. Le mod reste sur le thème Montagne du build 16 pour l'instant ; aucune modification de <code>ui-shared</code>, des assets ou des écrans du jeu à cette étape.</li>
-    <li><strong>Pas de micro-animations ni de shader SDF</strong> dans ces rendus : seuls des états simulés (survol du rail et de la bande Journal) sont fournis. Micro-animations et shader SDF restent optionnels pour la suite.</li>
-    <li><strong>Typographie display à porter via Caxton</strong> si la direction est retenue : les rendus utilisent les polices OFL Sora, Space Grotesk, Cinzel et Cormorant Garamond chargées par le previewer (fallback Inter prévu en jeu).</li>
-    <li><strong>Icônes d'objets conservées</strong> : les icônes réelles des objets restent intactes, seules les surfaces, la typographie, les accents et les ornements changent.</li>
-    <li><strong>Structure E1 inchangée</strong> : mêmes blocs et positions ; seuls la peau, la typo et la hiérarchie des tailles de texte évoluent. E2–E8, le menu E et le HUD ne sont pas traités par ce mode previewer.</li>
+    <li><strong>Directions B et C non implémentées</strong> : ce sont des alternatives du sprint de design ; seule A — Alpine Noir est dans le mod.</li>
+    <li><strong>Fallback sans Caxton</strong> : le repli est la police vanilla pixelisée (pas Inter) et une ligne se tronque dans E1 (<code>Recharge : 14 s · Coût : 16 ma&hellip;</code>) ; aucun crash, reste lisible.</li>
+    <li><strong>Minimap</strong> : conserve ses couleurs de terrain (fond beige/olive), seul le cadre passe en ardoise.</li>
+    <li><strong>Emblème</strong> : un peu raster en 4K (légèrement pixelisé face aux polices Sora/Inter nettes).</li>
+    <li><strong>Chevauchements et troncatures préexistants</strong> (déjà présents en build 16, non corrigés) : E2 bloc identité serré et ligne tronquée, E3 badge « Disponible » sur la description, E5 panneau détail, E8 descriptions de coffres tronquées.</li>
+    <li><strong>Hover et animations réels non testés en jeu</strong> : seule la capture de survol du previewer (<code>a-e1-1080p-hover.png</code>) illustre l'état hover ; les micro-animations ne sont pas implémentées.</li>
+    <li><strong>Shader SDF non fait</strong> : l'art reste vectoriel / pré-rendu en textures.</li>
+    <li><strong>Structure, positions et textes inchangés</strong> : aucune boîte déplacée ni libellé modifié ; les icônes d'objets sont conservées.</li>
+    <li><strong>Zéro violet, zéro jaune, zéro marron dans l'UI</strong> : les seules teintes chaudes sont les icônes d'objets, de coffres et la pièce d'or conservées.</li>
+    <li><strong>Captures initiales</strong> : les 14 PNG jeu de la première section montrent encore les barres vides avant correctif ; les preuves à jour du JAR final sont dans « Correctif barres ».</li>
   </ul>
 </section>
 
@@ -516,12 +832,13 @@ footer {
     <li><a href="../theme-montagne/">Thème Montagne (build 16)</a></li>
     <li><a href="../previewer-ui/">Previewer UI Java</a></li>
     <li><a href="../densite-ecrans-natifs/">Densité écrans natifs</a></li>
+    <li><a href="../build-14/">Build 14</a></li>
   </ul>
 </section>
 </main>
 
 <footer>
-  <p>Tideworn — Thème v2, galerie <code>theme-v2/</code> version 0 (3 directions premium, prototype previewer Java), publiée le 2026-12-23. Page statique sans JavaScript ni ressource externe ; sources versionnées dans le dépôt local du projet.</p>
+  <p>Tideworn — Thème v2 Alpine Noir, galerie <code>theme-v2/</code> version 1 (implémentation, avant/après previewer, jeu build 17), publiée le 2026-12-23. Page statique sans JavaScript ni ressource externe ; sources versionnées dans le dépôt local du projet.</p>
 </footer>
 </div>
 </body>
