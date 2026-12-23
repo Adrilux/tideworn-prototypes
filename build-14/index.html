@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Preview initiale du build 14 de Tideworn : UI native haute résolution (cible 4K), timeline build 14 / multi-joueurs / monétisation, 18 captures 720p/1080p/1440p/4K, zoom 1:1 et fallback.">
+<title>Tideworn &mdash; Preview build 14 (UI native haute r&eacute;solution, multi-joueurs, lancement)</title>
+<style>
+:root {
+  --abysse: #0B1210;
+  --carte: #121C18;
+  --carte-bord: #27362F;
+  --or: #C9A24A;
+  --or-clair: #E8CE80;
+  --turquoise: #5CC9C2;
+  --texte: #EAF2F7;
+  --texte-doux: #C3D0CA;
+  --bordure: #2A3A34;
+  --ok: #7BD88F;
+  --ok-fond: #14261A;
+  --attention: #E8CE80;
+  --attention-fond: #2A2413;
+  --attente: #9FB3C8;
+  --attente-fond: #17222C;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--abysse);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.page { max-width: 1120px; margin: 0 auto; padding: 14px 14px 36px; }
+a { color: var(--or-clair); }
+a:hover, a:focus { color: #FFFFFF; }
+.retour { font-size: 0.95rem; margin: 0 0 10px; }
+header h1 { font-size: 1.55rem; line-height: 1.25; margin: 0.3rem 0 0.5rem; color: var(--or-clair); }
+.sous-titre { margin: 0 0 0.5rem; color: var(--texte); font-size: 1.02rem; }
+.date { margin: 0 0 0.7rem; color: var(--texte-doux); font-size: 0.88rem; }
+.intro { margin: 0 0 1rem; color: var(--texte-doux); }
+.badge-preview {
+  display: inline-block;
+  margin: 0 0 0.8rem;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: var(--attention-fond);
+  border: 1px solid var(--or);
+  color: var(--or-clair);
+}
+.avertissement {
+  background: var(--attention-fond);
+  border: 1px solid var(--or);
+  border-left: 4px solid var(--or);
+  border-radius: 10px;
+  padding: 10px 14px 12px;
+  margin: 0 0 1.1rem;
+  color: var(--texte);
+  font-size: 0.93rem;
+}
+.avertissement strong { color: var(--or-clair); }
+.fiche {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-left: 3px solid var(--or);
+  border-radius: 10px;
+  padding: 10px 14px 12px;
+  margin: 0 0 1.2rem;
+  font-size: 0.9rem;
+}
+.fiche h2 { margin: 0 0 6px; font-size: 1rem; border: none; padding: 0; }
+.fiche ul { margin: 0; padding-left: 1.15rem; }
+.fiche li { margin: 0 0 4px; color: var(--texte-doux); }
+.fiche strong { color: var(--texte); }
+.sommaire {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  padding: 10px 14px 12px;
+  margin: 0 0 1.2rem;
+}
+.sommaire h2 { margin: 0 0 6px; font-size: 1rem; border: none; padding: 0; }
+.sommaire ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.sommaire a { text-decoration: none; border-bottom: 1px dotted var(--or); }
+.sommaire .compte { color: var(--texte-doux); font-size: 0.85rem; }
+h2 {
+  font-size: 1.22rem;
+  margin: 2rem 0 0.4rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--bordure);
+  color: var(--or-clair);
+}
+h3 {
+  font-size: 1.03rem;
+  margin: 1.4rem 0 0.5rem;
+  color: var(--texte);
+}
+h3 .compte { color: var(--texte-doux); font-weight: 400; font-size: 0.86rem; }
+.section-desc { margin: 0 0 0.9rem; color: var(--texte-doux); font-size: 0.92rem; }
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+figure {
+  margin: 0;
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  overflow: hidden;
+}
+figure:target { scroll-margin-top: 12px; border-color: var(--or); box-shadow: 0 0 0 1px var(--or); }
+figure a { display: block; background: #0A0F0D; }
+img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+figcaption {
+  padding: 10px 13px;
+  font-size: 0.9rem;
+  color: var(--texte);
+  border-top: 1px solid var(--carte-bord);
+  overflow-wrap: anywhere;
+}
+figcaption .num { display: inline-block; min-width: 2.2em; color: var(--or-clair); font-weight: 700; }
+figcaption .titre { font-weight: 600; }
+figcaption .legende { display: block; margin-top: 4px; }
+figcaption .meta { display: block; margin-top: 4px; font-size: 0.8rem; color: var(--texte-doux); }
+figcaption .fichier { display: block; margin-top: 4px; font-size: 0.74rem; color: var(--texte-doux); overflow-wrap: anywhere; }
+.badge {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  border: 1px solid var(--bordure);
+  background: #0F1A16;
+  color: var(--texte-doux);
+}
+.badge-ok { background: var(--ok-fond); border-color: #2D5A3B; color: var(--ok); }
+.badge-attention { background: var(--attention-fond); border-color: #6B5A25; color: var(--attention); }
+.badge-attente { background: var(--attente-fond); border-color: #3A5068; color: var(--attente); }
+code {
+  background: #0F1A16;
+  border: 1px solid var(--bordure);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+.tableau { overflow-x: auto; margin: 0 0 1rem; }
+table { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
+caption { text-align: left; color: var(--texte-doux); font-size: 0.84rem; padding: 0 0 6px; }
+th, td { border: 1px solid var(--bordure); padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: #16231D; color: var(--or-clair); font-weight: 600; }
+tbody th { background: #121C18; color: var(--texte); font-weight: 600; }
+td code, th code { white-space: normal; }
+.statut { white-space: nowrap; font-weight: 700; }
+.statut-ok { color: var(--ok); }
+.statut-cours { color: var(--attention); }
+.statut-a-venir { color: var(--attente); }
+.notes {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-left: 3px solid var(--or);
+  border-radius: 10px;
+  padding: 10px 14px 12px;
+  margin: 0.6rem 0 1rem;
+  font-size: 0.9rem;
+}
+.notes h3 { margin: 0 0 6px; font-size: 0.98rem; color: var(--or-clair); }
+.notes ul { margin: 0; padding-left: 1.15rem; }
+.notes li { margin: 0 0 4px; color: var(--texte-doux); }
+.notes strong { color: var(--texte); }
+.liens { margin: 0 0 1rem; color: var(--texte-doux); font-size: 0.92rem; }
+.retour-bas { margin: 26px 0 0; font-size: 0.95rem; }
+footer {
+  margin-top: 2.2rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--bordure);
+  color: var(--texte-doux);
+  font-size: 0.84rem;
+}
+@media (min-width: 760px) {
+  .page { padding: 22px 22px 44px; }
+  header h1 { font-size: 1.9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<nav class="retour"><a href="../">&larr; Retour aux prototypes</a></nav>
+
+<header>
+  <h1>Tideworn &mdash; Preview build 14 (UI native haute r&eacute;solution, multi-joueurs, lancement)</h1>
+  <span class="badge-preview">Preview initiale &mdash; mise &agrave; jour aux jalons</span>
+  <p class="sous-titre">Point d&rsquo;&eacute;tape public du chantier <code>build-14-multi-joueurs</code> : UI Java native haute r&eacute;solution (cible 4K) <strong>d&eacute;j&agrave; livr&eacute;e</strong>, build 14 distribu&eacute; via le launcher (<em>en cours</em>), multi-joueurs et mon&eacute;tisation EULA (<em>&agrave; venir / recherche</em>).</p>
+  <p class="date">Date : <strong>2026-12-23</strong> &middot; galerie <code>build-14/</code> &middot; 18 captures <code>ui-native-4k</code> (720p, 1080p, 1440p, 4K, zooms 1:1, fallback)</p>
+  <p class="intro">Cette page est publi&eacute;e <strong>t&ocirc;t</strong>, d&egrave;s la premi&egrave;re &eacute;tape du chantier, pour montrer l&rsquo;&eacute;tat r&eacute;el : l&rsquo;UI native 4K est livr&eacute;e et inclus dans le build 14 ; les captures du launcher build 14, de l&rsquo;instance isol&eacute;e, du multi-joueurs 2 comptes et la synth&egrave;se EULA seront ajout&eacute;es aux jalons suivants. Les images de cette v0 sont les captures <strong>d&eacute;j&agrave; v&eacute;rifi&eacute;es de <code>ui-native-4k</code></strong>, <strong>pas</strong> des captures du launcher build 14.</p>
+</header>
+
+<div class="avertissement" role="note">
+  <strong>&Agrave; lire &mdash; preview initiale (v0) :</strong> les 18 captures ci-dessous proviennent du re-test en jeu <code>ui-native-4k</code> du 2026-12-23 (commit <code>63ebf7c</code>, verdict <strong>OK avec r&eacute;serves mineures</strong>), &eacute;tat inclus dans le build 14. Elles ne montrent pas encore le launcher build 14 ni une session multi-joueurs : ces preuves arriveront dans une mise &agrave; jour de cette galerie.
+</div>
+
+<nav class="sommaire" aria-label="Sommaire">
+  <h2>Sommaire</h2>
+  <ul>
+    <li><a href="#etat-livre">&Eacute;tat livr&eacute; (rappel)</a></li>
+    <li><a href="#timeline">Timeline d&rsquo;avancement</a></li>
+    <li><a href="#section-720p">720p</a> <span class="compte">(3)</span></li>
+    <li><a href="#section-1080p">1080p</a> <span class="compte">(4)</span></li>
+    <li><a href="#section-1440p">1440p</a> <span class="compte">(3)</span></li>
+    <li><a href="#section-4k">4K</a> <span class="compte">(4)</span></li>
+    <li><a href="#section-zooms">Zooms 1:1</a> <span class="compte">(3)</span></li>
+    <li><a href="#section-fallback">Fallback sans Caxton</a> <span class="compte">(1)</span></li>
+    <li><a href="#limites">Limites honn&ecirc;tes</a></li>
+    <li><a href="#galeries">Galeries <code>ui-native/</code> et <code>ui-native-4k/</code></a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <section id="etat-livre">
+    <h2>&Eacute;tat livr&eacute; (rappel)</h2>
+    <div class="fiche">
+      <ul>
+        <li><strong>JAR final</strong> <code>tideworn-0.1.0.jar</code> &mdash; <strong>21&nbsp;915&nbsp;864&nbsp;o</strong>, SHA-256 <code>122EF87BD17BBFFFD9A1B4EB2A019A563D49F47F3D05A67C7221DBD544803A40</code> (commit <code>63ebf7c</code>).</li>
+        <li><strong>Build</strong> <code>:mod:build --offline</code> : <strong>842 tests verts</strong> (0 &eacute;chec), <code>check-lang</code> 0 violation.</li>
+        <li><strong>Caxton MSDF actif</strong> : police <code>tideworn:ui</code> (Inter OTF) avec <strong>repli propre sur la police vanilla</strong> si Caxton est absent ; Caxton requis c&ocirc;t&eacute; client uniquement (jar <code>caxton-fabric-26.3-1.2.0-alpha.3.jar</code>, 5&nbsp;317&nbsp;424&nbsp;o, licence MIT), ajout au manifeste launcher dans le build 14 (<em>en cours</em>).</li>
+        <li><strong>Paliers art du kit port</strong> : 1&times; (720p), &times;2 <code>_hd2</code> (1440p), &times;3 <code>_hd</code> (1080p et 4K) ; art HD = upscale d&eacute;terministe Lanczos-3 (pas de re-rendu natif).</li>
+        <li><strong>Mise en page</strong> : canvas logique 1280&times;720 projet&eacute; dans le framebuffer r&eacute;el (<code>UiDensity</code>, <code>pose.scale</code>), souris convertie, snap physique ; v&eacute;rifi&eacute; de 720p jusqu&rsquo;&agrave; <strong>3840&times;2160</strong>.</li>
+        <li><strong>R&eacute;f&eacute;rences internes</strong> (texte, pas de lien externe) : <code>docs/briefs/build-14-multi-joueurs.md</code>, <code>docs/plans/build-14-multi-joueurs.md</code>, <code>docs/rapports/ui-native-4k.md</code>, <code>docs/rapports/ui-native-4k-test-en-jeu.md</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="timeline">
+    <h2>Timeline d&rsquo;avancement</h2>
+    <p class="section-desc">Statuts honn&ecirc;tes &agrave; l&rsquo;heure de cette preview initiale (2026-12-23). La galerie sera mise &agrave; jour avec les captures launcher/build 14, multi-joueurs et la synth&egrave;se EULA.</p>
+    <div class="tableau">
+      <table>
+        <caption>Chantier <code>build-14-multi-joueurs</code> &mdash; avancement par priorit&eacute;</caption>
+        <thead>
+          <tr><th scope="col">Priorit&eacute;</th><th scope="col">Statut</th><th scope="col">&Eacute;tat / preuves disponibles</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">UI native 4K livr&eacute;e</th>
+            <td><span class="statut statut-ok">&#9989; Termin&eacute;</span></td>
+            <td>Chantier <code>ui-native-4k</code> livr&eacute; : JAR 21&nbsp;915&nbsp;864&nbsp;o, 842 tests, Caxton MSDF actif, paliers 1&times;/2&times;/3&times; ; galeries <code>ui-native/</code> et <code>ui-native-4k/</code> publi&eacute;es. Galeries : <a href="../ui-native/">ui-native/</a> et <a href="../ui-native-4k/">ui-native-4k/</a>.</td>
+          </tr>
+          <tr>
+            <th scope="row">Build 14 distribu&eacute; launcher</th>
+            <td><span class="statut statut-cours">&#128260; En cours</span></td>
+            <td>Manifeste sign&eacute; <code>&minus;WebGUI +Caxton</code> + reconstruction de l&rsquo;app-image launcher. Captures du launcher &agrave; venir dans une prochaine mise &agrave; jour de cette page.</td>
+          </tr>
+          <tr>
+            <th scope="row">Test isol&eacute; launcher / instance &laquo;&nbsp;build 14, mod 0.1.0, protocole 2&nbsp;&raquo;</th>
+            <td><span class="statut statut-a-venir">&#9203; &Agrave; venir</span></td>
+            <td>Instance utilisateur isol&eacute;e uniquement (jamais le profil utilisateur) ; preuves et captures &agrave; venir.</td>
+          </tr>
+          <tr>
+            <th scope="row">Multi-joueurs 2 comptes + doc d&rsquo;exploitation</th>
+            <td><span class="statut statut-a-venir">&#9203; &Agrave; venir</span></td>
+            <td>Serveur de test 4 mods et validation 2 comptes (ou limite document&eacute;e) ; documentation d&rsquo;exploitation multi-joueurs &agrave; venir.</td>
+          </tr>
+          <tr>
+            <th scope="row">Mon&eacute;tisation EULA + plan de lancement</th>
+            <td><span class="statut statut-cours">&#128260; Recherche en cours</span></td>
+            <td>Recherche sourc&eacute;e EULA / Commercial Guidelines Mojang-Microsoft, co&ucirc;ts, sc&eacute;narios de prix et pr&eacute;requis avant ouverture ; aucun paiement r&eacute;el. Synth&egrave;se &agrave; venir dans cette page.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="section-desc"><strong>Prochaines mises &agrave; jour de cette galerie :</strong> captures du launcher build 14 et de l&rsquo;instance isol&eacute;e (&laquo;&nbsp;build 14, mod 0.1.0, protocole 2&nbsp;&raquo;), preuves multi-joueurs 2 comptes, puis synth&egrave;se EULA et plan de lancement.</p>
+  </section>
+
+  <section id="apercu">
+    <h2>Aper&ccedil;u UI native 4K (captures <code>ui-native-4k</code>)</h2>
+    <p class="section-desc">S&eacute;lection de <strong>18 captures</strong> de l&rsquo;&eacute;tat livr&eacute; <code>ui-native-4k</code> (re-test final <code>63ebf7c</code>, 2026-12-23, <code>guiScale=1</code>, <code>lang=fr_fr</code>) : 720p (3), 1080p (4), 1440p (3), 4K (4), zooms 1:1 (3) et fallback sans Caxton (1). La 4K provient d&rsquo;une <strong>fen&ecirc;tre cach&eacute;e</strong> sur un &eacute;cran physique 2560&times;1440 : le framebuffer est bien 3840&times;2160 (PNG et <code>win.getWidth/Height</code>).</p>
+  </section>
+
+  <section id="section-720p">
+    <h2>720p &mdash; 1280&times;720</h2>
+    <p class="section-desc"><strong>1280&times;720</strong> (1:1, <code>ppl=1</code>, snap identit&eacute;) : non-r&eacute;gression apr&egrave;s alignement de la police Caxton (<code>scale_factor</code> 1,36).</p>
+    <div class="grille">
+      <figure id="fig-01">
+        <a href="./01-720p-hud.png"><img src="./01-720p-hud.png" width="1280" height="720" alt="HUD natif complet en 1280&times;720 avec TesteurUINatif, 0 pi&egrave;ces d'or, 48 Wornium, Points 1, barres Vie et Mana, hotbar, pouvoirs V/B/G/X, boussole et mini-carte Les quais." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">01</span> <span class="titre">HUD natif 720p (<code>hud.scale=1.0</code>)</span>
+          <span class="legende">HUD complet en 1280&times;720 : <code>TesteurUINatif</code> entier, <code>0 pi&egrave;ces d&rsquo;or</code>, <code>48 Wornium</code>, <code>Points : 1</code>, barres Vie 20/20 et Mana 100/100, hotbar 9 cases + case verrouill&eacute;e, pouvoirs V/B/G/X, boussole, mini-carte <code>Les quais</code>.</span>
+          <span class="meta">1280&times;720 &middot; 462&nbsp;589&nbsp;o</span>
+          <span class="fichier">Image : 01-720p-hud.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute; &middot; non-r&eacute;gression 720p</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-02">
+        <a href="./03-720p-e3-hub.png"><img src="./03-720p-e3-hub.png" width="1280" height="720" alt="Arbre g&eacute;n&eacute;raliste E3 en 1280&times;720 : 35 cases, 5 comp&eacute;tences, Points 1." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">02</span> <span class="titre">Comp&eacute;tences E3 &mdash; arbre g&eacute;n&eacute;raliste</span>
+          <span class="legende"><code>SkillsScreen</code> : arbre g&eacute;n&eacute;raliste (35 cases, 5 comp&eacute;tences, <code>Points : 1</code>) et onglets de classe.</span>
+          <span class="meta">1280&times;720 &middot; 356&nbsp;504&nbsp;o</span>
+          <span class="fichier">Image : 03-720p-e3-hub.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-03">
+        <a href="./05-720p-e3-classe-choisie.png"><img src="./05-720p-e3-classe-choisie.png" width="1280" height="720" alt="S&eacute;lection de classe E3 confirm&eacute;e : Guerrier des quais actif, message Classe choisie." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">03</span> <span class="titre">Comp&eacute;tences E3 &mdash; classe Guerrier des quais active</span>
+          <span class="legende">Apr&egrave;s confirmation de la modale : classe <strong>Guerrier des quais</strong> active (<code>activeClassId=guerrier_des_quais</code>), feedback &laquo;&nbsp;Classe choisie&nbsp;: Guerrier des quais.&nbsp;&raquo;</span>
+          <span class="meta">1280&times;720 &middot; 319&nbsp;795&nbsp;o</span>
+          <span class="fichier">Image : 05-720p-e3-classe-choisie.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="section-1080p">
+    <h2>1080p &mdash; 1920&times;1080</h2>
+    <p class="section-desc"><strong>1920&times;1080</strong> (&times;1,5) : texte MSDF Caxton net, kit <code>_hd</code> &times;3 r&eacute;duit 2:1, <code>ppl=1,5</code>, snap au pas 2 (3 pixels physiques), <code>sourceScale=3</code>.</p>
+    <div class="grille">
+      <figure id="fig-04">
+        <a href="./20-1080p-e1.png"><img src="./20-1080p-e1.png" width="1920" height="1080" alt="Hub E1 MainMenuScreen en 1920&times;1080 avec texte MSDF net et panneaux HD." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">04</span> <span class="titre">E1 &mdash; hub (1080p)</span>
+          <span class="legende"><code>MainMenuScreen</code> en 1920&times;1080 : texte MSDF Caxton net, panneaux <code>_hd</code> &times;3 r&eacute;duits 2:1, pas de d&eacute;bordement constat&eacute;.</span>
+          <span class="meta">1920&times;1080 &middot; 964&nbsp;200&nbsp;o</span>
+          <span class="fichier">Image : 20-1080p-e1.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-05">
+        <a href="./22-1080p-e3-classes.png"><img src="./22-1080p-e3-classes.png" width="1920" height="1080" alt="Vue Classes E3 en 1920&times;1080." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">05</span> <span class="titre">E3 &mdash; vue Classes (1080p)</span>
+          <span class="legende">Vue Classes de <code>SkillsScreen</code> en 1920&times;1080, texte MSDF net.</span>
+          <span class="meta">1920&times;1080 &middot; 906&nbsp;114&nbsp;o</span>
+          <span class="fichier">Image : 22-1080p-e3-classes.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-06">
+        <a href="./43-1080p-menu-e-drag.png"><img src="./43-1080p-menu-e-drag.png" width="1920" height="1080" alt="Menu E en 1920&times;1080 pendant glisser-d&eacute;poser clic gauche." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">06</span> <span class="titre">Menu E &mdash; drag &amp; drop clic gauche (1080p)</span>
+          <span class="legende">Coordonn&eacute;es souris converties (&times;1,5) ; glisser de 678,771 vers 678,567, case cible surlign&eacute;e.</span>
+          <span class="meta">1920&times;1080 &middot; 853&nbsp;438&nbsp;o</span>
+          <span class="fichier">Image : 43-1080p-menu-e-drag.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-07">
+        <a href="./45-1080p-cooldown.png"><img src="./45-1080p-cooldown.png" width="1920" height="1080" alt="HUD 1920&times;1080 avec message Attaque en recharge 19 s et jauge de cooldown." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">07</span> <span class="titre">Cooldown d&rsquo;arme (1080p)</span>
+          <span class="legende">Overlay &laquo;&nbsp;Attaque en recharge&nbsp;: 19&nbsp;s&nbsp;&raquo; visible au-dessus du HUD, mana consomm&eacute;.</span>
+          <span class="meta">1920&times;1080 &middot; 979&nbsp;216&nbsp;o</span>
+          <span class="fichier">Image : 45-1080p-cooldown.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="section-1440p">
+    <h2>1440p &mdash; 2560&times;1440</h2>
+    <p class="section-desc"><strong>2560&times;1440</strong> (fen&ecirc;tre r&eacute;elle, &times;2) : palier <code>_hd2</code> &times;2 en <strong>1:1</strong> (<code>sourceScale()==2</code>), <code>ppl=2,0</code>, snap identit&eacute;, proportions 1280&times;720 conserv&eacute;es.</p>
+    <div class="grille">
+      <figure id="fig-08">
+        <a href="./1440p-01-hud.png"><img src="./1440p-01-hud.png" width="2560" height="1440" alt="HUD complet en 2560&times;1440, palier art _hd2 x2 en 1:1." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">08</span> <span class="titre">HUD (1440p)</span>
+          <span class="legende">Fen&ecirc;tre 2560&times;1440 r&eacute;elle, palier <code>_hd2</code> &times;2 en 1:1 (<code>sourceScale()==2</code>), texte MSDF net, proportions conserv&eacute;es.</span>
+          <span class="meta">2560&times;1440 &middot; 1&nbsp;294&nbsp;382&nbsp;o</span>
+          <span class="fichier">Image : 1440p-01-hud.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute; 2560&times;1440</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-09">
+        <a href="./1440p-02-e1.png"><img src="./1440p-02-e1.png" width="2560" height="1440" alt="Hub E1 en 2560&times;1440." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">09</span> <span class="titre">E1 &mdash; hub (1440p)</span>
+          <span class="legende"><code>MainMenuScreen</code> en 2560&times;1440, art <code>_hd2</code> &times;2 en 1:1.</span>
+          <span class="meta">2560&times;1440 &middot; 914&nbsp;777&nbsp;o</span>
+          <span class="fichier">Image : 1440p-02-e1.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-10">
+        <a href="./1440p-08-menu-e-drag.png"><img src="./1440p-08-menu-e-drag.png" width="2560" height="1440" alt="Menu E en 2560&times;1440 pendant glisser-d&eacute;poser." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">10</span> <span class="titre">Menu E &mdash; drag &amp; drop clic gauche (1440p)</span>
+          <span class="legende">Glisser clic gauche (coordonn&eacute;es converties) en 2560&times;1440, case cible surlign&eacute;e.</span>
+          <span class="meta">2560&times;1440 &middot; 873&nbsp;974&nbsp;o</span>
+          <span class="fichier">Image : 1440p-08-menu-e-drag.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="section-4k">
+    <h2>4K &mdash; 3840&times;2160</h2>
+    <p class="section-desc"><strong>3840&times;2160</strong> en <strong>framebuffer r&eacute;el</strong> (fen&ecirc;tre cach&eacute;e, &eacute;cran physique 2560&times;1440) : <code>scale=3.0</code>, <code>ppl=3.0</code>, art <code>_hd</code> &times;3 en <strong>1:1</strong>, <code>sourceScale=3</code>, snap identit&eacute;.</p>
+    <div class="grille">
+      <figure id="fig-11">
+        <a href="./50-4k-hud.png"><img src="./50-4k-hud.png" width="3840" height="2160" alt="HUD complet en 3840&times;2160, framebuffer r&eacute;el, texte MSDF net." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">11</span> <span class="titre">HUD (4K, 3840&times;2160)</span>
+          <span class="legende">Framebuffer r&eacute;el 3840&times;2160 : <code>scale=3.0</code>, <code>ppl=3.0</code>, art <code>_hd</code> &times;3 en 1:1, texte MSDF net.</span>
+          <span class="meta">3840&times;2160 &middot; 2&nbsp;339&nbsp;461&nbsp;o</span>
+          <span class="fichier">Image : 50-4k-hud.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute; 3840&times;2160</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-12">
+        <a href="./51-4k-e1.png"><img src="./51-4k-e1.png" width="3840" height="2160" alt="Hub E1 en 3840&times;2160." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">12</span> <span class="titre">E1 &mdash; hub (4K)</span>
+          <span class="legende"><code>MainMenuScreen</code> en 3840&times;2160, art <code>_hd</code> &times;3 en 1:1.</span>
+          <span class="meta">3840&times;2160 &middot; 1&nbsp;667&nbsp;826&nbsp;o</span>
+          <span class="fichier">Image : 51-4k-e1.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-13">
+        <a href="./53-4k-e3-classes.png"><img src="./53-4k-e3-classes.png" width="3840" height="2160" alt="Vue Classes E3 en 3840&times;2160." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">13</span> <span class="titre">E3 &mdash; vue Classes (4K)</span>
+          <span class="legende">Vue Classes de <code>SkillsScreen</code>, 3840&times;2160.</span>
+          <span class="meta">3840&times;2160 &middot; 1&nbsp;647&nbsp;426&nbsp;o</span>
+          <span class="fichier">Image : 53-4k-e3-classes.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-14">
+        <a href="./57-4k-menu-e-drag.png"><img src="./57-4k-menu-e-drag.png" width="3840" height="2160" alt="Menu E en 3840&times;2160 pendant glisser-d&eacute;poser clic gauche." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">14</span> <span class="titre">Menu E &mdash; drag &amp; drop clic gauche (4K)</span>
+          <span class="legende">Coordonn&eacute;es souris converties (&times;3) ; glisser de 1366,5;1534,5 vers 1366,5;1132,5, case cible surlign&eacute;e.</span>
+          <span class="meta">3840&times;2160 &middot; 1&nbsp;604&nbsp;409&nbsp;o</span>
+          <span class="fichier">Image : 57-4k-menu-e-drag.png</span>
+          <span class="badge badge-ok">V&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="section-zooms">
+    <h2>Zooms 1:1 &mdash; panneaux E1</h2>
+    <p class="section-desc">Crops <strong>1:1</strong> (aucun redimensionnement) d&rsquo;un panneau de l&rsquo;&eacute;cran E1 aux trois densit&eacute;s : texte MSDF Caxton net et bords HD &agrave; 1080p, <code>_hd2</code> &times;2 &agrave; 1440p, <code>_hd</code> &times;3 &agrave; 4K.</p>
+    <div class="grille">
+      <figure id="fig-15">
+        <a href="./zoom-1080p-e1-panneau.png"><img src="./zoom-1080p-e1-panneau.png" width="345" height="435" alt="Crop 1:1 d'un panneau E1 en 1920&times;1080." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">15</span> <span class="titre">Zoom 1:1 &mdash; panneau E1 (1080p)</span>
+          <span class="legende">Crop 1:1 d&rsquo;un panneau E1 &agrave; 1920&times;1080 : texte MSDF net, bords HD.</span>
+          <span class="meta">345&times;435 &middot; 68&nbsp;994&nbsp;o</span>
+          <span class="fichier">Image : zoom-1080p-e1-panneau.png</span>
+          <span class="badge badge-ok">Zoom 1:1</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-16">
+        <a href="./zoom-1440p-e1-panneau.png"><img src="./zoom-1440p-e1-panneau.png" width="460" height="580" alt="Crop 1:1 d'un panneau E1 en 2560&times;1440." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">16</span> <span class="titre">Zoom 1:1 &mdash; panneau E1 (1440p)</span>
+          <span class="legende">Crop 1:1 d&rsquo;un panneau E1 &agrave; 2560&times;1440, art <code>_hd2</code> 1:1, texte net sans lissage.</span>
+          <span class="meta">460&times;580 &middot; 99&nbsp;839&nbsp;o</span>
+          <span class="fichier">Image : zoom-1440p-e1-panneau.png</span>
+          <span class="badge badge-ok">Zoom 1:1</span>
+        </figcaption>
+      </figure>
+      <figure id="fig-17">
+        <a href="./zoom-4k-e1-panneau.png"><img src="./zoom-4k-e1-panneau.png" width="690" height="480" alt="Crop 1:1 d'un panneau E1 en 3840&times;2160." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">17</span> <span class="titre">Zoom 1:1 &mdash; panneau E1 (4K)</span>
+          <span class="legende">Crop 1:1 d&rsquo;un panneau E1 &agrave; 3840&times;2160, art <code>_hd</code> &times;3 1:1, texte MSDF net.</span>
+          <span class="meta">690&times;480 &middot; 100&nbsp;525&nbsp;o</span>
+          <span class="fichier">Image : zoom-4k-e1-panneau.png</span>
+          <span class="badge badge-ok">Zoom 1:1</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="section-fallback">
+    <h2>Fallback sans Caxton (1080p)</h2>
+    <p class="section-desc">Client lanc&eacute; <strong>sans le jar Caxton</strong> (<code>Loading 54 mods</code>) : log &laquo;&nbsp;Police Caxton absente : repli sur la police vanilla&nbsp;&raquo;, aucun crash, aucun <code>Invalid path</code>, textes lisibles en police vanilla.</p>
+    <div class="grille">
+      <figure id="fig-18">
+        <a href="./fallback-1080p-e1.png"><img src="./fallback-1080p-e1.png" width="1920" height="1080" alt="&Eacute;cran E1 en 1920&times;1080 sans Caxton, police vanilla lisible." loading="lazy" decoding="async"></a>
+        <figcaption>
+          <span class="num">18</span> <span class="titre">E1 sans Caxton &mdash; repli police vanilla (1080p)</span>
+          <span class="legende">Log &laquo;&nbsp;Police Caxton absente : repli sur la police vanilla&nbsp;&raquo; ; &eacute;cran E1 lisible en police vanilla.</span>
+          <span class="meta">1920&times;1080 &middot; 746&nbsp;349&nbsp;o</span>
+          <span class="fichier">Image : fallback-1080p-e1.png</span>
+          <span class="badge badge-attention">Fallback v&eacute;rifi&eacute;</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="limites">
+    <h2>Limites honn&ecirc;tes</h2>
+    <p class="section-desc">R&eacute;serves et points non v&eacute;rifi&eacute;s de l&rsquo;&eacute;tat <code>ui-native-4k</code> repris tels quels de <code>docs/rapports/ui-native-4k.md</code> (§2 et §6) et du rapport de test (<code>docs/rapports/ui-native-4k-test-en-jeu.md</code>, section F.2) :</p>
+    <div class="tableau">
+      <table>
+        <caption>Limites de l&rsquo;&eacute;tat livr&eacute; <code>ui-native-4k</code> inclus dans le build 14 (2026-12-23)</caption>
+        <thead>
+          <tr><th scope="col">Point</th><th scope="col">Constat / port&eacute;e</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><code>guiScale auto</code></th><td>Non test&eacute; : <code>guiScale=1</code> forc&eacute; dans les options du client de test ; la densit&eacute; <code>UiDensity</code> compense (ppl = 1 / 1,5 / 2 / 3).</td></tr>
+          <tr><th scope="row">Multi-joueurs (2 comptes)</th><td>Non refait dans le chantier <code>ui-native-4k</code> (protocole 2 inchang&eacute;, valid&eacute; auparavant) ; revalidation pr&eacute;vue dans le chantier <code>build-14-multi-joueurs</code> (&agrave; venir).</td></tr>
+          <tr><th scope="row">Couverture 4K incompl&egrave;te</th><td>Non captur&eacute;s en 4K : E5, E6, cooldown, d&eacute;g&acirc;ts. Non recaptur&eacute;s &agrave; 720p dans ce passage : cooldown/d&eacute;g&acirc;ts (valid&eacute;s historiquement).</td></tr>
+          <tr><th scope="row">Art HD</th><td>Upscale d&eacute;terministe <strong>Lanczos-3</strong> des textures du kit port (pas de re-rendu natif 3&times;) ; HUD, ic&ocirc;nes, coffres et portrait hors kit port restent en 1&times;.</td></tr>
+          <tr><th scope="row">Caxton requis c&ocirc;t&eacute; client</th><td>Le texte MSDF est actif sur le <strong>client de d&eacute;veloppement</strong> (jar Caxton 26.3) ; Caxton est &agrave; ajouter au manifeste launcher dans le build 14 (<em>en cours</em>), et le launcher build 13 actuel ne l&rsquo;embarque pas encore. Sans Caxton, repli propre sur la police vanilla (capture 18).</td></tr>
+          <tr><th scope="row">Fen&ecirc;tre 4K</th><td>Framebuffer r&eacute;el 3840&times;2160 obtenu en <strong>fen&ecirc;tre cach&eacute;e</strong> sur un &eacute;cran physique 2560&times;1440 (non affich&eacute; sur un &eacute;cran 4K physique).</td></tr>
+          <tr><th scope="row">Protection des blocs</th><td>Refus effectif non rejou&eacute; : seul le log d&rsquo;activation au d&eacute;marrage serveur a &eacute;t&eacute; v&eacute;rifi&eacute;.</td></tr>
+          <tr><th scope="row">Vie apr&egrave;s respawn</th><td>Observation historique <strong>23,17/24</strong> (au lieu de 24/24) non retrait&eacute;e / non rejou&eacute;e ; aucun correctif annonc&eacute;.</td></tr>
+          <tr><th scope="row"><code>sourceScale()</code> &agrave; 720p</th><td>Non mesur&eacute; par le harnais (attendu 1 par le code) ; mesur&eacute; &agrave; 2 en 1440p, 3 en 1080p/4K.</td></tr>
+          <tr><th scope="row">Nature de cette v0</th><td>Ce sont des captures de l&rsquo;&eacute;tat <code>ui-native-4k</code> livr&eacute; et inclus dans le build 14, <strong>pas</strong> des captures du launcher build 14, de l&rsquo;instance isol&eacute;e ni d&rsquo;une session multi-joueurs ; ces preuves seront ajout&eacute;es aux jalons suivants.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="galeries">
+    <h2>Galeries compl&egrave;tes <code>ui-native/</code> et <code>ui-native-4k/</code></h2>
+    <p class="liens">Les campagnes compl&egrave;tes restent consultables dans leurs galeries d&eacute;di&eacute;es, inchang&eacute;es :
+      <a href="../ui-native/">galerie UI native (<code>ui-native/</code>)</a> et
+      <a href="../ui-native-4k/">galerie UI native haute r&eacute;solution (<code>ui-native-4k/</code>, 72 PNG : 720p, 1080p, 1440p, 4K, fallback, comparatifs avant/apr&egrave;s et zooms 1:1)</a>.
+    </p>
+    <div class="notes">
+      <h3>Mises &agrave; jour pr&eacute;vues de cette galerie <code>build-14/</code></h3>
+      <ul>
+        <li><strong>Jalon build 14 launcher</strong> : captures du manifeste sign&eacute; <code>&minus;WebGUI +Caxton</code> et de l&rsquo;app-image launcher.</li>
+        <li><strong>Jalon instance isol&eacute;e</strong> : capture de l&rsquo;&eacute;cran &laquo;&nbsp;build 14, mod 0.1.0, protocole 2&nbsp;&raquo; et log &laquo;&nbsp;Police MSDF Caxton active&nbsp;&raquo;.</li>
+        <li><strong>Jalon multi-joueurs</strong> : preuves de la validation 2 comptes et r&eacute;sum&eacute; de la documentation d&rsquo;exploitation.</li>
+        <li><strong>Jalon mon&eacute;tisation</strong> : synth&egrave;se EULA sourc&eacute;e et plan de lancement.</li>
+      </ul>
+    </div>
+  </section>
+
+  <p class="retour-bas"><a href="../">&larr; Retour aux prototypes</a> &middot; <a href="#timeline">Timeline</a> &middot; <a href="#apercu">Haut de l&rsquo;aper&ccedil;u</a></p>
+</main>
+
+<footer>
+  <p>Tideworn &mdash; preview initiale du build 14 (chantier <code>build-14-multi-joueurs</code>) &middot; 2026-12-23 &middot; 18 PNG issus de l&rsquo;&eacute;tat livr&eacute; <code>ui-native-4k</code> (commit <code>63ebf7c</code>) &middot; page statique sans JavaScript ni ressource externe.</p>
+</footer>
+
+</div>
+</body>
+</html>
