@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tideworn — maquette de la carte 2000 × 2000 façon WoW : 7 zones, hub Le Seuil, axes et POI, à valider (Q1/Q2/Q3).">
+<title>Tideworn &mdash; Maquette de la carte 2000 &times; 2000</title>
+<style>
+:root {
+  --nuit: #0A1424;
+  --nuit2: #0E1A2E;
+  --carte: #101B2E;
+  --carte2: #14243C;
+  --bord: #23374F;
+  --glacier: #6FD3FF;
+  --emeraude: #5AE6B5;
+  --platine: #C9D6E8;
+  --texte: #EAF2F7;
+  --doux: #A9BCD0;
+  --ok: #5AE6B5;
+  --encours: #FFB65C;
+  --avenir: #8FA3B8;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: radial-gradient(circle at 20% 0%, #12233c 0%, var(--nuit) 55%);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.page { max-width: 1440px; margin: 0 auto; padding: 10px 12px 28px; }
+a { color: var(--glacier); }
+a:hover, a:focus { color: #FFFFFF; }
+.retour { font-size: 0.85rem; margin: 0 0 4px; }
+header { margin: 0 0 8px; }
+h1 { font-size: 1.25rem; line-height: 1.2; margin: 0 0 3px; color: var(--platine); }
+.meta { margin: 0 0 6px; color: var(--doux); font-size: 0.8rem; }
+.etat {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px;
+  background: var(--carte); border: 1px solid var(--bord);
+  border-left: 3px solid var(--encours); border-radius: 8px;
+  padding: 7px 10px; margin: 0 0 8px; font-size: 0.96rem; font-weight: 600;
+}
+.etat .badge { color: var(--encours); }
+.etat .suite { color: var(--doux); font-weight: 400; font-size: 0.82rem; }
+.chips {
+  display: flex; flex-wrap: wrap; gap: 5px; list-style: none;
+  margin: 0 0 8px; padding: 0;
+}
+.chips li { margin: 0; }
+.chips a {
+  display: inline-block; text-decoration: none; font-size: 0.78rem;
+  padding: 3px 7px; border-radius: 999px; border: 1px solid var(--bord);
+  background: var(--nuit2); color: var(--texte); white-space: nowrap;
+}
+.chips a:hover, .chips a:focus { border-color: var(--glacier); color: #FFFFFF; }
+.intro {
+  margin: 0 0 10px; padding: 6px 9px; border-radius: 7px;
+  background: var(--carte); border: 1px dashed var(--bord);
+  color: var(--doux); font-size: 0.82rem;
+}
+.intro strong { color: var(--texte); }
+h2 { font-size: 1.02rem; margin: 12px 0 5px; color: var(--platine); }
+section { scroll-margin-top: 8px; margin: 0 0 10px; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: 0.82em; color: var(--platine); background: #0b1626; padding: 0 3px; border-radius: 3px; }
+details {
+  background: var(--carte); border: 1px solid var(--bord); border-radius: 9px;
+  padding: 0 9px; margin: 0 0 7px;
+}
+details[open] { padding-bottom: 9px; }
+summary {
+  cursor: pointer; padding: 7px 0; font-weight: 600; font-size: 0.9rem;
+  color: var(--texte); list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary .st { display: inline-block; margin-right: 5px; }
+summary .cnt { color: var(--doux); font-weight: 400; font-size: 0.78rem; margin-left: 5px; }
+details p, details ul { margin: 5px 0; color: var(--doux); font-size: 0.82rem; }
+details li { margin: 0 0 3px; }
+details table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin: 5px 0; }
+details th, details td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--bord); vertical-align: top; }
+details th { color: var(--platine); font-weight: 600; }
+details td strong { color: var(--texte); }
+.choix { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px; }
+.choix .q {
+  background: var(--carte); border: 1px solid var(--bord);
+  border-left: 3px solid var(--encours); border-radius: 8px; padding: 7px 9px;
+}
+.choix .q h3 { margin: 0 0 5px; font-size: 0.88rem; color: var(--platine); }
+.choix .q p { margin: 0 0 4px; font-size: 0.8rem; color: var(--doux); }
+.choix .q p strong { color: var(--texte); }
+.choix .q .prop { color: var(--ok); font-weight: 600; }
+.reponse {
+  margin: 7px 0 0; padding: 6px 9px; border-radius: 7px;
+  background: var(--carte2); border: 1px solid var(--bord);
+  font-size: 0.84rem; color: var(--texte);
+}
+.reponse strong { color: var(--emeraude); }
+figure.maquette {
+  margin: 0 0 8px; background: var(--nuit2); border: 1px solid var(--bord);
+  border-radius: 9px; padding: 6px; text-align: center;
+}
+figure.maquette a { display: block; }
+figure.maquette img {
+  display: block; width: 100%; max-width: 1400px; height: auto;
+  margin: 0 auto; border-radius: 6px; border: 1px solid var(--bord);
+}
+figcaption { margin-top: 5px; font-size: 0.78rem; color: var(--doux); }
+figure.proto { margin: 6px 0; background: var(--nuit2); border: 1px solid var(--bord); border-radius: 8px; padding: 5px; text-align: center; }
+figure.proto a { display: block; }
+figure.proto img { display: block; width: 100%; max-width: 260px; height: auto; border-radius: 6px; border: 1px solid var(--bord); margin: 0 auto; }
+.apres {
+  background: var(--carte); border: 1px solid var(--bord); border-radius: 9px;
+  padding: 8px 10px; margin: 0; font-size: 0.82rem; color: var(--doux);
+}
+.apres ol { margin: 0; padding-left: 18px; }
+.apres li { margin: 0 0 3px; }
+.apres strong { color: var(--texte); }
+.note { color: var(--avenir); font-size: 0.78rem; font-style: italic; margin: 5px 0 0; }
+.hub { background: var(--carte); border: 1px solid var(--bord); border-radius: 9px; padding: 7px 9px; margin: 0 0 7px; font-size: 0.83rem; color: var(--doux); }
+.hub strong { color: var(--texte); }
+footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+<p class="retour"><a href="../">&larr; Retour aux prototypes</a></p>
+
+<header>
+<h1>Tideworn &mdash; Maquette de la carte 2000 &times; 2000</h1>
+<p class="meta">Date : 2026-12-24 &middot; Chantier <code>carte-automatisee</code> &middot; direction <code>fa&ccedil;on WoW</code> (mini-continent fantaisie) &middot; maquette top-down</p>
+<div class="etat"><span class="badge">&#128993; À valider &mdash; option proposée Q1 A / Q2 A / Q3 A</span><span class="suite">7 zones &middot; hub Le Seuil &middot; 4 axes &middot; 18 POI &middot; relief max 288 &middot; eau 36 %</span></div>
+<p class="intro">Maquette générée <strong>de zéro par code</strong> (générateur Node déterministe, heightmaps/masques 16 bits + aperçu 2000&times;2000) : <strong>aucun monde final généré pour l'instant</strong> ; la génération finale n'aura lieu qu'après ton accord.</p>
+</header>
+
+<nav aria-label="Sommaire">
+<ul class="chips">
+<li><a href="#choix">&#128993; Les 3 choix</a></li>
+<li><a href="#maquette">&#128506; Maquette</a></li>
+<li><a href="#resume">&#128220; Résumé</a></li>
+<li><a href="#apres">&#9874; Après validation</a></li>
+<li><a href="#preuve">&#128295; Preuve technique</a></li>
+</ul>
+</nav>
+
+<section id="choix">
+<h2>Les 3 choix à trancher</h2>
+<div class="choix">
+<div class="q">
+<h3>Q1 &mdash; Placement des 7 zones</h3>
+<p><strong>A <span class="prop">(proposé)</span></strong> : Nivemont N/NO &middot; Sylve NE &middot; Val-Aubier E &middot; Pierrefendre SE &middot; Côte S &middot; Bois Profonds SO &middot; Landres O &mdash; cf. maquette ci-dessous.</p>
+<p><strong>B</strong> : permutation à préciser (ex. Côte à l'ouest, Sylve au nord&hellip;).</p>
+</div>
+<div class="q">
+<h3>Q2 &mdash; Intensité du relief</h3>
+<p><strong>A <span class="prop">(proposé)</span></strong> : spectaculaire &mdash; pics ~288, falaises 40&ndash;60, Arbre-Cœur ~175.</p>
+<p><strong>B</strong> : modéré &mdash; pics ~220, falaises 20&ndash;30, Arbre-Cœur ~120 (plus simple à construire et à parcourir).</p>
+</div>
+<div class="q">
+<h3>Q3 &mdash; Hub (Le Seuil) et option côte</h3>
+<p><strong>A <span class="prop">(proposé)</span></strong> : rempart + 4 portes r&asymp;110, clairière-forteresse &mdash; et îlot des Spores (~300 / 900, <code>mushroom_fields</code>).</p>
+<p><strong>B</strong> : clairière ouverte r&asymp;80 sans rempart ni îlot.</p>
+</div>
+</div>
+<p class="reponse">Réponse attendue : <strong>A/A/A</strong> (ou tes changements, ex. B/A/B, ou une permutation Q1 détaillée).</p>
+</section>
+
+<section id="maquette">
+<details open>
+<summary><span class="st">&#128506;</span>Maquette top-down 2000 &times; 2000<span class="cnt">PNG 2 000 &times; 2 000 &middot; 2 311 126 o &middot; cliquer pour plein format</span></summary>
+<figure class="maquette">
+<a href="maquette-woW-2000.png" title="Ouvrir la maquette en plein format"><img src="maquette-woW-2000.png" width="2000" height="2000" alt="Maquette top-down de la carte Tideworn 2000 × 2000 : hub Le Seuil au centre, 7 zones colorées, POI, axes et sentiers" loading="eager" decoding="async"></a>
+<figcaption>Cliquer pour plein écran &mdash; 1 px = 1 bloc, N en haut ; labels/POI déjà incrustés.</figcaption>
+</figure>
+</details>
+</section>
+
+<section id="resume">
+<details>
+<summary><span class="st">&#128220;</span>Résumé compact &mdash; Le Seuil et les 7 zones<span class="cnt">7 zones &middot; 4 axes &middot; 9 sentiers &middot; 6 rivières</span></summary>
+<div class="hub"><strong>Hub &mdash; Le Seuil (0, 0)</strong> : place des Quatre-Vents, spawn <code>(0, 65, 0)</code>, rempart rocheux &agrave; 4 portes (N, E, S, O) r&asymp;110, <strong>Vigie du Seuil</strong> (54 / &minus;54, y 120). <strong>4 axes</strong> N/E/S/O + <strong>sentiers</strong> secondaires + <strong>6 rivières</strong> ; ponts, cols et poches secr&egrave;tes.</div>
+<table>
+<thead>
+<tr><th>Zone (cadran)</th><th>Biome / ambiance</th><th>POI majeur + coord (x / z)</th><th>R&ocirc;le (3&ndash;5 mots)</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Nivemont</strong> &mdash; Les Cimes-Neiges (N/NO)</td><td>pics enneig&eacute;s, roche grise, sapins givr&eacute;s, glacier</td><td><strong>La Fl&egrave;che-de-Givre</strong> (&minus;320 / &minus;640, y 288)</td><td>Exploration haut niveau, donjon glaciaire</td></tr>
+<tr><td><strong>La Sylve &Eacute;carlate</strong> (NE)</td><td>for&ecirc;t sombre, cerisiers roses, clairi&egrave;re p&acirc;le, brume</td><td><strong>L'Arbre-C&oelig;ur</strong> (430 / &minus;520)</td><td>Exploration, myst&egrave;re, bois rares</td></tr>
+<tr><td><strong>Le Val-Aubier</strong> (E)</td><td>prairie lumineuse, champs dor&eacute;s, bocage, rivi&egrave;re</td><td><strong>Le Beffroi d'Aubier</strong> (520 / 95)</td><td>D&eacute;part, social, agriculture, artisanat</td></tr>
+<tr><td><strong>Pierrefendre</strong> (SE)</td><td>contreforts ruin&eacute;s, falaises, gouffre, pierre nue</td><td><strong>Le Colosse de Pierrefendre</strong> (700 / 650) ; Gouffre / Citadelle fendue</td><td>Donjon, ruines, butin, gouffre</td></tr>
+<tr><td><strong>La C&ocirc;te des Brisants</strong> (S)</td><td>lagon, plages, falaises, stacks, &eacute;paves</td><td><strong>Le Fanal des Brisants</strong> (190 / 842) ; &Icirc;lot des Spores (~300 / 900)</td><td>Exploration c&ocirc;ti&egrave;re, p&ecirc;che, &eacute;paves</td></tr>
+<tr><td><strong>Les Bois Profonds</strong> (SO)</td><td>sapins sombres, ravins, brume, mousse</td><td><strong>La Souche-M&egrave;re</strong> (&minus;430 / 520)</td><td>Ressources bois, campements, poches secr&egrave;tes</td></tr>
+<tr><td><strong>Les Landres de Cristal</strong> (O)</td><td>lande froide, mesas, am&eacute;thyste, aurore</td><td><strong>Le Cristal-M&egrave;re</strong> (&minus;520 / &minus;20)</td><td>Magie, minerais, cristaux, verticalit&eacute;</td></tr>
+</tbody>
+</table>
+<p class="note">Bornes indicatives issues de <code>docs/carte/direction-woW.md</code> ; coordonn&eacute;es x / z en blocs (centre du monde = 0, 0).</p>
+</details>
+</section>
+
+<section id="apres">
+<details>
+<summary><span class="st">&#9874;</span>Apr&egrave;s validation<span class="cnt">ce qui sera lanc&eacute; uniquement apr&egrave;s ton accord</span></summary>
+<div class="apres">
+<ol>
+<li><strong>G&eacute;n&eacute;ration du monde final 2000 &times; 2000</strong> par WorldPainter headless (~2&ndash;3 min estim&eacute;).</li>
+<li><strong>Serveur</strong> : boot, world border 2000, spawn <code>(0, 65, 0)</code> et v&eacute;rifications en jeu.</li>
+<li><strong>Retouches WorldEdit / Axiom</strong> : ruines, citadelle, ponts, b&acirc;ti du Seuil et d&eacute;tails.</li>
+<li><strong>Refonte des zones / qu&ecirc;tes</strong> (SQLite, <code>/tw zone</code>) et int&eacute;gration gameplay.</li>
+</ol>
+<p class="note">Aucune g&eacute;n&eacute;ration finale, aucun export 2000 &times; 2000 et aucun serveur lanc&eacute;s &agrave; ce stade.</p>
+</div>
+</details>
+</section>
+
+<section id="preuve">
+<details>
+<summary><span class="st">&#128295;</span>Preuve technique (d&eacute;j&agrave; valid&eacute;e)<span class="cnt">proto alpin 512 &middot; serveur Fabric 26.3 isol&eacute;</span></summary>
+<p><strong>Proto alpin 512</strong> (relief alpin neutre, preuve de cha&icirc;ne) g&eacute;n&eacute;r&eacute;, export&eacute; et boot&eacute; sur un serveur Fabric 26.3 isol&eacute; (port 25577) : <code>Done</code>, 0 erreur chunk, spawn / biomes / eau v&eacute;rifi&eacute;s via la console</p>
+<figure class="proto">
+<a href="proto-alpin-512-apercu.png" title="Ouvrir l'aper&ccedil;u du proto alpin 512"><img src="proto-alpin-512-apercu.png" width="1024" height="1024" alt="Aperçu top-down du prototype alpin 512 : île alpine, massifs enneigés, lac et forêts" loading="lazy" decoding="async"></a>
+<figcaption>Proto alpin 512 &mdash; aper&ccedil;u 1024 &times; 1024 (365 227 o).</figcaption>
+</figure>
+<ul>
+<li><strong>Cha&icirc;ne</strong> : Node (g&eacute;n&eacute;rateur d&eacute;terministe) &rarr; PNG 16 bits (heightmap + masques) &rarr; WorldPainter 2.27.1 headless (format 26.1+) &rarr; serveur Fabric 26.3 isol&eacute;.</li>
+<li><strong>Mesures</strong> : g&eacute;n&eacute;rateur 578 ms (2 passes SHA identiques), WorldPainter 12,2 s (export 9,75 s, 6 607 471 o), boot serveur <code>Done (0.306s)</code>, arr&ecirc;t propre exit 0.</li>
+<li><strong>Preuve</strong> : <code>DataVersion=4786</code>, spawn <code>[0,65,0]</code>, 47 mods, 0 exception ; biome/grass/air au spawn, <code>frozen_peaks</code> + neige, <code>deep_ocean</code> + sable + eau, <code>jagged_peaks</code>, <code>ocean</code>.</li>
+</ul>
+<p class="note">0 UI / modifi&eacute; ; monde final non g&eacute;n&eacute;r&eacute;. D&eacute;terminisme de la maquette : 2 ex&eacute;cutions, SHA-256 identiques (<code>db5d4edd&hellip;32ca</code>).</p>
+</details>
+</section>
+
+<footer>Page statique, sans JavaScript ni ressource externe. Source versionn&eacute;e : <code>docs/publication/carte-woW/</code> &middot; Tideworn &mdash; 2026-12-24.</footer>
+</div>
+</body>
+</html>
