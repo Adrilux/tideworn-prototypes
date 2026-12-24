@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Tideworn — Les Sept Veilles : le lore, la carte habitée 2000 × 2000, la carte annotée (42 lieux, 41 PNJ), le catalogue complet et la méthode PNJ. Atelier bâti et PNJ en cours.">
+<meta name="description" content="Tideworn — Les Sept Veilles (v2) : le lore, la carte habitée 2000 × 2000, la carte annotée (42 lieux, 41 PNJ), le catalogue complet, les PNJ en jeu et 14 captures du monde habité. Monde habité intégré : 42 lieux construits, 41 PNJ fonctionnels.">
 <title>Tideworn &mdash; Les Sept Veilles</title>
 <style>
 :root {
@@ -47,6 +47,8 @@ h1 { font-size: 1.25rem; line-height: 1.2; margin: 0 0 3px; color: var(--platine
 }
 .etat .badge { color: var(--encours); }
 .etat .suite { color: var(--doux); font-weight: 400; font-size: 0.82rem; }
+.etat.ok { border-left-color: var(--ok); }
+.etat.ok .badge { color: var(--ok); }
 .sous { margin: 0 0 5px; color: var(--texte); font-size: 0.9rem; }
 .mention { margin: 0 0 8px; color: var(--doux); font-size: 0.8rem; }
 .chips {
@@ -113,6 +115,17 @@ figure.apercu img {
   display: block; width: 100%; max-width: 680px; height: auto;
   margin: 0 auto; border-radius: 6px; border: 1px solid var(--bord);
 }
+.galerie { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; margin: 0 0 8px; }
+figure.capture {
+  margin: 0; background: var(--nuit2); border: 1px solid var(--bord);
+  border-radius: 9px; padding: 6px; text-align: center;
+}
+figure.capture a { display: block; }
+figure.capture img {
+  display: block; width: 100%; max-width: 320px; height: auto;
+  margin: 0 auto; border-radius: 6px; border: 1px solid var(--bord);
+}
+figure.capture figcaption { text-align: left; }
 .legende { margin: 0 0 8px; color: var(--doux); font-size: 0.8rem; }
 .legende strong { color: var(--texte); }
 .note { color: var(--avenir); font-size: 0.78rem; font-style: italic; margin: 5px 0 0; }
@@ -142,10 +155,10 @@ footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
 
 <header>
 <h1>Tideworn &mdash; Les Sept Veilles</h1>
-<p class="sous">Le lore, la carte habit&eacute;e : 42 lieux, 41 PNJ &mdash; monde 2000&times;2000</p>
-<p class="meta">Date : 2026-12-24 &middot; Chantier <code>lore-habitations</code> &middot; phase D (lore + carte annot&eacute;e + catalogue) &middot; monde 2000 &times; 2000 (1 px = 1 bloc)</p>
-<div class="etat"><span class="badge">&#128214; Phase D livr&eacute;e : lore + carte annot&eacute;e ; atelier b&acirc;ti &amp; PNJ en cours</span></div>
-<p class="mention">Carte blanche cr&eacute;ative, th&egrave;me m&eacute;di&eacute;val, 100 % original (aucun nom emprunt&eacute; &agrave; une autre &oelig;uvre). UI/menus, build 19 et <code>run/test-server</code> non touch&eacute;s.</p>
+<p class="sous">Le lore, la carte habit&eacute;e : 42 lieux construits, 41 PNJ pos&eacute;s &mdash; monde 2000&times;2000</p>
+<p class="meta">Date : 2026-12-24 &middot; Chantier <code>lore-habitations</code> &middot; v2 : monde habit&eacute; int&eacute;gr&eacute; + captures en jeu &middot; phase D (lore + carte annot&eacute;e + catalogue) + atelier b&acirc;ti + int&eacute;gration &middot; monde 2000 &times; 2000 (1 px = 1 bloc)</p>
+<div class="etat ok"><span class="badge">&#9989; Monde habit&eacute; int&eacute;gr&eacute; &mdash; 42 lieux construits (13 P0 / 22 P1 / 7 P2) + 41 PNJ fonctionnels</span><span class="suite">captures en jeu ci-dessous ; suite : finitions / vari&eacute;t&eacute; / qu&ecirc;tes / dialogue</span></div>
+<p class="mention">Carte blanche cr&eacute;ative, th&egrave;me m&eacute;di&eacute;val, 100 % original (aucun nom emprunt&eacute; &agrave; une autre &oelig;uvre). PNJ : 0 nouveau payload, 0 asset, 0 client modifi&eacute;. UI/menus, build 19 et <code>run/test-server</code> non touch&eacute;s.</p>
 </header>
 
 <nav aria-label="Sommaire">
@@ -158,6 +171,8 @@ footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
 <li><a href="#catalogue">&#128220; Catalogue des lieux</a></li>
 <li><a href="#pnjs">&#128101; Les 41 PNJ</a></li>
 <li><a href="#pnj-jeu">&#127918; PNJ en jeu</a></li>
+<li><a href="#jeu">&#128247; Captures en jeu</a></li>
+<li><a href="#atelier">&#127959; Atelier &amp; int&eacute;gration</a></li>
 <li><a href="#etapes">&#128295; &Eacute;tapes</a></li>
 </ul>
 </nav>
@@ -168,7 +183,7 @@ footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
 <a href="carte-annottee-2000.png" title="Ouvrir la carte annot&eacute;e en plein format"><img src="carte-annottee-2000.png" width="2000" height="2000" alt="Carte annot&eacute;e Tideworn 2000 &times; 2000 : 42 lieux r&eacute;partis sur Le Seuil et les 7 zones, marqueurs P0/P1/P2 par famille, losanges des POI majeurs, l&eacute;gende et coordonn&eacute;es valid&eacute;es" loading="eager" decoding="async"></a>
 <figcaption><strong>Carte annot&eacute;e (2000 &times; 2000)</strong> &mdash; 2 301 874 o, SHA-256 <code>084fc8d7&hellip;85e2</code>. Cliquer pour plein &eacute;cran.</figcaption>
 </figure>
-<p class="legende"><strong>L&eacute;gende</strong> : cliquer pour plein &eacute;cran &mdash; 1 px = 1 bloc ; marqueurs P0 (or)/P1/P2, 9 familles de lieux, losanges = POI majeurs ; les lieux ne sont pas encore construits en jeu (cf. &eacute;tapes).</p>
+<p class="legende"><strong>L&eacute;gende</strong> : cliquer pour plein &eacute;cran &mdash; 1 px = 1 bloc ; marqueurs P0 (or)/P1/P2, 9 familles de lieux, losanges = POI majeurs. Les 42 lieux sont d&eacute;sormais <strong>construits</strong> et les 41 PNJ <strong>pos&eacute;s</strong> en jeu (captures en jeu ci-dessous, section <a href="#jeu">Captures</a>).</p>
 <details>
 <summary><span class="st">&#128444;</span>R&eacute;f&eacute;rence : aper&ccedil;u r&eacute;el de la carte finale + maquette valid&eacute;e<span class="cnt">terrain/biomes actuels et intention d'origine ; cliquer pour plein format</span></summary>
 <div class="apercus">
@@ -181,7 +196,7 @@ footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
 <figcaption><strong>Maquette valid&eacute;e (r&eacute;f&eacute;rence)</strong> &mdash; 2000 &times; 2000, 2 311 126 o, SHA-256 <code>db5d4edd&hellip;32ca</code> (intention d'origine, copie de <code>carte-woW/maquette-woW-2000.png</code>).</figcaption>
 </figure>
 </div>
-<p class="note">La carte annot&eacute;e reprend le rendu r&eacute;el du terrain et y superpose les 42 lieux, les 41 PNJ et les POI majeurs. Aucun b&acirc;ti ni PNJ n'est encore pos&eacute; dans le monde : la carte actuelle montre le terrain/biomes et des masses frustes.</p>
+<p class="note">La carte annot&eacute;e reprend le rendu r&eacute;el du terrain et y superpose les 42 lieux, les 41 PNJ et les POI majeurs. L'aper&ccedil;u r&eacute;el et la maquette datent de la g&eacute;n&eacute;ration du terrain (avant le b&acirc;ti) : ils montrent le terrain/biomes et des masses frustes. Dans le monde livr&eacute;, les 42 lieux sont construits et les 41 PNJ pos&eacute;s (voir les captures en jeu).</p>
 </details>
 </section>
 
@@ -274,80 +289,80 @@ footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
 
 <section id="catalogue">
 <h2>Catalogue des lieux (42)</h2>
-<div class="totaux"><span>42 lieux &mdash; <span class="p0">P0 13</span> / <span class="p1">P1 22</span> / <span class="p2">P2 7</span></span><span class="det">coordonn&eacute;es x / z / y valid&eacute;es sur le heightmap r&eacute;el le 2026-12-24 &middot; 21 sites ajust&eacute;s, 0 violation</span></div>
+<div class="totaux"><span>42 lieux &mdash; <span class="p0">P0 13</span> / <span class="p1">P1 22</span> / <span class="p2">P2 7</span></span><span class="det">coordonn&eacute;es x / z / y valid&eacute;es sur le heightmap r&eacute;el le 2026-12-24 &middot; 21 sites ajust&eacute;s, 0 violation &middot; <strong>42/42 construits</strong> en jeu (1er jet P0→P1→P2 tous pos&eacute;s) &middot; <strong>41 PNJ pos&eacute;s</strong> &middot; 0 bloc interdit</span></div>
 <h3>Priorit&eacute; P0 (13 lieux majeurs)</h3>
 <div class="tbl-wrap">
 <table class="tbl">
 <thead>
-<tr><th>id</th><th>Nom</th><th>Type</th><th>Zone</th><th>x / z / y</th><th>PNJ</th><th>En une ligne</th></tr>
+<tr><th>id</th><th>Nom</th><th>Type</th><th>Zone</th><th>x / z / y</th><th>PNJ</th><th>En une ligne</th><th>&Eacute;tat</th></tr>
 </thead>
 <tbody>
-<tr><td><code>AUB-01</code></td><td><strong>L'Auberge des Quatre-Vents</strong></td><td>auberge de relais</td><td>Le Seuil</td><td>38 / -34 / 65</td><td>PNJ-01</td><td>Première table du Seuil ; on y troque rumeurs et services contre un repas.</td></tr>
-<tr><td><code>AUB-02</code></td><td><strong>La Forge du Seuil</strong></td><td>forge</td><td>Le Seuil</td><td>-40 / -40 / 65</td><td>PNJ-02</td><td>Foyer continu où l'on forge les outils et les pièces du rempart.</td></tr>
-<tr><td><code>AUB-03</code></td><td><strong>La Halle aux Grains</strong></td><td>halle</td><td>Le Seuil</td><td>42 / 40 / 66</td><td>PNJ-03</td><td>Pèse le grain de la dîme et garde les réserves de la Veille centrale.</td></tr>
-<tr><td><code>AUB-04</code></td><td><strong>La Chapelle des Veilleurs</strong></td><td>chapelle</td><td>Le Seuil</td><td>-42 / 40 / 66</td><td>PNJ-04</td><td>On y allume une chandelle aux Cendres et aux Gardiennes tombées.</td></tr>
-<tr><td><code>AUB-05</code></td><td><strong>La Caserne de la Vigie</strong></td><td>caserne</td><td>Le Seuil</td><td>-20 / -62 / 67</td><td>PNJ-05</td><td>Dortoir et salle d'armes de l'Ordre, dos à la porte nord (ne bloque pas le passage).</td></tr>
-<tr><td><code>AUB-06</code></td><td><strong>Les Écuries du Seuil</strong></td><td>écuries</td><td>Le Seuil</td><td>60 / 12 / 67</td><td>PNJ-06</td><td>Relais des montures de la garnison et des voyageurs de la chaussée.</td></tr>
-<tr><td><code>AUB-07</code></td><td><strong>La Vigie du Seuil</strong></td><td>tour de guet (POI)</td><td>Le Seuil</td><td>54 / -54 / 67</td><td>PNJ-07</td><td>Tour-repère et logement de la Veille centrale ; édification du POI existant, seul cas admis sur un POI.</td></tr>
-<tr><td><code>AUB-08</code></td><td><strong>Le Rempart et les Quatre Portes</strong></td><td>rempart</td><td>Le Seuil</td><td>0 / -88 / 67</td><td>PNJ-08</td><td>Couronne le plateau ; les 4 portes répondent aux axes sans jamais obstruer leur passage.</td></tr>
-<tr><td><code>NIV-01</code></td><td><strong>Le Refuge du Givre</strong></td><td>refuge de montagne</td><td>Nivemont</td><td>-254 / -219 / 142</td><td>PNJ-10</td><td>Halte du Clan au piémont ; on y paie en services et on laisse une pierre au col.</td></tr>
-<tr><td><code>VAL-01</code></td><td><strong>Le Relais d'Aubier</strong></td><td>auberge de relais</td><td>Le Val-Aubier</td><td>252 / 60 / 73</td><td>PNJ-19, PNJ-20</td><td>Première auberge de l'Axe Est ; cidre, pain, rumeurs du Val et colporteurs.</td></tr>
-<tr><td><code>COT-01</code></td><td><strong>Le Hameau des Brisants</strong></td><td>hameau de pêcheurs</td><td>La Côte des Brisants</td><td>90 / 760 / 72</td><td>PNJ-28</td><td>Village de pêcheurs face au Fanal ; la moitié des familles allument une lanterne pour un absent.</td></tr>
-<tr><td><code>BOI-01</code></td><td><strong>Le Hameau du Grand-Sapin</strong></td><td>hameau</td><td>Les Bois Profonds</td><td>-220 / 520 / 106</td><td>PNJ-33</td><td>Hameau de bûcherons du sentier SO ; on y chuchote et on paie le Silence.</td></tr>
-<tr><td><code>LAN-01</code></td><td><strong>Le Hameau des Tailleurs</strong></td><td>hameau</td><td>Les Landres de Cristal</td><td>-471 / -118 / 119</td><td>PNJ-38</td><td>Village des Tailleurs de Lumière ; on y écoute le Cristal avant de parler.</td></tr>
+<tr><td><code>AUB-01</code></td><td><strong>L'Auberge des Quatre-Vents</strong></td><td>auberge de relais</td><td>Le Seuil</td><td>38 / -34 / 65</td><td>PNJ-01</td><td>Première table du Seuil ; on y troque rumeurs et services contre un repas.</td><td>construit</td></tr>
+<tr><td><code>AUB-02</code></td><td><strong>La Forge du Seuil</strong></td><td>forge</td><td>Le Seuil</td><td>-40 / -40 / 65</td><td>PNJ-02</td><td>Foyer continu où l'on forge les outils et les pièces du rempart.</td><td>construit</td></tr>
+<tr><td><code>AUB-03</code></td><td><strong>La Halle aux Grains</strong></td><td>halle</td><td>Le Seuil</td><td>42 / 40 / 66</td><td>PNJ-03</td><td>Pèse le grain de la dîme et garde les réserves de la Veille centrale.</td><td>construit</td></tr>
+<tr><td><code>AUB-04</code></td><td><strong>La Chapelle des Veilleurs</strong></td><td>chapelle</td><td>Le Seuil</td><td>-42 / 40 / 66</td><td>PNJ-04</td><td>On y allume une chandelle aux Cendres et aux Gardiennes tombées.</td><td>construit</td></tr>
+<tr><td><code>AUB-05</code></td><td><strong>La Caserne de la Vigie</strong></td><td>caserne</td><td>Le Seuil</td><td>-20 / -62 / 67</td><td>PNJ-05</td><td>Dortoir et salle d'armes de l'Ordre, dos à la porte nord (ne bloque pas le passage).</td><td>construit</td></tr>
+<tr><td><code>AUB-06</code></td><td><strong>Les Écuries du Seuil</strong></td><td>écuries</td><td>Le Seuil</td><td>60 / 12 / 67</td><td>PNJ-06</td><td>Relais des montures de la garnison et des voyageurs de la chaussée.</td><td>construit</td></tr>
+<tr><td><code>AUB-07</code></td><td><strong>La Vigie du Seuil</strong></td><td>tour de guet (POI)</td><td>Le Seuil</td><td>54 / -54 / 67</td><td>PNJ-07</td><td>Tour-repère et logement de la Veille centrale ; édification du POI existant, seul cas admis sur un POI.</td><td>construit</td></tr>
+<tr><td><code>AUB-08</code></td><td><strong>Le Rempart et les Quatre Portes</strong></td><td>rempart</td><td>Le Seuil</td><td>0 / -88 / 67</td><td>PNJ-08</td><td>Couronne le plateau ; les 4 portes répondent aux axes sans jamais obstruer leur passage.</td><td>construit</td></tr>
+<tr><td><code>NIV-01</code></td><td><strong>Le Refuge du Givre</strong></td><td>refuge de montagne</td><td>Nivemont</td><td>-254 / -219 / 142</td><td>PNJ-10</td><td>Halte du Clan au piémont ; on y paie en services et on laisse une pierre au col.</td><td>construit</td></tr>
+<tr><td><code>VAL-01</code></td><td><strong>Le Relais d'Aubier</strong></td><td>auberge de relais</td><td>Le Val-Aubier</td><td>252 / 60 / 73</td><td>PNJ-19, PNJ-20</td><td>Première auberge de l'Axe Est ; cidre, pain, rumeurs du Val et colporteurs.</td><td>construit</td></tr>
+<tr><td><code>COT-01</code></td><td><strong>Le Hameau des Brisants</strong></td><td>hameau de pêcheurs</td><td>La Côte des Brisants</td><td>90 / 760 / 72</td><td>PNJ-28</td><td>Village de pêcheurs face au Fanal ; la moitié des familles allument une lanterne pour un absent.</td><td>construit</td></tr>
+<tr><td><code>BOI-01</code></td><td><strong>Le Hameau du Grand-Sapin</strong></td><td>hameau</td><td>Les Bois Profonds</td><td>-220 / 520 / 106</td><td>PNJ-33</td><td>Hameau de bûcherons du sentier SO ; on y chuchote et on paie le Silence.</td><td>construit</td></tr>
+<tr><td><code>LAN-01</code></td><td><strong>Le Hameau des Tailleurs</strong></td><td>hameau</td><td>Les Landres de Cristal</td><td>-471 / -118 / 119</td><td>PNJ-38</td><td>Village des Tailleurs de Lumière ; on y écoute le Cristal avant de parler.</td><td>construit</td></tr>
 </tbody>
 </table>
 </div>
 <details>
-<summary><span class="st">&#128220;</span>Catalogue complet des 42 lieux (P0 13 &middot; P1 22 &middot; P2 7)<span class="cnt">id, nom, type, zone, priorit&eacute;, x / z / y valid&eacute;s, empreinte, PNJ, description</span></summary>
+<summary><span class="st">&#128220;</span>Catalogue complet des 42 lieux (P0 13 &middot; P1 22 &middot; P2 7)<span class="cnt">id, nom, type, zone, priorit&eacute;, x / z / y valid&eacute;s, empreinte, PNJ, description, &eacute;tat (42/42 construits)</span></summary>
 <div class="tbl-wrap">
 <table class="tbl">
 <thead>
-<tr><th>id</th><th>Nom</th><th>Type</th><th>Zone</th><th>P</th><th>x / z / y</th><th>Empreinte L&times;P&middot;H</th><th>PNJ</th><th>Description &amp; lien lore</th></tr>
+<tr><th>id</th><th>Nom</th><th>Type</th><th>Zone</th><th>P</th><th>x / z / y</th><th>Empreinte L&times;P&middot;H</th><th>PNJ</th><th>Description &amp; lien lore</th><th>&Eacute;tat</th></tr>
 </thead>
 <tbody>
-<tr><td><code>AUB-01</code></td><td><strong>L'Auberge des Quatre-Vents</strong></td><td>auberge de relais</td><td>Le Seuil</td><td>P0</td><td>38 / -34 / 65</td><td>11×10·9</td><td>PNJ-01</td><td>Première table du Seuil ; on y troque rumeurs et services contre un repas.</td></tr>
-<tr><td><code>AUB-02</code></td><td><strong>La Forge du Seuil</strong></td><td>forge</td><td>Le Seuil</td><td>P0</td><td>-40 / -40 / 65</td><td>10×9·8</td><td>PNJ-02</td><td>Foyer continu où l'on forge les outils et les pièces du rempart.</td></tr>
-<tr><td><code>AUB-03</code></td><td><strong>La Halle aux Grains</strong></td><td>halle</td><td>Le Seuil</td><td>P0</td><td>42 / 40 / 66</td><td>12×10·8</td><td>PNJ-03</td><td>Pèse le grain de la dîme et garde les réserves de la Veille centrale.</td></tr>
-<tr><td><code>AUB-04</code></td><td><strong>La Chapelle des Veilleurs</strong></td><td>chapelle</td><td>Le Seuil</td><td>P0</td><td>-42 / 40 / 66</td><td>10×14·10</td><td>PNJ-04</td><td>On y allume une chandelle aux Cendres et aux Gardiennes tombées.</td></tr>
-<tr><td><code>AUB-05</code></td><td><strong>La Caserne de la Vigie</strong></td><td>caserne</td><td>Le Seuil</td><td>P0</td><td>-20 / -62 / 67</td><td>14×10·8</td><td>PNJ-05</td><td>Dortoir et salle d'armes de l'Ordre, dos à la porte nord (ne bloque pas le passage).</td></tr>
-<tr><td><code>AUB-06</code></td><td><strong>Les Écuries du Seuil</strong></td><td>écuries</td><td>Le Seuil</td><td>P0</td><td>60 / 12 / 67</td><td>12×9·6</td><td>PNJ-06</td><td>Relais des montures de la garnison et des voyageurs de la chaussée.</td></tr>
-<tr><td><code>AUB-07</code></td><td><strong>La Vigie du Seuil</strong></td><td>tour de guet (POI)</td><td>Le Seuil</td><td>P0</td><td>54 / -54 / 67</td><td>9×9·50</td><td>PNJ-07</td><td>Tour-repère et logement de la Veille centrale ; édification du POI existant, seul cas admis sur un POI.</td></tr>
-<tr><td><code>AUB-08</code></td><td><strong>Le Rempart et les Quatre Portes</strong></td><td>rempart</td><td>Le Seuil</td><td>P0</td><td>0 / -88 / 67</td><td>208×208·8</td><td>PNJ-08</td><td>Couronne le plateau ; les 4 portes répondent aux axes sans jamais obstruer leur passage.</td></tr>
-<tr><td><code>AUB-09</code></td><td><strong>Le Camp des Réfugiés</strong></td><td>camp</td><td>Le Seuil</td><td>P1</td><td>-82 / 83 / 68</td><td>24×18·4</td><td>PNJ-09</td><td>Baraques hors les murs entre les portes ouest et sud ; guérisseuse et déplacés.</td></tr>
-<tr><td><code>NIV-01</code></td><td><strong>Le Refuge du Givre</strong></td><td>refuge de montagne</td><td>Nivemont</td><td>P0</td><td>-254 / -219 / 142</td><td>16×12·8</td><td>PNJ-10</td><td>Halte du Clan au piémont ; on y paie en services et on laisse une pierre au col.</td></tr>
-<tr><td><code>NIV-02</code></td><td><strong>L'Ermitage de la Flèche</strong></td><td>ermitage</td><td>Nivemont</td><td>P1</td><td>-400 / -430 / 153</td><td>8×8·6</td><td>PNJ-11</td><td>Reclusoir face au cône de la Flèche ; écoute la glace et l'écho du nom.</td></tr>
-<tr><td><code>NIV-03</code></td><td><strong>Le Hameau du Lac Gelé</strong></td><td>hameau</td><td>Nivemont</td><td>P2</td><td>-483 / -172 / 141</td><td>28×24·7</td><td>PNJ-12</td><td>Pêcheurs de la rive du lac gelé ; les coups sous la glace viennent de là.</td></tr>
-<tr><td><code>NIV-04</code></td><td><strong>La Mine du Givre</strong></td><td>mine</td><td>Nivemont</td><td>P2</td><td>-90 / -580 / 156</td><td>10×8·8</td><td>PNJ-13</td><td>Ancienne mine murée « de l'intérieur » ; Boèce en a la clé et la hantise.</td></tr>
-<tr><td><code>SYL-01</code></td><td><strong>Le Relais des Racines</strong></td><td>auberge de relais</td><td>La Sylve Écarlate</td><td>P1</td><td>165 / -445 / 93</td><td>13×10·9</td><td>PNJ-14</td><td>Relais de lisière près du pont de racines ; on y pend sa hache avant d'entrer.</td></tr>
-<tr><td><code>SYL-02</code></td><td><strong>Le Hameau des Cerisiers-Rouges</strong></td><td>hameau</td><td>La Sylve Écarlate</td><td>P1</td><td>395 / -260 / 91</td><td>30×26·8</td><td>PNJ-15</td><td>Village sous les cerisiers ; herboristerie, séchoirs, vie dictée par la sève.</td></tr>
-<tr><td><code>SYL-03</code></td><td><strong>L'Abbaye des Feuilles</strong></td><td>ruine</td><td>La Sylve Écarlate</td><td>P1</td><td>300 / -730 / 94</td><td>24×18·10</td><td>PNJ-16</td><td>Ruine de l'abbaye qui archivait la mémoire des arbres ; on y sauve ce qui reste.</td></tr>
-<tr><td><code>SYL-04</code></td><td><strong>La Loge des Veilleurs</strong></td><td>loge</td><td>La Sylve Écarlate</td><td>P1</td><td>300 / -460 / 97</td><td>10×10·10</td><td>PNJ-17</td><td>Maison haute des Veilleurs ; Amaury y tient la veille sur la lisière.</td></tr>
-<tr><td><code>SYL-05</code></td><td><strong>L'Ermitage de la Clairière Pâle</strong></td><td>ermitage</td><td>La Sylve Écarlate</td><td>P2</td><td>498 / -696 / 68</td><td>8×8·6</td><td>PNJ-18</td><td>Reclusoir au bord de la clairière pâle, où l'on laisse un souvenir en entrant.</td></tr>
-<tr><td><code>VAL-01</code></td><td><strong>Le Relais d'Aubier</strong></td><td>auberge de relais</td><td>Le Val-Aubier</td><td>P0</td><td>252 / 60 / 73</td><td>14×11·9</td><td>PNJ-19, PNJ-20</td><td>Première auberge de l'Axe Est ; cidre, pain, rumeurs du Val et colporteurs.</td></tr>
-<tr><td><code>VAL-02</code></td><td><strong>Le Hameau des Chaumes</strong></td><td>hameau</td><td>Le Val-Aubier</td><td>P1</td><td>266 / 150 / 80</td><td>34×28·8</td><td>PNJ-21</td><td>Hameau des Moissonneurs ; Mahaut y prépare sa « remise » de dîme.</td></tr>
-<tr><td><code>VAL-03</code></td><td><strong>Le Moulin du Ruisseau</strong></td><td>moulin à eau</td><td>Le Val-Aubier</td><td>P1</td><td>334 / 153 / 80</td><td>10×9·9</td><td>PNJ-22</td><td>Moulin de Fulbert sur le ruisseau du Val ; la roue tourne seule certaines nuits.</td></tr>
-<tr><td><code>VAL-04</code></td><td><strong>La Chapelle des Blés</strong></td><td>chapelle</td><td>Le Val-Aubier</td><td>P1</td><td>455 / 165 / 80</td><td>9×13·9</td><td>PNJ-23</td><td>Garde la miche de l'an 411 ; les Moissonneurs y jurent sur les récoltes.</td></tr>
-<tr><td><code>PIE-01</code></td><td><strong>Le Camp des Oubliés</strong></td><td>camp</td><td>Pierrefendre</td><td>P1</td><td>659 / 444 / 166</td><td>26×20·5</td><td>PNJ-24</td><td>Quartier des fouilleurs et archivistes ; on y nomme les morts de la semaine.</td></tr>
-<tr><td><code>PIE-02</code></td><td><strong>Le Camp des Fouilleurs</strong></td><td>camp de fouille</td><td>Pierrefendre</td><td>P1</td><td>483 / 637 / 183</td><td>18×14·4</td><td>PNJ-27</td><td>Bord du Gouffre : on y dépile les Éclats, jamais après le coucher du soleil.</td></tr>
-<tr><td><code>PIE-03</code></td><td><strong>Les Archives de Pierrefendre</strong></td><td>maison forte</td><td>Pierrefendre</td><td>P1</td><td>575 / 453 / 153</td><td>14×11·10</td><td>PNJ-25</td><td>Maison forte sur le plateau ruiné ; Isabeau y cherche la page manquante.</td></tr>
-<tr><td><code>PIE-04</code></td><td><strong>Le Relais du Col-Fendu</strong></td><td>auberge de relais</td><td>Pierrefendre</td><td>P1</td><td>590 / 371 / 98</td><td>12×10·9</td><td>PNJ-26</td><td>Halte du col entre Val et Pierrefendre ; on n'y laisse rien traîner.</td></tr>
-<tr><td><code>PIE-05</code></td><td><strong>L'Ancienne Carrière</strong></td><td>carrière</td><td>Pierrefendre</td><td>P2</td><td>436 / 714 / 151</td><td>16×12·4</td><td>—</td><td>Carrière abandonnée des plateaux ; pierre sèche et vieux outils.</td></tr>
-<tr><td><code>COT-01</code></td><td><strong>Le Hameau des Brisants</strong></td><td>hameau de pêcheurs</td><td>La Côte des Brisants</td><td>P0</td><td>90 / 760 / 72</td><td>34×30·7</td><td>PNJ-28</td><td>Village de pêcheurs face au Fanal ; la moitié des familles allument une lanterne pour un absent.</td></tr>
-<tr><td><code>COT-02</code></td><td><strong>L'Auberge des Embruns</strong></td><td>auberge de relais</td><td>La Côte des Brisants</td><td>P1</td><td>206 / 738 / 102</td><td>13×10·9</td><td>PNJ-29</td><td>Auberge du dernier détour avant le Fanal ; récits de naufrages à la troisième chope.</td></tr>
-<tr><td><code>COT-03</code></td><td><strong>La Chapelle des Naufragés</strong></td><td>chapelle</td><td>La Côte des Brisants</td><td>P1</td><td>95 / 560 / 80</td><td>9×12·9</td><td>PNJ-30</td><td>Mur des noms perdus en mer ; chaque lanterne allumée est un nom qu'on garde.</td></tr>
-<tr><td><code>COT-04</code></td><td><strong>La Maison du Fanal</strong></td><td>maison du gardien</td><td>La Côte des Brisants</td><td>P1</td><td>190 / 785 / 100</td><td>9×8·7</td><td>PNJ-31</td><td>Demeure du vieux gardien au pied du stack du Fanal ; réserve d'huile et de mèches.</td></tr>
-<tr><td><code>COT-05</code></td><td><strong>La Tour du Guet Marin</strong></td><td>tour de guet</td><td>La Côte des Brisants</td><td>P1</td><td>60 / 450 / 73</td><td>8×8·16</td><td>PNJ-32</td><td>Tour de guet sur l'estuaire et le large ; Rozenn y voit tout ce qui bouge.</td></tr>
-<tr><td><code>COT-06</code></td><td><strong>L'Épave de la Grève</strong></td><td>ruine / épave</td><td>La Côte des Brisants</td><td>P2</td><td>285 / 811 / 113</td><td>18×8·6</td><td>—</td><td>Coque échouée près de la cale sèche, dont la cloche fait rêver les naufrageurs.</td></tr>
-<tr><td><code>BOI-01</code></td><td><strong>Le Hameau du Grand-Sapin</strong></td><td>hameau</td><td>Les Bois Profonds</td><td>P0</td><td>-220 / 520 / 106</td><td>34×28·7</td><td>PNJ-33</td><td>Hameau de bûcherons du sentier SO ; on y chuchote et on paie le Silence.</td></tr>
-<tr><td><code>BOI-02</code></td><td><strong>La Charbonnière du Silence</strong></td><td>atelier / charbonnière</td><td>Les Bois Profonds</td><td>P1</td><td>-390 / 250 / 91</td><td>12×10·5</td><td>PNJ-34</td><td>Meule jamais éteinte de Colomban ; chauffe plus fort quand la Souche craque.</td></tr>
-<tr><td><code>BOI-03</code></td><td><strong>L'Ermitage de la Souche-Mère</strong></td><td>ermitage</td><td>Les Bois Profonds</td><td>P1</td><td>-355 / 570 / 101</td><td>8×8·6</td><td>PNJ-35</td><td>Reclusoir de Goustan, qui écoute la Souche et garde le mot gravé dans l'écorce.</td></tr>
-<tr><td><code>BOI-04</code></td><td><strong>La Scierie du Torrent</strong></td><td>atelier / scierie</td><td>Les Bois Profonds</td><td>P1</td><td>-490 / 635 / 94</td><td>12×10·8</td><td>PNJ-36</td><td>Débite les grumes au fil du torrent ; fournit planches et chevrons au Seuil.</td></tr>
-<tr><td><code>BOI-05</code></td><td><strong>Le Camp des Hors-la-Loi</strong></td><td>camp caché</td><td>Les Bois Profonds</td><td>P2</td><td>-423 / 255 / 92</td><td>14×12·4</td><td>PNJ-37</td><td>Cache de Perrot le Noir dans une clairière ; marquée d'une main noire sur les troncs.</td></tr>
-<tr><td><code>LAN-01</code></td><td><strong>Le Hameau des Tailleurs</strong></td><td>hameau</td><td>Les Landres de Cristal</td><td>P0</td><td>-471 / -118 / 119</td><td>32×26·8</td><td>PNJ-38</td><td>Village des Tailleurs de Lumière ; on y écoute le Cristal avant de parler.</td></tr>
-<tr><td><code>LAN-02</code></td><td><strong>L'Atelier des Tailleurs</strong></td><td>atelier</td><td>Les Landres de Cristal</td><td>P1</td><td>-483 / 70 / 117</td><td>13×11·9</td><td>PNJ-39</td><td>Atelier de taille d'Oriane ; un éclat volé y « chante faux » dans son sac.</td></tr>
-<tr><td><code>LAN-03</code></td><td><strong>La Chapelle de la Lumière</strong></td><td>chapelle</td><td>Les Landres de Cristal</td><td>P1</td><td>-447 / -8 / 119</td><td>10×13·10</td><td>PNJ-40</td><td>Veillée par sœur Bertile ; on y écoute le chant du Cristal et sa réponse au Gouffre.</td></tr>
-<tr><td><code>LAN-04</code></td><td><strong>La Carrière d'Améthyste</strong></td><td>carrière</td><td>Les Landres de Cristal</td><td>P2</td><td>-580 / -80 / 121</td><td>14×10·5</td><td>PNJ-41</td><td>Ancienne carrière où Abel montre aux jeunes où la pierre est trop dure.</td></tr>
+<tr><td><code>AUB-01</code></td><td><strong>L'Auberge des Quatre-Vents</strong></td><td>auberge de relais</td><td>Le Seuil</td><td>P0</td><td>38 / -34 / 65</td><td>11×10·9</td><td>PNJ-01</td><td>Première table du Seuil ; on y troque rumeurs et services contre un repas.</td><td>construit</td></tr>
+<tr><td><code>AUB-02</code></td><td><strong>La Forge du Seuil</strong></td><td>forge</td><td>Le Seuil</td><td>P0</td><td>-40 / -40 / 65</td><td>10×9·8</td><td>PNJ-02</td><td>Foyer continu où l'on forge les outils et les pièces du rempart.</td><td>construit</td></tr>
+<tr><td><code>AUB-03</code></td><td><strong>La Halle aux Grains</strong></td><td>halle</td><td>Le Seuil</td><td>P0</td><td>42 / 40 / 66</td><td>12×10·8</td><td>PNJ-03</td><td>Pèse le grain de la dîme et garde les réserves de la Veille centrale.</td><td>construit</td></tr>
+<tr><td><code>AUB-04</code></td><td><strong>La Chapelle des Veilleurs</strong></td><td>chapelle</td><td>Le Seuil</td><td>P0</td><td>-42 / 40 / 66</td><td>10×14·10</td><td>PNJ-04</td><td>On y allume une chandelle aux Cendres et aux Gardiennes tombées.</td><td>construit</td></tr>
+<tr><td><code>AUB-05</code></td><td><strong>La Caserne de la Vigie</strong></td><td>caserne</td><td>Le Seuil</td><td>P0</td><td>-20 / -62 / 67</td><td>14×10·8</td><td>PNJ-05</td><td>Dortoir et salle d'armes de l'Ordre, dos à la porte nord (ne bloque pas le passage).</td><td>construit</td></tr>
+<tr><td><code>AUB-06</code></td><td><strong>Les Écuries du Seuil</strong></td><td>écuries</td><td>Le Seuil</td><td>P0</td><td>60 / 12 / 67</td><td>12×9·6</td><td>PNJ-06</td><td>Relais des montures de la garnison et des voyageurs de la chaussée.</td><td>construit</td></tr>
+<tr><td><code>AUB-07</code></td><td><strong>La Vigie du Seuil</strong></td><td>tour de guet (POI)</td><td>Le Seuil</td><td>P0</td><td>54 / -54 / 67</td><td>9×9·50</td><td>PNJ-07</td><td>Tour-repère et logement de la Veille centrale ; édification du POI existant, seul cas admis sur un POI.</td><td>construit</td></tr>
+<tr><td><code>AUB-08</code></td><td><strong>Le Rempart et les Quatre Portes</strong></td><td>rempart</td><td>Le Seuil</td><td>P0</td><td>0 / -88 / 67</td><td>208×208·8</td><td>PNJ-08</td><td>Couronne le plateau ; les 4 portes répondent aux axes sans jamais obstruer leur passage.</td><td>construit</td></tr>
+<tr><td><code>AUB-09</code></td><td><strong>Le Camp des Réfugiés</strong></td><td>camp</td><td>Le Seuil</td><td>P1</td><td>-82 / 83 / 68</td><td>24×18·4</td><td>PNJ-09</td><td>Baraques hors les murs entre les portes ouest et sud ; guérisseuse et déplacés.</td><td>construit</td></tr>
+<tr><td><code>NIV-01</code></td><td><strong>Le Refuge du Givre</strong></td><td>refuge de montagne</td><td>Nivemont</td><td>P0</td><td>-254 / -219 / 142</td><td>16×12·8</td><td>PNJ-10</td><td>Halte du Clan au piémont ; on y paie en services et on laisse une pierre au col.</td><td>construit</td></tr>
+<tr><td><code>NIV-02</code></td><td><strong>L'Ermitage de la Flèche</strong></td><td>ermitage</td><td>Nivemont</td><td>P1</td><td>-400 / -430 / 153</td><td>8×8·6</td><td>PNJ-11</td><td>Reclusoir face au cône de la Flèche ; écoute la glace et l'écho du nom.</td><td>construit</td></tr>
+<tr><td><code>NIV-03</code></td><td><strong>Le Hameau du Lac Gelé</strong></td><td>hameau</td><td>Nivemont</td><td>P2</td><td>-483 / -172 / 141</td><td>28×24·7</td><td>PNJ-12</td><td>Pêcheurs de la rive du lac gelé ; les coups sous la glace viennent de là.</td><td>construit</td></tr>
+<tr><td><code>NIV-04</code></td><td><strong>La Mine du Givre</strong></td><td>mine</td><td>Nivemont</td><td>P2</td><td>-90 / -580 / 156</td><td>10×8·8</td><td>PNJ-13</td><td>Ancienne mine murée « de l'intérieur » ; Boèce en a la clé et la hantise.</td><td>construit</td></tr>
+<tr><td><code>SYL-01</code></td><td><strong>Le Relais des Racines</strong></td><td>auberge de relais</td><td>La Sylve Écarlate</td><td>P1</td><td>165 / -445 / 93</td><td>13×10·9</td><td>PNJ-14</td><td>Relais de lisière près du pont de racines ; on y pend sa hache avant d'entrer.</td><td>construit</td></tr>
+<tr><td><code>SYL-02</code></td><td><strong>Le Hameau des Cerisiers-Rouges</strong></td><td>hameau</td><td>La Sylve Écarlate</td><td>P1</td><td>395 / -260 / 91</td><td>30×26·8</td><td>PNJ-15</td><td>Village sous les cerisiers ; herboristerie, séchoirs, vie dictée par la sève.</td><td>construit</td></tr>
+<tr><td><code>SYL-03</code></td><td><strong>L'Abbaye des Feuilles</strong></td><td>ruine</td><td>La Sylve Écarlate</td><td>P1</td><td>300 / -730 / 94</td><td>24×18·10</td><td>PNJ-16</td><td>Ruine de l'abbaye qui archivait la mémoire des arbres ; on y sauve ce qui reste.</td><td>construit</td></tr>
+<tr><td><code>SYL-04</code></td><td><strong>La Loge des Veilleurs</strong></td><td>loge</td><td>La Sylve Écarlate</td><td>P1</td><td>300 / -460 / 97</td><td>10×10·10</td><td>PNJ-17</td><td>Maison haute des Veilleurs ; Amaury y tient la veille sur la lisière.</td><td>construit</td></tr>
+<tr><td><code>SYL-05</code></td><td><strong>L'Ermitage de la Clairière Pâle</strong></td><td>ermitage</td><td>La Sylve Écarlate</td><td>P2</td><td>498 / -696 / 68</td><td>8×8·6</td><td>PNJ-18</td><td>Reclusoir au bord de la clairière pâle, où l'on laisse un souvenir en entrant.</td><td>construit</td></tr>
+<tr><td><code>VAL-01</code></td><td><strong>Le Relais d'Aubier</strong></td><td>auberge de relais</td><td>Le Val-Aubier</td><td>P0</td><td>252 / 60 / 73</td><td>14×11·9</td><td>PNJ-19, PNJ-20</td><td>Première auberge de l'Axe Est ; cidre, pain, rumeurs du Val et colporteurs.</td><td>construit</td></tr>
+<tr><td><code>VAL-02</code></td><td><strong>Le Hameau des Chaumes</strong></td><td>hameau</td><td>Le Val-Aubier</td><td>P1</td><td>266 / 150 / 80</td><td>34×28·8</td><td>PNJ-21</td><td>Hameau des Moissonneurs ; Mahaut y prépare sa « remise » de dîme.</td><td>construit</td></tr>
+<tr><td><code>VAL-03</code></td><td><strong>Le Moulin du Ruisseau</strong></td><td>moulin à eau</td><td>Le Val-Aubier</td><td>P1</td><td>334 / 153 / 80</td><td>10×9·9</td><td>PNJ-22</td><td>Moulin de Fulbert sur le ruisseau du Val ; la roue tourne seule certaines nuits.</td><td>construit</td></tr>
+<tr><td><code>VAL-04</code></td><td><strong>La Chapelle des Blés</strong></td><td>chapelle</td><td>Le Val-Aubier</td><td>P1</td><td>455 / 165 / 80</td><td>9×13·9</td><td>PNJ-23</td><td>Garde la miche de l'an 411 ; les Moissonneurs y jurent sur les récoltes.</td><td>construit</td></tr>
+<tr><td><code>PIE-01</code></td><td><strong>Le Camp des Oubliés</strong></td><td>camp</td><td>Pierrefendre</td><td>P1</td><td>659 / 444 / 166</td><td>26×20·5</td><td>PNJ-24</td><td>Quartier des fouilleurs et archivistes ; on y nomme les morts de la semaine.</td><td>construit</td></tr>
+<tr><td><code>PIE-02</code></td><td><strong>Le Camp des Fouilleurs</strong></td><td>camp de fouille</td><td>Pierrefendre</td><td>P1</td><td>483 / 637 / 183</td><td>18×14·4</td><td>PNJ-27</td><td>Bord du Gouffre : on y dépile les Éclats, jamais après le coucher du soleil.</td><td>construit</td></tr>
+<tr><td><code>PIE-03</code></td><td><strong>Les Archives de Pierrefendre</strong></td><td>maison forte</td><td>Pierrefendre</td><td>P1</td><td>575 / 453 / 153</td><td>14×11·10</td><td>PNJ-25</td><td>Maison forte sur le plateau ruiné ; Isabeau y cherche la page manquante.</td><td>construit</td></tr>
+<tr><td><code>PIE-04</code></td><td><strong>Le Relais du Col-Fendu</strong></td><td>auberge de relais</td><td>Pierrefendre</td><td>P1</td><td>590 / 371 / 98</td><td>12×10·9</td><td>PNJ-26</td><td>Halte du col entre Val et Pierrefendre ; on n'y laisse rien traîner.</td><td>construit</td></tr>
+<tr><td><code>PIE-05</code></td><td><strong>L'Ancienne Carrière</strong></td><td>carrière</td><td>Pierrefendre</td><td>P2</td><td>436 / 714 / 151</td><td>16×12·4</td><td>—</td><td>Carrière abandonnée des plateaux ; pierre sèche et vieux outils.</td><td>construit</td></tr>
+<tr><td><code>COT-01</code></td><td><strong>Le Hameau des Brisants</strong></td><td>hameau de pêcheurs</td><td>La Côte des Brisants</td><td>P0</td><td>90 / 760 / 72</td><td>34×30·7</td><td>PNJ-28</td><td>Village de pêcheurs face au Fanal ; la moitié des familles allument une lanterne pour un absent.</td><td>construit</td></tr>
+<tr><td><code>COT-02</code></td><td><strong>L'Auberge des Embruns</strong></td><td>auberge de relais</td><td>La Côte des Brisants</td><td>P1</td><td>206 / 738 / 102</td><td>13×10·9</td><td>PNJ-29</td><td>Auberge du dernier détour avant le Fanal ; récits de naufrages à la troisième chope.</td><td>construit</td></tr>
+<tr><td><code>COT-03</code></td><td><strong>La Chapelle des Naufragés</strong></td><td>chapelle</td><td>La Côte des Brisants</td><td>P1</td><td>95 / 560 / 80</td><td>9×12·9</td><td>PNJ-30</td><td>Mur des noms perdus en mer ; chaque lanterne allumée est un nom qu'on garde.</td><td>construit</td></tr>
+<tr><td><code>COT-04</code></td><td><strong>La Maison du Fanal</strong></td><td>maison du gardien</td><td>La Côte des Brisants</td><td>P1</td><td>190 / 785 / 100</td><td>9×8·7</td><td>PNJ-31</td><td>Demeure du vieux gardien au pied du stack du Fanal ; réserve d'huile et de mèches.</td><td>construit</td></tr>
+<tr><td><code>COT-05</code></td><td><strong>La Tour du Guet Marin</strong></td><td>tour de guet</td><td>La Côte des Brisants</td><td>P1</td><td>60 / 450 / 73</td><td>8×8·16</td><td>PNJ-32</td><td>Tour de guet sur l'estuaire et le large ; Rozenn y voit tout ce qui bouge.</td><td>construit</td></tr>
+<tr><td><code>COT-06</code></td><td><strong>L'Épave de la Grève</strong></td><td>ruine / épave</td><td>La Côte des Brisants</td><td>P2</td><td>285 / 811 / 113</td><td>18×8·6</td><td>—</td><td>Coque échouée près de la cale sèche, dont la cloche fait rêver les naufrageurs.</td><td>construit</td></tr>
+<tr><td><code>BOI-01</code></td><td><strong>Le Hameau du Grand-Sapin</strong></td><td>hameau</td><td>Les Bois Profonds</td><td>P0</td><td>-220 / 520 / 106</td><td>34×28·7</td><td>PNJ-33</td><td>Hameau de bûcherons du sentier SO ; on y chuchote et on paie le Silence.</td><td>construit</td></tr>
+<tr><td><code>BOI-02</code></td><td><strong>La Charbonnière du Silence</strong></td><td>atelier / charbonnière</td><td>Les Bois Profonds</td><td>P1</td><td>-390 / 250 / 91</td><td>12×10·5</td><td>PNJ-34</td><td>Meule jamais éteinte de Colomban ; chauffe plus fort quand la Souche craque.</td><td>construit</td></tr>
+<tr><td><code>BOI-03</code></td><td><strong>L'Ermitage de la Souche-Mère</strong></td><td>ermitage</td><td>Les Bois Profonds</td><td>P1</td><td>-355 / 570 / 101</td><td>8×8·6</td><td>PNJ-35</td><td>Reclusoir de Goustan, qui écoute la Souche et garde le mot gravé dans l'écorce.</td><td>construit</td></tr>
+<tr><td><code>BOI-04</code></td><td><strong>La Scierie du Torrent</strong></td><td>atelier / scierie</td><td>Les Bois Profonds</td><td>P1</td><td>-490 / 635 / 94</td><td>12×10·8</td><td>PNJ-36</td><td>Débite les grumes au fil du torrent ; fournit planches et chevrons au Seuil.</td><td>construit</td></tr>
+<tr><td><code>BOI-05</code></td><td><strong>Le Camp des Hors-la-Loi</strong></td><td>camp caché</td><td>Les Bois Profonds</td><td>P2</td><td>-423 / 255 / 92</td><td>14×12·4</td><td>PNJ-37</td><td>Cache de Perrot le Noir dans une clairière ; marquée d'une main noire sur les troncs.</td><td>construit</td></tr>
+<tr><td><code>LAN-01</code></td><td><strong>Le Hameau des Tailleurs</strong></td><td>hameau</td><td>Les Landres de Cristal</td><td>P0</td><td>-471 / -118 / 119</td><td>32×26·8</td><td>PNJ-38</td><td>Village des Tailleurs de Lumière ; on y écoute le Cristal avant de parler.</td><td>construit</td></tr>
+<tr><td><code>LAN-02</code></td><td><strong>L'Atelier des Tailleurs</strong></td><td>atelier</td><td>Les Landres de Cristal</td><td>P1</td><td>-483 / 70 / 117</td><td>13×11·9</td><td>PNJ-39</td><td>Atelier de taille d'Oriane ; un éclat volé y « chante faux » dans son sac.</td><td>construit</td></tr>
+<tr><td><code>LAN-03</code></td><td><strong>La Chapelle de la Lumière</strong></td><td>chapelle</td><td>Les Landres de Cristal</td><td>P1</td><td>-447 / -8 / 119</td><td>10×13·10</td><td>PNJ-40</td><td>Veillée par sœur Bertile ; on y écoute le chant du Cristal et sa réponse au Gouffre.</td><td>construit</td></tr>
+<tr><td><code>LAN-04</code></td><td><strong>La Carrière d'Améthyste</strong></td><td>carrière</td><td>Les Landres de Cristal</td><td>P2</td><td>-580 / -80 / 121</td><td>14×10·5</td><td>PNJ-41</td><td>Ancienne carrière où Abel montre aux jeunes où la pierre est trop dure.</td><td>construit</td></tr>
 </tbody>
 </table>
 </div>
@@ -362,85 +377,201 @@ footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
 <div class="tbl-wrap">
 <table class="tbl">
 <thead>
-<tr><th>id</th><th>Nom</th><th>R&ocirc;le</th><th>Faction</th><th>Lieu</th><th>R&eacute;plique de pr&eacute;sentation</th></tr>
+<tr><th>id</th><th>Nom</th><th>R&ocirc;le</th><th>Faction</th><th>Lieu</th><th>R&eacute;plique de pr&eacute;sentation</th><th>&Eacute;tat</th></tr>
 </thead>
 <tbody>
-<tr><td><code>PNJ-01</code></td><td><strong>Eudes de la Coudraie</strong></td><td>Aubergiste des Quatre-Vents</td><td>Ordre de la Vigie (civil)</td><td>AUB-01 — L'Auberge des Quatre-Vents</td><td><em>&laquo; Bienvenue aux Quatre-Vents, voyageur. Ici on paie en pièces ou en services, mais on ne repart jamais le ventre vide. &raquo;</em></td></tr>
-<tr><td><code>PNJ-02</code></td><td><strong>Tiburce Ferrand</strong></td><td>Forgeron du Seuil</td><td>Ordre de la Vigie</td><td>AUB-02 — La Forge du Seuil</td><td><em>&laquo; Le fer du Seuil ne plie pas. Apporte-moi du charbon des Bois Profonds et je te rends une lame qui tient. &raquo;</em></td></tr>
-<tr><td><code>PNJ-03</code></td><td><strong>Alixandre Marot</strong></td><td>Intendante de la Halle aux Grains</td><td>Moissonneurs / Ordre</td><td>AUB-03 — La Halle aux Grains</td><td><em>&laquo; Le grain entre, le grain sort ; je tiens le compte. Toi, tu veux acheter ou tu viens réclamer comme les autres ? &raquo;</em></td></tr>
-<tr><td><code>PNJ-04</code></td><td><strong>Sœur Hersende</strong></td><td>Chapelaine des Veilleurs</td><td>Ordre de la Vigie</td><td>AUB-04 — La Chapelle des Veilleurs</td><td><em>&laquo; Ici on ne demande pas de miracle : on garde la flamme. Entre, allume une chandelle et dis ton nom aux Cendres. &raquo;</em></td></tr>
-<tr><td><code>PNJ-05</code></td><td><strong>Capitaine Odon de Vireloup</strong></td><td>Capitaine de la Vigie</td><td>Ordre de la Vigie</td><td>AUB-05 — La Caserne de la Vigie</td><td><em>&laquo; Le Seuil tient par la garde, pas par les prières. Si tu portes une lame, sers-toi ; sinon, sers-nous. &raquo;</em></td></tr>
-<tr><td><code>PNJ-06</code></td><td><strong>Josse</strong></td><td>Palefrenier des Écuries</td><td>Ordre de la Vigie</td><td>AUB-06 — Les Écuries du Seuil</td><td><em>&laquo; Doucement, les chevaux sentent ceux qui ont peur. Tu veux un relais ou tu cherches juste un toit pour la nuit ? &raquo;</em></td></tr>
-<tr><td><code>PNJ-07</code></td><td><strong>Sévaire l'Ancien</strong></td><td>Gardien de la Veille du Seuil</td><td>Ordre de la Vigie</td><td>AUB-07 — La Vigie du Seuil</td><td><em>&laquo; Je garde la Veille centrale depuis plus d'hivers que tu n'en as vécu. Elle tient encore… mais ne me demande pas pourquoi. &raquo;</em></td></tr>
-<tr><td><code>PNJ-08</code></td><td><strong>Sergent Mahaut Brisevent</strong></td><td>Garde du rempart et des portes</td><td>Ordre de la Vigie</td><td>AUB-08 — Le Rempart et les Quatre Portes</td><td><em>&laquo; Les portes ouvrent à l'aube et ferment au coucher du soleil. Hors de ces heures, c'est le rempart qui parle. &raquo;</em></td></tr>
-<tr><td><code>PNJ-09</code></td><td><strong>Mère Clémence</strong></td><td>Guérisseuse des Réfugiés</td><td>aucune (camp)</td><td>AUB-09 — Le Camp des Réfugiés</td><td><em>&laquo; Ici on n'a pas de toit, mais on a des mains. Montre-moi ta blessure ; on verra le prix après. &raquo;</em></td></tr>
-<tr><td><code>PNJ-10</code></td><td><strong>Aubry du Givre</strong></td><td>Guide du Givre, maître du refuge</td><td>Clan du Givre</td><td>NIV-01 — Le Refuge du Givre</td><td><em>&laquo; La montagne ne demande pas ton nom, elle regarde tes pas. Prouve que tu peux marcher avant de me demander un guide. &raquo;</em></td></tr>
-<tr><td><code>PNJ-11</code></td><td><strong>Frère Onfroi</strong></td><td>Ermite de la Flèche</td><td>Clan du Givre</td><td>NIV-02 — L'Ermitage de la Flèche</td><td><em>&laquo; Je veille sur du silence et un peu de glace. Si la Flèche t'a mené jusqu'ici, c'est qu'elle a quelque chose à te dire. &raquo;</em></td></tr>
-<tr><td><code>PNJ-12</code></td><td><strong>Tesseline</strong></td><td>Doyenne des pêcheurs du Lac Gelé</td><td>Clan du Givre</td><td>NIV-03 — Le Hameau du Lac Gelé</td><td><em>&laquo; La glace garde ce qu'on lui confie. Je vends le poisson, pas les secrets du lac — ceux-là, on les entend gratis. &raquo;</em></td></tr>
-<tr><td><code>PNJ-13</code></td><td><strong>Boèce le Cendreux</strong></td><td>Vieux mineur de la Mine du Givre</td><td>Clan du Givre</td><td>NIV-04 — La Mine du Givre</td><td><em>&laquo; On a muré la mine par l'intérieur, je te dis. Le froid n'aurait jamais eu besoin de ça. &raquo;</em></td></tr>
-<tr><td><code>PNJ-14</code></td><td><strong>Perrine des Racines</strong></td><td>Aubergiste du Relais des Racines</td><td>Veilleurs de l'Arbre</td><td>SYL-01 — Le Relais des Racines</td><td><em>&laquo; Pends ta hache à l'entrée, mets tes bottes au coin du feu. Ici, la forêt juge ceux qui entrent en silence. &raquo;</em></td></tr>
-<tr><td><code>PNJ-15</code></td><td><strong>Maurelle</strong></td><td>Herboriste de la Sylve</td><td>Veilleurs de l'Arbre</td><td>SYL-02 — Le Hameau des Cerisiers-Rouges</td><td><em>&laquo; Tu sens cette odeur ? Elle n'ouvre qu'après la Veillée. Cueille-la trop tôt et tu n'as qu'une mauvaise herbe. &raquo;</em></td></tr>
-<tr><td><code>PNJ-16</code></td><td><strong>Doyenne Aloïse</strong></td><td>Gardienne des archives de l'Abbaye</td><td>Veilleurs de l'Arbre</td><td>SYL-03 — L'Abbaye des Feuilles</td><td><em>&laquo; Les murs sont tombés, pas les pages. Je cherche un nom qu'on a effacé exprès de nos registres. &raquo;</em></td></tr>
-<tr><td><code>PNJ-17</code></td><td><strong>Amaury Verdier</strong></td><td>Chef des Veilleurs de l'Arbre</td><td>Veilleurs de l'Arbre</td><td>SYL-04 — La Loge des Veilleurs</td><td><em>&laquo; L'Arbre rêve, et la forêt se souvient pour lui. Nous, on empêche seulement les maladroits de réveiller son mauvais côté. &raquo;</em></td></tr>
-<tr><td><code>PNJ-18</code></td><td><strong>Ermite Théobald</strong></td><td>Reclus de la Clairière Pâle</td><td>Veilleurs de l'Arbre</td><td>SYL-05 — L'Ermitage de la Clairière Pâle</td><td><em>&laquo; Prends un souvenir avant d'entrer. La clairière te rendra ta mémoire — mais pas forcément la même. &raquo;</em></td></tr>
-<tr><td><code>PNJ-19</code></td><td><strong>Gervaise l'Accueillante</strong></td><td>Aubergiste du Relais d'Aubier</td><td>Moissonneurs d'Aubier</td><td>VAL-01 — Le Relais d'Aubier</td><td><em>&laquo; Une chope de cidre, une miche de pain d'hier, et les nouvelles du Val par-dessus. Assieds-toi. &raquo;</em></td></tr>
-<tr><td><code>PNJ-20</code></td><td><strong>Pons le Colporteur</strong></td><td>Colporteur itinérant</td><td>indépendant</td><td>VAL-01 — Le Relais d'Aubier</td><td><em>&laquo; J'ai de tout : sel, aiguilles, rumeurs. Les rumeurs sont moins chères qu'on croit, il suffit de les porter pour moi. &raquo;</em></td></tr>
-<tr><td><code>PNJ-21</code></td><td><strong>Mahaut des Chaumes</strong></td><td>Doyenne du Hameau des Chaumes</td><td>Moissonneurs d'Aubier</td><td>VAL-02 — Le Hameau des Chaumes</td><td><em>&laquo; On paie la dîme depuis soixante ans, et le grenier du Seuil prospère. Cette année, on va recalculer ensemble. &raquo;</em></td></tr>
-<tr><td><code>PNJ-22</code></td><td><strong>Fulbert</strong></td><td>Meunier d'Aubier</td><td>Moissonneurs d'Aubier</td><td>VAL-03 — Le Moulin du Ruisseau</td><td><em>&laquo; La roue tourne, la meule chauffe : c'est déjà bien. Mais certaines nuits, elle moud toute seule, et ce blé-là n'est pas à moi. &raquo;</em></td></tr>
-<tr><td><code>PNJ-23</code></td><td><strong>Frère Blaisot</strong></td><td>Chapelain des Blés</td><td>Moissonneurs d'Aubier</td><td>VAL-04 — La Chapelle des Blés</td><td><em>&laquo; La miche de l'an 411 n'a pas moisi en soixante ans. Moi je dis qu'elle attend quelqu'un pour qui la partager. &raquo;</em></td></tr>
-<tr><td><code>PNJ-24</code></td><td><strong>Barnabé le Fouilleur</strong></td><td>Chef fouilleur du Camp des Oubliés</td><td>Oubliés de Pierrefendre</td><td>PIE-01 — Le Camp des Oubliés</td><td><em>&laquo; Le Gouffre donne et reprend. Toi qui arrives du Seuil, tu veux une part du butin ou une part de vérité ? &raquo;</em></td></tr>
-<tr><td><code>PNJ-25</code></td><td><strong>Isabeau des Archives</strong></td><td>Archiviste des Oubliés</td><td>Oubliés de Pierrefendre</td><td>PIE-03 — Les Archives de Pierrefendre</td><td><em>&laquo; Une page manque, et c'est celle qui expliquait la fêlure. Retrouve-la et je te dirai peut-être pourquoi nous sommes oubliés. &raquo;</em></td></tr>
-<tr><td><code>PNJ-26</code></td><td><strong>Nicaise</strong></td><td>Aubergiste du Relais du Col-Fendu</td><td>Oubliés de Pierrefendre</td><td>PIE-04 — Le Relais du Col-Fendu</td><td><em>&laquo; Repose-toi, mais ne laisse rien traîner. Le vent du col vole tout ce qui n'est pas noué. &raquo;</em></td></tr>
-<tr><td><code>PNJ-27</code></td><td><strong>Grison le Sourd</strong></td><td>Fouilleur du bord du Gouffre</td><td>Oubliés de Pierrefendre</td><td>PIE-02 — Le Camp des Fouilleurs</td><td><em>&laquo; Je ne les entends pas venir, eux. Mais le Gouffre, je le sens dans mes dents quand il respire. &raquo;</em></td></tr>
-<tr><td><code>PNJ-28</code></td><td><strong>Anselme le Salé</strong></td><td>Doyen pêcheur du Hameau des Brisants</td><td>Confrérie du Fanal</td><td>COT-01 — Le Hameau des Brisants</td><td><em>&laquo; La mer prend, la mer rend. Cette semaine, elle a surtout pris ; alors ne pêche pas trop près des Spores. &raquo;</em></td></tr>
-<tr><td><code>PNJ-29</code></td><td><strong>Guillemette</strong></td><td>Aubergiste des Embruns</td><td>Confrérie du Fanal</td><td>COT-02 — L'Auberge des Embruns</td><td><em>&laquo; Assieds-toi près du feu. Ici, on ne raconte pas les naufrages avant la troisième chope. &raquo;</em></td></tr>
-<tr><td><code>PNJ-30</code></td><td><strong>Frère Mathurin</strong></td><td>Chapelain des Naufragés</td><td>Confrérie du Fanal</td><td>COT-03 — La Chapelle des Naufragés</td><td><em>&laquo; Chaque lanterne allumée ici est un nom qu'on n'oubliera pas. Allume la tienne, puis nous parlerons. &raquo;</em></td></tr>
-<tr><td><code>PNJ-31</code></td><td><strong>Godefrin le Borgne</strong></td><td>Vieux gardien du Fanal</td><td>Confrérie du Fanal</td><td>COT-04 — La Maison du Fanal</td><td><em>&laquo; Le Fanal brûle encore, mais mes yeux se fatiguent et l'huile baisse. Un jour prochain, il faudra que quelqu'un garde la lumière. &raquo;</em></td></tr>
-<tr><td><code>PNJ-32</code></td><td><strong>Rozenn</strong></td><td>Guetteuse de la Tour du Guet Marin</td><td>Confrérie du Fanal</td><td>COT-05 — La Tour du Guet Marin</td><td><em>&laquo; Je veille sur la mer et je vois tout ce qui bouge. Le Fanal a bleui deux fois cette lune ; ça ne présage rien de bon. &raquo;</em></td></tr>
-<tr><td><code>PNJ-33</code></td><td><strong>Tanneguy</strong></td><td>Doyen bûcheron du Hameau du Grand-Sapin</td><td>Bûcherons du Silence</td><td>BOI-01 — Le Hameau du Grand-Sapin</td><td><em>&laquo; Tu peux rester une nuit, mais ne pose pas de questions sur la Souche. Ici, le Silence se respecte. &raquo;</em></td></tr>
-<tr><td><code>PNJ-34</code></td><td><strong>Colomban</strong></td><td>Charbonnier du Silence</td><td>Bûcherons du Silence</td><td>BOI-02 — La Charbonnière du Silence</td><td><em>&laquo; Ma meule chauffe plus fort quand la Souche craque. Je ne sais pas ce que ça veut dire — et je préfère ne pas le demander. &raquo;</em></td></tr>
-<tr><td><code>PNJ-35</code></td><td><strong>Père Goustan</strong></td><td>Ermite de la Souche-Mère</td><td>Bûcherons du Silence</td><td>BOI-03 — L'Ermitage de la Souche-Mère</td><td><em>&laquo; Je n'abats rien, je n'allume rien, j'écoute. La Souche m'a dit un nom que je ne connais pas. Assieds-toi et tais-toi un peu. &raquo;</em></td></tr>
-<tr><td><code>PNJ-36</code></td><td><strong>Judicaël</strong></td><td>Scieur du Torrent</td><td>Bûcherons du Silence</td><td>BOI-04 — La Scierie du Torrent</td><td><em>&laquo; Les planches du Torrent valent leur prix en charbon. Commande, paie d'avance, et ne touche pas à la scie. &raquo;</em></td></tr>
-<tr><td><code>PNJ-37</code></td><td><strong>Perrot le Noir</strong></td><td>Hors-la-loi du camp caché</td><td>aucune</td><td>BOI-05 — Le Camp des Hors-la-Loi</td><td><em>&laquo; Les collecteurs du Seuil nous prennent pour des coupeurs de bourse. Nous, on préfère couper leur dîme. &raquo;</em></td></tr>
-<tr><td><code>PNJ-38</code></td><td><strong>Évain</strong></td><td>Doyen des Tailleurs de Lumière</td><td>Tailleurs de Lumière</td><td>LAN-01 — Le Hameau des Tailleurs</td><td><em>&laquo; Le Cristal chante pour qui sait écouter. Je cherche encore à savoir combien de temps le Fanal tiendra. &raquo;</em></td></tr>
-<tr><td><code>PNJ-39</code></td><td><strong>Oriane</strong></td><td>Maîtresse tailleuse de l'Atelier</td><td>Tailleurs de Lumière</td><td>LAN-02 — L'Atelier des Tailleurs</td><td><em>&laquo; Un éclat volé chante faux dans le sac. Si tu en entends un, rapporte-le : la Lumière ne se prend pas. &raquo;</em></td></tr>
-<tr><td><code>PNJ-40</code></td><td><strong>Sœur Bertile</strong></td><td>Veilleuse de la Chapelle de la Lumière</td><td>Tailleurs de Lumière</td><td>LAN-03 — La Chapelle de la Lumière</td><td><em>&laquo; Le chant du Cristal répond au Souffle du Gouffre, et il se rapproche. Prie, écoute, ou fais comme tu veux — mais ne frappe jamais la Mère. &raquo;</em></td></tr>
-<tr><td><code>PNJ-41</code></td><td><strong>Abel le Silex</strong></td><td>Vieux carrier de la Carrière d'Améthyste</td><td>Tailleurs de Lumière</td><td>LAN-04 — La Carrière d'Améthyste</td><td><em>&laquo; Je ne taille plus, je montre aux jeunes où la pierre est trop dure pour leurs outils. Le cristal n'aime pas les pressés. &raquo;</em></td></tr>
+<tr><td><code>PNJ-01</code></td><td><strong>Eudes de la Coudraie</strong></td><td>Aubergiste des Quatre-Vents</td><td>Ordre de la Vigie (civil)</td><td>AUB-01 — L'Auberge des Quatre-Vents</td><td><em>&laquo; Bienvenue aux Quatre-Vents, voyageur. Ici on paie en pièces ou en services, mais on ne repart jamais le ventre vide. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-02</code></td><td><strong>Tiburce Ferrand</strong></td><td>Forgeron du Seuil</td><td>Ordre de la Vigie</td><td>AUB-02 — La Forge du Seuil</td><td><em>&laquo; Le fer du Seuil ne plie pas. Apporte-moi du charbon des Bois Profonds et je te rends une lame qui tient. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-03</code></td><td><strong>Alixandre Marot</strong></td><td>Intendante de la Halle aux Grains</td><td>Moissonneurs / Ordre</td><td>AUB-03 — La Halle aux Grains</td><td><em>&laquo; Le grain entre, le grain sort ; je tiens le compte. Toi, tu veux acheter ou tu viens réclamer comme les autres ? &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-04</code></td><td><strong>Sœur Hersende</strong></td><td>Chapelaine des Veilleurs</td><td>Ordre de la Vigie</td><td>AUB-04 — La Chapelle des Veilleurs</td><td><em>&laquo; Ici on ne demande pas de miracle : on garde la flamme. Entre, allume une chandelle et dis ton nom aux Cendres. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-05</code></td><td><strong>Capitaine Odon de Vireloup</strong></td><td>Capitaine de la Vigie</td><td>Ordre de la Vigie</td><td>AUB-05 — La Caserne de la Vigie</td><td><em>&laquo; Le Seuil tient par la garde, pas par les prières. Si tu portes une lame, sers-toi ; sinon, sers-nous. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-06</code></td><td><strong>Josse</strong></td><td>Palefrenier des Écuries</td><td>Ordre de la Vigie</td><td>AUB-06 — Les Écuries du Seuil</td><td><em>&laquo; Doucement, les chevaux sentent ceux qui ont peur. Tu veux un relais ou tu cherches juste un toit pour la nuit ? &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-07</code></td><td><strong>Sévaire l'Ancien</strong></td><td>Gardien de la Veille du Seuil</td><td>Ordre de la Vigie</td><td>AUB-07 — La Vigie du Seuil</td><td><em>&laquo; Je garde la Veille centrale depuis plus d'hivers que tu n'en as vécu. Elle tient encore… mais ne me demande pas pourquoi. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-08</code></td><td><strong>Sergent Mahaut Brisevent</strong></td><td>Garde du rempart et des portes</td><td>Ordre de la Vigie</td><td>AUB-08 — Le Rempart et les Quatre Portes</td><td><em>&laquo; Les portes ouvrent à l'aube et ferment au coucher du soleil. Hors de ces heures, c'est le rempart qui parle. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-09</code></td><td><strong>Mère Clémence</strong></td><td>Guérisseuse des Réfugiés</td><td>aucune (camp)</td><td>AUB-09 — Le Camp des Réfugiés</td><td><em>&laquo; Ici on n'a pas de toit, mais on a des mains. Montre-moi ta blessure ; on verra le prix après. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-10</code></td><td><strong>Aubry du Givre</strong></td><td>Guide du Givre, maître du refuge</td><td>Clan du Givre</td><td>NIV-01 — Le Refuge du Givre</td><td><em>&laquo; La montagne ne demande pas ton nom, elle regarde tes pas. Prouve que tu peux marcher avant de me demander un guide. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-11</code></td><td><strong>Frère Onfroi</strong></td><td>Ermite de la Flèche</td><td>Clan du Givre</td><td>NIV-02 — L'Ermitage de la Flèche</td><td><em>&laquo; Je veille sur du silence et un peu de glace. Si la Flèche t'a mené jusqu'ici, c'est qu'elle a quelque chose à te dire. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-12</code></td><td><strong>Tesseline</strong></td><td>Doyenne des pêcheurs du Lac Gelé</td><td>Clan du Givre</td><td>NIV-03 — Le Hameau du Lac Gelé</td><td><em>&laquo; La glace garde ce qu'on lui confie. Je vends le poisson, pas les secrets du lac — ceux-là, on les entend gratis. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-13</code></td><td><strong>Boèce le Cendreux</strong></td><td>Vieux mineur de la Mine du Givre</td><td>Clan du Givre</td><td>NIV-04 — La Mine du Givre</td><td><em>&laquo; On a muré la mine par l'intérieur, je te dis. Le froid n'aurait jamais eu besoin de ça. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-14</code></td><td><strong>Perrine des Racines</strong></td><td>Aubergiste du Relais des Racines</td><td>Veilleurs de l'Arbre</td><td>SYL-01 — Le Relais des Racines</td><td><em>&laquo; Pends ta hache à l'entrée, mets tes bottes au coin du feu. Ici, la forêt juge ceux qui entrent en silence. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-15</code></td><td><strong>Maurelle</strong></td><td>Herboriste de la Sylve</td><td>Veilleurs de l'Arbre</td><td>SYL-02 — Le Hameau des Cerisiers-Rouges</td><td><em>&laquo; Tu sens cette odeur ? Elle n'ouvre qu'après la Veillée. Cueille-la trop tôt et tu n'as qu'une mauvaise herbe. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-16</code></td><td><strong>Doyenne Aloïse</strong></td><td>Gardienne des archives de l'Abbaye</td><td>Veilleurs de l'Arbre</td><td>SYL-03 — L'Abbaye des Feuilles</td><td><em>&laquo; Les murs sont tombés, pas les pages. Je cherche un nom qu'on a effacé exprès de nos registres. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-17</code></td><td><strong>Amaury Verdier</strong></td><td>Chef des Veilleurs de l'Arbre</td><td>Veilleurs de l'Arbre</td><td>SYL-04 — La Loge des Veilleurs</td><td><em>&laquo; L'Arbre rêve, et la forêt se souvient pour lui. Nous, on empêche seulement les maladroits de réveiller son mauvais côté. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-18</code></td><td><strong>Ermite Théobald</strong></td><td>Reclus de la Clairière Pâle</td><td>Veilleurs de l'Arbre</td><td>SYL-05 — L'Ermitage de la Clairière Pâle</td><td><em>&laquo; Prends un souvenir avant d'entrer. La clairière te rendra ta mémoire — mais pas forcément la même. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-19</code></td><td><strong>Gervaise l'Accueillante</strong></td><td>Aubergiste du Relais d'Aubier</td><td>Moissonneurs d'Aubier</td><td>VAL-01 — Le Relais d'Aubier</td><td><em>&laquo; Une chope de cidre, une miche de pain d'hier, et les nouvelles du Val par-dessus. Assieds-toi. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-20</code></td><td><strong>Pons le Colporteur</strong></td><td>Colporteur itinérant</td><td>indépendant</td><td>VAL-01 — Le Relais d'Aubier</td><td><em>&laquo; J'ai de tout : sel, aiguilles, rumeurs. Les rumeurs sont moins chères qu'on croit, il suffit de les porter pour moi. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-21</code></td><td><strong>Mahaut des Chaumes</strong></td><td>Doyenne du Hameau des Chaumes</td><td>Moissonneurs d'Aubier</td><td>VAL-02 — Le Hameau des Chaumes</td><td><em>&laquo; On paie la dîme depuis soixante ans, et le grenier du Seuil prospère. Cette année, on va recalculer ensemble. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-22</code></td><td><strong>Fulbert</strong></td><td>Meunier d'Aubier</td><td>Moissonneurs d'Aubier</td><td>VAL-03 — Le Moulin du Ruisseau</td><td><em>&laquo; La roue tourne, la meule chauffe : c'est déjà bien. Mais certaines nuits, elle moud toute seule, et ce blé-là n'est pas à moi. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-23</code></td><td><strong>Frère Blaisot</strong></td><td>Chapelain des Blés</td><td>Moissonneurs d'Aubier</td><td>VAL-04 — La Chapelle des Blés</td><td><em>&laquo; La miche de l'an 411 n'a pas moisi en soixante ans. Moi je dis qu'elle attend quelqu'un pour qui la partager. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-24</code></td><td><strong>Barnabé le Fouilleur</strong></td><td>Chef fouilleur du Camp des Oubliés</td><td>Oubliés de Pierrefendre</td><td>PIE-01 — Le Camp des Oubliés</td><td><em>&laquo; Le Gouffre donne et reprend. Toi qui arrives du Seuil, tu veux une part du butin ou une part de vérité ? &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-25</code></td><td><strong>Isabeau des Archives</strong></td><td>Archiviste des Oubliés</td><td>Oubliés de Pierrefendre</td><td>PIE-03 — Les Archives de Pierrefendre</td><td><em>&laquo; Une page manque, et c'est celle qui expliquait la fêlure. Retrouve-la et je te dirai peut-être pourquoi nous sommes oubliés. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-26</code></td><td><strong>Nicaise</strong></td><td>Aubergiste du Relais du Col-Fendu</td><td>Oubliés de Pierrefendre</td><td>PIE-04 — Le Relais du Col-Fendu</td><td><em>&laquo; Repose-toi, mais ne laisse rien traîner. Le vent du col vole tout ce qui n'est pas noué. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-27</code></td><td><strong>Grison le Sourd</strong></td><td>Fouilleur du bord du Gouffre</td><td>Oubliés de Pierrefendre</td><td>PIE-02 — Le Camp des Fouilleurs</td><td><em>&laquo; Je ne les entends pas venir, eux. Mais le Gouffre, je le sens dans mes dents quand il respire. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-28</code></td><td><strong>Anselme le Salé</strong></td><td>Doyen pêcheur du Hameau des Brisants</td><td>Confrérie du Fanal</td><td>COT-01 — Le Hameau des Brisants</td><td><em>&laquo; La mer prend, la mer rend. Cette semaine, elle a surtout pris ; alors ne pêche pas trop près des Spores. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-29</code></td><td><strong>Guillemette</strong></td><td>Aubergiste des Embruns</td><td>Confrérie du Fanal</td><td>COT-02 — L'Auberge des Embruns</td><td><em>&laquo; Assieds-toi près du feu. Ici, on ne raconte pas les naufrages avant la troisième chope. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-30</code></td><td><strong>Frère Mathurin</strong></td><td>Chapelain des Naufragés</td><td>Confrérie du Fanal</td><td>COT-03 — La Chapelle des Naufragés</td><td><em>&laquo; Chaque lanterne allumée ici est un nom qu'on n'oubliera pas. Allume la tienne, puis nous parlerons. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-31</code></td><td><strong>Godefrin le Borgne</strong></td><td>Vieux gardien du Fanal</td><td>Confrérie du Fanal</td><td>COT-04 — La Maison du Fanal</td><td><em>&laquo; Le Fanal brûle encore, mais mes yeux se fatiguent et l'huile baisse. Un jour prochain, il faudra que quelqu'un garde la lumière. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-32</code></td><td><strong>Rozenn</strong></td><td>Guetteuse de la Tour du Guet Marin</td><td>Confrérie du Fanal</td><td>COT-05 — La Tour du Guet Marin</td><td><em>&laquo; Je veille sur la mer et je vois tout ce qui bouge. Le Fanal a bleui deux fois cette lune ; ça ne présage rien de bon. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-33</code></td><td><strong>Tanneguy</strong></td><td>Doyen bûcheron du Hameau du Grand-Sapin</td><td>Bûcherons du Silence</td><td>BOI-01 — Le Hameau du Grand-Sapin</td><td><em>&laquo; Tu peux rester une nuit, mais ne pose pas de questions sur la Souche. Ici, le Silence se respecte. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-34</code></td><td><strong>Colomban</strong></td><td>Charbonnier du Silence</td><td>Bûcherons du Silence</td><td>BOI-02 — La Charbonnière du Silence</td><td><em>&laquo; Ma meule chauffe plus fort quand la Souche craque. Je ne sais pas ce que ça veut dire — et je préfère ne pas le demander. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-35</code></td><td><strong>Père Goustan</strong></td><td>Ermite de la Souche-Mère</td><td>Bûcherons du Silence</td><td>BOI-03 — L'Ermitage de la Souche-Mère</td><td><em>&laquo; Je n'abats rien, je n'allume rien, j'écoute. La Souche m'a dit un nom que je ne connais pas. Assieds-toi et tais-toi un peu. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-36</code></td><td><strong>Judicaël</strong></td><td>Scieur du Torrent</td><td>Bûcherons du Silence</td><td>BOI-04 — La Scierie du Torrent</td><td><em>&laquo; Les planches du Torrent valent leur prix en charbon. Commande, paie d'avance, et ne touche pas à la scie. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-37</code></td><td><strong>Perrot le Noir</strong></td><td>Hors-la-loi du camp caché</td><td>aucune</td><td>BOI-05 — Le Camp des Hors-la-Loi</td><td><em>&laquo; Les collecteurs du Seuil nous prennent pour des coupeurs de bourse. Nous, on préfère couper leur dîme. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-38</code></td><td><strong>Évain</strong></td><td>Doyen des Tailleurs de Lumière</td><td>Tailleurs de Lumière</td><td>LAN-01 — Le Hameau des Tailleurs</td><td><em>&laquo; Le Cristal chante pour qui sait écouter. Je cherche encore à savoir combien de temps le Fanal tiendra. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-39</code></td><td><strong>Oriane</strong></td><td>Maîtresse tailleuse de l'Atelier</td><td>Tailleurs de Lumière</td><td>LAN-02 — L'Atelier des Tailleurs</td><td><em>&laquo; Un éclat volé chante faux dans le sac. Si tu en entends un, rapporte-le : la Lumière ne se prend pas. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-40</code></td><td><strong>Sœur Bertile</strong></td><td>Veilleuse de la Chapelle de la Lumière</td><td>Tailleurs de Lumière</td><td>LAN-03 — La Chapelle de la Lumière</td><td><em>&laquo; Le chant du Cristal répond au Souffle du Gouffre, et il se rapproche. Prie, écoute, ou fais comme tu veux — mais ne frappe jamais la Mère. &raquo;</em></td><td>pos&eacute;</td></tr>
+<tr><td><code>PNJ-41</code></td><td><strong>Abel le Silex</strong></td><td>Vieux carrier de la Carrière d'Améthyste</td><td>Tailleurs de Lumière</td><td>LAN-04 — La Carrière d'Améthyste</td><td><em>&laquo; Je ne taille plus, je montre aux jeunes où la pierre est trop dure pour leurs outils. Le cristal n'aime pas les pressés. &raquo;</em></td><td>pos&eacute;</td></tr>
 </tbody>
 </table>
 </div>
-<p class="note">Chaque PNJ est rattach&eacute; &agrave; un lieu du catalogue (1 PNJ par lieu P1/P2, 2 pour VAL-01 : auberge + colporteur). Fonctions pr&eacute;vues : Parler, parfois marchand ou qu&ecirc;te ; aucune boutique ni dialogue d&eacute;di&eacute; dans cette phase.</p>
+<p class="note">Chaque PNJ est rattach&eacute; &agrave; un lieu du catalogue (1 PNJ par lieu P1/P2, 2 pour VAL-01 : auberge + colporteur). Les <strong>41 PNJ sont pos&eacute;s en jeu</strong> et fonctionnels pour &laquo; Parler &raquo; (r&eacute;plique en chat, aucun GUI marchand &mdash; voir <a href="#pnj-jeu">PNJ en jeu</a>). Il n'y a encore ni boutique, ni qu&ecirc;te, ni &eacute;cran de dialogue d&eacute;di&eacute; : c'est pr&eacute;vu pour la suite.</p>
 </details>
 </section>
 
 <section id="pnj-jeu">
-<h2>PNJ en jeu &mdash; m&eacute;thode v1</h2>
+<h2>PNJ en jeu &mdash; impl&eacute;ment&eacute;s et test&eacute;s en jeu (v2)</h2>
 <div class="bloc">
 <ul>
-<li><strong>Entit&eacute;</strong> : villageois vanilla avec <code>NoAI</code>, <code>Invulnerable</code>, <code>PersistenceRequired</code> et <code>CustomName</code> (statique, insensible aux d&eacute;g&acirc;ts, persistant, nom affich&eacute; ; pas de commerce vanilla ma&icirc;tris&eacute;).</li>
+<li><strong>Entit&eacute;</strong> : villageois vanilla avec <code>NoAI</code>, <code>Invulnerable</code>, <code>PersistenceRequired</code>, <code>CustomName</code> (+ <code>CustomNameVisible</code>) et les tags <code>tideworn_pnj</code> + <code>pnj:&lt;id&gt;</code> (statique, insensible aux d&eacute;g&acirc;ts, persistant, nom affich&eacute; ; pas de commerce vanilla ma&icirc;tris&eacute;).</li>
 <li><strong>Allowlist</strong> : <code>spawnGate.allowList: ["minecraft:villager"]</code> &mdash; indispensable, sinon le sweep C5/C6 supprime les entit&eacute;s &agrave; leur chargement.</li>
-<li><strong>Interaction &laquo; Parler &raquo;</strong> : &eacute;v&eacute;nement serveur (<code>UseEntityCallback</code>), entit&eacute;s tagu&eacute;es <code>tideworn_pnj</code> + <code>pnj:&lt;id&gt;</code>, catalogue <code>config/tideworn-pnj.json</code>, anti-spam 1,5 s, annule le GUI marchand.</li>
+<li><strong>Interaction &laquo; Parler &raquo;</strong> : &eacute;v&eacute;nement serveur (<code>UseEntityCallback</code>), catalogue <code>config/tideworn-pnj.json</code> (41 entr&eacute;es), anti-spam 1,5 s, annule le GUI marchand.</li>
 <li><strong>Co&ucirc;t</strong> : 0 nouveau payload, 0 asset, 0 changement client &mdash; protocole 2 inchang&eacute;. <strong>869 tests verts</strong>.</li>
-<li><strong>&Eacute;tat</strong> : m&eacute;thode impl&eacute;ment&eacute;e et test&eacute;e c&ocirc;t&eacute; code (<code>core/pnj</code>, allowlist, catalogue), mais <strong>les PNJ ne sont pas encore pos&eacute;s en jeu</strong> (atelier &agrave; venir).</li>
+<li><strong>&Eacute;tat</strong> : <strong>41 PNJ pos&eacute;s en jeu et test&eacute;s</strong> (instance de visite <code>run\carte-finale\server</code>, port 25578) &mdash; voir ci-dessous.</li>
 </ul>
 </div>
+<h3>Ce qui a &eacute;t&eacute; v&eacute;rifi&eacute; en jeu (2026-12-24)</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead>
+<tr><th>Crit&egrave;re</th><th>Statut</th><th>Preuve / observation</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>41 PNJ pr&eacute;sents et persistants</strong></td><td>v&eacute;rifi&eacute;</td><td><code>Catalogue PNJ charg&eacute; : 41 PNJ</code>, <code>Test passed. Count: 41</code> ; 2<sup>e</sup> red&eacute;marrage : 41 PNJ toujours l&agrave; (persistance).</td></tr>
+<tr><td><strong>Clic droit &laquo; Parler &raquo; &mdash; cr&eacute;atif</strong></td><td>v&eacute;rifi&eacute;</td><td><strong>aucun GUI marchand</strong> ; r&eacute;plique affich&eacute;e en chat : <code>Eudes de la Coudraie : &laquo; Bienvenue aux Quatre-Vents, voyageur. Ici on paie en pi&egrave;ces ou en services, mais on ne repart jamais le ventre vide. &raquo;</code> (capture 13).</td></tr>
+<tr><td><strong>Clic droit &laquo; Parler &raquo; &mdash; survie</strong></td><td>v&eacute;rifi&eacute;</td><td>M&ecirc;me r&eacute;plique, aucun GUI (pas de <code>MerchantScreen</code>).</td></tr>
+<tr><td><strong>Cooldown 1,5 s</strong></td><td>v&eacute;rifi&eacute;</td><td>2 clics &agrave; 0,3 s &rarr; 1 seule ligne ; 2 clics &agrave; 3 s d'&eacute;cart &rarr; 2 lignes (anti-spam effectif).</td></tr>
+<tr><td><strong>Invuln&eacute;rabilit&eacute;</strong></td><td>v&eacute;rifi&eacute;</td><td><code>damage</code> 5 sur un PNJ &rarr; <code>Target is invulnerable</code>, vie rest&eacute;e &agrave; 20, entit&eacute; vivante.</td></tr>
+<tr><td><strong>Staticit&eacute;</strong></td><td>v&eacute;rifi&eacute;</td><td>Position identique avant/apr&egrave;s ~14 s (aucun d&eacute;placement).</td></tr>
+<tr><td><strong>NBT</strong></td><td>v&eacute;rifi&eacute;</td><td><code>NoAI 1b</code>, <code>Invulnerable 1b</code>, <code>PersistenceRequired 1b</code>, <code>CustomName</code>, <code>CustomNameVisible 1b</code> (&eacute;chantillon de 2 PNJ).</td></tr>
+<tr><td><strong>0 r&eacute;gression</strong></td><td>v&eacute;rifi&eacute;</td><td>0 exception Tideworn / rendu / mixin / protocole / WebUI ; place centrale libre, portes et axes ouverts, pont et rempart intacts.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="jeu">
+<h2>Captures en jeu &mdash; 14 PNG 1920 &times; 1080</h2>
+<p>Captures brutes du monde habit&eacute; (instance de visite, <code>view-distance=6</code>, <code>guiScale=1</code>, <code>fr_fr</code>, <code>time set day</code> + <code>weather clear</code>, sans retouche d'image) : Le Seuil et ses 8 b&acirc;tis P0, la Vigie, le rempart/porte nord, trois sites de zone (Val-Aubier, C&ocirc;te des Brisants, Landres de Cristal), puis l'interaction &laquo; Parler &raquo; et un portrait de PNJ. Cliquer une miniature pour ouvrir le PNG plein format.</p>
+<div class="galerie">
+<figure class="capture">
+<a href="jeu-01-seuil-aerien-1080p.png" title="Ouvrir jeu-01-seuil-aerien-1080p.png en plein format"><img src="jeu-01-seuil-aerien-1080p.png" width="1920" height="1080" alt="Le Seuil vu de dessus : place centrale libre, huit b&acirc;tis autour, rempart et quatre portes, pont au sud-ouest" loading="lazy" decoding="async"></a>
+<figcaption><strong>01 &mdash; Le Seuil vu du ciel</strong> : place libre, 8 b&acirc;tis autour, rempart et 4 portes, pont SW. Terrasses de terre encore tr&egrave;s g&eacute;om&eacute;triques.</figcaption>
+</figure>
+<figure class="capture">
+<a href="jeu-02-auberge-aub01-1080p.png" title="Ouvrir jeu-02-auberge-aub01-1080p.png en plein format"><img src="jeu-02-auberge-aub01-1080p.png" width="1920" height="1080" alt="AUB-01 L'Auberge des Quatre-Vents : colombage, toit rouge, porche &agrave; banni&egrave;res bleues et lanterne, PNJ Eudes de la Coudraie devant" loading="lazy" decoding="async"></a>
+<figcaption><strong>02 &mdash; AUB-01 L'Auberge des Quatre-Vents</strong> : colombage, toit rouge, porche &agrave; banni&egrave;res bleues et lanterne, PNJ <em>Eudes de la Coudraie</em> devant.</figcaption>
+</figure>
+<figure class="capture">
+<a href="jeu-03-forge-aub02-1080p.png" title="Ouvrir jeu-03-forge-aub02-1080p.png en plein format"><img src="jeu-03-forge-aub02-1080p.png" width="1920" height="1080" alt="AUB-02 La Forge du Seuil : toit d'ardoise, soubassement de pierre, porche, PNJ Tiburce Ferrand" loading="lazy" decoding="async"></a>
+<figcaption><strong>03 &mdash; AUB-02 La Forge du Seuil</strong> : toit d'ardoise, soubassement de pierre, porche, PNJ <em>Tiburce Ferrand</em>.</figcaption>
+</figure>
+<figure class="capture">
+<a href="jeu-04-halle-aub03-1080p.png" title="Ouvrir jeu-04-halle-aub03-1080p.png en plein format"><img src="jeu-04-halle-aub03-1080p.png" width="1920" height="1080" alt="AUB-03 La Halle aux Grains : halle ouverte &agrave; charpente et &eacute;tals, toit rouge, PNJ Alixandre Marot" loading="lazy" decoding="async"></a>
+<figcaption><strong>04 &mdash; AUB-03 La Halle aux Grains</strong> : halle ouverte (charpente et &eacute;tals), toit rouge, PNJ <em>Alixandre Marot</em>.</figcaption>
+</figure>
+<figure class="capture">
+<a href="jeu-05-chapelle-aub04-1080p.png" title="Ouvrir jeu-05-chapelle-aub04-1080p.png en plein format"><img src="jeu-05-chapelle-aub04-1080p.png" width="1920" height="1080" alt="AUB-04 La Chapelle des Veilleurs : toit d'ardoise, clocheton, PNJ S&oelig;ur Hersende ; cr&eacute;atures Tideworn regroup&eacute;es &agrave; droite" loading="lazy" decoding="async"></a>
+<figcaption><strong>05 &mdash; AUB-04 La Chapelle des Veilleurs</strong> : toit d'ardoise, clocheton, PNJ <em>S&oelig;ur Hersende</em> ; &agrave; droite, &asymp;15&ndash;20 cr&eacute;atures Tideworn (pr&eacute;existant au chantier, voir limites).</figcaption>
+</figure>
+<figure class="capture">
+<a href="jeu-06-caserne-aub05-1080p.png" title="Ouvrir jeu-06-caserne-aub05-1080p.png en plein format"><img src="jeu-06-caserne-aub05-1080p.png" width="1920" height="1080" alt="AUB-05 La Caserne de la Vigie : caserne et forge au premier plan, porte nord en arri&egrave;re-plan, PNJ Capitaine Odon de Vireloup" loading="lazy" decoding="async"></a>
+<figcaption><strong>06 &mdash; AUB-05 La Caserne de la Vigie</strong> : caserne et forge au premier plan, porte nord en arri&egrave;re-plan, PNJ <em>Capitaine Odon de Vireloup</em>.</figcaption>
+</figure>
+<figure class="capture">
+<a href="jeu-07-ecuries-aub06-1080p.png" title="Ouvrir jeu-07-ecuries-aub06-1080p.png en plein format"><img src="jeu-07-ecuries-aub06-1080p.png" width="1920" height="1080" alt="AUB-06 Les &Eacute;curies du Seuil : porche paille, banni&egrave;res et lanterne, PNJ Josse, porte est et pont en fond" loading="lazy" decoding="async"></a>
+<figcaption><strong>07 &mdash; AUB-06 Les &Eacute;curies du Seuil</strong> : porche paille/banni&egrave;res/lanterne, PNJ <em>Josse</em>, porte est et pont en fond.</figcaption>
+</figure>
+<figure class="capture">
+<a href="jeu-08-vigie-aub07-1080p.png" title="Ouvrir jeu-08-vigie-aub07-1080p.png en plein format"><img src="jeu-08-vigie-aub07-1080p.png" width="1920" height="1080" alt="AUB-07 La Vigie du Seuil : tour de pierre grise d'environ 50 blocs sur un piton en terrasses, toit de l'auberge au premier plan" loading="lazy" decoding="async"></a>
+<figcaption><strong>08 &mdash; AUB-07 La Vigie du Seuil</strong> : tour de pierre grise ~50 blocs sur un piton en terrasses ; toit de l'auberge au premier plan.</figcaption>
+</figure>
+<figure class="capture">
+<a href="jeu-09-rempart-porte-nord-1080p.png" title="Ouvrir jeu-09-rempart-porte-nord-1080p.png en plein format"><img src="jeu-09-rempart-porte-nord-1080p.png" width="1920" height="1080" alt="AUB-08 Rempart, porte nord : deux tours et linteau, passage ouvert vers le sentier, PNJ-08 sur le passage, caserne &agrave; gauche" loading="lazy" decoding="async"></a>
+<figcaption><strong>09 &mdash; AUB-08 Rempart, porte nord (0, &minus;88)</strong> : 2 tours + linteau, passage ouvert, PNJ-08 sur le passage, caserne &agrave; gauche.</figcaption>
+</figure>
+<figure class="capture">
+<a href="jeu-10-val01-relais-aubier-1080p.png" title="Ouvrir jeu-10-val01-relais-aubier-1080p.png en plein format"><img src="jeu-10-val01-relais-aubier-1080p.png" width="1920" height="1080" alt="VAL-01 Le Relais d'Aubier : relais rouge et jaune, porche de pierre, PNJ Gervaise l'Accueillante et Pons le Colporteur" loading="lazy" decoding="async"></a>
+<figcaption><strong>10 &mdash; VAL-01 Le Relais d'Aubier</strong> : relais rouge/jaune, porche de pierre, PNJ <em>Gervaise l'Accueillante</em> et <em>Pons le Colporteur</em>.</figcaption>
+</figure>
+<figure class="capture">
+<a href="jeu-11-cot01-brisants-1080p.png" title="Ouvrir jeu-11-cot01-brisants-1080p.png en plein format"><img src="jeu-11-cot01-brisants-1080p.png" width="1920" height="1080" alt="COT-01 Le Hameau des Brisants : quatre maisons au pied d'une immense falaise en terrasses, plage et mer &agrave; l'horizon" loading="lazy" decoding="async"></a>
+<figcaption><strong>11 &mdash; COT-01 Le Hameau des Brisants</strong> : 4 maisons au pied d'une immense falaise en terrasses, plage et mer &agrave; l'horizon (cadrage &eacute;cras&eacute; par la falaise).</figcaption>
+</figure>
+<figure class="capture">
+<a href="jeu-12-lan01-tailleurs-1080p.png" title="Ouvrir jeu-12-lan01-tailleurs-1080p.png en plein format"><img src="jeu-12-lan01-tailleurs-1080p.png" width="1920" height="1080" alt="LAN-01 Le Hameau des Tailleurs : maisons d'ardoise et murs clairs sur un versant gris, groupes en haut de pente" loading="lazy" decoding="async"></a>
+<figcaption><strong>12 &mdash; LAN-01 Le Hameau des Tailleurs</strong> : maisons d'ardoise et murs clairs sur le versant gris des Landres, groupes en haut de pente.</figcaption>
+</figure>
+<figure class="capture">
+<a href="jeu-13-pnj-parler-1080p.png" title="Ouvrir jeu-13-pnj-parler-1080p.png en plein format"><img src="jeu-13-pnj-parler-1080p.png" width="1920" height="1080" alt="Clic droit &laquo; Parler &raquo; sur Eudes de la Coudraie en cr&eacute;atif : r&eacute;plique affich&eacute;e en chat en bas &agrave; gauche, aucun GUI marchand" loading="lazy" decoding="async"></a>
+<figcaption><strong>13 &mdash; PNJ &laquo; Parler &raquo;</strong> : Eudes de la Coudraie + message &laquo; Parler &raquo; en chat (aucun GUI marchand), en cr&eacute;atif ; m&ecirc;me r&eacute;sultat test&eacute; en survie.</figcaption>
+</figure>
+<figure class="capture">
+<a href="jeu-14-pnj-portrait-1080p.png" title="Ouvrir jeu-14-pnj-portrait-1080p.png en plein format"><img src="jeu-14-pnj-portrait-1080p.png" width="1920" height="1080" alt="VAL-01, plan rapproch&eacute; des deux PNJ nomm&eacute;s : Gervaise l'Accueillante et Pons le Colporteur, porche, lanternes et banni&egrave;res" loading="lazy" decoding="async"></a>
+<figcaption><strong>14 &mdash; Portrait PNJ (VAL-01)</strong> : <em>Gervaise l'Accueillante</em> et <em>Pons le Colporteur</em> c&ocirc;te &agrave; c&ocirc;te, porche, lanternes, banni&egrave;res ; tous deux ont l'apparence du villageois vanilla.</figcaption>
+</figure>
+</div>
+<p class="note">Sources de test : <code>docs/rapports/lore-habitations-test-en-jeu.md</code> et <code>docs/rapports/captures/carte-habitations/jeu/</code> (copies identiques SHA-256 v&eacute;rifi&eacute;es).</p>
+</section>
+
+<section id="atelier">
+<h2>Atelier, int&eacute;gration et limites</h2>
+<details open>
+<summary><span class="st">&#127959;</span>Atelier &mdash; 42 sites construits au g&eacute;n&eacute;rateur vanilla<span class="cnt">tools/habitations/ &middot; 42 sites &middot; 41 PNJ pos&eacute;s &middot; 0 bloc interdit</span></summary>
+<ul>
+<li><strong>42 sites construits</strong> par un g&eacute;n&eacute;rateur vanilla (<code>tools/habitations/</code>, ~4 930 commandes), <strong>0 bloc interdit</strong> (pas de coffres, barils, spawners, redstone ni panneaux).</li>
+<li><strong>1<sup>er</sup> jet P0 &rarr; P1 &rarr; P2 tous pos&eacute;s</strong> (13 P0 / 22 P1 / 7 P2) ; <strong>41 PNJ pos&eacute;s</strong>.</li>
+<li><strong>V&eacute;rification</strong> : 267 OK / 0 KO ; <strong>2<sup>e</sup> boot : persistance OK</strong> (41 PNJ).</li>
+</ul>
+</details>
+<details open>
+<summary><span class="st">&#128190;</span>Int&eacute;gration &mdash; instance de visite + <code>server\world</code> officiel<span class="cnt">60 fichiers, 104 579 356 o &middot; sauvegardes dat&eacute;es &middot; run\test-server et %LOCALAPPDATA% intacts</span></summary>
+<ul>
+<li><strong>Instance de visite</strong> <code>run\carte-finale\server</code> (port <strong>25578</strong>) : nouveau JAR PNJ <code>6DE157F2&hellip;6340B</code>, <code>spawnGate.allowList</code> villageois, catalogue 41 PNJ, monde habit&eacute;.</li>
+<li><strong><code>server\world</code> officiel</strong> : monde habit&eacute; (60 fichiers, 104 579 356 o) &mdash; SHA-256 identiques &agrave; la source 60/60.</li>
+<li><strong>Sauvegardes dat&eacute;es</strong> : <code>backups/2026-12-24_1707-2</code> + pr&eacute;servations <code>preserve-2026-12-24_1707&hellip;</code> et <code>preserve-2026-12-24_0907&hellip;</code> (r&eacute;tention journali&egrave;re).</li>
+<li><strong>Intacts</strong> : <code>run\test-server</code> et <code>%LOCALAPPDATA%</code>.</li>
+</ul>
+</details>
+<details open>
+<summary><span class="st">&#9888;</span>Limites et &eacute;carts honn&ecirc;tes<span class="cnt">apparence PNJ, cr&eacute;atures pr&egrave;s de la chapelle, relief g&eacute;om&eacute;trique, brume, pas de qu&ecirc;tes</span></summary>
+<ul>
+<li><strong>PNJ</strong> : tous ont la m&ecirc;me apparence villageois (pas de tenues distinctes) ; &agrave; VAL-01, les noms des 2 PNJ proches (2 blocs) se chevauchent vu de face.</li>
+<li><strong>Cr&eacute;atures Tideworn</strong> : &asymp;15&ndash;20 (<code>Crabier des abysses</code>, <code>Noy&eacute; des quais</code>) sur les terrasses pr&egrave;s de la chapelle AUB-04 &mdash; <strong>pr&eacute;existant au chantier</strong>, &agrave; revoir c&ocirc;t&eacute; spawn/errance.</li>
+<li><strong>Relief</strong> : terrasses de terre g&eacute;om&eacute;triques autour du Seuil, falaise massive &agrave; COT-01, versant gris &agrave; LAN-01.</li>
+<li><strong>Rendu</strong> : <code>view-distance=6</code> &rarr; brume laiteuse d&egrave;s ~60&ndash;80 blocs.</li>
+<li><strong>Fonctionnel</strong> : pas de qu&ecirc;tes ni de marchands r&eacute;els, pas d'&eacute;cran de dialogue d&eacute;di&eacute; (plus tard).</li>
+<li><strong><code>server\</code> officiel</strong> : toujours sans runtime Fabric/libraries/mods JAR, et son <code>server.properties</code> d&eacute;crit le monde plat (non modifi&eacute;).</li>
+<li><strong><code>run\carte-finale\server\world</code></strong> : contient le joueur/op de test de la visite (c'est l'instance de visite).</li>
+</ul>
+</details>
 </section>
 
 <section id="etapes">
-<h2>&Eacute;tapes suivantes (honn&ecirc;te)</h2>
+<h2>&Eacute;tapes &mdash; fait / restant (honn&ecirc;te)</h2>
 <div class="bloc">
 <ol>
-<li><strong>Atelier m&eacute;di&eacute;val isol&eacute;</strong> : kit pierre claire/ardoise, colombage sapin, toits rouge sombre <code>#7a3b32</code>, banni&egrave;res bleu glacier/&eacute;meraude/cuivre.</li>
-<li><strong>P0</strong> : Le Seuil habit&eacute; &mdash; auberge, forge, halle, chapelle, caserne, &eacute;curies, rempart/tours/portes sans bloquer le spawn ni les axes &mdash; + 5 hameaux/refuges (Refuge du Givre, Relais d'Aubier, Hameau des Brisants, Hameau du Grand-Sapin, Hameau des Tailleurs), puis P1 par zone.</li>
-<li><strong>Pose des 41 PNJ</strong> (m&eacute;thode v1 ci-dessus) et contr&ocirc;le de persistance.</li>
-<li><strong>Captures en jeu</strong> du Seuil et des hameaux, puis int&eacute;gration <code>server/world</code> + instance de visite.</li>
-<li><strong>Mise &agrave; jour de cette page</strong> : captures r&eacute;elles, fait/report&eacute;, URL inchang&eacute;e.</li>
+<li><strong>&#9989; Atelier m&eacute;di&eacute;val isol&eacute;</strong> : kit pierre claire/ardoise, colombage sapin, toits rouge sombre <code>#7a3b32</code>, banni&egrave;res bleu glacier/&eacute;meraude/cuivre &mdash; <em>fait</em> (<code>tools/habitations/</code>).</li>
+<li><strong>&#9989; P0 &rarr; P1 &rarr; P2</strong> : Le Seuil habit&eacute; (auberge, forge, halle, chapelle, caserne, &eacute;curies, Vigie, rempart/tours/portes sans bloquer le spawn ni les axes) + les 5 hameaux/refuges majeurs, puis P1 et P2 &mdash; <em>fait : 42/42 sites construits</em> (1<sup>er</sup> jet).</li>
+<li><strong>&#9989; Pose des 41 PNJ</strong> et contr&ocirc;le de persistance &mdash; <em>fait</em> (41 PNJ pos&eacute;s, persistance apr&egrave;s 2<sup>e</sup> boot).</li>
+<li><strong>&#9989; Captures en jeu puis int&eacute;gration</strong> <code>server/world</code> + instance de visite &mdash; <em>fait</em> (14 PNG 1920 &times; 1080, sauvegardes dat&eacute;es, test en jeu conforme).</li>
+<li><strong>&#9989; Mise &agrave; jour de cette page</strong> : v2 avec captures r&eacute;elles et statut int&eacute;gr&eacute;, URL inchang&eacute;e.</li>
+<li><strong>&#9203; Restant</strong> : finitions et vari&eacute;t&eacute; du b&acirc;ti (d&eacute;tail des toits/fen&ecirc;tres/enseignes), tenues et visages distincts des PNJ, terrasses de relief adoucies, cr&eacute;atures Tideworn pr&egrave;s du Seuil &agrave; revoir, puis qu&ecirc;tes, marchands r&eacute;els et &eacute;cran de dialogue d&eacute;di&eacute;.</li>
 </ol>
-<p><strong>Limites actuelles</strong> : aucun b&acirc;ti ni PNJ n'est encore dans le monde ; la carte actuelle montre le terrain/biomes + masses frustes, et la carte annot&eacute;e est une projection valid&eacute;e (coordonn&eacute;es x/z/y et assiette v&eacute;rifi&eacute;es sur le heightmap r&eacute;el). Le lore ne r&eacute;sout pas la cause de l'&Eacute;teinte : rumeurs uniquement.</p>
+<p><strong>Limites actuelles</strong> : voir la section <a href="#atelier">Atelier, int&eacute;gration et limites</a>. L'aper&ccedil;u r&eacute;el et la maquette de la carte datent d'avant le b&acirc;ti (terrain/biomes + masses frustes) ; la carte annot&eacute;e reste la projection valid&eacute;e (coordonn&eacute;es x/z/y et assiette v&eacute;rifi&eacute;es sur le heightmap r&eacute;el). Le lore ne r&eacute;sout pas la cause de l'&Eacute;teinte : rumeurs uniquement.</p>
 </div>
 </section>
 
-<footer>Page statique, sans JavaScript ni ressource externe. Source versionn&eacute;e : <code>docs/publication/carte-habitations/</code> (lore : <code>docs/carte/lore-tideworn.md</code> ; catalogue : <code>docs/carte/habitations-et-pnj.md</code>, <code>tools/carte/plans/habitations.json</code>) &middot; Tideworn &mdash; 2026-12-24.</footer>
+<footer>Page statique, sans JavaScript ni ressource externe. Source versionn&eacute;e : <code>docs/publication/carte-habitations/</code> (lore : <code>docs/carte/lore-tideworn.md</code> ; catalogue : <code>docs/carte/habitations-et-pnj.md</code>, <code>tools/carte/plans/habitations.json</code> ; captures : <code>docs/rapports/captures/carte-habitations/jeu/</code> ; test en jeu : <code>docs/rapports/lore-habitations-test-en-jeu.md</code>) &middot; Tideworn &mdash; 2026-12-24 (v2).</footer>
 </div>
 </body>
 </html>
