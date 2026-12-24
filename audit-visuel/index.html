@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Tideworn — suivi d'avancement de la nuit du 2026-12-24 : polish visuel UI native (Alpine Noir), audits joueur et chef designer, etapes A et B livrees, arbre E3 livre, test en jeu et build 19 en cours.">
+<meta name="description" content="Tideworn — suivi d'avancement de la nuit du 2026-12-24 : polish visuel UI native (Alpine Noir), audits joueur et chef designer, étapes A et B, arbre E3, test en jeu final et build 19 livré.">
 <title>Tideworn &mdash; Avancement de la nuit : polish visuel &amp; audits</title>
 <style>
 :root {
@@ -41,10 +41,10 @@ h1 { font-size: 1.25rem; line-height: 1.2; margin: 0 0 3px; color: var(--platine
 .etat {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px;
   background: var(--carte); border: 1px solid var(--bord);
-  border-left: 3px solid var(--encours); border-radius: 8px;
+  border-left: 3px solid var(--ok); border-radius: 8px;
   padding: 7px 10px; margin: 0 0 8px; font-size: 0.98rem; font-weight: 600;
 }
-.etat .badge { color: var(--encours); }
+.etat .badge { color: var(--ok); }
 .etat .suite { color: var(--doux); font-weight: 400; font-size: 0.82rem; }
 .chips {
   display: flex; flex-wrap: wrap; gap: 5px; list-style: none;
@@ -93,6 +93,7 @@ details table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margi
 details th, details td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--bord); vertical-align: top; }
 details th { color: var(--platine); font-weight: 600; }
 details td strong { color: var(--texte); }
+details details { margin: 6px 0; background: var(--nuit2); }
 .note { color: var(--avenir); font-size: 0.78rem; font-style: italic; }
 .groupe-titre { font-size: 0.82rem; color: var(--platine); margin: 8px 0 4px; font-weight: 600; }
 .grille {
@@ -118,8 +119,8 @@ footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
 
 <header>
 <h1>Tideworn &mdash; Avancement de la nuit : polish visuel &amp; audits</h1>
-<p class="meta">Date : 2026-12-24 &middot; Dernière mise à jour : 2026-12-24 01:15 (UTC+01:00) &middot; Chantier <code>audit-visuel-polish</code> &middot; branche <code>projet/tideworn</code></p>
-<div class="etat"><span class="badge">&#128260; Étape B &amp; arbre E3 livrés (previewer, 848 tests)</span><span class="suite">&mdash; test en jeu et build 19 en cours</span></div>
+<p class="meta">Date : 2026-12-24 &middot; Dernière mise à jour : 2026-12-24 02:15 (UTC+01:00) &middot; Chantier <code>audit-visuel-polish</code> &middot; branche <code>projet/tideworn</code> &middot; &eacute;tat final</p>
+<div class="etat"><span class="badge">&#9989; Terminé &mdash; build 19 livré (<code>21 699 128 o</code>, SHA <code>8748FA18&hellip;E26D</code>), 851 tests, test en jeu validé (E3 5/35, nav E, raretés, quêtes, hovers, fallback)</span></div>
 </header>
 
 <nav aria-label="Sommaire">
@@ -128,33 +129,50 @@ footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
 <li><a href="#etape-a">&#9989; Étape A</a></li>
 <li><a href="#etape-b">&#9989; Étape B</a></li>
 <li><a href="#arbre-e3">&#9989; Arbre E3</a></li>
-<li><a href="#corrections">&#9989; Corrections (partiel)</a></li>
-<li><a href="#test-jeu">&#128260; Test en jeu</a></li>
-<li><a href="#build-19">&#9203; Build 19</a></li>
-<li><a href="#limites">&#128260; Limites</a></li>
+<li><a href="#corrections">&#9989; Corrections</a></li>
+<li><a href="#test-jeu">&#9989; Test en jeu</a></li>
+<li><a href="#build-19">&#9989; Build 19</a></li>
+<li><a href="#limites">&#9989; Limites</a></li>
 </ul>
 </nav>
 
-<p class="squelette">Page statique sans JavaScript ni ressource externe &mdash; mise à jour aux jalons suivants (même URL). Captures previewer 1080p / 720p / 4K des étapes A (préfixe <code>a-</code>) et B (préfixe <code>b-apres-</code>) ; aucune capture en jeu ni build 19 sur cette page.</p>
+<p class="squelette">Page finale statique, sans JavaScript ni ressource externe. Captures previewer des étapes A (préfixe <code>a-</code>) et B (préfixe <code>b-apres-</code>, 2 re-rendus mis à jour) et captures réelles du test en jeu groupé (préfixe <code>c-jeu-</code>, 22 PNG). Plus de mise à jour prévue.</p>
 
 <div class="avancees">
 <h2>Dernières avancées</h2>
 <ul>
-<li><strong>&#9989; Étape B + arbre E3 livrés</strong> <span class="quand">(commit <code>bd51eea</code>, 848 tests, JAR <code>21 698 199 o</code>, SHA <code>E93E9CB5&hellip;2DB7</code>, attendu build 19)</span> &mdash; raretés lootboxes (5 couleurs) et types de quêtes (3 couleurs), barre empilée + légende lisible, arbre E3 refondu (5 branches, connecteurs, états, détail, légende à gauche), corrections d'audits.
+<li><strong>&#9989; Build 19 livré</strong> <span class="quand">(commit <code>1ca53e0</code>, 851 tests, check-lang 0, VerifyOnly OK)</span> &mdash; JAR <code>tideworn-0.1.0.jar</code> <strong>21 699 128 o</strong>, SHA-256 <code>8748FA18E69284A1D480B62905312E5B9CC0DBCFA644B0B1F95F5BBE85E5E26D</code> (mod = dist = <code>run\test-server\mods</code>) ; manifeste build 19 <code>createdAt</code> 2026-12-24T00:42:10Z, modèle/dist 6 539 o SHA <code>9529AA43&hellip;72162</code>, <code>:launcher:verifyManifest</code> OK ; boot de contrôle <code>run\test-server</code> OK (<code>Done 0.361s</code>, keep_inventory, protection, 4 effets 3D, 0 erreur, arrêt exit 0).
+<div class="grille">
+<figure><a href="./c-jeu-e1-1080p.png"><img src="./c-jeu-e1-1080p.png" alt="Test en jeu : écran E1 Menu 1080p, accent glacier, 9 onglets" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>Jeu &mdash; E1 Menu 1080p</figcaption></figure>
+<figure><a href="./c-jeu-e8-1080p.png"><img src="./c-jeu-e8-1080p.png" alt="Test en jeu : écran E8 Coffres à butin 1080p, raretés colorées et barre empilée" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>Jeu &mdash; E8 butin 1080p</figcaption></figure>
+<figure><a href="./c-jeu-menu-e-inventaire-1080p.png"><img src="./c-jeu-menu-e-inventaire-1080p.png" alt="Test en jeu : menu E inventaire 1080p, seul l'onglet Inventaire actif" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>Jeu &mdash; Menu E 1080p</figcaption></figure>
+<figure><a href="./c-jeu-e3-1080p.png"><img src="./c-jeu-e3-1080p.png" alt="Test en jeu : arbre E3 1080p, 5 compétences réelles sur 35, légende à gauche" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>Jeu &mdash; Arbre E3 1080p</figcaption></figure>
+</div>
+</li>
+<li><strong>&#9989; Test en jeu groupé final validé</strong> <span class="quand">(instance isolée port 25576, 3 passes <code>E93E9CB5&hellip;</code> &rarr; <code>22E3EDD8&hellip;</code> &rarr; <code>8748FA18&hellip;E26D</code>)</span> &mdash; titres sans doublon/centrage/9 onglets ; hovers réels arrondis (rim 9-slice) ; accents des 8 pages (E1 glacier, E2 corail, E3 émeraude, E4 platine, E5 teal, E6 acier, E7 ardoise, E8 orange doux) + sémantique vie/mana/XP intacte ; raretés loot E8 (gris/vert/bleu/violet/orange, barre empilée + légende, variante abysses 50/42/8 %, « Solde insuffisant. » contenue) ; quêtes E5/E1 (Principale orange, Secondaire bleu, Secrète violet, statuts distincts, filtres) ; arbre E3 refondu + légende à gauche hors panneau, 5 compétences réelles / 35 + 30 placeholders discrets, clics/clavier/flèches directes/Entrée-modale-déblocage réel (<code>manier_hache</code>, point 1&rarr;0), feedbacks lisibles, « Coût : 1 point », titre placeholder « À venir », Classes, Échap, resize 1700×1000 &amp; 1000×800 ; nav Inventaire E (9<sup>e</sup> onglet actif seul sur <code>E</code>, clic Menu &rarr; E1, retours par clic Inventaire, touches 1–8/9/0 + pavé OK, Échap monde, drag &amp; drop réel OK) ; en-têtes E6 « Sac &amp; armement · E6 » / E8 « Butin du port · E8 » sans doublon ; fallback sans Caxton OK ; 0 exception Tideworn/rendu/mixin/protocole, 0 WebGUI/réseau/SSE/Chromium ; Caxton MSDF+display 1×/session ; arrêt propre (SQLite fermé, ports libres).
+<div class="grille">
+<figure><a href="./c-jeu-hover-onglet-e1-1080p.png"><img src="./c-jeu-hover-onglet-e1-1080p.png" alt="Test en jeu : survol réel arrondi d'un onglet sur E1 1080p" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>Jeu &mdash; Hover onglet E1</figcaption></figure>
+<figure><a href="./c-jeu-e8-variante-abysses-1080p.png"><img src="./c-jeu-e8-variante-abysses-1080p.png" alt="Test en jeu : E8 variante Coffre des abysses 1080p, 50/42/8 pour cent" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>Jeu &mdash; E8 abysses</figcaption></figure>
+<figure><a href="./c-jeu-e5-filtre-secondaires-1080p.png"><img src="./c-jeu-e5-filtre-secondaires-1080p.png" alt="Test en jeu : E5 filtre Secondaires actif 1080p, quêtes secondaires bleues" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>Jeu &mdash; E5 filtre</figcaption></figure>
+<figure><a href="./c-jeu-nav-touches-1080p.png"><img src="./c-jeu-nav-touches-1080p.png" alt="Test en jeu : touche 9 depuis E1 vers le menu E, seul Inventaire actif" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>Jeu &mdash; Touche 9 &rarr; menu E</figcaption></figure>
+</div>
+</li>
+<li><strong>&#9989; Correctifs E3 et nav livrés</strong> <span class="quand">(commits <code>52947cc</code> puis <code>5b946b5</code>)</span> &mdash; E3 : placeholders discrets, focus clavier, titre court « À venir », coût singulier « Coût : 1 point » ; nav : touches 1–9/0 (codes logiques 26.3) + pavé numérique, onglet Inventaire seul actif sur <code>E</code>, clic Menu depuis E &rarr; E1 ; en-têtes E6/E8 sans doublon.
+<div class="grille">
+<figure><a href="./c-jeu-e3-detail-avenir-1080p.png"><img src="./c-jeu-e3-detail-avenir-1080p.png" alt="Test en jeu : détail placeholder E3, titre À venir et bouton désactivé" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>Jeu &mdash; E3 détail « À venir »</figcaption></figure>
+<figure><a href="./c-jeu-e1-depuis-menu-e.png"><img src="./c-jeu-e1-depuis-menu-e.png" alt="Test en jeu : retour E1 après clic Menu depuis le menu E" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>Jeu &mdash; Menu &rarr; E1</figcaption></figure>
+<figure><a href="./c-jeu-e6-1080p.png"><img src="./c-jeu-e6-1080p.png" alt="Test en jeu : E6 Équipement 1080p, sur-titre Sac et armement sans doublon" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>Jeu &mdash; E6 Équipement</figcaption></figure>
+</div>
+</li>
+<li><strong>&#9989; Étape B + arbre E3 livrés</strong> <span class="quand">(commit <code>bd51eea</code>, 848 tests, JAR <code>21 698 199 o</code>, SHA <code>E93E9CB5&hellip;2DB7</code>, previewer)</span> &mdash; raretés lootboxes (5 couleurs) et types de quêtes (3 couleurs), barre empilée + légende lisible, arbre E3 refondu (5 branches, connecteurs, états, détail, légende à gauche), corrections d'audits.
 <div class="grille">
 <figure><a href="./b-apres-e3-1080p.png"><img src="./b-apres-e3-1080p.png" alt="Étape B : arbre E3 refondu 1080p, 5 branches colorées, connecteurs et détail" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>B &mdash; Arbre E3 1080p</figcaption></figure>
-<figure><a href="./b-apres-e3-4k.png"><img src="./b-apres-e3-4k.png" alt="Étape B : arbre E3 refondu 4K, légende verticale à gauche" width="3840" height="2160" loading="lazy" decoding="async"></a><figcaption>B &mdash; Arbre E3 4K</figcaption></figure>
 <figure><a href="./b-apres-e8-1080p.png"><img src="./b-apres-e8-1080p.png" alt="Étape B : coffres à butin E8 1080p, raretés colorées, barre empilée et légende" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>B &mdash; E8 raretés 1080p</figcaption></figure>
 <figure><a href="./b-apres-e5-1080p.png"><img src="./b-apres-e5-1080p.png" alt="Étape B : quêtes E5 1080p, types Principale, Secondaire et Secrète colorés" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>B &mdash; E5 quêtes 1080p</figcaption></figure>
-<figure><a href="./b-apres-e2-1080p.png"><img src="./b-apres-e2-1080p.png" alt="Étape B : personnage E2 1080p, libellés élargis" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>B &mdash; E2 1080p</figcaption></figure>
-<figure><a href="./b-apres-e6-1080p.png"><img src="./b-apres-e6-1080p.png" alt="Étape B : équipement E6 1080p, nom d'objet complet" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>B &mdash; E6 1080p</figcaption></figure>
-<figure><a href="./b-apres-e7-1080p.png"><img src="./b-apres-e7-1080p.png" alt="Étape B : écran E7 1080p, aperçu HUD décalé" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>B &mdash; E7 1080p</figcaption></figure>
 </div>
 </li>
 <li><strong>&#9989; Étape A livrée</strong> <span class="quand">(commit <code>d3f43fa</code>)</span> &mdash; titres sans doublons et centrés, hover/focus arrondis 9-slice, accent de page sur toute l'UI, 9<sup>e</sup> onglet « Inventaire » (touches 1&ndash;8 / 9 / 0) et miniatures cliquables.</li>
 <li><strong>&#9989; Audits livrés</strong> &mdash; audit joueur + audit chef designer, note globale <strong>5,8/10</strong>. Top constats : en-têtes en collision, doublons/fantômes, hover rectangle, accent limité, raretés illisibles, E3 « Emplacement réservé », légende collée, inventaire E « Menu » actif.</li>
-<li class="encours"><strong>&#128260; En cours</strong> &mdash; test en jeu groupé en instance isolée (captures à venir) ; build 19 : manifeste/JAR à venir.</li>
-<li class="avenir"><strong>&#9203; À venir</strong> &mdash; limites/reportés complétés, rapport final et clôture.</li>
 </ul>
 </div>
 
@@ -173,7 +191,7 @@ footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
 </section>
 
 <section id="etape-a">
-<details open>
+<details>
 <summary><span class="st">&#9989;</span>Étape A &mdash; polish global<span class="cnt">livrée &middot; commit <code>d3f43fa</code> &middot; previewer</span></summary>
 <ul>
 <li>Titres : suppression des doublons/ombres opaques et des fantômes d'onglets ; libellés mesurés et centrés.</li>
@@ -198,28 +216,31 @@ footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
 </section>
 
 <section id="etape-b">
-<details open>
+<details>
 <summary><span class="st">&#9989;</span>Étape B &mdash; contenus<span class="cnt">livrée &middot; commit <code>bd51eea</code> &middot; previewer &middot; 848 tests</span></summary>
 <ul>
 <li><strong>Raretés lootboxes</strong> (5 existantes, pas de mythique) : <span class="pal" style="background:#B6C2D1"></span>common <code>#B6C2D1</code> gris &middot; <span class="pal" style="background:#56D68A"></span>uncommon <code>#56D68A</code> vert &middot; <span class="pal" style="background:#4E9FFF"></span>rare <code>#4E9FFF</code> bleu &middot; <span class="pal" style="background:#B07CFF"></span>epic <code>#B07CFF</code> violet &middot; <span class="pal" style="background:#FF9A3D"></span>legendary <code>#FF9A3D</code> orange &mdash; libellés/lignes/badges colorés, <strong>barre empilée agrégée par rareté</strong> avec séparations + <strong>légende pastille+nom+%</strong> lisible, « Solde insuffisant. » contenue dans la carte.</li>
 <li><strong>Types de quêtes</strong> : <span class="pal" style="background:#FF9A3D"></span>Principale orange <code>#FF9A3D</code> &middot; <span class="pal" style="background:#4E9FFF"></span>Secondaire bleu <code>#4E9FFF</code> &middot; <span class="pal" style="background:#B07CFF"></span>Secrète violet <code>#B07CFF</code> sur titres/lignes/badges/filtres (statuts « En cours » / « Suivie » distincts ; accent de page Quêtes teal conservé).</li>
+<li><code>b-apres-e6-1080p.png</code> et <code>b-apres-e8-1080p.png</code> : re-rendus previewer après <code>bd51eea</code> et mis à jour sur la même URL.</li>
 </ul>
 <div class="groupe-titre">Captures étape B (previewer)</div>
 <div class="grille">
 <figure><a href="./b-apres-e8-1080p.png"><img src="./b-apres-e8-1080p.png" alt="Étape B : coffres à butin E8 1080p, raretés colorées, barre empilée et légende" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>B &mdash; E8 Coffres à butin 1080p</figcaption></figure>
 <figure><a href="./b-apres-e8-720p.png"><img src="./b-apres-e8-720p.png" alt="Étape B : coffres à butin E8 720p, raretés et légende" width="1280" height="720" loading="lazy" decoding="async"></a><figcaption>B &mdash; E8 Coffres à butin 720p</figcaption></figure>
 <figure><a href="./b-apres-e5-1080p.png"><img src="./b-apres-e5-1080p.png" alt="Étape B : quêtes E5 1080p, types Principale, Secondaire et Secrète colorés" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>B &mdash; E5 Quêtes 1080p</figcaption></figure>
+<figure><a href="./b-apres-e6-1080p.png"><img src="./b-apres-e6-1080p.png" alt="Étape B : équipement E6 1080p, re-rendu après bd51eea" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>B &mdash; E6 Équipement 1080p</figcaption></figure>
 </div>
 </details>
 </section>
 
 <section id="arbre-e3">
-<details open>
-<summary><span class="st">&#9989;</span>Arbre E3 &mdash; façon prototype<span class="cnt">livré &middot; 5 branches &middot; commit <code>bd51eea</code></span></summary>
+<details>
+<summary><span class="st">&#9989;</span>Arbre E3 &mdash; façon prototype<span class="cnt">livré &middot; 5 branches &middot; 5 compétences réelles / 35 &middot; commits <code>bd51eea</code>, <code>52947cc</code></span></summary>
 <ul>
 <li><strong>5 branches colorées</strong> : Combat, Défense, Endurance, Exploration, Artisanat ; <strong>connecteurs</strong>/liens de prérequis et rangs.</li>
-<li><strong>États</strong> : débloquée, disponible, verrouillée, à venir (discret), sélectionnée ; placeholders discrets (plus de « Emplacement réservé » envahissant ni de traits rouges massifs).</li>
-<li><strong>Panneau détail</strong> + bouton « Débloquer » ; <strong>légende verticale à gauche hors panneau</strong> ; aide clavier en pied discret ; clavier/souris conservés ; vue Classes conservée.</li>
+<li><strong>États</strong> : débloquée, disponible, verrouillée, à venir (discret), sélectionnée ; 30 placeholders discrets (plus de « Emplacement réservé » envahissant ni de traits rouges massifs).</li>
+<li><strong>Panneau détail</strong> + bouton « Débloquer » ; <strong>légende verticale à gauche hors panneau</strong> ; aide clavier en pied discret ; clavier/souris et vue Classes conservés.</li>
+<li>Correctif <code>52947cc</code> : flèches directes, focus/Entrée, titre placeholder court « À venir », feedbacks lisibles, « Coût : 1 point » (sans « (s) ») ; déblocage réel <code>manier_hache</code> (point 1&rarr;0) ; resize 1700×1000.</li>
 </ul>
 <div class="groupe-titre">Captures arbre E3 (previewer)</div>
 <div class="grille">
@@ -227,15 +248,25 @@ footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
 <figure><a href="./b-apres-e3-4k.png"><img src="./b-apres-e3-4k.png" alt="Étape B : arbre E3 refondu 4K, légende verticale à gauche" width="3840" height="2160" loading="lazy" decoding="async"></a><figcaption>B &mdash; Arbre E3 4K</figcaption></figure>
 <figure><a href="./b-apres-e3-720p.png"><img src="./b-apres-e3-720p.png" alt="Étape B : arbre E3 refondu 720p, vue compacte" width="1280" height="720" loading="lazy" decoding="async"></a><figcaption>B &mdash; Arbre E3 720p</figcaption></figure>
 </div>
+<div class="groupe-titre">Arbre E3 en jeu (captures réelles)</div>
+<div class="grille">
+<figure><a href="./c-jeu-e3-1080p.png"><img src="./c-jeu-e3-1080p.png" alt="Test en jeu : arbre E3 1080p, 5 compétences réelles sur 35, placeholders discrets, légende à gauche" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>Jeu &mdash; E3 1080p</figcaption></figure>
+<figure><a href="./c-jeu-e3-detail-avenir-1080p.png"><img src="./c-jeu-e3-detail-avenir-1080p.png" alt="Test en jeu : détail placeholder E3, titre court À venir, bouton désactivé" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>Jeu &mdash; E3 détail « À venir »</figcaption></figure>
+<figure><a href="./c-jeu-e3-feedback-verrouille-1080p.png"><img src="./c-jeu-e3-feedback-verrouille-1080p.png" alt="Test en jeu : feedback E3 prérequis manquant sur compétence verrouillée" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>Jeu &mdash; E3 feedback verrouillé</figcaption></figure>
+<figure><a href="./c-jeu-e3-1700x1000.png"><img src="./c-jeu-e3-1700x1000.png" alt="Test en jeu : arbre E3 redimensionné en 1700x1000, layout recalculé" width="1700" height="1000" loading="lazy" decoding="async"></a><figcaption>Jeu &mdash; E3 1700×1000</figcaption></figure>
+</div>
 </details>
 </section>
 
 <section id="corrections">
-<details open>
-<summary><span class="st">&#9989;</span>Corrections des audits et « trouvés en route »<span class="cnt">partiel &middot; commit <code>bd51eea</code></span></summary>
+<details>
+<summary><span class="st">&#9989;</span>Corrections des audits et « trouvés en route »<span class="cnt">livrées &middot; commits <code>bd51eea</code>, <code>52947cc</code>, <code>5b946b5</code></span></summary>
 <ul>
 <li><strong>Corrigés</strong> : <code>renderLabelValue</code> élargi (noms tronqués E2/E5/E6/E7), E6 nom d'objet complet, E7 aperçu HUD décalé (+3 px), badges à cheval et chevauchements d'en-têtes, « Solde insuffisant. » contenue dans la carte, statuts de quêtes distincts des types, hover/focus arrondis et accent de page propagé.</li>
-<li><strong>Reportés</strong> : HUD/minimap en jeu, rééquilibrage des vides E2/E4/E6, icônes d'onglets teintées, emblème 4K.</li>
+<li><strong>E3 (D1&ndash;D3)</strong> : D1 placeholders discrets (30 sur 35, 5 compétences réelles) ; D2 flèches directes, focus/Entrée, Tab (9 onglets + 6 puces + Classes), vue Classes, Échap &rarr; E1 ; D3 coût singulier/pluriel sans « (s) » (« Coût : 1 point »).</li>
+<li><strong>Nav menu E (défauts 1&ndash;3)</strong> : touches 1&ndash;9/0 aux codes logiques 26.3 + pavé numérique ; 9<sup>e</sup> onglet Inventaire seul actif sur <code>E</code> ; clic « Menu » depuis E &rarr; E1 ; retours par clic Inventaire.</li>
+<li><strong>En-têtes E6/E8</strong> : « Sac &amp; armement · E6 » + titre « Équipement » ; « Butin du port · E8 » + titre « Coffres à butin » (plus de doublon).</li>
+<li><strong>Reportés</strong> : HUD/minimap en jeu, rééquilibrage des vides E2/E4/E6, libellés de tuiles E6, icônes d'onglets teintées, emblème 4K (liste complète en <a href="#limites">#limites</a>).</li>
 </ul>
 <div class="groupe-titre">Captures étape B (previewer)</div>
 <div class="grille">
@@ -244,36 +275,108 @@ footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
 <figure><a href="./b-apres-e6-1080p.png"><img src="./b-apres-e6-1080p.png" alt="Étape B : équipement E6 1080p, nom d'objet complet" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>B &mdash; E6 Équipement 1080p</figcaption></figure>
 <figure><a href="./b-apres-e7-1080p.png"><img src="./b-apres-e7-1080p.png" alt="Étape B : écran E7 1080p, aperçu HUD décalé" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>B &mdash; E7 1080p</figcaption></figure>
 </div>
+<div class="groupe-titre">Captures en jeu</div>
+<div class="grille">
+<figure><a href="./c-jeu-e3-detail-avenir-1080p.png"><img src="./c-jeu-e3-detail-avenir-1080p.png" alt="Test en jeu : détail placeholder E3, titre À venir" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>Jeu &mdash; E3 détail « À venir »</figcaption></figure>
+<figure><a href="./c-jeu-menu-e-inventaire-1080p.png"><img src="./c-jeu-menu-e-inventaire-1080p.png" alt="Test en jeu : menu E, seul onglet Inventaire actif" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>Jeu &mdash; Menu E (Inventaire actif)</figcaption></figure>
+<figure><a href="./c-jeu-e1-depuis-menu-e.png"><img src="./c-jeu-e1-depuis-menu-e.png" alt="Test en jeu : clic Menu depuis E ramène à E1" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>Jeu &mdash; Menu &rarr; E1</figcaption></figure>
+<figure><a href="./c-jeu-nav-touches-1080p.png"><img src="./c-jeu-nav-touches-1080p.png" alt="Test en jeu : touche 9 vers le menu E, onglet Inventaire seul actif" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>Jeu &mdash; Touche 9</figcaption></figure>
+</div>
 </details>
 </section>
 
 <section id="test-jeu">
+<details open>
+<summary><span class="st">&#9989;</span>Test en jeu groupé (instance isolée port 25576)<span class="cnt">validé &middot; 3 passes &middot; 22 captures</span></summary>
+<p>Instance isolée <code>run\test-server-ui-native</code> (port 25576, <code>online-mode=false</code>, joueur <code>TesteurUINatif</code>, client dev Caxton 1920×1080) ; 3 passes : <code>E93E9CB5&hellip;</code> (build B) &rarr; <code>22E3EDD8&hellip;</code> (fix E3) &rarr; <code>8748FA18&hellip;E26D</code> (JAR final build 19).</p>
+<table>
+<thead><tr><th>Passe</th><th>JAR</th><th>SHA-256</th><th>Objet</th></tr></thead>
+<tbody>
+<tr><td><strong>1</strong></td><td>21 698 199 o</td><td><code>E93E9CB5&hellip;2DB7</code></td><td><code>bd51eea</code> : E1&ndash;E8, hovers réels, raretés, quêtes, déblocage réel <code>manier_hache</code> (point 1&rarr;0), modale, Classes</td></tr>
+<tr><td><strong>2</strong></td><td>21 698 825 o</td><td><code>22E3EDD8&hellip;573F</code></td><td><code>52947cc</code> : flèches directes, focus/Entrée, Tab, feedbacks, resize 1700×1000, fallback sans Caxton</td></tr>
+<tr><td><strong>3</strong></td><td>21 699 128 o</td><td><code>8748FA18&hellip;E26D</code></td><td><code>5b946b5</code> : touches 1&ndash;9/0 + pavé, onglet Inventaire seul actif, clic Menu &rarr; E1, en-têtes E6/E8, drag &amp; drop réel, E3 5/35</td></tr>
+</tbody>
+</table>
+<ul>
+<li>Résultat : 0 exception Tideworn/rendu/mixin/protocole ; 0 WebGUI/réseau/SSE/Chromium ; Caxton MSDF + display 1×/session ; arrêt propre (SQLite fermé, ports libres).</li>
+<li>Fallback sans Caxton : E1 lisible en police vanilla (réserve : onglet « Coffres à b&hellip; » tronqué).</li>
+</ul>
+<div class="groupe-titre">Écrans E1&ndash;E8 en jeu (accents de page, titres, 9 onglets)</div>
+<div class="grille">
+<figure><a href="./c-jeu-e1-1080p.png"><img src="./c-jeu-e1-1080p.png" alt="Test en jeu : E1 Menu 1080p, accent glacier" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>E1 Menu &mdash; glacier</figcaption></figure>
+<figure><a href="./c-jeu-e2-1080p.png"><img src="./c-jeu-e2-1080p.png" alt="Test en jeu : E2 Personnage 1080p, accent corail" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>E2 Personnage &mdash; corail</figcaption></figure>
+<figure><a href="./c-jeu-e3-1080p.png"><img src="./c-jeu-e3-1080p.png" alt="Test en jeu : E3 Compétences 1080p, accent émeraude, arbre 5 sur 35" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>E3 Compétences &mdash; émeraude</figcaption></figure>
+<figure><a href="./c-jeu-e4-1080p.png"><img src="./c-jeu-e4-1080p.png" alt="Test en jeu : E4 Argent 1080p, accent platine" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>E4 Argent &mdash; platine</figcaption></figure>
+<figure><a href="./c-jeu-e5-1080p.png"><img src="./c-jeu-e5-1080p.png" alt="Test en jeu : E5 Quêtes 1080p, accent teal, types colorés" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>E5 Quêtes &mdash; teal</figcaption></figure>
+<figure><a href="./c-jeu-e6-1080p.png"><img src="./c-jeu-e6-1080p.png" alt="Test en jeu : E6 Équipement 1080p, accent acier, en-tête Sac et armement" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>E6 Équipement &mdash; acier</figcaption></figure>
+<figure><a href="./c-jeu-e7-1080p.png"><img src="./c-jeu-e7-1080p.png" alt="Test en jeu : E7 Réglages 1080p, accent ardoise" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>E7 Réglages &mdash; ardoise</figcaption></figure>
+<figure><a href="./c-jeu-e8-1080p.png"><img src="./c-jeu-e8-1080p.png" alt="Test en jeu : E8 Coffres à butin 1080p, accent orange doux, en-tête Butin du port" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>E8 Coffres à butin &mdash; orange doux</figcaption></figure>
+</div>
+
+<details open>
+<summary><span class="st">&#9989;</span>Raretés loot E8, filtres quêtes E5 et hovers réels<span class="cnt">6 captures</span></summary>
+<div class="grille">
+<figure><a href="./c-jeu-e8-variante-abysses-1080p.png"><img src="./c-jeu-e8-variante-abysses-1080p.png" alt="Test en jeu : E8 variante Coffre des abysses 1080p, chances 50, 42 et 8 pour cent" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>E8 &mdash; variante abysses 50/42/8 %</figcaption></figure>
+<figure><a href="./c-jeu-crop-e8-chances-1080p.png"><img src="./c-jeu-crop-e8-chances-1080p.png" alt="Test en jeu : recadrage E8 raretés, barre empilée et légende 50, 42, 8 pour cent" width="745" height="535" loading="lazy" decoding="async"></a><figcaption>E8 &mdash; crop barre et légende</figcaption></figure>
+<figure><a href="./c-jeu-e5-filtre-secondaires-1080p.png"><img src="./c-jeu-e5-filtre-secondaires-1080p.png" alt="Test en jeu : E5 filtre Secondaires actif 1080p, 4 quêtes secondaires bleues" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>E5 &mdash; filtre Secondaires</figcaption></figure>
+<figure><a href="./c-jeu-hover-onglet-e1-1080p.png"><img src="./c-jeu-hover-onglet-e1-1080p.png" alt="Test en jeu : hover réel arrondi sur onglet E1, rim 9-slice et infobulle" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>Hover &mdash; onglet E1</figcaption></figure>
+<figure><a href="./c-jeu-hover-ligne-e5-1080p.png"><img src="./c-jeu-hover-ligne-e5-1080p.png" alt="Test en jeu : hover réel arrondi sur ligne de quête E5, rim teal" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>Hover &mdash; ligne E5</figcaption></figure>
+<figure><a href="./c-jeu-hover-carte-e8-1080p.png"><img src="./c-jeu-hover-carte-e8-1080p.png" alt="Test en jeu : hover réel arrondi sur carte de coffre E8, halo et rim" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>Hover &mdash; carte E8</figcaption></figure>
+</div>
+</details>
+
+<details open>
+<summary><span class="st">&#9989;</span>Navigation menu E, touches, repli sans Caxton<span class="cnt">5 captures</span></summary>
+<div class="grille">
+<figure><a href="./c-jeu-menu-e-inventaire-1080p.png"><img src="./c-jeu-menu-e-inventaire-1080p.png" alt="Test en jeu : menu E inventaire 1080p, seul l'onglet Inventaire actif" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>Menu E &mdash; Inventaire seul actif</figcaption></figure>
+<figure><a href="./c-jeu-e1-depuis-menu-e.png"><img src="./c-jeu-e1-depuis-menu-e.png" alt="Test en jeu : clic Menu depuis E ramène à E1" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>Menu E &mdash; clic Menu &rarr; E1</figcaption></figure>
+<figure><a href="./c-jeu-menu-e-retour-inventaire-1080p.png"><img src="./c-jeu-menu-e-retour-inventaire-1080p.png" alt="Test en jeu : retour au menu E par clic Inventaire depuis E1" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>Menu E &mdash; retour Inventaire</figcaption></figure>
+<figure><a href="./c-jeu-nav-touches-1080p.png"><img src="./c-jeu-nav-touches-1080p.png" alt="Test en jeu : touche 9 depuis E1 ouvre le menu E, Inventaire actif seul" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>Touches 1&ndash;9/0 &mdash; 9 &rarr; menu E</figcaption></figure>
+<figure><a href="./c-jeu-fallback-e1-1080p.png"><img src="./c-jeu-fallback-e1-1080p.png" alt="Test en jeu : fallback sans Caxton, E1 en police vanilla" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>Fallback sans Caxton &mdash; E1</figcaption></figure>
+</div>
+</details>
+
 <details>
-<summary><span class="st">&#128260;</span>Test en jeu groupé (instance isolée)<span class="cnt">en cours &middot; captures à venir</span></summary>
-<p>Test en jeu groupé en cours en instance isolée (captures à venir) : E1&ndash;E8, arbre E3 clavier/souris, raretés lootboxes et quêtes, accents de page, inventaire E, resize et fallback, 0 erreur attendue.</p>
+<summary><span class="st">&#9989;</span>Arbre E3 en jeu &mdash; détail, feedback, resize<span class="cnt">4 captures</span></summary>
+<div class="grille">
+<figure><a href="./c-jeu-e3-detail-avenir-1080p.png"><img src="./c-jeu-e3-detail-avenir-1080p.png" alt="Test en jeu : détail placeholder E3, titre À venir, bouton désactivé" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>E3 &mdash; détail « À venir »</figcaption></figure>
+<figure><a href="./c-jeu-e3-feedback-verrouille-1080p.png"><img src="./c-jeu-e3-feedback-verrouille-1080p.png" alt="Test en jeu : feedback E3 prérequis manquant, compétence verrouillée" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>E3 &mdash; feedback verrouillé</figcaption></figure>
+<figure><a href="./c-jeu-e3-1700x1000.png"><img src="./c-jeu-e3-1700x1000.png" alt="Test en jeu : arbre E3 redimensionné 1700x1000, layout recalculé" width="1700" height="1000" loading="lazy" decoding="async"></a><figcaption>E3 &mdash; resize 1700×1000</figcaption></figure>
+<figure><a href="./c-jeu-e3-1080p.png"><img src="./c-jeu-e3-1080p.png" alt="Test en jeu : arbre E3 1080p, 5 compétences réelles sur 35" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>E3 &mdash; 5/35</figcaption></figure>
+</div>
+</details>
 </details>
 </section>
 
 <section id="build-19">
-<details>
-<summary><span class="st">&#9203;</span>Build 19 &mdash; JAR et manifeste<span class="cnt">à venir</span></summary>
-<p>Manifeste/JAR à venir (autre agent) &mdash; build final <strong>848 tests PASSED</strong>, JAR <code>mod/build/libs</code> <strong>21 698 199 o</strong>, SHA-256 <code>E93E9CB5FAAD64E9DAE4FCA080411AAD4788F132817293887F05F3519F672DB7</code> ; manifeste launcher build 19 en cours/à venir.</p>
+<details open>
+<summary><span class="st">&#9989;</span>Build 19 &mdash; JAR, manifeste et boot<span class="cnt">livré &middot; commit <code>1ca53e0</code> &middot; 851 tests</span></summary>
+<table>
+<thead><tr><th>Élément</th><th>Valeur</th><th>Statut</th></tr></thead>
+<tbody>
+<tr><td><strong>JAR</strong></td><td><code>tideworn-0.1.0.jar</code> <strong>21 699 128 o</strong>, SHA-256 <code>8748FA18E69284A1D480B62905312E5B9CC0DBCFA644B0B1F95F5BBE85E5E26D</code> (mod = dist = <code>run\test-server\mods</code>)</td><td>&#9989; livré</td></tr>
+<tr><td><strong>Manifeste build 19</strong></td><td><code>createdAt</code> 2026-12-24T00:42:10Z ; modèle/dist <strong>6 539 o</strong>, SHA-256 <code>9529AA43270F254C53A02CB72F1DC394E303AB62BC181C673FDB25586F572162</code></td><td>&#9989; commit <code>1ca53e0</code></td></tr>
+<tr><td><strong>Tests</strong></td><td><strong>851 tests</strong> ; <code>check-lang</code> 0 ; <code>:launcher:verifyManifest</code> OK ; <code>VerifyOnly</code> OK</td><td>&#9989; OK</td></tr>
+<tr><td><strong>Boot de contrôle</strong></td><td><code>run\test-server</code> : <code>Done 0.361s</code>, keep_inventory, protection blocs, 4 effets 3D, 0 erreur, arrêt exit 0</td><td>&#9989; OK</td></tr>
+</tbody>
+</table>
+<p class="note">Lignes de re-test associées : build 19, <code>:launcher:verifyManifest</code>, boot <code>run\test-server</code>.</p>
 </details>
 </section>
 
 <section id="limites">
-<details>
-<summary><span class="st">&#128260;</span>Limites et notes<span class="cnt">reportés à compléter</span></summary>
+<details open>
+<summary><span class="st">&#9989;</span>Limites, défauts résiduels et notes<span class="cnt">reportés &middot; page terminée</span></summary>
 <ul>
-<li><strong>Reportés</strong> : HUD/minimap en jeu, rééquilibrage des vides E2/E4/E6, icônes d'onglets teintées, emblème 4K.</li>
-<li>Page statique sans JavaScript, sans URL externe, sans ressource distante.</li>
-<li>Captures previewer (étapes A et B) uniquement sur cette page ; aucune capture en jeu ni build 19 ici.</li>
-<li>Page mise à jour aux jalons suivants (même URL).</li>
+<li><strong>Corrigés (historique)</strong> : touches de navigation 1&ndash;9/0 et pavé, double actif Menu/Inventaire, clic Menu depuis E, en-têtes E6/E8 redondants, titre détail placeholder E3 tronqué.</li>
+<li><strong>Reportés / non retouchés</strong> : HUD/minimap en jeu (couleurs beige/terrain, non testé visuellement) ; vides E2/E4/E6 ; E4 « Aucune transaction » dupliqué ; E6 libellés de tuiles parfois tronqués en jeu ; E5 détail dense et « Événement À venir » collé à la rangée de filtres ; placeholders E3 à cadre pointillé pâle (discrets mais présents) ; feedback placeholder en MessageZone possiblement tronqué ; pied E1 « sélectionne » possiblement rogné ; icône de l'onglet Inventaire peu lisible ; icônes d'onglets non teintées ; emblème 4K raster ; multi public/EULA/CGV/RGPD ; phases B/C des effets 3D en pause.</li>
+<li>Page finale statique, sans JavaScript, sans URL externe, sans ressource distante &mdash; <strong>plus de mise à jour</strong>.</li>
+<li>Captures : previewer <code>a-*</code> (étape A), <code>b-apres-*</code> (étape B, dont 2 re-rendus) et <code>c-jeu-*</code> (test en jeu groupé) ; sources versionnées dans <code>docs/publication/audit-visuel/</code>.</li>
 </ul>
 </details>
 </section>
 
-<footer>Tideworn &mdash; galerie <code>audit-visuel/</code> &middot; sources versionnées dans <code>docs/publication/audit-visuel/</code> &middot; page mise à jour le 2026-12-24 (étape B, arbre E3).</footer>
+<footer>Tideworn &mdash; galerie <code>audit-visuel/</code> &middot; sources versionnées dans <code>docs/publication/audit-visuel/</code> &middot; page finale mise à jour le 2026-12-24 (test en jeu, build 19).</footer>
 </div>
 </body>
 </html>
