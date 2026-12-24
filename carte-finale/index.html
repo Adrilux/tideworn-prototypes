@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tideworn — carte finale 2000 × 2000 façon World of Warcraft : monde généré, booté et visitable, rendu réel, maquette validée, 12 captures en jeu, preuves et limites.">
+<title>Tideworn &mdash; Carte finale 2000 &times; 2000 (fa&ccedil;on World of Warcraft)</title>
+<style>
+:root {
+  --nuit: #0A1424;
+  --nuit2: #0E1A2E;
+  --carte: #101B2E;
+  --carte2: #14243C;
+  --bord: #23374F;
+  --glacier: #6FD3FF;
+  --emeraude: #5AE6B5;
+  --platine: #C9D6E8;
+  --texte: #EAF2F7;
+  --doux: #A9BCD0;
+  --ok: #5AE6B5;
+  --encours: #FFB65C;
+  --avenir: #8FA3B8;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: radial-gradient(circle at 20% 0%, #12233c 0%, var(--nuit) 55%);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.page { max-width: 1440px; margin: 0 auto; padding: 10px 12px 28px; }
+a { color: var(--glacier); }
+a:hover, a:focus { color: #FFFFFF; }
+.retour { font-size: 0.85rem; margin: 0 0 4px; }
+header { margin: 0 0 8px; }
+h1 { font-size: 1.25rem; line-height: 1.2; margin: 0 0 3px; color: var(--platine); }
+.meta { margin: 0 0 6px; color: var(--doux); font-size: 0.8rem; }
+.etat {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px;
+  background: var(--carte); border: 1px solid var(--bord);
+  border-left: 3px solid var(--ok); border-radius: 8px;
+  padding: 7px 10px; margin: 0 0 6px; font-size: 0.96rem; font-weight: 600;
+}
+.etat .badge { color: var(--ok); }
+.etat .suite { color: var(--encours); font-weight: 400; font-size: 0.82rem; }
+.mention { margin: 0 0 8px; color: var(--doux); font-size: 0.8rem; }
+.chips {
+  display: flex; flex-wrap: wrap; gap: 5px; list-style: none;
+  margin: 0 0 8px; padding: 0;
+}
+.chips li { margin: 0; }
+.chips a {
+  display: inline-block; text-decoration: none; font-size: 0.78rem;
+  padding: 3px 7px; border-radius: 999px; border: 1px solid var(--bord);
+  background: var(--nuit2); color: var(--texte); white-space: nowrap;
+}
+.chips a:hover, .chips a:focus { border-color: var(--glacier); color: #FFFFFF; }
+.honnete {
+  margin: 0 0 10px; padding: 8px 10px; border-radius: 8px;
+  background: var(--carte); border: 1px solid var(--bord);
+  border-left: 3px solid var(--encours);
+  color: var(--doux); font-size: 0.83rem;
+}
+.honnete strong { color: var(--texte); }
+.honnete .suite { display: block; margin-top: 4px; color: var(--encours); font-weight: 600; }
+h2 { font-size: 1.02rem; margin: 12px 0 5px; color: var(--platine); }
+section { scroll-margin-top: 8px; margin: 0 0 10px; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: 0.82em; color: var(--platine); background: #0b1626; padding: 0 3px; border-radius: 3px; }
+details {
+  background: var(--carte); border: 1px solid var(--bord); border-radius: 9px;
+  padding: 0 9px; margin: 0 0 7px;
+}
+details[open] { padding-bottom: 9px; }
+summary {
+  cursor: pointer; padding: 7px 0; font-weight: 600; font-size: 0.9rem;
+  color: var(--texte); list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary .st { display: inline-block; margin-right: 5px; }
+summary .cnt { color: var(--doux); font-weight: 400; font-size: 0.78rem; margin-left: 5px; }
+details p, details ul { margin: 5px 0; color: var(--doux); font-size: 0.82rem; }
+details li { margin: 0 0 3px; }
+details table, section > table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin: 5px 0; }
+details th, details td, section > table th, section > table td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--bord); vertical-align: top; }
+details th, section > table th { color: var(--platine); font-weight: 600; }
+details td strong, section > table td strong { color: var(--texte); }
+.apercus { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 8px; margin: 0 0 8px; }
+figure.apercu {
+  margin: 0; background: var(--nuit2); border: 1px solid var(--bord);
+  border-radius: 9px; padding: 6px; text-align: center;
+}
+figure.apercu a { display: block; }
+figure.apercu img {
+  display: block; width: 100%; max-width: 680px; height: auto;
+  margin: 0 auto; border-radius: 6px; border: 1px solid var(--bord);
+}
+figcaption { margin-top: 5px; font-size: 0.78rem; color: var(--doux); }
+figcaption strong { color: var(--texte); }
+.galerie {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 8px; margin: 0 0 8px;
+}
+figure.proto {
+  margin: 0; background: var(--nuit2); border: 1px solid var(--bord);
+  border-radius: 8px; padding: 5px; text-align: center;
+}
+figure.proto a { display: block; }
+figure.proto img {
+  display: block; width: 100%; max-width: 320px; height: auto;
+  border-radius: 6px; border: 1px solid var(--bord); margin: 0 auto;
+}
+figure.proto figcaption { min-height: 2.2em; }
+.note { color: var(--avenir); font-size: 0.78rem; font-style: italic; margin: 5px 0 0; }
+.hub { background: var(--carte); border: 1px solid var(--bord); border-radius: 9px; padding: 7px 9px; margin: 0 0 7px; font-size: 0.83rem; color: var(--doux); }
+.hub strong { color: var(--texte); }
+.visite {
+  background: var(--carte); border: 1px solid var(--bord); border-radius: 9px;
+  padding: 8px 10px; margin: 0; font-size: 0.82rem; color: var(--doux);
+}
+.visite ol { margin: 0; padding-left: 18px; }
+.visite li { margin: 0 0 3px; }
+.visite strong { color: var(--texte); }
+.limites {
+  background: var(--carte); border: 1px solid var(--bord); border-radius: 9px;
+  padding: 8px 10px; margin: 0; font-size: 0.82rem; color: var(--doux);
+}
+.limites ul { margin: 0; padding-left: 18px; }
+.limites li { margin: 0 0 3px; }
+.limites strong { color: var(--texte); }
+footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+<p class="retour"><a href="../">&larr; Retour aux prototypes</a></p>
+
+<header>
+<h1>Tideworn &mdash; Carte finale 2000 &times; 2000 (fa&ccedil;on World of Warcraft)</h1>
+<p class="meta">Date : 2026-12-24 &middot; Chantier <code>carte-finale</code> &middot; direction <code>fa&ccedil;on WoW</code> (mini-continent fantaisie, maquette A/A/A) &middot; preuves du monde final g&eacute;n&eacute;r&eacute;, boot&eacute; et visit&eacute;</p>
+<div class="etat"><span class="badge">&#9989; Monde g&eacute;n&eacute;r&eacute;, boot&eacute; et visitable &mdash; maquette A/A/A r&eacute;alis&eacute;e ; d&eacute;tail architectural best-effort / report&eacute;</span></div>
+<p class="mention">UI/menu et build 19 non touch&eacute;s ; <code>run/test-server</code> (monde plat) intact.</p>
+</header>
+
+<nav aria-label="Sommaire">
+<ul class="chips">
+<li><a href="#honnete">&#128269; Ce qui est vraiment l&agrave;</a></li>
+<li><a href="#apercus">&#128506; Aper&ccedil;us 2000 &times; 2000</a></li>
+<li><a href="#preuves">&#128295; Preuves g&eacute;n&eacute;ration / boot</a></li>
+<li><a href="#visite">&#127918; Comment visiter</a></li>
+<li><a href="#galerie">&#128247; Captures en jeu (12)</a></li>
+<li><a href="#zones">&#128220; 7 zones + hub</a></li>
+<li><a href="#limites">&#9888; Limites / report&eacute;s</a></li>
+</ul>
+</nav>
+
+<section id="honnete">
+<h2>Encadr&eacute; honn&ecirc;te &mdash; ce qui est r&eacute;alis&eacute;, ce qui ne l'est pas encore</h2>
+<div class="honnete">
+<strong>Ce que la carte r&eacute;elle restitue</strong> : le relief, les 7 zones, les biomes, l'eau, les for&ecirc;ts, les chemins, le hub en terrasses et les silhouettes des POI.
+<strong>Ce qui n'est pas encore pos&eacute; (b&acirc;ti fin)</strong> : rempart, dallage et toits du Seuil, Citadelle fendue, cerisiers roses, champs jaunes, cristaux violets, champignons g&eacute;ants, architectures des POI (Vigie, Beffroi, Fanal, Souche-M&egrave;re).
+<span class="suite">Prochaine &eacute;tape : retouches WorldEdit/Axiom + refonte zones/qu&ecirc;tes/PNJ.</span>
+</div>
+</section>
+
+<section id="apercus">
+<h2>Aper&ccedil;us top-down 2000 &times; 2000 (cliquables)</h2>
+<div class="apercus">
+<figure class="apercu">
+<a href="apercu-reel-2000.png" title="Ouvrir le rendu r&eacute;el en plein format"><img src="apercu-reel-2000.png" width="2000" height="2000" alt="Rendu top-down réel de la carte Tideworn 2000 × 2000 générée : 7 zones, biomes, eau, forêts, chemins, hub en terrasses et silhouettes des POI" loading="eager" decoding="async"></a>
+<figcaption><strong>Rendu r&eacute;el (entr&eacute;es finales)</strong> &mdash; 2000 &times; 2000, 2 310 354 o, g&eacute;n&eacute;r&eacute; depuis le heightmap et les masques d'entr&eacute;e (SHA-256 <code>cfca56dc&hellip;621a</code>). Cliquer pour plein format.</figcaption>
+</figure>
+<figure class="apercu">
+<a href="maquette-validee.png" title="Ouvrir la maquette valid&eacute;e en plein format"><img src="maquette-validee.png" width="2000" height="2000" alt="Maquette top-down validée de la carte Tideworn 2000 × 2000 (intention) : hub Le Seuil au centre, 7 zones colorées, POI, axes et sentiers" loading="eager" decoding="async"></a>
+<figcaption><strong>Maquette valid&eacute;e (intention)</strong> &mdash; 2000 &times; 2000, 2 311 126 o, maquette A/A/A approuv&eacute;e (SHA-256 <code>db5d4edd&hellip;32ca</code>). Cliquer pour plein format.</figcaption>
+</figure>
+</div>
+<p class="note">1 px = 1 bloc, N en haut ; centre du monde (0, 0). Comparer les deux images montre l'&eacute;cart entre l'intention (couleurs, b&acirc;ti, POI sculpt&eacute;s) et le rendu r&eacute;el du monde g&eacute;n&eacute;r&eacute; (relief, biomes, eau, for&ecirc;ts, chemins, silhouettes).</p>
+</section>
+
+<section id="preuves">
+<details open>
+<summary><span class="st">&#128295;</span>Preuves de g&eacute;n&eacute;ration et de boot<span class="cnt">d&eacute;terministe 2 passes &middot; WorldPainter headless &middot; Fabric 26.3 isol&eacute; port 25578</span></summary>
+<table>
+<thead>
+<tr><th>Contr&ocirc;le</th><th>R&eacute;sultat mesur&eacute;</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>G&eacute;n&eacute;ration d&eacute;terministe</strong></td><td>2 passes, SHA-256 identiques (heightmap <code>2ee3acc8&hellip;</code>, aper&ccedil;u <code>cfca56dc&hellip;</code>) ; ~24 s (24 038 / 23 884 ms) ; heightmap <strong>6 657 634 o</strong> ; hauteurs min 3 / <strong>max y 288</strong> / moy 80,11 ; <strong>eau 36 %</strong> ; <strong>27 biomes</strong> ; neige 2,8 % ; for&ecirc;t 27,5 % ; chemins 0,9 %.</td></tr>
+<tr><td><strong>WorldPainter</strong></td><td>2.27.1 headless <code>-Xmx4G</code>, format <code>org.pepsoft.anvil.26.1</code> : <strong>82,6 s</strong> (export 74,2 s) ; <code>.world</code> <strong>8 162 082 o</strong> ; export <strong>99 402 357 o</strong> / 19 fichiers / 16 r&eacute;gions.</td></tr>
+<tr><td><strong>Boot Fabric 26.3 isol&eacute;</strong> (port 25578)</td><td><code>Done</code> en <strong>10,79 s</strong> ; 47 mods (4 JAR dont Tideworn 0.1.0) ; <strong>0 erreur chunk/r&eacute;gion</strong> ; <strong>82 marqueurs console OK</strong> : spawn <code>(0,65,0)</code> grass/plains, place &plusmn;32, Nivemont <code>frozen_peaks</code> + neige y287/288, Sylve <code>cherry_grove</code>/<code>pale_garden</code>, Val-Aubier <code>meadow</code>, Pierrefendre <code>stony_peaks</code> y208 + Gouffre gravier y2-3 sans eau, C&ocirc;te <code>stony_shore</code>/plage/Fanal y138, &Icirc;lot <code>mushroom_fields</code> y71, Bois <code>old_growth_spruce_taiga</code>, Landres <code>stony_peaks</code> y232, chemins, lac, glacier.</td></tr>
+<tr><td><strong>World border et arr&ecirc;t</strong></td><td>Border <strong>2000 repos&eacute;e en console et persist&eacute;e</strong> (2<sup>e</sup> boot <code>get</code> &rarr; 2000) ; DataVersion 4786 &rarr; 5023 ; arr&ecirc;t propre exit 0.</td></tr>
+<tr><td><strong>Int&eacute;gration officielle</strong></td><td><code>server/world</code> : 46 fichiers / <strong>102 522 790 o</strong> (copie du monde final) + sauvegarde dat&eacute;e <code>2026-12-24_0907</code>.</td></tr>
+</tbody>
+</table>
+</details>
+</section>
+
+<section id="visite">
+<h2>Comment visiter le monde final</h2>
+<div class="visite">
+<ol>
+<li><strong>Sur le PC</strong> : lancer <code>tools\carte\lancer-visite.ps1</code> &mdash; instance isol&eacute;e <code>run\carte-finale\server</code>, <strong>port 25578</strong>, 4 mods (fabric-api, geckolib, lithium, tideworn).</li>
+<li><strong>Dans Minecraft</strong> : se connecter sur <code>127.0.0.1:25578</code> (ou <code>localhost</code>). Monde <code>carte-finale-2000</code>, spawn <code>(0, 65, 0)</code>.</li>
+<li><strong>&Eacute;tat &agrave; la livraison</strong> : serveur arr&ecirc;t&eacute; ; <code>run/test-server</code> (monde plat) non touch&eacute;.</li>
+</ol>
+<p class="note"><code>server/world</code> contient le monde officiel copi&eacute; ; pour booter <code>server/</code> il manque le runtime Fabric (libraries, versions), l'eula et les JAR mods, et <code>server.properties</code> d&eacute;crit encore le monde plat.</p>
+</div>
+</section>
+
+<section id="galerie">
+<h2>Galerie en jeu &mdash; 12 captures r&eacute;elles 1920 &times; 1080 (client de test, instance isol&eacute;e 25578)</h2>
+<details open>
+<summary><span class="st">&#128247;</span>Visite spectateur du monde final<span class="cnt">12 PNG 1920 &times; 1080 &middot; l&eacute;gendes honn&ecirc;tes (ce qui est visible / ce qui manque) &middot; cliquer pour plein format</span></summary>
+<div class="galerie">
+<figure class="proto">
+<a href="jeu-01-seuil-aerien-1080p.png" title="Ouvrir la capture en plein format"><img src="jeu-01-seuil-aerien-1080p.png" width="1920" height="1080" alt="Le Seuil vu du ciel : anneau de terrasses herbeuses à 4 ouvertures, place à tracés en terre" loading="lazy" decoding="async"></a>
+<figcaption><strong>Le Seuil, vue a&eacute;rienne</strong> &mdash; terrasses herbeuses et 4 ouvertures N/E/S/O, place à trac&eacute;s rectilignes en terre ; <strong>pas de rempart en pierre</strong>.</figcaption>
+</figure>
+<figure class="proto">
+<a href="jeu-02-seuil-sol-1080p.png" title="Ouvrir la capture en plein format"><img src="jeu-02-seuil-sol-1080p.png" width="1920" height="1080" alt="Le Seuil au sol depuis le spawn : prairie en terrasses de terre et tour conique bois/terre" loading="lazy" decoding="async"></a>
+<figcaption><strong>Le Seuil au sol (spawn)</strong> &mdash; prairie/terrasses de terre et tour conique bois/terre (Vigie) ; <strong>aucun dallage ni rempart en pierre</strong>.</figcaption>
+</figure>
+<figure class="proto">
+<a href="jeu-03-nivemont-1080p.png" title="Ouvrir la capture en plein format"><img src="jeu-03-nivemont-1080p.png" width="1920" height="1080" alt="Nivemont : cône enneigé étroit émergeant au-dessus de la couche de nuages" loading="lazy" decoding="async"></a>
+<figcaption><strong>Nivemont / Fl&egrave;che-de-Givre</strong> &mdash; c&ocirc;ne enneig&eacute; &eacute;troit &eacute;mergeant au-dessus des nuages (~y 288) ; relief secondaire masqu&eacute; par les nuages.</figcaption>
+</figure>
+<figure class="proto">
+<a href="jeu-04-sylve-ecarlate-1080p.png" title="Ouvrir la capture en plein format"><img src="jeu-04-sylve-ecarlate-1080p.png" width="1920" height="1080" alt="Sylve Écarlate : montagne à conifères sombres et falaises de pierre" loading="lazy" decoding="async"></a>
+<figcaption><strong>Sylve &Eacute;carlate</strong> &mdash; conif&egrave;res sombres + falaises de pierre ; <strong>cerisiers roses non visibles</strong> (biome <code>cherry_grove</code> confirm&eacute; en console).</figcaption>
+</figure>
+<figure class="proto">
+<a href="jeu-05-val-aubier-1080p.png" title="Ouvrir la capture en plein format"><img src="jeu-05-val-aubier-1080p.png" width="1920" height="1080" alt="Val-Aubier : colline boisée verte et sentier" loading="lazy" decoding="async"></a>
+<figcaption><strong>Val-Aubier (vue au sol)</strong> &mdash; colline bois&eacute;e verte, sentier, socle de pierre ; <strong>pas de champs jaunes</strong>.</figcaption>
+</figure>
+<figure class="proto">
+<a href="jeu-05-val-aubier-aerien-1080p.png" title="Ouvrir la capture en plein format"><img src="jeu-05-val-aubier-aerien-1080p.png" width="1920" height="1080" alt="Val-Aubier vu de dessus : colline herbeuse, socle de pierre central et terrasses" loading="lazy" decoding="async"></a>
+<figcaption><strong>Val-Aubier (a&eacute;rien)</strong> &mdash; colline herbeuse, socle de pierre central, terrasses ; <strong>pas de parcelles jaunes</strong>.</figcaption>
+</figure>
+<figure class="proto">
+<a href="jeu-06-pierrefendre-colosse-1080p.png" title="Ouvrir la capture en plein format"><img src="jeu-06-pierrefendre-colosse-1080p.png" width="1920" height="1080" alt="Pierrefendre : cône rocheux gris très raide à base terre/diorite" loading="lazy" decoding="async"></a>
+<figcaption><strong>Pierrefendre / Colosse</strong> &mdash; c&ocirc;ne rocheux gris tr&egrave;s raide ; <strong>pas de Citadelle fendue</strong> ni d'arches lisibles.</figcaption>
+</figure>
+<figure class="proto">
+<a href="jeu-07-gouffre-1080p.png" title="Ouvrir la capture en plein format"><img src="jeu-07-gouffre-1080p.png" width="1920" height="1080" alt="Gouffre : fosse circulaire en terrasses terre/sable/pierre" loading="lazy" decoding="async"></a>
+<figcaption><strong>Gouffre</strong> &mdash; fosse circulaire en terrasses terre/sable/pierre ; <strong>fond masqu&eacute; par la brume</strong> (<code>view-distance=6</code>).</figcaption>
+</figure>
+<figure class="proto">
+<a href="jeu-08-cote-fanal-1080p.png" title="Ouvrir la capture en plein format"><img src="jeu-08-cote-fanal-1080p.png" width="1920" height="1080" alt="Côte des Brisants : tour de pierre du Fanal, plage de sable, océan et forêt" loading="lazy" decoding="async"></a>
+<figcaption><strong>C&ocirc;te des Brisants / Fanal</strong> &mdash; tour de pierre, plage, oc&eacute;an, for&ecirc;t ; <strong>rendu le plus proche</strong> de la maquette.</figcaption>
+</figure>
+<figure class="proto">
+<a href="jeu-09-ile-spores-1080p.png" title="Ouvrir la capture en plein format"><img src="jeu-09-ile-spores-1080p.png" width="1920" height="1080" alt="Îlot des Spores : petit îlot vert en terrasses avec plage de sable et océan" loading="lazy" decoding="async"></a>
+<figcaption><strong>&Icirc;lot des Spores</strong> &mdash; petit &icirc;lot vert en terrasses, plage, oc&eacute;an ; <strong>pas de champignons g&eacute;ants</strong>.</figcaption>
+</figure>
+<figure class="proto">
+<a href="jeu-10-bois-profonds-1080p.png" title="Ouvrir la capture en plein format"><img src="jeu-10-bois-profonds-1080p.png" width="1920" height="1080" alt="Bois Profonds : cône forestier de conifères et sentier de terre central" loading="lazy" decoding="async"></a>
+<figcaption><strong>Bois Profonds / Souche-M&egrave;re</strong> &mdash; c&ocirc;ne forestier de conif&egrave;res + sentier ; <strong>Souche-M&egrave;re non distincte</strong> comme rep&egrave;re b&acirc;ti.</figcaption>
+</figure>
+<figure class="proto">
+<a href="jeu-11-landres-cristal-1080p.png" title="Ouvrir la capture en plein format"><img src="jeu-11-landres-cristal-1080p.png" width="1920" height="1080" alt="Landres de Cristal : flèche de pierre grise très haute sur plateau gris" loading="lazy" decoding="async"></a>
+<figcaption><strong>Landres de Cristal / Cristal-M&egrave;re</strong> &mdash; fl&egrave;che de pierre grise sur plateau ; <strong>pas de cristaux violets</strong> ni de mesas orang&eacute;es.</figcaption>
+</figure>
+</div>
+</details>
+<p class="note">Captures brutes du framebuffer (1920 &times; 1080, aucune retouche), HUD masqu&eacute; par le mode spectateur ; rotations et heure fig&eacute;es (<code>time set day</code>). Les d&eacute;fauts visibles (b&acirc;ti absent, couleurs de zones, brume) sont ceux du monde g&eacute;n&eacute;r&eacute; &agrave; ce stade, pas des artefacts de capture.</p>
+</section>
+
+<section id="zones">
+<details open>
+<summary><span class="st">&#128220;</span>Tableau des 7 zones + hub<span class="cnt">biomes observ&eacute;s, POI + coord (x / z), &eacute;tat visuel en jeu</span></summary>
+<div class="hub"><strong>Hub &mdash; Le Seuil (0, 0)</strong> : place des Quatre-Vents, spawn <code>(0, 65, 0)</code> (grass/plains), place &plusmn;32, terrasse du hub en anneau ; <strong>Vigie du Seuil</strong> (54 / &minus;54, y &asymp; 120).</div>
+<table>
+<thead>
+<tr><th>Zone (cadran)</th><th>Biome(s) observ&eacute;s</th><th>POI + coord (x / z)</th><th>&Eacute;tat visuel v&eacute;rifi&eacute; en jeu</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Le Seuil</strong> &mdash; hub (centre)</td><td><code>plains</code>, <code>grass</code> block, chemins en terre</td><td><strong>Vigie du Seuil</strong> (54 / &minus;54, y 120)</td><td>Terrasses herbeuses + 4 ouvertures + place en terre + tour conique bois/terre ; <strong>pas de rempart, dallage ni toits</strong>.</td></tr>
+<tr><td><strong>Nivemont</strong> &mdash; Les Cimes-Neiges (N/NO)</td><td><code>frozen_peaks</code>, <code>snowy_slopes</code>, <code>jagged_peaks</code>, glacier, lac gel&eacute;</td><td><strong>La Fl&egrave;che-de-Givre</strong> (&minus;320 / &minus;640, y 288)</td><td>C&ocirc;ne enneig&eacute; &eacute;troit au-dessus des nuages ; relief secondaire masqu&eacute;.</td></tr>
+<tr><td><strong>La Sylve &Eacute;carlate</strong> (NE)</td><td><code>dark_forest</code>, <code>cherry_grove</code>, <code>pale_garden</code>, <code>old_growth_birch_forest</code></td><td><strong>L'Arbre-C&oelig;ur</strong> (430 / &minus;520)</td><td>Conif&egrave;res sombres + falaises ; <strong>cerisiers roses et clairi&egrave;re p&acirc;le non lisibles</strong>.</td></tr>
+<tr><td><strong>Le Val-Aubier</strong> (E)</td><td><code>meadow</code>, <code>plains</code>, <code>sunflower_plains</code>, <code>forest</code></td><td><strong>Le Beffroi d'Aubier</strong> (520 / 95)</td><td>Colline verte + socle de pierre + terrasses ; <strong>pas de champs jaunes</strong>.</td></tr>
+<tr><td><strong>Pierrefendre</strong> (SE)</td><td><code>stony_peaks</code>, <code>windswept_hills</code>, <code>windswept_gravelly_hills</code>, <code>stony_shore</code></td><td><strong>Le Colosse</strong> (700 / 650) ; <strong>Gouffre</strong> (560 / 560) ; Citadelle fendue</td><td>C&ocirc;ne rocheux gris tr&egrave;s raide ; gouffre en terrasses (gravier y2-3 sans eau, fond brumeux) ; <strong>pas de Citadelle</strong>.</td></tr>
+<tr><td><strong>La C&ocirc;te des Brisants</strong> (S)</td><td><code>stony_shore</code>, <code>beach</code>, <code>ocean</code>, <code>deep_ocean</code>, <code>river</code></td><td><strong>Le Fanal des Brisants</strong> (190 / 842, y 138) ; <strong>&Icirc;lot des Spores</strong> (300 / 900, <code>mushroom_fields</code>, y 71)</td><td>Tour de pierre, plage, oc&eacute;an = <strong>rendu le plus proche</strong> ; &icirc;lot vert sans champignons g&eacute;ants.</td></tr>
+<tr><td><strong>Les Bois Profonds</strong> (SO)</td><td><code>old_growth_spruce_taiga</code>, <code>taiga</code>, <code>dark_forest</code></td><td><strong>La Souche-M&egrave;re</strong> (&minus;430 / 520, y &asymp; 152)</td><td>C&ocirc;ne forestier de conif&egrave;res + sentier ; <strong>Souche-M&egrave;re non distincte</strong>.</td></tr>
+<tr><td><strong>Les Landres de Cristal</strong> (O)</td><td><code>stony_peaks</code>, <code>windswept_hills</code>, <code>meadow</code></td><td><strong>Le Cristal-M&egrave;re</strong> (&minus;520 / &minus;20, y 232)</td><td>Fl&egrave;che de pierre grise sur plateau gris ; <strong>pas de cristaux violets</strong> ni de mesas orang&eacute;es.</td></tr>
+</tbody>
+</table>
+<p class="note">Coordonn&eacute;es x / z en blocs (centre du monde = 0, 0), d'apr&egrave;s <code>docs/carte/direction-woW.md</code> et les marqueurs console du boot. Les &eacute;tats visuels reprennent le rapport de test en jeu du 2026-12-24.</p>
+</details>
+</section>
+
+<section id="limites">
+<h2>Limites et points report&eacute;s</h2>
+<div class="limites">
+<ul>
+<li><strong>D&eacute;tail architectural fin et POI sculpt&eacute;s</strong> non pos&eacute;s : b&acirc;ti du Seuil (rempart, 4 portes b&acirc;ties, dallage, toits), architectures de la Vigie, du Beffroi, du Fanal et de la Souche-M&egrave;re, ponts, escaliers, ruines, &eacute;paves.</li>
+<li><strong>&Eacute;l&eacute;ments de zone non visibles en jeu</strong> : cerisiers roses, champs jaunes, cristaux violets/am&eacute;thyste, champignons g&eacute;ants, Citadelle fendue.</li>
+<li><strong>Brume</strong> li&eacute;e &agrave; <code>view-distance=6</code> (~80&ndash;96 blocs) et couche de nuages ~y 192 : vue d'ensemble impossible en jeu, fond du Gouffre noy&eacute; dans la brume.</li>
+<li><strong>Conif&egrave;res g&eacute;n&eacute;riques</strong> dans toutes les zones (feuillages non diff&eacute;renci&eacute;s par biome).</li>
+<li><strong>Refonte zones/claims/qu&ecirc;tes/cr&eacute;atures/PNJ</strong> non faite (les donn&eacute;es du monde plat restent sur <code>run/test-server</code>).</li>
+<li><strong>Donjons</strong> non instanci&eacute;s ; <strong>pr&eacute;-g&eacute;n&eacute;ration Chunky compl&egrave;te non lanc&eacute;e</strong>.</li>
+<li><code>server/</code> officiel <strong>non bootable en l'&eacute;tat</strong> (runtime Fabric/libraries/versions, eula, JAR mods manquants ; <code>server.properties</code> d&eacute;crit encore le monde plat).</li>
+<li><code>run\carte-finale\server\world</code> (instance de visite) contient le joueur de test <code>TesteurCarteFin</code> et son op temporaire &mdash; normal pour cette instance, &agrave; signaler.</li>
+</ul>
+</div>
+</section>
+
+<footer>Page statique, sans JavaScript ni ressource externe. Source versionn&eacute;e : <code>docs/publication/carte-finale/</code> &middot; Tideworn &mdash; 2026-12-24.</footer>
+</div>
+</body>
+</html>
