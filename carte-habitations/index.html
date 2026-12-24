@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Tideworn — Les Sept Veilles (v2) : le lore, la carte habitée 2000 × 2000, la carte annotée (42 lieux, 41 PNJ), le catalogue complet, les PNJ en jeu et 14 captures du monde habité. Monde habité intégré : 42 lieux construits, 41 PNJ fonctionnels.">
+<meta name="description" content="Tideworn — Les Sept Veilles (v3) : le lore, la carte habitée 2000 × 2000, la carte annotée (42 lieux, 41 PNJ), le catalogue complet, les PNJ en jeu (dialogue natif, marchands, quêtes), les finitions et le packaging build 21, 28 captures fin-* et 14 captures du monde habité. Build 21 : 893 tests, server/ prêt, Chunky rayon 1000.">
 <title>Tideworn &mdash; Les Sept Veilles</title>
 <style>
 :root {
@@ -126,6 +126,7 @@ figure.capture img {
   margin: 0 auto; border-radius: 6px; border: 1px solid var(--bord);
 }
 figure.capture figcaption { text-align: left; }
+figure.capture.fin img { max-width: 280px; }
 .legende { margin: 0 0 8px; color: var(--doux); font-size: 0.8rem; }
 .legende strong { color: var(--texte); }
 .note { color: var(--avenir); font-size: 0.78rem; font-style: italic; margin: 5px 0 0; }
@@ -155,11 +156,22 @@ footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
 
 <header>
 <h1>Tideworn &mdash; Les Sept Veilles</h1>
-<p class="sous">Le lore, la carte habit&eacute;e : 42 lieux construits, 41 PNJ pos&eacute;s &mdash; monde 2000&times;2000</p>
-<p class="meta">Date : 2026-12-24 &middot; Chantier <code>lore-habitations</code> &middot; v2 : monde habit&eacute; int&eacute;gr&eacute; + captures en jeu &middot; phase D (lore + carte annot&eacute;e + catalogue) + atelier b&acirc;ti + int&eacute;gration &middot; monde 2000 &times; 2000 (1 px = 1 bloc)</p>
-<div class="etat ok"><span class="badge">&#9989; Monde habit&eacute; int&eacute;gr&eacute; &mdash; 42 lieux construits (13 P0 / 22 P1 / 7 P2) + 41 PNJ fonctionnels</span><span class="suite">captures en jeu ci-dessous ; suite : finitions / vari&eacute;t&eacute; / qu&ecirc;tes / dialogue</span></div>
-<p class="mention">Carte blanche cr&eacute;ative, th&egrave;me m&eacute;di&eacute;val, 100 % original (aucun nom emprunt&eacute; &agrave; une autre &oelig;uvre). PNJ : 0 nouveau payload, 0 asset, 0 client modifi&eacute;. UI/menus, build 19 et <code>run/test-server</code> non touch&eacute;s.</p>
+<p class="sous">Le lore, la carte habit&eacute;e : 42 lieux construits, 41 PNJ vari&eacute;s &mdash; monde 2000&times;2000</p>
+<p class="meta">Date : 2026-12-24 &middot; Chantier <code>lore-habitations</code> &middot; v3 : finitions, jeu (dialogue, marchands, qu&ecirc;tes) et packaging build 21 &middot; phase D (lore + carte annot&eacute;e + catalogue) + atelier b&acirc;ti + int&eacute;gration + finitions-pnj-packaging &middot; monde 2000 &times; 2000 (1 px = 1 bloc)</p>
+<div class="etat ok"><span class="badge">&#9989; Finitions, jeu et packaging &mdash; build 21 : PNJ vari&eacute;s, dialogue natif, marchands r&eacute;els, 4 qu&ecirc;tes de lore, faune ma&icirc;tris&eacute;e autour du Seuil, <code>server/</code> pr&ecirc;t &agrave; booter, pr&eacute;-g&eacute;n&eacute;ration Chunky 100 % (rayon 1000)</span><span class="suite">28 captures <code>fin-*</code> ci-dessous ; limites et reports honn&ecirc;tes en bas de page</span></div>
+<p class="mention">Carte blanche cr&eacute;ative, th&egrave;me m&eacute;di&eacute;val, 100 % original (aucun nom emprunt&eacute; &agrave; une autre &oelig;uvre). PNJ : villageois vanilla avec <code>VillagerData</code> (0 mod&egrave;le custom), 1 payload additif (<code>tideworn:open_pnj_dialogue</code>), fallback chat ; UI hors dialogue/marchand/qu&ecirc;te inchang&eacute;e ; build 19 &rarr; 20 &rarr; 21.</p>
 </header>
+
+<div class="bloc">
+<h3>Ce qui a chang&eacute; depuis la v2</h3>
+<ul>
+<li><strong>Finitions</strong> : 41 PNJ vari&eacute;s (6 types culturels / 12 m&eacute;tiers / niveaux 1&ndash;5 via <code>VillagerData</code>), VAL-01 espac&eacute; (Pons 244,74,61 &rarr; 244,74,65), faune du Seuil ma&icirc;tris&eacute;e (claim spawn &plusmn;150, 0 cr&eacute;ature Tideworn dedans, danger conserv&eacute; hors claim) ; terrain adouci report&eacute;.</li>
+<li><strong>Jeu</strong> : &eacute;cran de dialogue PNJ natif Alpine Noir, 4 marchands r&eacute;els + 3 donneurs de qu&ecirc;tes, 4 qu&ecirc;tes de lore (20 qu&ecirc;tes au total), zones/claims carte finale install&eacute;s (11 zones, 3 claims) ; correctif &Eacute;chap de l'&eacute;cran marchand dans le build 21.</li>
+<li><strong>Packaging</strong> : build 21 sign&eacute; (<strong>893 PASSED / 0 FAILED</strong>, JAR 21 756 988 o, SHA <code>CEC66782&hellip;8D08</code>), <code>server/</code> pr&ecirc;t &agrave; booter (boot de contr&ocirc;le 0 erreur), Chunky 1.5.116 rayon 1000 complet (16 129/16 129 chunks, reste 0).</li>
+<li><strong>Captures</strong> : 28 nouveaux PNG <code>fin-*</code> (galerie <a href="#finitions">#finitions</a>) ; les 14 captures <code>jeu-*</code> et les 3 PNG de carte restent inchang&eacute;s.</li>
+<li><strong>Pas encore</strong> : instance de visite <code>run\carte-finale\server</code> (25578) non mise &agrave; jour (l'utilisateur joue dessus) ; build 21 non rejou&eacute; en client ; pagination <code>Continuer</code> non test&eacute;e ; terrain adouci report&eacute;.</li>
+</ul>
+</div>
 
 <nav aria-label="Sommaire">
 <ul class="chips">
@@ -171,6 +183,7 @@ footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
 <li><a href="#catalogue">&#128220; Catalogue des lieux</a></li>
 <li><a href="#pnjs">&#128101; Les 41 PNJ</a></li>
 <li><a href="#pnj-jeu">&#127918; PNJ en jeu</a></li>
+<li><a href="#finitions">&#128295; Finitions v3</a></li>
 <li><a href="#jeu">&#128247; Captures en jeu</a></li>
 <li><a href="#atelier">&#127959; Atelier &amp; int&eacute;gration</a></li>
 <li><a href="#etapes">&#128295; &Eacute;tapes</a></li>
@@ -366,7 +379,7 @@ footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
 </tbody>
 </table>
 </div>
-<p class="note">R&eacute;partition : Le Seuil 9 (8/1/0), Nivemont 4 (1/1/2), La Sylve &Eacute;carlate 5 (0/4/1), Le Val-Aubier 4 (1/3/0), Pierrefendre 5 (0/4/1), La C&ocirc;te des Brisants 6 (1/4/1), Les Bois Profonds 5 (1/3/1), Les Landres de Cristal 4 (1/2/1). Exceptions assum&eacute;es : AUB-07 = &eacute;dification du POI existant &laquo; Vigie du Seuil &raquo; ; AUB-08 = rempart (point de r&eacute;f&eacute;rence porte nord, ne bloque pas les axes). Rien dans le claim spawn <code>[-32,32]</code>, la place (r 32), le Gouffre, l'eau, les chemins peints ni sur les POI majeurs.</p>
+<p class="note">R&eacute;partition : Le Seuil 9 (8/1/0), Nivemont 4 (1/1/2), La Sylve &Eacute;carlate 5 (0/4/1), Le Val-Aubier 4 (1/3/0), Pierrefendre 5 (0/4/1), La C&ocirc;te des Brisants 6 (1/4/1), Les Bois Profonds 5 (1/3/1), Les Landres de Cristal 4 (1/2/1). Exceptions assum&eacute;es : AUB-07 = &eacute;dification du POI existant &laquo; Vigie du Seuil &raquo; ; AUB-08 = rempart (point de r&eacute;f&eacute;rence porte nord, ne bloque pas les axes). Rien dans la place (r 32), le Gouffre, l'eau, les chemins peints ni sur les POI majeurs (claim spawn &eacute;largi &agrave; &plusmn;150 en finitions v3).</p>
 </details>
 </section>
 
@@ -424,22 +437,46 @@ footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
 </tbody>
 </table>
 </div>
-<p class="note">Chaque PNJ est rattach&eacute; &agrave; un lieu du catalogue (1 PNJ par lieu P1/P2, 2 pour VAL-01 : auberge + colporteur). Les <strong>41 PNJ sont pos&eacute;s en jeu</strong> et fonctionnels pour &laquo; Parler &raquo; (r&eacute;plique en chat, aucun GUI marchand &mdash; voir <a href="#pnj-jeu">PNJ en jeu</a>). Il n'y a encore ni boutique, ni qu&ecirc;te, ni &eacute;cran de dialogue d&eacute;di&eacute; : c'est pr&eacute;vu pour la suite.</p>
+<p class="note">Chaque PNJ est rattach&eacute; &agrave; un lieu du catalogue (1 PNJ par lieu P1/P2, 2 pour VAL-01 : auberge + colporteur). Les <strong>41 PNJ sont pos&eacute;s en jeu</strong> avec des apparences vari&eacute;es (<code>VillagerData</code> : 6 types culturels / 12 m&eacute;tiers / niveaux 1&ndash;5 &mdash; voir <a href="#finitions">Finitions v3</a>). &laquo; Parler &raquo; ouvre le menu (marchand ou qu&ecirc;tes) si le PNJ en a un, sinon l'&eacute;cran de dialogue natif, avec repli chat &mdash; voir <a href="#pnj-jeu">PNJ en jeu</a>.</p>
 </details>
 </section>
 
 <section id="pnj-jeu">
-<h2>PNJ en jeu &mdash; impl&eacute;ment&eacute;s et test&eacute;s en jeu (v2)</h2>
+<h2>PNJ en jeu &mdash; dialogue natif, marchands, qu&ecirc;tes et faune (v3)</h2>
 <div class="bloc">
 <ul>
-<li><strong>Entit&eacute;</strong> : villageois vanilla avec <code>NoAI</code>, <code>Invulnerable</code>, <code>PersistenceRequired</code>, <code>CustomName</code> (+ <code>CustomNameVisible</code>) et les tags <code>tideworn_pnj</code> + <code>pnj:&lt;id&gt;</code> (statique, insensible aux d&eacute;g&acirc;ts, persistant, nom affich&eacute; ; pas de commerce vanilla ma&icirc;tris&eacute;).</li>
+<li><strong>Entit&eacute;</strong> : villageois vanilla avec <code>NoAI</code>, <code>Invulnerable</code>, <code>PersistenceRequired</code>, <code>Silent</code>, <code>CustomName</code> (+ <code>CustomNameVisible</code>), tags <code>tideworn_pnj</code> + <code>pnj:&lt;id&gt;</code>, et <code>VillagerData</code> vari&eacute; (6 types culturels / 12 m&eacute;tiers / niveaux 1&ndash;5, mapping <code>tools/habitations/pnj-apparences.json</code>).</li>
 <li><strong>Allowlist</strong> : <code>spawnGate.allowList: ["minecraft:villager"]</code> &mdash; indispensable, sinon le sweep C5/C6 supprime les entit&eacute;s &agrave; leur chargement.</li>
-<li><strong>Interaction &laquo; Parler &raquo;</strong> : &eacute;v&eacute;nement serveur (<code>UseEntityCallback</code>), catalogue <code>config/tideworn-pnj.json</code> (41 entr&eacute;es), anti-spam 1,5 s, annule le GUI marchand.</li>
-<li><strong>Co&ucirc;t</strong> : 0 nouveau payload, 0 asset, 0 changement client &mdash; protocole 2 inchang&eacute;. <strong>869 tests verts</strong>.</li>
-<li><strong>&Eacute;tat</strong> : <strong>41 PNJ pos&eacute;s en jeu et test&eacute;s</strong> (instance de visite <code>run\carte-finale\server</code>, port 25578) &mdash; voir ci-dessous.</li>
+<li><strong>Interaction &laquo; Parler &raquo;</strong> : &eacute;v&eacute;nement serveur (<code>UseEntityCallback</code>), catalogue <code>config/tideworn-pnj.json</code> (41 entr&eacute;es), anti-spam 1,5 s, annule le GUI villageois ; si le PNJ a un menu (marchand ou donneur de qu&ecirc;tes), ouvre le menu via les payloads existants, sinon ouvre l'&eacute;cran de dialogue natif, avec repli chat.</li>
+<li><strong>Dialogue PNJ natif</strong> : &eacute;cran client Alpine Noir (payload additif <code>tideworn:open_pnj_dialogue</code> : nom, r&ocirc;le, faction, 2&ndash;4 lignes ; boutons Fermer/Continuer ; &Eacute;chap, clic ext&eacute;rieur et clavier ; fallback chat si l'&eacute;cran n'est pas ouvert ; 0 GUI villageois).</li>
+<li><strong>Marchands r&eacute;els</strong> : 4 boutiques &mdash; auberge des Quatre-Vents (<em>Eudes</em>), forge du Seuil (<em>Tiburce</em>), colportage du Val (<em>Pons</em>), sel des Brisants (<em>Anselme</em>) &mdash; et 3 donneurs (<em>Godefrin</em>, <em>Colomban</em>, <em>Gervaise</em>), via les menus/points existants.</li>
+<li><strong>4 qu&ecirc;tes de lore</strong> : <code>la_veille_faiblit</code>, <code>le_fanal_de_brisants</code>, <code>les_racines_du_silence</code>, <code>la_dime_des_chaumes</code> &mdash; <strong>20 qu&ecirc;tes au total</strong> (5 principales / 13 secondaires / 2 secr&egrave;tes).</li>
+<li><strong>Zones/claims</strong> : zones carte finale install&eacute;es (11 zones, 3 claims : spawn &plusmn;150, Fanal, Beffroi) ; correctif <code>FixedSpawnService</code> (un point fixe dans un claim est diff&eacute;r&eacute;).</li>
+<li><strong>Correctif build 21</strong> : au test, &Eacute;chap ne fermait pas l'&eacute;cran marchand &rarr; corrig&eacute; (<code>MenuScreen</code> + <code>MenuKeyboardTest</code>, 2 tests), couvert par les tests et le boot serveur ; non rejou&eacute; en client.</li>
+<li><strong>Co&ucirc;t</strong> : 1 payload strictement additif (protocole 2), 0 asset ; UI hors dialogue/marchand/qu&ecirc;te inchang&eacute;e. <strong>893 PASSED / 0 FAILED</strong> (build 21).</li>
+<li><strong>&Eacute;tat</strong> : test&eacute; en jeu en <strong>build 20</strong> sur l'instance de visite <code>run\carte-finale\server</code> (port 25578) ; l'instance 25578 n'est pas encore mise &agrave; jour vers le build 21 (session utilisateur en cours).</li>
 </ul>
 </div>
-<h3>Ce qui a &eacute;t&eacute; v&eacute;rifi&eacute; en jeu (2026-12-24)</h3>
+<h3>Ce qui a &eacute;t&eacute; v&eacute;rifi&eacute; en jeu &mdash; build 20, 28 captures <code>fin-*</code> (2026-12-24)</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead>
+<tr><th>Crit&egrave;re</th><th>Statut</th><th>Preuve / observation</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>PNJ vari&eacute;s</strong></td><td>v&eacute;rifi&eacute;</td><td>Eudes, Tiburce, Hersende, Odon, Oriane : types/m&eacute;tiers/niveaux distincts visibles (<code>fin-01a</code> &agrave; <code>fin-01e</code>).</td></tr>
+<tr><td><strong>Dialogue natif</strong></td><td>v&eacute;rifi&eacute;</td><td>Hersende et Odon : &eacute;cran Alpine Noir (nom, r&ocirc;le, faction, lignes, Fermer/Continuer, &Eacute;chap) ; repli chat observ&eacute; (<code>fin-03</code>, <code>fin-03b</code>, <code>fin-04</code>).</td></tr>
+<tr><td><strong>Marchands r&eacute;els</strong></td><td>v&eacute;rifi&eacute;</td><td>Eudes et Pons : menus SHOP ouverts, achat Sucre &times;4 r&eacute;ussi (80 &rarr; 62 pi&egrave;ces), refus solde insuffisant (<code>fin-05</code> &agrave; <code>fin-05e</code>).</td></tr>
+<tr><td><strong>Qu&ecirc;tes de lore</strong></td><td>v&eacute;rifi&eacute;</td><td>Offre de Godefrin, journal E5 &agrave; 20 qu&ecirc;tes, s&eacute;lection/suivi, HUD tracker, progression, qu&ecirc;te pr&ecirc;te, <strong>r&eacute;clam&eacute;e</strong> &rarr; niveau 1 &rarr; 2, XP, points (<code>fin-06</code> &agrave; <code>fin-08b</code>).</td></tr>
+<tr><td><strong>Faune ma&icirc;tris&eacute;e</strong></td><td>v&eacute;rifi&eacute;</td><td>0 cr&eacute;ature Tideworn dans le claim &plusmn;150 (3D) ; 4 <code>noye_des_quais</code> hors claim &rarr; danger conserv&eacute; juste dehors (<code>fin-10</code>).</td></tr>
+<tr><td><strong>Seuil a&eacute;rien</strong></td><td>v&eacute;rifi&eacute;</td><td>Vue a&eacute;rienne apr&egrave;s finitions : PNJ vari&eacute;s en place, terrasses encore g&eacute;om&eacute;triques (terrain adouci report&eacute;) (<code>fin-11</code>).</td></tr>
+<tr><td><strong>Logs</strong></td><td>v&eacute;rifi&eacute;</td><td>0 exception Tideworn / rendu / protocole / WebGUI pendant la passe.</td></tr>
+<tr><td><strong>Build 21 en jeu</strong></td><td>non rejou&eacute;</td><td>Le build 21 n'a pas &eacute;t&eacute; rejou&eacute; en client : la correction &Eacute;chap est couverte par <code>MenuKeyboardTest</code> et le boot serveur. Honn&ecirc;te.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Point non &eacute;lucid&eacute; (non bloquant) : <code>cimetiere_meduse_01</code>. Pagination <code>Continuer</code> non observ&eacute;e (textes &le; 4 lignes).</p>
+<h3>Rappel v2 &mdash; pose et &laquo; Parler &raquo; chat (2026-12-24)</h3>
 <div class="tbl-wrap">
 <table class="tbl">
 <thead>
@@ -459,9 +496,176 @@ footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
 </div>
 </section>
 
+<section id="finitions">
+<h2>Finitions, jeu et packaging &mdash; build 21 (v3)</h2>
+<div class="bloc">
+<p><strong>Statut</strong> : &#9989; Finitions, jeu et packaging &mdash; <strong>build 21</strong> : PNJ vari&eacute;s, dialogue natif, marchands r&eacute;els, 4 qu&ecirc;tes de lore, faune ma&icirc;tris&eacute;e autour du Seuil, <code>server/</code> pr&ecirc;t &agrave; booter, pr&eacute;-g&eacute;n&eacute;ration Chunky 100 % (rayon 1000).</p>
+</div>
+<h3>Finitions</h3>
+<div class="bloc">
+<ul>
+<li><strong>41 PNJ vari&eacute;s</strong> : 6 types culturels / 12 m&eacute;tiers / niveaux 1&ndash;5 via <code>VillagerData</code>, mapping <code>tools/habitations/pnj-apparences.json</code> (tags, NBT et allowlist conserv&eacute;s ; type/profession/niveau inject&eacute;s au <code>summon</code>).</li>
+<li><strong>VAL-01 espac&eacute;</strong> : Pons (244,74,61) &rarr; (244,74,65), &agrave; 6 blocs de Gervaise (244,74,59) &mdash; noms lisibles de face.</li>
+<li><strong>Faune du Seuil</strong> : claim spawn &eacute;largi <strong>&plusmn;150</strong> (config <code>claim.spawnClaimRadius=150</code>, <code>zones.maxVolume=40M</code>, correctif <code>FixedSpawnService</code> claim&rarr;diff&eacute;r&eacute;) &mdash; <strong>0 cr&eacute;ature Tideworn dans &plusmn;150</strong>, danger conserv&eacute; hors claim (4 noy&eacute;s observ&eacute;s juste dehors).</li>
+<li><strong>Terrain adouci</strong> (terrasses Seuil / COT-01 / LAN-01) = <strong>report&eacute;</strong> (remaillage d&eacute;di&eacute; &agrave; planifier, pas de retouche &agrave; l'aveugle).</li>
+</ul>
+</div>
+<h3>Jeu &mdash; dialogue, marchands, qu&ecirc;tes</h3>
+<div class="bloc">
+<ul>
+<li><strong>Dialogue PNJ natif</strong> : &eacute;cran Alpine Noir (payload additif <code>tideworn:open_pnj_dialogue</code>, nom/r&ocirc;le/faction/2&ndash;4 lignes, Fermer/Continuer, &Eacute;chap/clic ext&eacute;rieur/clavier, fallback chat, 0 GUI villageois).</li>
+<li><strong>Marchands r&eacute;els</strong> : 4 boutiques (auberge des Quatre-Vents/Eudes, forge/Tiburce, colportage/Pons, sel des Brisants/Anselme) + 3 donneurs (Godefrin, Colomban, Gervaise) via menus/points existants.</li>
+<li><strong>4 qu&ecirc;tes de lore</strong> : <code>la_veille_faiblit</code>, <code>le_fanal_de_brisants</code>, <code>les_racines_du_silence</code>, <code>la_dime_des_chaumes</code> &mdash; <strong>20 qu&ecirc;tes au total</strong>.</li>
+<li><strong>Zones/claims</strong> carte finale install&eacute;s : <strong>11 zones</strong>, claims spawn &plusmn;150, Fanal, Beffroi.</li>
+<li><strong>D&eacute;faut trouv&eacute; au test</strong> : &Eacute;chap ne fermait pas l'&eacute;cran marchand &rarr; <strong>corrig&eacute;</strong> (<code>MenuScreen</code> + test) dans le build 21 ; pagination <code>Continuer</code> non observ&eacute;e (textes &le; 4 lignes) ; point <code>cimetiere_meduse_01</code> non &eacute;lucid&eacute; (non bloquant).</li>
+</ul>
+</div>
+<h3>Tests en jeu (build 20, 28 captures <code>fin-*</code>)</h3>
+<div class="bloc">
+<ul>
+<li><strong>PNJ vari&eacute;s</strong> : Eudes, Tiburce, Hersende, Odon, Oriane.</li>
+<li><strong>Dialogue</strong> : Hersende, Odon + repli chat.</li>
+<li><strong>Marchands</strong> : Eudes et Pons &mdash; achat Sucre &times;4 (80 &rarr; 62 pi&egrave;ces), refus solde insuffisant.</li>
+<li><strong>Qu&ecirc;tes</strong> : offre lore de Godefrin, journal E5 &agrave; 20 qu&ecirc;tes, HUD tracker, progression, pr&ecirc;te, <strong>r&eacute;clam&eacute;e</strong> &rarr; niveau 1 &rarr; 2, XP, points.</li>
+<li><strong>Faune</strong> : 0 cr&eacute;ature Tideworn dans le claim &plusmn;150 ; 4 <code>noye_des_quais</code> hors claim.</li>
+<li><strong>Seuil a&eacute;rien</strong> ; logs : 0 exception Tideworn/rendu/protocole/WebGUI.</li>
+<li><strong>Honn&ecirc;te</strong> : le build 21 n'a <strong>pas</strong> &eacute;t&eacute; rejou&eacute; en jeu (correction &Eacute;chap couverte par <code>MenuKeyboardTest</code> + boot serveur).</li>
+</ul>
+</div>
+<h3>Packaging &mdash; build 21, launcher, serveur, Chunky</h3>
+<div class="bloc">
+<ul>
+<li><strong>Build 21</strong> : <strong>893 PASSED / 0 FAILED</strong>, <code>check-lang</code> 0, JAR <code>tideworn-0.1.0.jar</code> <strong>21 756 988 o</strong>, SHA-256 <code>CEC66782D6B1D3BBEE1ACED4BE5A2A64C604A71294EA283AB4855A4AE1CC8D08</code> (build 20 : <code>F1FE471D&hellip;</code>, 891 tests).</li>
+<li><strong>Manifeste sign&eacute; build 21</strong> : <code>createdAt 2026-12-24T19:42:51Z</code>, keyId 2026-01, 15 mods inchang&eacute;s, mod&egrave;le/dist 6 539 o SHA <code>1778D2E119153049244A40C5189D0A064187F70B12BB643F5407585B550AC1D5</code>, <code>.sig</code> 89 o <code>C4E920AA&hellip;DC3FD</code>, <code>:launcher:verifyManifest</code> OK, <code>:launcher:test</code> 331 OK.</li>
+<li><strong>Copies</strong> : <code>dist</code> / <code>server/mods</code> / <code>run/test-server/mods</code> (+ backup build 20 <code>avant-build-21.jar</code>).</li>
+<li><strong>Test launcher isol&eacute; build 20</strong> : instance assembl&eacute;e, &laquo; Pr&ecirc;t &agrave; jouer &raquo;, <code>%LOCALAPPDATA%\Tideworn</code> intact (build 21 v&eacute;rifi&eacute; par manifeste/tests, pas rejou&eacute; en launcher isol&eacute;).</li>
+<li><strong><code>server/</code> pr&ecirc;t</strong> : runtime Fabric + 4 mods, <code>server.properties</code> carte (<code>online-mode=false</code>, port 25565, <code>max-world-size=1000</code>, view 8/sim 6), configs (41 PNJ, claim 150), monde final pr&eacute;-g&eacute;n&eacute;r&eacute; + finitions. Boots de contr&ocirc;le : build 20 <code>Done (0.295s)</code>, 41 PNJ, 10 zones, 3 claims r150, border 2000, 0 erreur ; build 21 <code>Done (0.304s)</code>, 47 mods, catalogue 41 PNJ, 41 PNJ (<code>VERIF-OK 43 / KO 0</code>), 11 zones, 3 claims, border 2000, spawn <code>[0,65,0]</code>, 0 erreur, arr&ecirc;t exit 0.</li>
+<li><strong>Donn&eacute;es</strong> : <code>server/world</code> = 71 fichiers ~122,3 Mo ; sauvegardes dat&eacute;es <code>server/backups/</code> (<code>preserve-2026-12-24_1707-apres-copie-monde-habite</code>, <code>preserve-2026-12-24_1925-avant-copie-monde-pregen</code>, <code>2026-12-24_1925</code>). <code>online-mode=false</code> pour l'instant (true + domaine plus tard) ; <code>server/</code> toujours sans webgui/caxton/chunky (Chunky uniquement atelier).</li>
+<li><strong>Chunky</strong> : 1.5.116 Fabric (derni&egrave;re compatible 26.3, GPL-3.0, SHA <code>DEFE9B02&hellip;0E3E</code>) ; <strong>rayon 1000 complet : 16 129/16 129 chunks en 23 s</strong> (15 876/15 876 du plan + 253 marge) ; monde 104,6 &rarr; <strong>122,2 Mo (+16,8 Mo)</strong> ; RAM ~1,83 Go max ; <strong>reste &agrave; pr&eacute;-g&eacute;n&eacute;rer : 0</strong>.</li>
+</ul>
+</div>
+<h3>Galerie des 28 captures <code>fin-*</code> (build 20, 1920 &times; 1080)</h3>
+<p>Captures brutes du test en jeu build 20 (sans retouche d'image). Cliquer une miniature pour ouvrir le PNG plein format. L&eacute;gendes courtes et honn&ecirc;tes ; les limites sont rappel&eacute;es sous la galerie et en bas de page.</p>
+<div class="galerie">
+<figure class="capture fin">
+<a href="fin-01a-pnj-eudes-aub01.png" title="Ouvrir fin-01a-pnj-eudes-aub01.png en plein format"><img src="fin-01a-pnj-eudes-aub01.png" width="1920" height="1080" alt="PNJ vari&eacute; : Eudes de la Coudraie devant l'auberge AUB-01" loading="lazy" decoding="async"></a>
+<figcaption><strong>01a &mdash; PNJ vari&eacute; : Eudes</strong> (AUB-01, aubergiste).</figcaption>
+</figure>
+<figure class="capture fin">
+<a href="fin-01b-pnj-tiburce-aub02.png" title="Ouvrir fin-01b-pnj-tiburce-aub02.png en plein format"><img src="fin-01b-pnj-tiburce-aub02.png" width="1920" height="1080" alt="PNJ vari&eacute; : Tiburce Ferrand devant la forge AUB-02" loading="lazy" decoding="async"></a>
+<figcaption><strong>01b &mdash; PNJ vari&eacute; : Tiburce</strong> (AUB-02, forgeron).</figcaption>
+</figure>
+<figure class="capture fin">
+<a href="fin-01c-pnj-hersende-aub04.png" title="Ouvrir fin-01c-pnj-hersende-aub04.png en plein format"><img src="fin-01c-pnj-hersende-aub04.png" width="1920" height="1080" alt="PNJ vari&eacute; : S&oelig;ur Hersende devant la chapelle AUB-04" loading="lazy" decoding="async"></a>
+<figcaption><strong>01c &mdash; PNJ vari&eacute; : Hersende</strong> (AUB-04, chapelaine).</figcaption>
+</figure>
+<figure class="capture fin">
+<a href="fin-01d-pnj-odon-aub05.png" title="Ouvrir fin-01d-pnj-odon-aub05.png en plein format"><img src="fin-01d-pnj-odon-aub05.png" width="1920" height="1080" alt="PNJ vari&eacute; : Capitaine Odon de Vireloup &agrave; la caserne AUB-05" loading="lazy" decoding="async"></a>
+<figcaption><strong>01d &mdash; PNJ vari&eacute; : Odon</strong> (AUB-05, capitaine).</figcaption>
+</figure>
+<figure class="capture fin">
+<a href="fin-01e-pnj-oriane-lan02.png" title="Ouvrir fin-01e-pnj-oriane-lan02.png en plein format"><img src="fin-01e-pnj-oriane-lan02.png" width="1920" height="1080" alt="PNJ vari&eacute; : Oriane &agrave; l'atelier LAN-02" loading="lazy" decoding="async"></a>
+<figcaption><strong>01e &mdash; PNJ vari&eacute; : Oriane</strong> (LAN-02, tailleuse).</figcaption>
+</figure>
+<figure class="capture fin">
+<a href="fin-02-val01-face-gervaise-pons.png" title="Ouvrir fin-02-val01-face-gervaise-pons.png en plein format"><img src="fin-02-val01-face-gervaise-pons.png" width="1920" height="1080" alt="VAL-01 de face : Gervaise l'Accueillante et Pons le Colporteur, noms espac&eacute;s" loading="lazy" decoding="async"></a>
+<figcaption><strong>02 &mdash; VAL-01 de face</strong> : Gervaise et Pons espac&eacute;s (noms lisibles).</figcaption>
+</figure>
+<figure class="capture fin">
+<a href="fin-02b-val01-ecart-gervaise-pons.png" title="Ouvrir fin-02b-val01-ecart-gervaise-pons.png en plein format"><img src="fin-02b-val01-ecart-gervaise-pons.png" width="1920" height="1080" alt="VAL-01 de biais : Gervaise et Pons espac&eacute;s de 6 blocs" loading="lazy" decoding="async"></a>
+<figcaption><strong>02b &mdash; VAL-01 &eacute;cart</strong> : Gervaise et Pons &agrave; 6 blocs.</figcaption>
+</figure>
+<figure class="capture fin">
+<a href="fin-03-dialogue-hersende-1080p.png" title="Ouvrir fin-03-dialogue-hersende-1080p.png en plein format"><img src="fin-03-dialogue-hersende-1080p.png" width="1920" height="1080" alt="&Eacute;cran de dialogue PNJ natif Alpine Noir pour S&oelig;ur Hersende : nom, r&ocirc;le, faction, lignes, Fermer et Continuer" loading="lazy" decoding="async"></a>
+<figcaption><strong>03 &mdash; Dialogue natif : Hersende</strong> : Alpine Noir, nom/r&ocirc;le/faction/lignes, Fermer/Continuer.</figcaption>
+</figure>
+<figure class="capture fin">
+<a href="fin-03b-dialogue-odon-1080p.png" title="Ouvrir fin-03b-dialogue-odon-1080p.png en plein format"><img src="fin-03b-dialogue-odon-1080p.png" width="1920" height="1080" alt="&Eacute;cran de dialogue PNJ natif Alpine Noir pour le capitaine Odon de Vireloup" loading="lazy" decoding="async"></a>
+<figcaption><strong>03b &mdash; Dialogue natif : Odon</strong> : m&ecirc;me &eacute;cran, autre PNJ.</figcaption>
+</figure>
+<figure class="capture fin">
+<a href="fin-04-dialogue-chat-fallback.png" title="Ouvrir fin-04-dialogue-chat-fallback.png en plein format"><img src="fin-04-dialogue-chat-fallback.png" width="1920" height="1080" alt="Repli chat du dialogue PNJ quand l'&eacute;cran natif n'est pas ouvert" loading="lazy" decoding="async"></a>
+<figcaption><strong>04 &mdash; Repli chat</strong> : dialogue affich&eacute; en chat quand l'&eacute;cran n'est pas ouvert.</figcaption>
+</figure>
+<figure class="capture fin">
+<a href="fin-05-marchand-eudes.png" title="Ouvrir fin-05-marchand-eudes.png en plein format"><img src="fin-05-marchand-eudes.png" width="1920" height="1080" alt="Menu marchand d'Eudes (auberge des Quatre-Vents), &eacute;cran natif existant" loading="lazy" decoding="async"></a>
+<figcaption><strong>05 &mdash; Marchand : Eudes</strong> : menu de l'auberge des Quatre-Vents.</figcaption>
+</figure>
+<figure class="capture fin">
+<a href="fin-05b-marchand-refus-solde.png" title="Ouvrir fin-05b-marchand-refus-solde.png en plein format"><img src="fin-05b-marchand-refus-solde.png" width="1920" height="1080" alt="Marchand : achat refus&eacute;, solde insuffisant" loading="lazy" decoding="async"></a>
+<figcaption><strong>05b &mdash; Marchand : refus</strong> : solde insuffisant.</figcaption>
+</figure>
+<figure class="capture fin">
+<a href="fin-05c-marchand-pons.png" title="Ouvrir fin-05c-marchand-pons.png en plein format"><img src="fin-05c-marchand-pons.png" width="1920" height="1080" alt="Menu marchand de Pons (colportage du Val)" loading="lazy" decoding="async"></a>
+<figcaption><strong>05c &mdash; Marchand : Pons</strong> : menu du colportage du Val.</figcaption>
+</figure>
+<figure class="capture fin">
+<a href="fin-05d-marchand-achat-pons.png" title="Ouvrir fin-05d-marchand-achat-pons.png en plein format"><img src="fin-05d-marchand-achat-pons.png" width="1920" height="1080" alt="Marchand Pons : achat r&eacute;ussi de Sucre &times;4, 80 &agrave; 62 pi&egrave;ces" loading="lazy" decoding="async"></a>
+<figcaption><strong>05d &mdash; Achat Pons</strong> : Sucre &times;4, 80 &rarr; 62 pi&egrave;ces.</figcaption>
+</figure>
+<figure class="capture fin">
+<a href="fin-05e-marchand-refus-pons.png" title="Ouvrir fin-05e-marchand-refus-pons.png en plein format"><img src="fin-05e-marchand-refus-pons.png" width="1920" height="1080" alt="Marchand Pons : refus pour solde insuffisant" loading="lazy" decoding="async"></a>
+<figcaption><strong>05e &mdash; Refus Pons</strong> : solde insuffisant.</figcaption>
+</figure>
+<figure class="capture fin">
+<a href="fin-06-quetes-offre-lore.png" title="Ouvrir fin-06-quetes-offre-lore.png en plein format"><img src="fin-06-quetes-offre-lore.png" width="1920" height="1080" alt="Offre de qu&ecirc;te de lore par Godefrin le Borgne" loading="lazy" decoding="async"></a>
+<figcaption><strong>06 &mdash; Qu&ecirc;te de lore</strong> : offre de Godefrin.</figcaption>
+</figure>
+<figure class="capture fin">
+<a href="fin-06b-quetes-e5.png" title="Ouvrir fin-06b-quetes-e5.png en plein format"><img src="fin-06b-quetes-e5.png" width="1920" height="1080" alt="Journal des qu&ecirc;tes E5 : 20 qu&ecirc;tes list&eacute;es" loading="lazy" decoding="async"></a>
+<figcaption><strong>06b &mdash; Journal E5</strong> : 20 qu&ecirc;tes.</figcaption>
+</figure>
+<figure class="capture fin">
+<a href="fin-06c-quetes-e5-selection.png" title="Ouvrir fin-06c-quetes-e5-selection.png en plein format"><img src="fin-06c-quetes-e5-selection.png" width="1920" height="1080" alt="Journal des qu&ecirc;tes E5 : une qu&ecirc;te s&eacute;lectionn&eacute;e" loading="lazy" decoding="async"></a>
+<figcaption><strong>06c &mdash; Journal E5</strong> : s&eacute;lection d'une qu&ecirc;te.</figcaption>
+</figure>
+<figure class="capture fin">
+<a href="fin-06d-quetes-e5-suivi-actif.png" title="Ouvrir fin-06d-quetes-e5-suivi-actif.png en plein format"><img src="fin-06d-quetes-e5-suivi-actif.png" width="1920" height="1080" alt="Journal des qu&ecirc;tes E5 : qu&ecirc;te suivie active" loading="lazy" decoding="async"></a>
+<figcaption><strong>06d &mdash; Journal E5</strong> : qu&ecirc;te suivie active.</figcaption>
+</figure>
+<figure class="capture fin">
+<a href="fin-07-hud-tracker.png" title="Ouvrir fin-07-hud-tracker.png en plein format"><img src="fin-07-hud-tracker.png" width="1920" height="1080" alt="HUD : tracker de qu&ecirc;te affich&eacute;" loading="lazy" decoding="async"></a>
+<figcaption><strong>07 &mdash; HUD</strong> : tracker de qu&ecirc;te.</figcaption>
+</figure>
+<figure class="capture fin">
+<a href="fin-07-quete-suivi-hud.png" title="Ouvrir fin-07-quete-suivi-hud.png en plein format"><img src="fin-07-quete-suivi-hud.png" width="1920" height="1080" alt="HUD : suivi de qu&ecirc;te" loading="lazy" decoding="async"></a>
+<figcaption><strong>07 &mdash; HUD</strong> : suivi de qu&ecirc;te.</figcaption>
+</figure>
+<figure class="capture fin">
+<a href="fin-07b-quete-progression-hud.png" title="Ouvrir fin-07b-quete-progression-hud.png en plein format"><img src="fin-07b-quete-progression-hud.png" width="1920" height="1080" alt="HUD : progression de la qu&ecirc;te" loading="lazy" decoding="async"></a>
+<figcaption><strong>07b &mdash; HUD</strong> : progression de la qu&ecirc;te.</figcaption>
+</figure>
+<figure class="capture fin">
+<a href="fin-07c-quete-prete-hud.png" title="Ouvrir fin-07c-quete-prete-hud.png en plein format"><img src="fin-07c-quete-prete-hud.png" width="1920" height="1080" alt="HUD : qu&ecirc;te pr&ecirc;te &agrave; r&eacute;clamer" loading="lazy" decoding="async"></a>
+<figcaption><strong>07c &mdash; HUD</strong> : qu&ecirc;te pr&ecirc;te.</figcaption>
+</figure>
+<figure class="capture fin">
+<a href="fin-08-quete-reclamee.png" title="Ouvrir fin-08-quete-reclamee.png en plein format"><img src="fin-08-quete-reclamee.png" width="1920" height="1080" alt="Qu&ecirc;te r&eacute;clam&eacute;e : niveau 1 &agrave; 2, XP et points" loading="lazy" decoding="async"></a>
+<figcaption><strong>08 &mdash; Qu&ecirc;te r&eacute;clam&eacute;e</strong> : niveau 1 &rarr; 2, XP, points.</figcaption>
+</figure>
+<figure class="capture fin">
+<a href="fin-08a-quete-prete-offre.png" title="Ouvrir fin-08a-quete-prete-offre.png en plein format"><img src="fin-08a-quete-prete-offre.png" width="1920" height="1080" alt="Qu&ecirc;te pr&ecirc;te : offre &agrave; r&eacute;clamer au donneur" loading="lazy" decoding="async"></a>
+<figcaption><strong>08a &mdash; Qu&ecirc;te pr&ecirc;te</strong> : offre &agrave; r&eacute;clamer.</figcaption>
+</figure>
+<figure class="capture fin">
+<a href="fin-08b-quetes-reouvertes.png" title="Ouvrir fin-08b-quetes-reouvertes.png en plein format"><img src="fin-08b-quetes-reouvertes.png" width="1920" height="1080" alt="Journal des qu&ecirc;tes rouvert apr&egrave;s r&eacute;clamation" loading="lazy" decoding="async"></a>
+<figcaption><strong>08b &mdash; Journal rouvert</strong> : apr&egrave;s r&eacute;clamation.</figcaption>
+</figure>
+<figure class="capture fin">
+<a href="fin-10-faune-zone-protegee-seuil.png" title="Ouvrir fin-10-faune-zone-protegee-seuil.png en plein format"><img src="fin-10-faune-zone-protegee-seuil.png" width="1920" height="1080" alt="Seuil : zone prot&eacute;g&eacute;e &plusmn;150 sans cr&eacute;ature Tideworn" loading="lazy" decoding="async"></a>
+<figcaption><strong>10 &mdash; Faune du Seuil</strong> : 0 cr&eacute;ature Tideworn dans &plusmn;150.</figcaption>
+</figure>
+<figure class="capture fin">
+<a href="fin-11-seuil-aerien-finitions-1080p.png" title="Ouvrir fin-11-seuil-aerien-finitions-1080p.png en plein format"><img src="fin-11-seuil-aerien-finitions-1080p.png" width="1920" height="1080" alt="Le Seuil vu du ciel apr&egrave;s finitions, terrasses encore g&eacute;om&eacute;triques" loading="lazy" decoding="async"></a>
+<figcaption><strong>11 &mdash; Seuil a&eacute;rien (finitions)</strong> : terrasses encore g&eacute;om&eacute;triques (terrain adouc&eacute; report&eacute;).</figcaption>
+</figure>
+</div>
+<p class="note">Sources : <code>docs/rapports/captures/carte-habitations/jeu/</code> (28 PNG <code>fin-*</code>, copies identiques SHA-256 v&eacute;rifi&eacute;es). Le build 21 n'a pas &eacute;t&eacute; rejou&eacute; en client ; les captures sont celles du test build 20.</p>
+</section>
+
 <section id="jeu">
-<h2>Captures en jeu &mdash; 14 PNG 1920 &times; 1080</h2>
-<p>Captures brutes du monde habit&eacute; (instance de visite, <code>view-distance=6</code>, <code>guiScale=1</code>, <code>fr_fr</code>, <code>time set day</code> + <code>weather clear</code>, sans retouche d'image) : Le Seuil et ses 8 b&acirc;tis P0, la Vigie, le rempart/porte nord, trois sites de zone (Val-Aubier, C&ocirc;te des Brisants, Landres de Cristal), puis l'interaction &laquo; Parler &raquo; et un portrait de PNJ. Cliquer une miniature pour ouvrir le PNG plein format.</p>
+<h2>Captures en jeu &mdash; 14 PNG 1920 &times; 1080 (v2)</h2>
+<p>Captures brutes du monde habit&eacute; (instance de visite, <code>view-distance=6</code>, <code>guiScale=1</code>, <code>fr_fr</code>, <code>time set day</code> + <code>weather clear</code>, sans retouche d'image) : Le Seuil et ses 8 b&acirc;tis P0, la Vigie, le rempart/porte nord, trois sites de zone (Val-Aubier, C&ocirc;te des Brisants, Landres de Cristal), puis l'interaction &laquo; Parler &raquo; et un portrait de PNJ. Cliquer une miniature pour ouvrir le PNG plein format. Captures de la v2 (avant finitions) ; les captures des finitions sont dans <a href="#finitions">#finitions</a>.</p>
 <div class="galerie">
 <figure class="capture">
 <a href="jeu-01-seuil-aerien-1080p.png" title="Ouvrir jeu-01-seuil-aerien-1080p.png en plein format"><img src="jeu-01-seuil-aerien-1080p.png" width="1920" height="1080" alt="Le Seuil vu de dessus : place centrale libre, huit b&acirc;tis autour, rempart et quatre portes, pont au sud-ouest" loading="lazy" decoding="async"></a>
@@ -520,38 +724,42 @@ footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
 <figcaption><strong>14 &mdash; Portrait PNJ (VAL-01)</strong> : <em>Gervaise l'Accueillante</em> et <em>Pons le Colporteur</em> c&ocirc;te &agrave; c&ocirc;te, porche, lanternes, banni&egrave;res ; tous deux ont l'apparence du villageois vanilla.</figcaption>
 </figure>
 </div>
-<p class="note">Sources de test : <code>docs/rapports/lore-habitations-test-en-jeu.md</code> et <code>docs/rapports/captures/carte-habitations/jeu/</code> (copies identiques SHA-256 v&eacute;rifi&eacute;es).</p>
+<p class="note">Sources de test : <code>docs/rapports/lore-habitations-test-en-jeu.md</code> et <code>docs/rapports/captures/carte-habitations/jeu/</code> (copies identiques SHA-256 v&eacute;rifi&eacute;es). Captures des finitions : voir <a href="#finitions">#finitions</a>.</p>
 </section>
 
 <section id="atelier">
-<h2>Atelier, int&eacute;gration et limites</h2>
+<h2>Atelier, packaging et limites</h2>
 <details open>
-<summary><span class="st">&#127959;</span>Atelier &mdash; 42 sites construits au g&eacute;n&eacute;rateur vanilla<span class="cnt">tools/habitations/ &middot; 42 sites &middot; 41 PNJ pos&eacute;s &middot; 0 bloc interdit</span></summary>
+<summary><span class="st">&#127959;</span>Atelier &mdash; 42 sites construits au g&eacute;n&eacute;rateur vanilla<span class="cnt">tools/habitations/ &middot; 42 sites &middot; 41 PNJ vari&eacute;s &middot; 0 bloc interdit &middot; claim spawn &plusmn;150</span></summary>
 <ul>
 <li><strong>42 sites construits</strong> par un g&eacute;n&eacute;rateur vanilla (<code>tools/habitations/</code>, ~4 930 commandes), <strong>0 bloc interdit</strong> (pas de coffres, barils, spawners, redstone ni panneaux).</li>
 <li><strong>1<sup>er</sup> jet P0 &rarr; P1 &rarr; P2 tous pos&eacute;s</strong> (13 P0 / 22 P1 / 7 P2) ; <strong>41 PNJ pos&eacute;s</strong>.</li>
-<li><strong>V&eacute;rification</strong> : 267 OK / 0 KO ; <strong>2<sup>e</sup> boot : persistance OK</strong> (41 PNJ).</li>
+<li><strong>Finitions v3</strong> : 41 PNJ vari&eacute;s (6 types culturels / 12 m&eacute;tiers / niveaux 1&ndash;5 via <code>VillagerData</code>, <code>tools/habitations/pnj-apparences.json</code>) ; VAL-01 espac&eacute; (Pons 244,74,65) ; faune claim spawn &plusmn;150 + correctif <code>FixedSpawnService</code> ; terrain adouci <strong>report&eacute;</strong>.</li>
+<li><strong>V&eacute;rification</strong> : 267 OK / 0 KO ; boot build 21 : 41 PNJ (<code>VERIF-OK 43 / KO 0</code>), persistance OK.</li>
 </ul>
 </details>
 <details open>
-<summary><span class="st">&#128190;</span>Int&eacute;gration &mdash; instance de visite + <code>server\world</code> officiel<span class="cnt">60 fichiers, 104 579 356 o &middot; sauvegardes dat&eacute;es &middot; run\test-server et %LOCALAPPDATA% intacts</span></summary>
+<summary><span class="st">&#128190;</span>Packaging &mdash; build 21 sign&eacute;, launcher, <code>server/</code> pr&ecirc;t, Chunky<span class="cnt">893 tests &middot; JAR 21 756 988 o &middot; Chunky 1.5.116 rayon 1000 complet &middot; reste &agrave; pr&eacute;-g&eacute;n&eacute;rer 0</span></summary>
 <ul>
-<li><strong>Instance de visite</strong> <code>run\carte-finale\server</code> (port <strong>25578</strong>) : nouveau JAR PNJ <code>6DE157F2&hellip;6340B</code>, <code>spawnGate.allowList</code> villageois, catalogue 41 PNJ, monde habit&eacute;.</li>
-<li><strong><code>server\world</code> officiel</strong> : monde habit&eacute; (60 fichiers, 104 579 356 o) &mdash; SHA-256 identiques &agrave; la source 60/60.</li>
-<li><strong>Sauvegardes dat&eacute;es</strong> : <code>backups/2026-12-24_1707-2</code> + pr&eacute;servations <code>preserve-2026-12-24_1707&hellip;</code> et <code>preserve-2026-12-24_0907&hellip;</code> (r&eacute;tention journali&egrave;re).</li>
-<li><strong>Intacts</strong> : <code>run\test-server</code> et <code>%LOCALAPPDATA%</code>.</li>
+<li><strong>Build 21</strong> : <strong>893 PASSED / 0 FAILED</strong>, <code>check-lang</code> 0, JAR <code>tideworn-0.1.0.jar</code> <strong>21 756 988 o</strong>, SHA-256 <code>CEC66782D6B1D3BBEE1ACED4BE5A2A64C604A71294EA283AB4855A4AE1CC8D08</code> (build 20 : <code>F1FE471D&hellip;</code>, 891 tests).</li>
+<li><strong>Manifeste sign&eacute; build 21</strong> : <code>createdAt 2026-12-24T19:42:51Z</code>, keyId 2026-01, 15 mods inchang&eacute;s, mod&egrave;le/dist 6 539 o SHA <code>1778D2E119153049244A40C5189D0A064187F70B12BB643F5407585B550AC1D5</code>, <code>.sig</code> 89 o <code>C4E920AA&hellip;DC3FD</code>, <code>:launcher:verifyManifest</code> OK, <code>:launcher:test</code> 331 OK ; copies <code>dist</code> / <code>server/mods</code> / <code>run/test-server/mods</code> (+ backup build 20).</li>
+<li><strong>Test launcher isol&eacute; build 20</strong> : instance assembl&eacute;e, &laquo; Pr&ecirc;t &agrave; jouer &raquo;, <code>%LOCALAPPDATA%\Tideworn</code> intact (build 21 v&eacute;rifi&eacute; par manifeste/tests, pas rejou&eacute; en launcher isol&eacute;).</li>
+<li><strong><code>server/</code> pr&ecirc;t &agrave; booter</strong> : runtime Fabric + 4 mods, <code>server.properties</code> carte (<code>online-mode=false</code>, port 25565, <code>max-world-size=1000</code>, view 8/sim 6), configs (41 PNJ, claim 150), monde final pr&eacute;-g&eacute;n&eacute;r&eacute; + finitions ; <code>server/world</code> = 71 fichiers ~122,3 Mo ; sauvegardes dat&eacute;es <code>server/backups/</code> (<code>preserve-2026-12-24_1707-apres-copie-monde-habite</code>, <code>preserve-2026-12-24_1925-avant-copie-monde-pregen</code>, <code>2026-12-24_1925</code>). Boots de contr&ocirc;le : build 20 <code>Done (0.295s)</code>, 41 PNJ, 10 zones, 3 claims r150, border 2000, 0 erreur ; <strong>build 21</strong> <code>Done (0.304s)</code>, 47 mods, catalogue 41 PNJ, 41 PNJ (<code>VERIF-OK 43 / KO 0</code>), 11 zones, 3 claims, border 2000, spawn <code>[0,65,0]</code>, 0 erreur, arr&ecirc;t exit 0. <code>online-mode=false</code> pour l'instant (true + domaine plus tard) ; <code>server/</code> toujours sans webgui/caxton/chunky (Chunky uniquement atelier).</li>
+<li><strong>Chunky 1.5.116 Fabric</strong> (derni&egrave;re compatible 26.3, GPL-3.0, SHA <code>DEFE9B02&hellip;0E3E</code>) : <strong>rayon 1000 complet : 16 129/16 129 chunks en 23 s</strong> (15 876/15 876 du plan + 253 marge) ; monde 104,6 &rarr; <strong>122,2 Mo (+16,8 Mo)</strong> ; RAM ~1,83 Go max ; <strong>reste &agrave; pr&eacute;-g&eacute;n&eacute;rer : 0</strong>.</li>
 </ul>
 </details>
 <details open>
-<summary><span class="st">&#9888;</span>Limites et &eacute;carts honn&ecirc;tes<span class="cnt">apparence PNJ, cr&eacute;atures pr&egrave;s de la chapelle, relief g&eacute;om&eacute;trique, brume, pas de qu&ecirc;tes</span></summary>
+<summary><span class="st">&#9888;</span>Limites et reports honn&ecirc;tes<span class="cnt">terrain adouci report&eacute;, pagination non test&eacute;e, cimetiere_meduse_01, visite 25578 en attente, build 21 non rejou&eacute; en client</span></summary>
 <ul>
-<li><strong>PNJ</strong> : tous ont la m&ecirc;me apparence villageois (pas de tenues distinctes) ; &agrave; VAL-01, les noms des 2 PNJ proches (2 blocs) se chevauchent vu de face.</li>
-<li><strong>Cr&eacute;atures Tideworn</strong> : &asymp;15&ndash;20 (<code>Crabier des abysses</code>, <code>Noy&eacute; des quais</code>) sur les terrasses pr&egrave;s de la chapelle AUB-04 &mdash; <strong>pr&eacute;existant au chantier</strong>, &agrave; revoir c&ocirc;t&eacute; spawn/errance.</li>
-<li><strong>Relief</strong> : terrasses de terre g&eacute;om&eacute;triques autour du Seuil, falaise massive &agrave; COT-01, versant gris &agrave; LAN-01.</li>
-<li><strong>Rendu</strong> : <code>view-distance=6</code> &rarr; brume laiteuse d&egrave;s ~60&ndash;80 blocs.</li>
-<li><strong>Fonctionnel</strong> : pas de qu&ecirc;tes ni de marchands r&eacute;els, pas d'&eacute;cran de dialogue d&eacute;di&eacute; (plus tard).</li>
-<li><strong><code>server\</code> officiel</strong> : toujours sans runtime Fabric/libraries/mods JAR, et son <code>server.properties</code> d&eacute;crit le monde plat (non modifi&eacute;).</li>
-<li><strong><code>run\carte-finale\server\world</code></strong> : contient le joueur/op de test de la visite (c'est l'instance de visite).</li>
+<li><strong>Terrain adouci</strong> (terrasses Seuil / COT-01 / LAN-01) : <strong>report&eacute;</strong> (remaillage d&eacute;di&eacute; &agrave; planifier ; les terrasses restent g&eacute;om&eacute;triques).</li>
+<li><strong>Pagination <code>Continuer</code></strong> : <strong>non test&eacute;e</strong> (textes &le; 4 lignes, jamais d&eacute;clench&eacute;e en jeu).</li>
+<li><strong><code>cimetiere_meduse_01</code></strong> : point non &eacute;lucid&eacute; (non bloquant).</li>
+<li><strong>PNJ</strong> : restent villageois vanilla (tenues vari&eacute;es via <code>VillagerData</code>, pas de mod&egrave;les custom).</li>
+<li><strong>Instance de visite <code>run\carte-finale\server</code> (25578)</strong> : <strong>pas encore mise &agrave; jour</strong> vers le build 21 &mdash; l'utilisateur joue dessus ; monde/JAR build 21/configs &agrave; copier quand arr&ecirc;t&eacute; (script/commande fournie dans <code>tools\carte</code>) ; <code>server/</code> est pr&ecirc;t.</li>
+<li><strong>Build 21</strong> : v&eacute;rifi&eacute; par tests (893) + boot serveur, <strong>pas rejou&eacute; en client</strong> ; le test en jeu (28 captures) est celui du build 20 (la correction &Eacute;chap du marchand est couverte par <code>MenuKeyboardTest</code>).</li>
+<li><strong><code>server.properties</code></strong> : <code>online-mode=false</code> pour l'instant (true + domaine plus tard).</li>
+<li><strong>Hors p&eacute;rim&egrave;tre</strong> : pas de refonte des 16 autres qu&ecirc;tes ni de Chunky pour d'autres dimensions ; UI hors dialogue/marchand/qu&ecirc;te inchang&eacute;e ; build 19 &rarr; 20 &rarr; 21.</li>
+<li><strong>Rappels v2</strong> : <code>view-distance=6</code> &rarr; brume laiteuse d&egrave;s ~60&ndash;80 blocs ; <code>run\carte-finale\server\world</code> contient le joueur/op de test ; l'aper&ccedil;u r&eacute;el et la maquette datent d'avant le b&acirc;ti.</li>
 </ul>
 </details>
 </section>
@@ -564,14 +772,15 @@ footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
 <li><strong>&#9989; P0 &rarr; P1 &rarr; P2</strong> : Le Seuil habit&eacute; (auberge, forge, halle, chapelle, caserne, &eacute;curies, Vigie, rempart/tours/portes sans bloquer le spawn ni les axes) + les 5 hameaux/refuges majeurs, puis P1 et P2 &mdash; <em>fait : 42/42 sites construits</em> (1<sup>er</sup> jet).</li>
 <li><strong>&#9989; Pose des 41 PNJ</strong> et contr&ocirc;le de persistance &mdash; <em>fait</em> (41 PNJ pos&eacute;s, persistance apr&egrave;s 2<sup>e</sup> boot).</li>
 <li><strong>&#9989; Captures en jeu puis int&eacute;gration</strong> <code>server/world</code> + instance de visite &mdash; <em>fait</em> (14 PNG 1920 &times; 1080, sauvegardes dat&eacute;es, test en jeu conforme).</li>
-<li><strong>&#9989; Mise &agrave; jour de cette page</strong> : v2 avec captures r&eacute;elles et statut int&eacute;gr&eacute;, URL inchang&eacute;e.</li>
-<li><strong>&#9203; Restant</strong> : finitions et vari&eacute;t&eacute; du b&acirc;ti (d&eacute;tail des toits/fen&ecirc;tres/enseignes), tenues et visages distincts des PNJ, terrasses de relief adoucies, cr&eacute;atures Tideworn pr&egrave;s du Seuil &agrave; revoir, puis qu&ecirc;tes, marchands r&eacute;els et &eacute;cran de dialogue d&eacute;di&eacute;.</li>
+<li><strong>&#9989; Finitions, jeu et packaging (v3)</strong> : PNJ vari&eacute;s + faune ma&icirc;tris&eacute;e, dialogue natif, 4 marchands + 3 donneurs, 4 qu&ecirc;tes de lore, zones/claims finales, build 21 sign&eacute;, <code>server/</code> pr&ecirc;t, Chunky 100 % (rayon 1000) &mdash; <em>fait</em> (build 20 test&eacute; en jeu : 28 captures <code>fin-*</code> ; build 21 : 893 tests + boot serveur).</li>
+<li><strong>&#9989; Mise &agrave; jour de cette page</strong> : v3 avec finitions, jeu, packaging et 28 captures <code>fin-*</code>, URL inchang&eacute;e.</li>
+<li><strong>&#9203; Restant</strong> : terrain adouci (Seuil/COT-01/LAN-01) ; mise &agrave; jour de la visite 25578 quand arr&ecirc;t&eacute;e ; rejouer le build 21 en client ; pagination <code>Continuer</code> ; point <code>cimetiere_meduse_01</code> ; refonte des 16 autres qu&ecirc;tes ; Chunky pour d'autres dimensions ; <code>online-mode=true</code> + domaine.</li>
 </ol>
-<p><strong>Limites actuelles</strong> : voir la section <a href="#atelier">Atelier, int&eacute;gration et limites</a>. L'aper&ccedil;u r&eacute;el et la maquette de la carte datent d'avant le b&acirc;ti (terrain/biomes + masses frustes) ; la carte annot&eacute;e reste la projection valid&eacute;e (coordonn&eacute;es x/z/y et assiette v&eacute;rifi&eacute;es sur le heightmap r&eacute;el). Le lore ne r&eacute;sout pas la cause de l'&Eacute;teinte : rumeurs uniquement.</p>
+<p><strong>Limites actuelles</strong> : voir la section <a href="#atelier">Atelier, packaging et limites</a>. L'aper&ccedil;u r&eacute;el et la maquette de la carte datent d'avant le b&acirc;ti (terrain/biomes + masses frustes) ; la carte annot&eacute;e reste la projection valid&eacute;e (coordonn&eacute;es x/z/y et assiette v&eacute;rifi&eacute;es sur le heightmap r&eacute;el). Le lore ne r&eacute;sout pas la cause de l'&Eacute;teinte : rumeurs uniquement.</p>
 </div>
 </section>
 
-<footer>Page statique, sans JavaScript ni ressource externe. Source versionn&eacute;e : <code>docs/publication/carte-habitations/</code> (lore : <code>docs/carte/lore-tideworn.md</code> ; catalogue : <code>docs/carte/habitations-et-pnj.md</code>, <code>tools/carte/plans/habitations.json</code> ; captures : <code>docs/rapports/captures/carte-habitations/jeu/</code> ; test en jeu : <code>docs/rapports/lore-habitations-test-en-jeu.md</code>) &middot; Tideworn &mdash; 2026-12-24 (v2).</footer>
+<footer>Page statique, sans JavaScript ni ressource externe. Source versionn&eacute;e : <code>docs/publication/carte-habitations/</code> (lore : <code>docs/carte/lore-tideworn.md</code> ; catalogue : <code>docs/carte/habitations-et-pnj.md</code>, <code>tools/carte/plans/habitations.json</code> ; captures : <code>docs/rapports/captures/carte-habitations/jeu/</code> (14 <code>jeu-*</code> v2 + 28 <code>fin-*</code> v3) ; test en jeu : <code>docs/rapports/lore-habitations-test-en-jeu.md</code>) &middot; Tideworn &mdash; 2026-12-24 (v3).</footer>
 </div>
 </body>
 </html>
