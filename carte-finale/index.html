@@ -140,7 +140,7 @@ footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
 <header>
 <h1>Tideworn &mdash; Carte finale 2000 &times; 2000 (fa&ccedil;on World of Warcraft)</h1>
 <p class="meta">Date : 2026-12-24 &middot; Chantier <code>carte-finale</code> &middot; direction <code>fa&ccedil;on WoW</code> (mini-continent fantaisie, maquette A/A/A) &middot; preuves du monde final g&eacute;n&eacute;r&eacute;, boot&eacute; et visit&eacute;</p>
-<div class="etat"><span class="badge">&#9989; Monde g&eacute;n&eacute;r&eacute;, boot&eacute; et visitable &mdash; maquette A/A/A r&eacute;alis&eacute;e ; d&eacute;tail architectural best-effort / report&eacute;</span></div>
+<div class="etat"><span class="badge">&#9989; Monde g&eacute;n&eacute;r&eacute;, boot&eacute; et visitable &mdash; maquette A/A/A r&eacute;alis&eacute;e en relief/zones/biomes/eau/chemins/POI en masses (b&acirc;ti fin et &eacute;l&eacute;ments de zone report&eacute;s)</span></div>
 <p class="mention">UI/menu et build 19 non touch&eacute;s ; <code>run/test-server</code> (monde plat) intact.</p>
 </header>
 
@@ -157,9 +157,9 @@ footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
 </nav>
 
 <section id="honnete">
-<h2>Encadr&eacute; honn&ecirc;te &mdash; ce qui est r&eacute;alis&eacute;, ce qui ne l'est pas encore</h2>
+<h2>Encadr&eacute; honn&ecirc;te &mdash; ce qui est r&eacute;alis&eacute; (en masses), ce qui ne l'est pas encore</h2>
 <div class="honnete">
-<strong>Ce que la carte r&eacute;elle restitue</strong> : le relief, les 7 zones, les biomes, l'eau, les for&ecirc;ts, les chemins, le hub en terrasses et les silhouettes des POI.
+<strong>Ce que la carte r&eacute;elle restitue</strong> : le relief, les 7 zones, les biomes, l'eau, les for&ecirc;ts, les chemins, le hub en terrasses et les silhouettes des POI (maquette r&eacute;alis&eacute;e en relief/zones/biomes/eau/chemins/POI en masses ; b&acirc;ti fin et &eacute;l&eacute;ments de zone report&eacute;s).
 <strong>Ce qui n'est pas encore pos&eacute; (b&acirc;ti fin)</strong> : rempart, dallage et toits du Seuil, Citadelle fendue, cerisiers roses, champs jaunes, cristaux violets, champignons g&eacute;ants, architectures des POI (Vigie, Beffroi, Fanal, Souche-M&egrave;re).
 <span class="suite">Prochaine &eacute;tape : retouches WorldEdit/Axiom + refonte zones/qu&ecirc;tes/PNJ.</span>
 </div>
@@ -270,11 +270,11 @@ footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
 
 <section id="zones">
 <details open>
-<summary><span class="st">&#128220;</span>Tableau des 7 zones + hub<span class="cnt">biomes observ&eacute;s, POI + coord (x / z), &eacute;tat visuel en jeu</span></summary>
+<summary><span class="st">&#128220;</span>Tableau des 7 zones + hub<span class="cnt">biomes (plan / confirm&eacute;s console), POI + coord (x / z), &eacute;tat visuel en jeu</span></summary>
 <div class="hub"><strong>Hub &mdash; Le Seuil (0, 0)</strong> : place des Quatre-Vents, spawn <code>(0, 65, 0)</code> (grass/plains), place &plusmn;32, terrasse du hub en anneau ; <strong>Vigie du Seuil</strong> (54 / &minus;54, y &asymp; 120).</div>
 <table>
 <thead>
-<tr><th>Zone (cadran)</th><th>Biome(s) observ&eacute;s</th><th>POI + coord (x / z)</th><th>&Eacute;tat visuel v&eacute;rifi&eacute; en jeu</th></tr>
+<tr><th>Zone (cadran)</th><th>Biomes (plan / confirm&eacute;s console)</th><th>POI + coord (x / z)</th><th>&Eacute;tat visuel v&eacute;rifi&eacute; en jeu</th></tr>
 </thead>
 <tbody>
 <tr><td><strong>Le Seuil</strong> &mdash; hub (centre)</td><td><code>plains</code>, <code>grass</code> block, chemins en terre</td><td><strong>Vigie du Seuil</strong> (54 / &minus;54, y 120)</td><td>Terrasses herbeuses + 4 ouvertures + place en terre + tour conique bois/terre ; <strong>pas de rempart, dallage ni toits</strong>.</td></tr>
@@ -287,7 +287,7 @@ footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
 <tr><td><strong>Les Landres de Cristal</strong> (O)</td><td><code>stony_peaks</code>, <code>windswept_hills</code>, <code>meadow</code></td><td><strong>Le Cristal-M&egrave;re</strong> (&minus;520 / &minus;20, y 232)</td><td>Fl&egrave;che de pierre grise sur plateau gris ; <strong>pas de cristaux violets</strong> ni de mesas orang&eacute;es.</td></tr>
 </tbody>
 </table>
-<p class="note">Coordonn&eacute;es x / z en blocs (centre du monde = 0, 0), d'apr&egrave;s <code>docs/carte/direction-woW.md</code> et les marqueurs console du boot. Les &eacute;tats visuels reprennent le rapport de test en jeu du 2026-12-24.</p>
+<p class="note">Biomes issus du plan valid&eacute; (27) et/ou confirm&eacute;s par les marqueurs console ; <strong>tous ne sont pas confirm&eacute;s nominativement en jeu</strong> (ex. <code>jagged_peaks</code>, <code>old_growth_birch_forest</code>, <code>sunflower_plains</code>, <code>windswept_gravelly_hills</code>, <code>taiga</code>, <code>dark_forest</code>). Coordonn&eacute;es x / z en blocs (centre du monde = 0, 0), d'apr&egrave;s <code>docs/carte/direction-woW.md</code> et les marqueurs console du boot. Les &eacute;tats visuels reprennent le rapport de test en jeu du 2026-12-24.</p>
 </details>
 </section>
 
