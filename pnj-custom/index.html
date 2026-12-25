@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Tideworn — 52 PNJ custom Blockbench et dialogue refondu (build 30, world-passe7 migré) : avant/après, 52 modèles, planches, turntables, captures en jeu, dialogue, tableau des 52 et critique honnête (6,5/10 modèles, 7,5/10 dialogue).">
-<title>Tideworn &mdash; 52 PNJ custom Blockbench et dialogue refondu</title>
+<meta name="description" content="Tideworn - 52 PNJ custom & dialogue refondu, iteration 2 (25/12/2026, build 33 en service, world-passe7 migre) : avant/apres, 52 modeles enrichis, planches regenerees, 17 turntables representatifs, 14 gros plans et recaptures en jeu, dialogue poli, tableau des 52 et critique honnete (7,5/10 modeles, 7,8/10 dialogue).">
+<title>Tideworn &mdash; 52 PNJ custom &amp; dialogue refondu &mdash; it&eacute;r. 2</title>
 <style>
 :root {
   --nuit: #0A1424;
@@ -146,6 +146,11 @@ figure.mini figcaption { font-size: 0.68rem; line-height: 1.3; margin-top: 3px; 
 .ok-t { color: var(--ok); font-weight: 600; }
 .ko-t { color: var(--encours); font-weight: 600; }
 footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
+
+
+
+.tag.it2 { color: var(--or); border-color: #5a4f30; }
+.tag.v1 { color: var(--avenir); }
 </style>
 </head>
 <body>
@@ -153,534 +158,511 @@ footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
 <p class="retour"><a href="../">&larr; Retour aux prototypes</a></p>
 
 <header>
-<h1>Tideworn &mdash; 52 PNJ custom Blockbench et dialogue refondu</h1>
-<p class="sous">52 mod&egrave;les/skins uniques, 17 types de silhouettes, migration <code>world-passe7</code> et nouvel &eacute;cran de dialogue &mdash; galerie honn&ecirc;te du chantier <code>pnj-dialogues-skins</code></p>
-<p class="meta">Date : 2026-12-25 &middot; build <strong>30</strong> (JAR <code>6F0E07BC&hellip;0D32</code>, 22 578 242 o ; 1 115 tests mod / 331 launcher) &middot; monde <code>world-passe7</code> migr&eacute; (52 <code>tideworn:pnj</code>, 0 villageois tagg&eacute;, backups <code>2026-12-25_1311</code>) &middot; 152 PNG &middot; galeries li&eacute;es : <a href="../mmorpg-9-10/">mmorpg-9-10/</a>, <a href="../carte-vivante/">carte-vivante/</a></p>
-<div class="etat"><span class="badge">&#9989; Build 30 &mdash; 52 PNJ custom <code>tideworn:pnj</code>, dialogue refondu</span><span class="suite">152 PNG : 3 avant, 10 planches, 52 vues 3/4, 52 turntables, 24 en jeu mod&egrave;les, 11 dialogue</span></div>
-<div class="etat encours"><span class="badge">&#9888; Build 31 en cours de validation</span><span class="suite">correctifs <strong>points de menu</strong> (<code>maurelle</code> 9,82 &rarr; 0,71 bloc, 8 marchands align&eacute;s) et <strong>animations</strong> (<code>pnj-01/05/08/11/36/37</code>) int&eacute;gr&eacute;s dans le build 31 en cours de validation &mdash; non rejou&eacute;s en jeu ici.</span></div>
-<p class="mention"><strong>Honn&ecirc;tet&eacute;</strong> : critique designer ind&eacute;pendante (<code>docs/design/critique-pnj-dialogues-skins.md</code>) : <strong>52 mod&egrave;les 6,5/10</strong>, <strong>dialogue 7,5/10</strong> (note design indicative 7,0/10) &mdash; pas un 9/10. Textures tr&egrave;s plates, visages souvent absents, accessoires fins peu lisibles &agrave; 10&ndash;20 blocs ; dialogue bon mais hi&eacute;rarchie perfectible, pagination rare, badge/action surtout en repli. 0 FPS mesur&eacute;, PNJ statiques (<code>NoAI</code>), structures/terrain gel&eacute;s (builder ami), axe 1 en pause. Aucun texte ni image externe, galerie statique avec carrousel local.</p>
+<h1>Tideworn &mdash; 52 PNJ custom &amp; dialogue refondu &mdash; it&eacute;r. 2</h1>
+<p class="sous">It&eacute;ration 2 du chantier <code>pnj-dialogues-skins</code> : 52 mod&egrave;les/skins enrichis (textures &times;2,3, visages 52/52), recaptures en jeu, dialogue poli &mdash; galerie honn&ecirc;te, <strong>25/12/2026</strong></p>
+<p class="meta">Date : 2026-12-25 &middot; build <strong>33</strong> en service (JAR <code>639ECC10&hellip;FD15</code>, 22 706 806 o ; 1 125 tests mod / 331 launcher) &middot; captures en jeu faites sur le build 32 (JAR <code>6065464C&hellip;7303</code>, 22 706 756 o) &middot; monde <code>world-passe7</code> migr&eacute; (52 <code>tideworn:pnj</code>, 0 villageois) &middot; 180 PNG (152 historiques v1 + 28 it&eacute;r. 2) &middot; galeries li&eacute;es : <a href="../mmorpg-9-10/">mmorpg-9-10/</a>, <a href="../carte-vivante/">carte-vivante/</a></p>
+<div class="etat"><span class="badge">&#9989; Build 33 en service &mdash; 52 PNJ custom <code>tideworn:pnj</code>, dialogue refondu (it&eacute;r. 2)</span><span class="suite">180 PNG : 152 v1 historiques + 28 it&eacute;r. 2 ; 115 fichiers remplac&eacute;s (page, 10 planches, 52 vues 3/4, 52 turntables) + 28 ajout&eacute;s</span></div>
+<div class="etat encours"><span class="badge">&#9888; It&eacute;r. 3 en cours</span><span class="suite">visages expressifs + portraits 40/31/07, preuves de lisibilit&eacute; 10&ndash;20 blocs, mesure FPS en jeu sur build 33, harmonie <code>MenuScreen</code> et micro-animation idle &mdash; non couverts ici.</span></div>
+<p class="mention"><strong>Honn&ecirc;tet&eacute;</strong> : critique designer ind&eacute;pendante it&eacute;r. 2 (<code>docs/design/critique-pnj-dialogues-skins-iter2.md</code>) : <strong>52 mod&egrave;les 7,5/10</strong> (v1 6,5), <strong>dialogue 7,8/10</strong> (v1 7,5 ; note design indicative 7,6/10, v1 7,0) &mdash; pas un 9/10. Gains r&eacute;els : textures, visages 52/52, paires diff&eacute;renci&eacute;es, accessoires agrandis, dialogue poli. Restent &agrave; prouver : lisibilit&eacute; 10&ndash;20 blocs, FPS/MSPT et 0 WARN GeckoLib sur build 33 en jeu. Aucun texte ni image externe, galerie statique avec carrousel local.</p>
 </header>
 
 <nav aria-label="Sommaire">
 <ul class="chips">
-<li><a href="#avant-apres">&#128257; Avant / Apr&egrave;s (3)</a></li>
-<li><a href="#modeles">&#129513; Les 52 mod&egrave;les (114)</a></li>
-<li><a href="#en-jeu">&#127918; En jeu (24)</a></li>
-<li><a href="#dialogue">&#128172; Le nouveau dialogue (11)</a></li>
+<li><a href="#avant-apres">&#128257; Avant / Apr&egrave;s (5)</a></li>
+<li><a href="#modeles">&#129513; Les 52 mod&egrave;les it&eacute;r. 2 (79)</a></li>
+<li><a href="#en-jeu">&#127918; En jeu it&eacute;r. 2 (23) + rappel v1 (22)</a></li>
+<li><a href="#dialogue">&#128172; Dialogue refondu (16)</a></li>
 <li><a href="#tableau">&#128203; Tableau des 52</a></li>
 <li><a href="#honnetete">&#9878; Honn&ecirc;tet&eacute; et limites</a></li>
 </ul>
 </nav>
 
 <section id="avant-apres">
-<h2>&#9312; Avant / Apr&egrave;s &mdash; villageois vanilla &rarr; 52 PNJ custom</h2>
-<p class="phrase">Avant : 52 entit&eacute;s <code>minecraft:villager</code> (clones vanilla, ancien <code>MenuScreen</code> sans dialogue d&eacute;di&eacute;). Apr&egrave;s : 52 entit&eacute;s <code>tideworn:pnj</code> (variant <code>pnj-01..52</code>), 52 mod&egrave;les/skins Blockbench uniques, 17 types de silhouettes, 11 palettes de faction + ind&eacute;pendant, et un &eacute;cran <code>PnjDialogueScreen</code> avec portrait r&eacute;el, faction/embl&egrave;me et clavier/souris. Capture <code>avant-01</code> = ancien menu (campagne C5) ; <code>avant-02/03</code> = villageois vanilla (passe 6, build 28). Les apr&egrave;s en jeu sont en &sect;③ et le dialogue en &sect;④.</p>
+<h2>&#9312; Avant / Apr&egrave;s &mdash; villageois vanilla &rarr; 52 PNJ custom (v1)</h2>
+<p class="phrase">Avant : 52 entit&eacute;s <code>minecraft:villager</code> (clones vanilla, ancien <code>MenuScreen</code> sans dialogue d&eacute;di&eacute;). Apr&egrave;s : 52 entit&eacute;s <code>tideworn:pnj</code> (variant <code>pnj-01..52</code>), 52 mod&egrave;les/skins Blockbench uniques, 17 types de silhouettes, 11 palettes de faction + ind&eacute;pendant, et un &eacute;cran <code>PnjDialogueScreen</code> avec portrait r&eacute;el, faction/embl&egrave;me et clavier/souris. Migration <code>world-passe7</code> (2026-12-25) : 52 <code>tideworn:pnj</code>, 0 villageois tagg&eacute;, positions/rotations/tags/noms conserv&eacute;s. Captures <code>avant-01/02/03</code> = v1 (campagne C5, passe 6 build 28).</p>
 <div class="trio">
 <figure class="capture">
 <a href="avant-01-donneur-gervaise.png" title="Ouvrir en plein format"><img src="avant-01-donneur-gervaise.png" width="1920" height="1080" alt="AVANT Ancien menu, donneur Gervaise (campagne C5, build antérieur) — l'ouverture du donneur passait par l'ancien MenuScreen générique (onglets Menu / Personnage / …), sans écran de dialogue dédié, sans portrait ni faction." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag avant">AVANT</span><strong>Ancien menu, donneur Gervaise (campagne C5, build antérieur)</strong> — l'ouverture du donneur passait par l'ancien MenuScreen générique (onglets Menu / Personnage / …), sans écran de dialogue dédié, sans portrait ni faction.</figcaption>
+<figcaption><span class="tag avant">AVANT</span> <strong>Ancien menu, donneur Gervaise (campagne C5, build antérieur)</strong> — l'ouverture du donneur passait par l'ancien MenuScreen générique (onglets Menu / Personnage / …), sans écran de dialogue dédié, sans portrait ni faction.</figcaption>
 </figure>
 <figure class="capture">
 <a href="avant-02-villageois-jacquette-josse.png" title="Ouvrir en plein format"><img src="avant-02-villageois-jacquette-josse.png" width="1920" height="1080" alt="AVANT Villageois vanilla — Jacquette la Lavandière (pnj-49) et Josse (pnj-06) — deux clones de villageois vanilla devant le Seuil (passe 6, build 28), aucun modèle custom." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag avant">AVANT</span><strong>Villageois vanilla — Jacquette la Lavandière (pnj-49) et Josse (pnj-06)</strong> — deux clones de villageois vanilla devant le Seuil (passe 6, build 28), aucun modèle custom.</figcaption>
+<figcaption><span class="tag avant">AVANT</span> <strong>Villageois vanilla — Jacquette la Lavandière (pnj-49) et Josse (pnj-06)</strong> — deux clones de villageois vanilla devant le Seuil (passe 6, build 28), aucun modèle custom.</figcaption>
 </figure>
 <figure class="capture">
 <a href="avant-03-villageois-thibaut.png" title="Ouvrir en plein format"><img src="avant-03-villageois-thibaut.png" width="1920" height="1080" alt="AVANT Villageois vanilla — Thibaut le Garçon de Ferme (pnj-50) — villageois adulte standard dans les champs de VAL-01 (passe 6, build 28), pas d'enfant custom." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag avant">AVANT</span><strong>Villageois vanilla — Thibaut le Garçon de Ferme (pnj-50)</strong> — villageois adulte standard dans les champs de VAL-01 (passe 6, build 28), pas d'enfant custom.</figcaption>
+<figcaption><span class="tag avant">AVANT</span> <strong>Villageois vanilla — Thibaut le Garçon de Ferme (pnj-50)</strong> — villageois adulte standard dans les champs de VAL-01 (passe 6, build 28), pas d'enfant custom.</figcaption>
 </figure>
 </div>
-<p class="note">Migration <code>world-passe7</code> (2026-12-25) : 52 <code>tideworn:pnj</code> (Variant <code>pnj-01..52</code>), 0 villageois tagg&eacute;, positions/rotations/tags/noms conserv&eacute;s, backups dat&eacute;s <code>2026-12-25_1311</code> ; v&eacute;rifi&eacute; &agrave; froid (10/10) et aux boots 25565/25578 (52/52, 0 erreur).</p>
+<p class="legende"><strong>Rappel v1</strong> (build 30, conserv&eacute; comme historique) &mdash; deux aper&ccedil;us &laquo; apr&egrave;s &raquo; avant l'enrichissement it&eacute;r. 2 ; les captures it&eacute;r. 2 correspondantes sont en &sect;&#9314;.</p>
+<div class="duo">
+<figure class="capture">
+<a href="pm-10-close-pnj-01.png" title="Ouvrir en plein format"><img src="pm-10-close-pnj-01.png" width="1920" height="1080" alt="APRÈS v1 v1 — pnj-01 Eudes de la Coudraie — gros plan 3/4 build 30 : bedaine, tablier de cuir brun à poches, chemise bleue, moustache, souliers jaunes ; visage peu lisible (critique v1) — comparer avec i2-close-pnj-01.png en §③." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag apres">APRÈS v1</span> <strong>v1 — pnj-01 Eudes de la Coudraie</strong> — gros plan 3/4 build 30 : bedaine, tablier de cuir brun à poches, chemise bleue, moustache, souliers jaunes ; visage peu lisible (critique v1) — comparer avec i2-close-pnj-01.png en §③.</figcaption>
+</figure>
+<figure class="capture">
+<a href="pm-10-close-pnj-04.png" title="Ouvrir en plein format"><img src="pm-10-close-pnj-04.png" width="1920" height="1080" alt="APRÈS v1 v1 — pnj-04 Sœur Hersende — gros plan 3/4 build 30 : longue robe de bure bleu pâle rayée, coiffe-voile grise, lanterne à hauteur de poitrine, chapelet ; silhouette colonne, sans visage peint (critique v1) — comparer avec i2-close-pnj-04.png en §③." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag apres">APRÈS v1</span> <strong>v1 — pnj-04 Sœur Hersende</strong> — gros plan 3/4 build 30 : longue robe de bure bleu pâle rayée, coiffe-voile grise, lanterne à hauteur de poitrine, chapelet ; silhouette colonne, sans visage peint (critique v1) — comparer avec i2-close-pnj-04.png en §③.</figcaption>
+</figure>
+</div>
+<p class="note">Les images v1 (<code>avant-*</code>, <code>pm-*</code>, <code>pd-*</code>) restent dans le dossier comme historique ; la page met en avant l'it&eacute;r. 2 en &sect;&#9313; et &sect;&#9314;.</p>
 </section>
 
 <section id="modeles">
-<h2>&#9313; Les 52 mod&egrave;les &mdash; rendus Blockbench, planches et turntables (114 images)</h2>
-<p class="phrase">Rendus logiciels d&eacute;terministes des 52 mod&egrave;les Blockbench (<code>tools/blockbench/pnj/rendu/rendre-pnj.mjs</code>, <code>--all --check</code> 168/168 OK, deux ex&eacute;cutions = SHA-256 identiques). Fond neutre, &eacute;chelle commune ; ce ne sont pas des captures en jeu (voir &sect;③).</p>
+<h2>&#9313; Les 52 mod&egrave;les &mdash; it&eacute;r. 2 (rendus enrichis, planches, 17 turntables)</h2>
+<p class="phrase">Rendus logiciels d&eacute;terministes r&eacute;g&eacute;n&eacute;r&eacute;s en it&eacute;r. 2 (<code>tools/blockbench/pnj/rendu/rendre-pnj.mjs --all --check</code> 168/168 OK, deux ex&eacute;cutions = SHA-256 identiques ; renderer inchang&eacute;). Textures 128&times;128 enrichies : <strong>1 556&ndash;2 831 o</strong> (contre 388&ndash;700 o en v1), <strong>51&ndash;217 couleurs</strong> (contre 6&ndash;15), <strong>visages 52/52</strong>, accessoires agrandis (+15&ndash;30 %) et contrast&eacute;s. Fond neutre, &eacute;chelle commune ; ce ne sont pas des captures en jeu (voir &sect;&#9314;).</p>
 
 <details open>
-<summary><span class="st">&#129513;</span>Grille des 52 vues 3/4<span class="cnt">52 images &mdash; pnj-01 .. pnj-52</span></summary>
-<p class="legende">Une vignette par PNJ (512&times;512, vue 3/4 face) : <strong>type de silhouette</strong>, <strong>faction</strong> et <strong>accessoire(s) solidaire(s)</strong>. Les 52 triplets <code>type + tenue + accessoire</code> sont distincts (52/52 uniques).</p>
+<summary><span class="st">&#129513;</span>Grille des 52 vues 3/4 &mdash; it&eacute;r. 2<span class="cnt">52 images &mdash; pnj-01 .. pnj-52</span></summary>
+<p class="legende">Une vignette par PNJ (512&times;512, vue 3/4 face) : <strong>type de silhouette</strong>, <strong>faction</strong> et <strong>accessoire(s) solidaire(s)</strong>. Les 52 triplets <code>type + tenue + accessoire</code> sont distincts (52/52 uniques) ; les 52 PNG ont &eacute;t&eacute; remplac&eacute;s par la version it&eacute;r. 2.</p>
 <div class="grille52">
 <figure class="capture mini">
 <a href="pnj-01-3q.png" title="Ouvrir en plein format"><img src="pnj-01-3q.png" width="512" height="512" alt="pnj-01 Eudes de la Coudraie — marchand_rond · Ordre de la Vigie — Trousseau de clés à la ceinture, louche en bois." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-01</span><strong>Eudes de la Coudraie</strong> — marchand_rond · Ordre de la Vigie — Trousseau de clés à la ceinture, louche en bois.</figcaption>
+<figcaption><span class="tag id">pnj-01</span> <strong>Eudes de la Coudraie</strong> — marchand_rond · Ordre de la Vigie — Trousseau de clés à la ceinture, louche en bois.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-02-3q.png" title="Ouvrir en plein format"><img src="pnj-02-3q.png" width="512" height="512" alt="pnj-02 Tiburce Ferrand — colosse_forgeron · Ordre de la Vigie — Marteau de forgeron à la ceinture, pince." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-02</span><strong>Tiburce Ferrand</strong> — colosse_forgeron · Ordre de la Vigie — Marteau de forgeron à la ceinture, pince.</figcaption>
+<figcaption><span class="tag id">pnj-02</span> <strong>Tiburce Ferrand</strong> — colosse_forgeron · Ordre de la Vigie — Marteau de forgeron à la ceinture, pince.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-03-3q.png" title="Ouvrir en plein format"><img src="pnj-03-3q.png" width="512" height="512" alt="pnj-03 Alixandre Marot — adulte · Moissonneurs / Ordre — Registre sous le bras, boulier à la ceinture." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-03</span><strong>Alixandre Marot</strong> — adulte · Moissonneurs / Ordre — Registre sous le bras, boulier à la ceinture.</figcaption>
+<figcaption><span class="tag id">pnj-03</span> <strong>Alixandre Marot</strong> — adulte · Moissonneurs / Ordre — Registre sous le bras, boulier à la ceinture.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-04-3q.png" title="Ouvrir en plein format"><img src="pnj-04-3q.png" width="512" height="512" alt="pnj-04 Sœur Hersende — moine_encapuchonne · Ordre de la Vigie — Lanterne à la main, chapelet de cendres." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-04</span><strong>Sœur Hersende</strong> — moine_encapuchonne · Ordre de la Vigie — Lanterne à la main, chapelet de cendres.</figcaption>
+<figcaption><span class="tag id">pnj-04</span> <strong>Sœur Hersende</strong> — moine_encapuchonne · Ordre de la Vigie — Lanterne à la main, chapelet de cendres.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-05-3q.png" title="Ouvrir en plein format"><img src="pnj-05-3q.png" width="512" height="512" alt="pnj-05 Capitaine Odon de Vireloup — garde_elance · Ordre de la Vigie — Épée bâtarde au flanc gauche, ceinture dorée." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-05</span><strong>Capitaine Odon de Vireloup</strong> — garde_elance · Ordre de la Vigie — Épée bâtarde au flanc gauche, ceinture dorée.</figcaption>
+<figcaption><span class="tag id">pnj-05</span> <strong>Capitaine Odon de Vireloup</strong> — garde_elance · Ordre de la Vigie — Épée bâtarde au flanc gauche, ceinture dorée.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-06-3q.png" title="Ouvrir en plein format"><img src="pnj-06-3q.png" width="512" height="512" alt="pnj-06 Josse — adolescent · Ordre de la Vigie — Brosse à cheval, botte de foin à la ceinture." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-06</span><strong>Josse</strong> — adolescent · Ordre de la Vigie — Brosse à cheval, botte de foin à la ceinture.</figcaption>
+<figcaption><span class="tag id">pnj-06</span> <strong>Josse</strong> — adolescent · Ordre de la Vigie — Brosse à cheval, botte de foin à la ceinture.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-07-3q.png" title="Ouvrir en plein format"><img src="pnj-07-3q.png" width="512" height="512" alt="pnj-07 Sévaire l'Ancien — ancien_voute · Ordre de la Vigie — Lanterne-appât à la main." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-07</span><strong>Sévaire l'Ancien</strong> — ancien_voute · Ordre de la Vigie — Lanterne-appât à la main.</figcaption>
+<figcaption><span class="tag id">pnj-07</span> <strong>Sévaire l'Ancien</strong> — ancien_voute · Ordre de la Vigie — Lanterne-appât à la main.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-08-3q.png" title="Ouvrir en plein format"><img src="pnj-08-3q.png" width="512" height="512" alt="pnj-08 Sergent Mahaut Brisevent — garde_elance · Ordre de la Vigie — Hallebarde, écu de rempart dans le dos." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-08</span><strong>Sergent Mahaut Brisevent</strong> — garde_elance · Ordre de la Vigie — Hallebarde, écu de rempart dans le dos.</figcaption>
+<figcaption><span class="tag id">pnj-08</span> <strong>Sergent Mahaut Brisevent</strong> — garde_elance · Ordre de la Vigie — Hallebarde, écu de rempart dans le dos.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-09-3q.png" title="Ouvrir en plein format"><img src="pnj-09-3q.png" width="512" height="512" alt="pnj-09 Mère Clémence — doyenne · Camp des Réfugiés — Trousse de linges et d'herbes à la ceinture." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-09</span><strong>Mère Clémence</strong> — doyenne · Camp des Réfugiés — Trousse de linges et d'herbes à la ceinture.</figcaption>
+<figcaption><span class="tag id">pnj-09</span> <strong>Mère Clémence</strong> — doyenne · Camp des Réfugiés — Trousse de linges et d'herbes à la ceinture.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-10-3q.png" title="Ouvrir en plein format"><img src="pnj-10-3q.png" width="512" height="512" alt="pnj-10 Aubry du Givre — bucheron_large · Clan du Givre — Bâton ferré, sac de cuir en bandoulière." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-10</span><strong>Aubry du Givre</strong> — bucheron_large · Clan du Givre — Bâton ferré, sac de cuir en bandoulière.</figcaption>
+<figcaption><span class="tag id">pnj-10</span> <strong>Aubry du Givre</strong> — bucheron_large · Clan du Givre — Bâton ferré, sac de cuir en bandoulière.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-11-3q.png" title="Ouvrir en plein format"><img src="pnj-11-3q.png" width="512" height="512" alt="pnj-11 Frère Onfroi — ermite_courbe · Clan du Givre — Lanterne bleue à la main." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-11</span><strong>Frère Onfroi</strong> — ermite_courbe · Clan du Givre — Lanterne bleue à la main.</figcaption>
+<figcaption><span class="tag id">pnj-11</span> <strong>Frère Onfroi</strong> — ermite_courbe · Clan du Givre — Lanterne bleue à la main.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-12-3q.png" title="Ouvrir en plein format"><img src="pnj-12-3q.png" width="512" height="512" alt="pnj-12 Tesseline — doyenne · Clan du Givre — Couteau à poisson, panier à poissons." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-12</span><strong>Tesseline</strong> — doyenne · Clan du Givre — Couteau à poisson, panier à poissons.</figcaption>
+<figcaption><span class="tag id">pnj-12</span> <strong>Tesseline</strong> — doyenne · Clan du Givre — Couteau à poisson, panier à poissons.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-13-3q.png" title="Ouvrir en plein format"><img src="pnj-13-3q.png" width="512" height="512" alt="pnj-13 Boèce le Cendreux — mineur_courbe · Clan du Givre — Pioche de mineur à l'épaule." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-13</span><strong>Boèce le Cendreux</strong> — mineur_courbe · Clan du Givre — Pioche de mineur à l'épaule.</figcaption>
+<figcaption><span class="tag id">pnj-13</span> <strong>Boèce le Cendreux</strong> — mineur_courbe · Clan du Givre — Pioche de mineur à l'épaule.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-14-3q.png" title="Ouvrir en plein format"><img src="pnj-14-3q.png" width="512" height="512" alt="pnj-14 Perrine des Racines — adulte · Veilleurs de l’Arbre — Lanterne émeraude à la ceinture." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-14</span><strong>Perrine des Racines</strong> — adulte · Veilleurs de l’Arbre — Lanterne émeraude à la ceinture.</figcaption>
+<figcaption><span class="tag id">pnj-14</span> <strong>Perrine des Racines</strong> — adulte · Veilleurs de l’Arbre — Lanterne émeraude à la ceinture.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-15-3q.png" title="Ouvrir en plein format"><img src="pnj-15-3q.png" width="512" height="512" alt="pnj-15 Maurelle — herboriste · Veilleurs de l’Arbre — Panier d'osier, collier de baies." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-15</span><strong>Maurelle</strong> — herboriste · Veilleurs de l’Arbre — Panier d'osier, collier de baies.</figcaption>
+<figcaption><span class="tag id">pnj-15</span> <strong>Maurelle</strong> — herboriste · Veilleurs de l’Arbre — Panier d'osier, collier de baies.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-16-3q.png" title="Ouvrir en plein format"><img src="pnj-16-3q.png" width="512" height="512" alt="pnj-16 Doyenne Aloïse — doyenne · Veilleurs de l’Arbre — Codex sous le bras, chandelle à la main." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-16</span><strong>Doyenne Aloïse</strong> — doyenne · Veilleurs de l’Arbre — Codex sous le bras, chandelle à la main.</figcaption>
+<figcaption><span class="tag id">pnj-16</span> <strong>Doyenne Aloïse</strong> — doyenne · Veilleurs de l’Arbre — Codex sous le bras, chandelle à la main.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-17-3q.png" title="Ouvrir en plein format"><img src="pnj-17-3q.png" width="512" height="512" alt="pnj-17 Amaury Verdier — noble_robe · Veilleurs de l’Arbre — Bâton de frêne noueux." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-17</span><strong>Amaury Verdier</strong> — noble_robe · Veilleurs de l’Arbre — Bâton de frêne noueux.</figcaption>
+<figcaption><span class="tag id">pnj-17</span> <strong>Amaury Verdier</strong> — noble_robe · Veilleurs de l’Arbre — Bâton de frêne noueux.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-18-3q.png" title="Ouvrir en plein format"><img src="pnj-18-3q.png" width="512" height="512" alt="pnj-18 Ermite Théobald — ermite_courbe · Veilleurs de l’Arbre — Lanterne blanche mate, souvenir noué." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-18</span><strong>Ermite Théobald</strong> — ermite_courbe · Veilleurs de l’Arbre — Lanterne blanche mate, souvenir noué.</figcaption>
+<figcaption><span class="tag id">pnj-18</span> <strong>Ermite Théobald</strong> — ermite_courbe · Veilleurs de l’Arbre — Lanterne blanche mate, souvenir noué.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-19-3q.png" title="Ouvrir en plein format"><img src="pnj-19-3q.png" width="512" height="512" alt="pnj-19 Gervaise l'Accueillante — marchand_rond · Moissonneurs d’Aubier — Cruche à la main, bourse à la ceinture." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-19</span><strong>Gervaise l'Accueillante</strong> — marchand_rond · Moissonneurs d’Aubier — Cruche à la main, bourse à la ceinture.</figcaption>
+<figcaption><span class="tag id">pnj-19</span> <strong>Gervaise l'Accueillante</strong> — marchand_rond · Moissonneurs d’Aubier — Cruche à la main, bourse à la ceinture.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-20-3q.png" title="Ouvrir en plein format"><img src="pnj-20-3q.png" width="512" height="512" alt="pnj-20 Pons le Colporteur — colporteur_bosse · Indépendant — Hotte chargée (pans, casseroles) soudée au dos." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-20</span><strong>Pons le Colporteur</strong> — colporteur_bosse · Indépendant — Hotte chargée (pans, casseroles) soudée au dos.</figcaption>
+<figcaption><span class="tag id">pnj-20</span> <strong>Pons le Colporteur</strong> — colporteur_bosse · Indépendant — Hotte chargée (pans, casseroles) soudée au dos.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-21-3q.png" title="Ouvrir en plein format"><img src="pnj-21-3q.png" width="512" height="512" alt="pnj-21 Mahaut des Chaumes — doyenne · Moissonneurs d’Aubier — Faux sur l'épaule, chapelet de grains." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-21</span><strong>Mahaut des Chaumes</strong> — doyenne · Moissonneurs d’Aubier — Faux sur l'épaule, chapelet de grains.</figcaption>
+<figcaption><span class="tag id">pnj-21</span> <strong>Mahaut des Chaumes</strong> — doyenne · Moissonneurs d’Aubier — Faux sur l'épaule, chapelet de grains.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-22-3q.png" title="Ouvrir en plein format"><img src="pnj-22-3q.png" width="512" height="512" alt="pnj-22 Fulbert — bucheron_large · Moissonneurs d’Aubier — Clé du moulin à la ceinture, sac de farine." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-22</span><strong>Fulbert</strong> — bucheron_large · Moissonneurs d’Aubier — Clé du moulin à la ceinture, sac de farine.</figcaption>
+<figcaption><span class="tag id">pnj-22</span> <strong>Fulbert</strong> — bucheron_large · Moissonneurs d’Aubier — Clé du moulin à la ceinture, sac de farine.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-23-3q.png" title="Ouvrir en plein format"><img src="pnj-23-3q.png" width="512" height="512" alt="pnj-23 Frère Blaisot — moine_encapuchonne · Moissonneurs d’Aubier — Encensoir d'épis à la main." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-23</span><strong>Frère Blaisot</strong> — moine_encapuchonne · Moissonneurs d’Aubier — Encensoir d'épis à la main.</figcaption>
+<figcaption><span class="tag id">pnj-23</span> <strong>Frère Blaisot</strong> — moine_encapuchonne · Moissonneurs d’Aubier — Encensoir d'épis à la main.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-24-3q.png" title="Ouvrir en plein format"><img src="pnj-24-3q.png" width="512" height="512" alt="pnj-24 Barnabé le Fouilleur — mineur_courbe · Oubliés de Pierrefendre — Cordes en bandoulière, sac d'Éclats à la hanche." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-24</span><strong>Barnabé le Fouilleur</strong> — mineur_courbe · Oubliés de Pierrefendre — Cordes en bandoulière, sac d'Éclats à la hanche.</figcaption>
+<figcaption><span class="tag id">pnj-24</span> <strong>Barnabé le Fouilleur</strong> — mineur_courbe · Oubliés de Pierrefendre — Cordes en bandoulière, sac d'Éclats à la hanche.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-25-3q.png" title="Ouvrir en plein format"><img src="pnj-25-3q.png" width="512" height="512" alt="pnj-25 Isabeau des Archives — adulte · Oubliés de Pierrefendre — Lunettes de verre, plume d'oie à la main." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-25</span><strong>Isabeau des Archives</strong> — adulte · Oubliés de Pierrefendre — Lunettes de verre, plume d'oie à la main.</figcaption>
+<figcaption><span class="tag id">pnj-25</span> <strong>Isabeau des Archives</strong> — adulte · Oubliés de Pierrefendre — Lunettes de verre, plume d'oie à la main.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-26-3q.png" title="Ouvrir en plein format"><img src="pnj-26-3q.png" width="512" height="512" alt="pnj-26 Nicaise — marchand_rond · Oubliés de Pierrefendre — Lanterne cuivrée à la ceinture, clef de relais." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-26</span><strong>Nicaise</strong> — marchand_rond · Oubliés de Pierrefendre — Lanterne cuivrée à la ceinture, clef de relais.</figcaption>
+<figcaption><span class="tag id">pnj-26</span> <strong>Nicaise</strong> — marchand_rond · Oubliés de Pierrefendre — Lanterne cuivrée à la ceinture, clef de relais.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-27-3q.png" title="Ouvrir en plein format"><img src="pnj-27-3q.png" width="512" height="512" alt="pnj-27 Grison le Sourd — mineur_courbe · Oubliés de Pierrefendre — Main gantée, ciseau de fouille et sac de toile." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-27</span><strong>Grison le Sourd</strong> — mineur_courbe · Oubliés de Pierrefendre — Main gantée, ciseau de fouille et sac de toile.</figcaption>
+<figcaption><span class="tag id">pnj-27</span> <strong>Grison le Sourd</strong> — mineur_courbe · Oubliés de Pierrefendre — Main gantée, ciseau de fouille et sac de toile.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-28-3q.png" title="Ouvrir en plein format"><img src="pnj-28-3q.png" width="512" height="512" alt="pnj-28 Anselme le Salé — marin_trapu · Confrérie du Fanal — Filet de pêche à la main." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-28</span><strong>Anselme le Salé</strong> — marin_trapu · Confrérie du Fanal — Filet de pêche à la main.</figcaption>
+<figcaption><span class="tag id">pnj-28</span> <strong>Anselme le Salé</strong> — marin_trapu · Confrérie du Fanal — Filet de pêche à la main.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-29-3q.png" title="Ouvrir en plein format"><img src="pnj-29-3q.png" width="512" height="512" alt="pnj-29 Guillemette — adulte · Confrérie du Fanal — Louche en bois à la main." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-29</span><strong>Guillemette</strong> — adulte · Confrérie du Fanal — Louche en bois à la main.</figcaption>
+<figcaption><span class="tag id">pnj-29</span> <strong>Guillemette</strong> — adulte · Confrérie du Fanal — Louche en bois à la main.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-30-3q.png" title="Ouvrir en plein format"><img src="pnj-30-3q.png" width="512" height="512" alt="pnj-30 Frère Mathurin — moine_encapuchonne · Confrérie du Fanal — Lanterne de cuivre à la main." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-30</span><strong>Frère Mathurin</strong> — moine_encapuchonne · Confrérie du Fanal — Lanterne de cuivre à la main.</figcaption>
+<figcaption><span class="tag id">pnj-30</span> <strong>Frère Mathurin</strong> — moine_encapuchonne · Confrérie du Fanal — Lanterne de cuivre à la main.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-31-3q.png" title="Ouvrir en plein format"><img src="pnj-31-3q.png" width="512" height="512" alt="pnj-31 Godefrin le Borgne — marin_trapu · Confrérie du Fanal — Bâton-lanterne à pomme de cuivre." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-31</span><strong>Godefrin le Borgne</strong> — marin_trapu · Confrérie du Fanal — Bâton-lanterne à pomme de cuivre.</figcaption>
+<figcaption><span class="tag id">pnj-31</span> <strong>Godefrin le Borgne</strong> — marin_trapu · Confrérie du Fanal — Bâton-lanterne à pomme de cuivre.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-32-3q.png" title="Ouvrir en plein format"><img src="pnj-32-3q.png" width="512" height="512" alt="pnj-32 Rozenn — garde_elance · Confrérie du Fanal — Longue-vue à la main, arc de veille dans le dos." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-32</span><strong>Rozenn</strong> — garde_elance · Confrérie du Fanal — Longue-vue à la main, arc de veille dans le dos.</figcaption>
+<figcaption><span class="tag id">pnj-32</span> <strong>Rozenn</strong> — garde_elance · Confrérie du Fanal — Longue-vue à la main, arc de veille dans le dos.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-33-3q.png" title="Ouvrir en plein format"><img src="pnj-33-3q.png" width="512" height="512" alt="pnj-33 Tanneguy — bucheron_large · Bûcherons du Silence — Hache courte sur l'épaule." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-33</span><strong>Tanneguy</strong> — bucheron_large · Bûcherons du Silence — Hache courte sur l'épaule.</figcaption>
+<figcaption><span class="tag id">pnj-33</span> <strong>Tanneguy</strong> — bucheron_large · Bûcherons du Silence — Hache courte sur l'épaule.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-34-3q.png" title="Ouvrir en plein format"><img src="pnj-34-3q.png" width="512" height="512" alt="pnj-34 Colomban — bucheron_large · Bûcherons du Silence — Pelle en bois au repos, lanterne émeraude à la ceinture." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-34</span><strong>Colomban</strong> — bucheron_large · Bûcherons du Silence — Pelle en bois au repos, lanterne émeraude à la ceinture.</figcaption>
+<figcaption><span class="tag id">pnj-34</span> <strong>Colomban</strong> — bucheron_large · Bûcherons du Silence — Pelle en bois au repos, lanterne émeraude à la ceinture.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-35-3q.png" title="Ouvrir en plein format"><img src="pnj-35-3q.png" width="512" height="512" alt="pnj-35 Père Goustan — ermite_courbe · Bûcherons du Silence — Bâton noueux, lanterne émeraude à la main." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-35</span><strong>Père Goustan</strong> — ermite_courbe · Bûcherons du Silence — Bâton noueux, lanterne émeraude à la main.</figcaption>
+<figcaption><span class="tag id">pnj-35</span> <strong>Père Goustan</strong> — ermite_courbe · Bûcherons du Silence — Bâton noueux, lanterne émeraude à la main.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-36-3q.png" title="Ouvrir en plein format"><img src="pnj-36-3q.png" width="512" height="512" alt="pnj-36 Judicaël — adulte · Bûcherons du Silence — Cordeau à la ceinture, égoïne de scieur." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-36</span><strong>Judicaël</strong> — adulte · Bûcherons du Silence — Cordeau à la ceinture, égoïne de scieur.</figcaption>
+<figcaption><span class="tag id">pnj-36</span> <strong>Judicaël</strong> — adulte · Bûcherons du Silence — Cordeau à la ceinture, égoïne de scieur.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-37-3q.png" title="Ouvrir en plein format"><img src="pnj-37-3q.png" width="512" height="512" alt="pnj-37 Perrot le Noir — adolescent · Hors-la-loi / sans faction — Poignard à la ceinture, main noire peinte sur la manche." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-37</span><strong>Perrot le Noir</strong> — adolescent · Hors-la-loi / sans faction — Poignard à la ceinture, main noire peinte sur la manche.</figcaption>
+<figcaption><span class="tag id">pnj-37</span> <strong>Perrot le Noir</strong> — adolescent · Hors-la-loi / sans faction — Poignard à la ceinture, main noire peinte sur la manche.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-38-3q.png" title="Ouvrir en plein format"><img src="pnj-38-3q.png" width="512" height="512" alt="pnj-38 Évain — tailleur_elance · Tailleurs de Lumière — Bâton de cristal améthyste mat." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-38</span><strong>Évain</strong> — tailleur_elance · Tailleurs de Lumière — Bâton de cristal améthyste mat.</figcaption>
+<figcaption><span class="tag id">pnj-38</span> <strong>Évain</strong> — tailleur_elance · Tailleurs de Lumière — Bâton de cristal améthyste mat.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-39-3q.png" title="Ouvrir en plein format"><img src="pnj-39-3q.png" width="512" height="512" alt="pnj-39 Oriane — tailleur_elance · Tailleurs de Lumière — Maillet léger à la ceinture, loupe de taille." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-39</span><strong>Oriane</strong> — tailleur_elance · Tailleurs de Lumière — Maillet léger à la ceinture, loupe de taille.</figcaption>
+<figcaption><span class="tag id">pnj-39</span> <strong>Oriane</strong> — tailleur_elance · Tailleurs de Lumière — Maillet léger à la ceinture, loupe de taille.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-40-3q.png" title="Ouvrir en plein format"><img src="pnj-40-3q.png" width="512" height="512" alt="pnj-40 Sœur Bertile — moine_encapuchonne · Tailleurs de Lumière — Lanterne de cristal à la main." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-40</span><strong>Sœur Bertile</strong> — moine_encapuchonne · Tailleurs de Lumière — Lanterne de cristal à la main.</figcaption>
+<figcaption><span class="tag id">pnj-40</span> <strong>Sœur Bertile</strong> — moine_encapuchonne · Tailleurs de Lumière — Lanterne de cristal à la main.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-41-3q.png" title="Ouvrir en plein format"><img src="pnj-41-3q.png" width="512" height="512" alt="pnj-41 Abel le Silex — mineur_courbe · Tailleurs de Lumière — Marteau de géologue, boussole à la ceinture." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-41</span><strong>Abel le Silex</strong> — mineur_courbe · Tailleurs de Lumière — Marteau de géologue, boussole à la ceinture.</figcaption>
+<figcaption><span class="tag id">pnj-41</span> <strong>Abel le Silex</strong> — mineur_courbe · Tailleurs de Lumière — Marteau de géologue, boussole à la ceinture.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-42-3q.png" title="Ouvrir en plein format"><img src="pnj-42-3q.png" width="512" height="512" alt="pnj-42 Aveline du Carreau — adulte · Confrérie du Fanal — Panier de poisson, balance à la ceinture." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-42</span><strong>Aveline du Carreau</strong> — adulte · Confrérie du Fanal — Panier de poisson, balance à la ceinture.</figcaption>
+<figcaption><span class="tag id">pnj-42</span> <strong>Aveline du Carreau</strong> — adulte · Confrérie du Fanal — Panier de poisson, balance à la ceinture.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-43-3q.png" title="Ouvrir en plein format"><img src="pnj-43-3q.png" width="512" height="512" alt="pnj-43 Colart le Panetier — marchand_rond · Moissonneurs / Ordre — Pelle à four, panier de miches." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-43</span><strong>Colart le Panetier</strong> — marchand_rond · Moissonneurs / Ordre — Pelle à four, panier de miches.</figcaption>
+<figcaption><span class="tag id">pnj-43</span> <strong>Colart le Panetier</strong> — marchand_rond · Moissonneurs / Ordre — Pelle à four, panier de miches.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-44-3q.png" title="Ouvrir en plein format"><img src="pnj-44-3q.png" width="512" height="512" alt="pnj-44 Simonne de la Navette — adulte · Ordre de la Vigie — Navette de bois à la main, écheveau de laine à l'épaule." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-44</span><strong>Simonne de la Navette</strong> — adulte · Ordre de la Vigie — Navette de bois à la main, écheveau de laine à l'épaule.</figcaption>
+<figcaption><span class="tag id">pnj-44</span> <strong>Simonne de la Navette</strong> — adulte · Ordre de la Vigie — Navette de bois à la main, écheveau de laine à l'épaule.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-45-3q.png" title="Ouvrir en plein format"><img src="pnj-45-3q.png" width="512" height="512" alt="pnj-45 Guérin le Charron — colosse_forgeron · Ordre de la Vigie — Maillet de charron, roue de bois miniature à la ceinture." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-45</span><strong>Guérin le Charron</strong> — colosse_forgeron · Ordre de la Vigie — Maillet de charron, roue de bois miniature à la ceinture.</figcaption>
+<figcaption><span class="tag id">pnj-45</span> <strong>Guérin le Charron</strong> — colosse_forgeron · Ordre de la Vigie — Maillet de charron, roue de bois miniature à la ceinture.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-46-3q.png" title="Ouvrir en plein format"><img src="pnj-46-3q.png" width="512" height="512" alt="pnj-46 Foulque de la Porte — garde_elance · Ordre de la Vigie — Lance à pennon, corne de garde à la ceinture." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-46</span><strong>Foulque de la Porte</strong> — garde_elance · Ordre de la Vigie — Lance à pennon, corne de garde à la ceinture.</figcaption>
+<figcaption><span class="tag id">pnj-46</span> <strong>Foulque de la Porte</strong> — garde_elance · Ordre de la Vigie — Lance à pennon, corne de garde à la ceinture.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-47-3q.png" title="Ouvrir en plein format"><img src="pnj-47-3q.png" width="512" height="512" alt="pnj-47 Ermessent la Commère — marchand_rond · Indépendant — Cabas à rumeurs, balance de marché." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-47</span><strong>Ermessent la Commère</strong> — marchand_rond · Indépendant — Cabas à rumeurs, balance de marché.</figcaption>
+<figcaption><span class="tag id">pnj-47</span> <strong>Ermessent la Commère</strong> — marchand_rond · Indépendant — Cabas à rumeurs, balance de marché.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-48-3q.png" title="Ouvrir en plein format"><img src="pnj-48-3q.png" width="512" height="512" alt="pnj-48 Denisot le Muletier — adulte · Ordre de la Vigie — Licol de mule à la main, fouet court à la ceinture." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-48</span><strong>Denisot le Muletier</strong> — adulte · Ordre de la Vigie — Licol de mule à la main, fouet court à la ceinture.</figcaption>
+<figcaption><span class="tag id">pnj-48</span> <strong>Denisot le Muletier</strong> — adulte · Ordre de la Vigie — Licol de mule à la main, fouet court à la ceinture.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-49-3q.png" title="Ouvrir en plein format"><img src="pnj-49-3q.png" width="512" height="512" alt="pnj-49 Jacquette la Lavandière — doyenne · Indépendant — Battoir à linge, panier de linge humide." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-49</span><strong>Jacquette la Lavandière</strong> — doyenne · Indépendant — Battoir à linge, panier de linge humide.</figcaption>
+<figcaption><span class="tag id">pnj-49</span> <strong>Jacquette la Lavandière</strong> — doyenne · Indépendant — Battoir à linge, panier de linge humide.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-50-3q.png" title="Ouvrir en plein format"><img src="pnj-50-3q.png" width="512" height="512" alt="pnj-50 Thibaut le Garçon de Ferme — enfant · Moissonneurs d’Aubier — Râteau à la main, panier de légumes." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-50</span><strong>Thibaut le Garçon de Ferme</strong> — enfant · Moissonneurs d’Aubier — Râteau à la main, panier de légumes.</figcaption>
+<figcaption><span class="tag id">pnj-50</span> <strong>Thibaut le Garçon de Ferme</strong> — enfant · Moissonneurs d’Aubier — Râteau à la main, panier de légumes.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-51-3q.png" title="Ouvrir en plein format"><img src="pnj-51-3q.png" width="512" height="512" alt="pnj-51 Mahiet le Saleur — marin_trapu · Confrérie du Fanal — Seau de sel, couteau à saler à la ceinture." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-51</span><strong>Mahiet le Saleur</strong> — marin_trapu · Confrérie du Fanal — Seau de sel, couteau à saler à la ceinture.</figcaption>
+<figcaption><span class="tag id">pnj-51</span> <strong>Mahiet le Saleur</strong> — marin_trapu · Confrérie du Fanal — Seau de sel, couteau à saler à la ceinture.</figcaption>
 </figure>
 <figure class="capture mini">
 <a href="pnj-52-3q.png" title="Ouvrir en plein format"><img src="pnj-52-3q.png" width="512" height="512" alt="pnj-52 Renaud des Hauts-Sapins — bucheron_large · Bûcherons du Silence — Hache longue sur l'épaule, corde de traîne." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag id">pnj-52</span><strong>Renaud des Hauts-Sapins</strong> — bucheron_large · Bûcherons du Silence — Hache longue sur l'épaule, corde de traîne.</figcaption>
+<figcaption><span class="tag id">pnj-52</span> <strong>Renaud des Hauts-Sapins</strong> — bucheron_large · Bûcherons du Silence — Hache longue sur l'épaule, corde de traîne.</figcaption>
 </figure>
 </div>
 </details>
 
 <details open>
-<summary><span class="st">&#127990;</span>Planches par faction<span class="cnt">10 images</span></summary>
-<p class="legende">Planche des 52 (grille 13&times;4) puis une planche par groupe de faction, class&eacute;es par slug <code>faction</code> de <code>dialogue-local.json</code>.</p>
+<summary><span class="st">&#127990;</span>Planches r&eacute;g&eacute;n&eacute;r&eacute;es &mdash; it&eacute;r. 2<span class="cnt">10 images</span></summary>
+<p class="legende">Planche des 52 (grille 13&times;4) puis une planche par groupe de faction, class&eacute;es par slug <code>faction</code> de <code>dialogue-local.json</code> ; les 10 planches sont remplac&eacute;es par la version it&eacute;r. 2 (textures, visages, embl&egrave;mes).</p>
 <div class="duo">
 <figure class="capture">
-<a href="planche-52.png" title="Ouvrir en plein format"><img src="planche-52.png" width="2592" height="914" alt="planche-52 Planche des 52 — grille 13×4 — les 52 modèles dans l'ordre des ids (01–52), rendu 3/4 face, échelle commune, fond neutre, 2592×914." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag fac">planche-52</span><strong>Planche des 52 — grille 13×4</strong> — les 52 modèles dans l'ordre des ids (01–52), rendu 3/4 face, échelle commune, fond neutre, 2592×914.</figcaption>
+<a href="planche-52.png" title="Ouvrir en plein format"><img src="planche-52.png" width="2592" height="914" alt="planche-52 Planche des 52 — grille 13×4 — les 52 modèles dans l'ordre des ids (01–52), rendu 3/4 face, échelle commune, fond neutre, 2592×914, textures enrichies itér. 2." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag fac">planche-52</span> <strong>Planche des 52 — grille 13×4</strong> — les 52 modèles dans l'ordre des ids (01–52), rendu 3/4 face, échelle commune, fond neutre, 2592×914, textures enrichies itér. 2.</figcaption>
 </figure>
 <figure class="capture">
 <a href="planche-ordre-vigie.png" title="Ouvrir en plein format"><img src="planche-ordre-vigie.png" width="1066" height="882" alt="planche-ordre-vigie Ordre de la Vigie — 11 PNJ — pnj-01, 02, 04, 05, 06, 07, 08, 44, 45, 46, 48 ; palette bleu glacier / acier, emblème bouclier." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag fac">planche-ordre-vigie</span><strong>Ordre de la Vigie — 11 PNJ</strong> — pnj-01, 02, 04, 05, 06, 07, 08, 44, 45, 46, 48 ; palette bleu glacier / acier, emblème bouclier.</figcaption>
+<figcaption><span class="tag fac">planche-ordre-vigie</span> <strong>Ordre de la Vigie — 11 PNJ</strong> — pnj-01, 02, 04, 05, 06, 07, 08, 44, 45, 46, 48 ; palette bleu glacier / acier, emblème bouclier.</figcaption>
 </figure>
 <figure class="capture">
 <a href="planche-clan-givre.png" title="Ouvrir en plein format"><img src="planche-clan-givre.png" width="542" height="594" alt="planche-clan-givre Clan du Givre — 4 PNJ — pnj-10, 11, 12, 13 ; palette blanc / glacier, emblème flocon." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag fac">planche-clan-givre</span><strong>Clan du Givre — 4 PNJ</strong> — pnj-10, 11, 12, 13 ; palette blanc / glacier, emblème flocon.</figcaption>
+<figcaption><span class="tag fac">planche-clan-givre</span> <strong>Clan du Givre — 4 PNJ</strong> — pnj-10, 11, 12, 13 ; palette blanc / glacier, emblème flocon.</figcaption>
 </figure>
 <figure class="capture">
 <a href="planche-veilleurs.png" title="Ouvrir en plein format"><img src="planche-veilleurs.png" width="804" height="594" alt="planche-veilleurs Veilleurs de l'Arbre — 5 PNJ — pnj-14, 15, 16, 17, 18 ; palette émeraude / vert sombre, emblème feuille." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag fac">planche-veilleurs</span><strong>Veilleurs de l'Arbre — 5 PNJ</strong> — pnj-14, 15, 16, 17, 18 ; palette émeraude / vert sombre, emblème feuille.</figcaption>
+<figcaption><span class="tag fac">planche-veilleurs</span> <strong>Veilleurs de l'Arbre — 5 PNJ</strong> — pnj-14, 15, 16, 17, 18 ; palette émeraude / vert sombre, emblème feuille.</figcaption>
 </figure>
 <figure class="capture">
 <a href="planche-moissonneurs.png" title="Ouvrir en plein format"><img src="planche-moissonneurs.png" width="804" height="882" alt="planche-moissonneurs Moissonneurs / Ordre — 7 PNJ — pnj-03, 19, 21, 22, 23, 43, 50 ; palette cuivre / jaune, emblème épi." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag fac">planche-moissonneurs</span><strong>Moissonneurs / Ordre — 7 PNJ</strong> — pnj-03, 19, 21, 22, 23, 43, 50 ; palette cuivre / jaune, emblème épi.</figcaption>
+<figcaption><span class="tag fac">planche-moissonneurs</span> <strong>Moissonneurs / Ordre — 7 PNJ</strong> — pnj-03, 19, 21, 22, 23, 43, 50 ; palette cuivre / jaune, emblème épi.</figcaption>
 </figure>
 <figure class="capture">
 <a href="planche-oublies.png" title="Ouvrir en plein format"><img src="planche-oublies.png" width="542" height="594" alt="planche-oublies Oubliés de Pierrefendre — 4 PNJ — pnj-24, 25, 26, 27 ; palette ocre / gris, emblème pierre fêlée." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag fac">planche-oublies</span><strong>Oubliés de Pierrefendre — 4 PNJ</strong> — pnj-24, 25, 26, 27 ; palette ocre / gris, emblème pierre fêlée.</figcaption>
+<figcaption><span class="tag fac">planche-oublies</span> <strong>Oubliés de Pierrefendre — 4 PNJ</strong> — pnj-24, 25, 26, 27 ; palette ocre / gris, emblème pierre fêlée.</figcaption>
 </figure>
 <figure class="capture">
 <a href="planche-fanal.png" title="Ouvrir en plein format"><img src="planche-fanal.png" width="804" height="882" alt="planche-fanal Confrérie du Fanal — 7 PNJ — pnj-28, 29, 30, 31, 32, 42, 51 ; palette bleu nuit / cuivre, emblème lanterne." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag fac">planche-fanal</span><strong>Confrérie du Fanal — 7 PNJ</strong> — pnj-28, 29, 30, 31, 32, 42, 51 ; palette bleu nuit / cuivre, emblème lanterne.</figcaption>
+<figcaption><span class="tag fac">planche-fanal</span> <strong>Confrérie du Fanal — 7 PNJ</strong> — pnj-28, 29, 30, 31, 32, 42, 51 ; palette bleu nuit / cuivre, emblème lanterne.</figcaption>
 </figure>
 <figure class="capture">
 <a href="planche-bucherons.png" title="Ouvrir en plein format"><img src="planche-bucherons.png" width="804" height="594" alt="planche-bucherons Bûcherons du Silence — 5 PNJ — pnj-33, 34, 35, 36, 52 ; palette brun / émeraude terne, emblème hache." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag fac">planche-bucherons</span><strong>Bûcherons du Silence — 5 PNJ</strong> — pnj-33, 34, 35, 36, 52 ; palette brun / émeraude terne, emblème hache.</figcaption>
+<figcaption><span class="tag fac">planche-bucherons</span> <strong>Bûcherons du Silence — 5 PNJ</strong> — pnj-33, 34, 35, 36, 52 ; palette brun / émeraude terne, emblème hache.</figcaption>
 </figure>
 <figure class="capture">
-<a href="planche-tailleurs.png" title="Ouvrir en plein format"><img src="planche-tailleurs.png" width="542" height="594" alt="planche-tailleurs Tailleurs de Lumière — 4 PNJ — pnj-38, 39, 40, 41 ; palette lin / améthyste, emblème cristal." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag fac">planche-tailleurs</span><strong>Tailleurs de Lumière — 4 PNJ</strong> — pnj-38, 39, 40, 41 ; palette lin / améthyste, emblème cristal.</figcaption>
+<a href="planche-tailleurs.png" title="Ouvrir en plein format"><img src="planche-tailleurs.png" width="542" height="594" alt="planche-tailleurs Tailleurs de Lumière — 4 PNJ — pnj-38, 39, 40, 41 ; palette lin / améthyste, emblème cristal. Note : 04/40 restent des silhouettes-colonnes." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag fac">planche-tailleurs</span> <strong>Tailleurs de Lumière — 4 PNJ</strong> — pnj-38, 39, 40, 41 ; palette lin / améthyste, emblème cristal. Note : 04/40 restent des silhouettes-colonnes.</figcaption>
 </figure>
 <figure class="capture">
 <a href="planche-independants-sans-faction.png" title="Ouvrir en plein format"><img src="planche-independants-sans-faction.png" width="804" height="594" alt="planche-independants Indépendants / sans faction — 5 PNJ — pnj-09, 20, 37, 47, 49 ; palette neutre, emblème anneau (ou main noire pour pnj-37)." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag fac">planche-independants</span><strong>Indépendants / sans faction — 5 PNJ</strong> — pnj-09, 20, 37, 47, 49 ; palette neutre, emblème anneau (ou main noire pour pnj-37).</figcaption>
+<figcaption><span class="tag fac">planche-independants</span> <strong>Indépendants / sans faction — 5 PNJ</strong> — pnj-09, 20, 37, 47, 49 ; palette neutre, emblème anneau (ou main noire pour pnj-37).</figcaption>
 </figure>
 </div>
 </details>
 
 <details open>
-<summary><span class="st">&#128260;</span>Turntables &mdash; les 52 PNJ, 17 types de silhouettes<span class="cnt">52 images</span></summary>
-<p class="legende">Un turntable 2048&times;512 par PNJ (4 vues : face, 3/4, dos, autre 3/4), soit les 52 ; les 17 types de silhouettes sont couverts. Les turntables montrent aussi le dos et les accessoires port&eacute;s (hotte, lanterne, embl&egrave;me de faction).</p>
+<summary><span class="st">&#128260;</span>Turntables repr&eacute;sentatifs &mdash; 17 types de silhouettes<span class="cnt">17 images (1 par type)</span></summary>
+<p class="legende">17 turntables 2048&times;512 (4 vues : face, 3/4, dos, autre 3/4), <strong>un par type de silhouette</strong> ; les 17 types sont couverts. Les 52 turntables sont r&eacute;g&eacute;n&eacute;r&eacute;s en it&eacute;r. 2 dans le dossier <code>pnj-custom/</code> ; 17 sont affich&eacute;s ici.</p>
 <div class="duo">
 <figure class="capture wide">
 <a href="pnj-01-turntable.png" title="Ouvrir en plein format"><img src="pnj-01-turntable.png" width="2048" height="512" alt="marchand_rond pnj-01 — Eudes de la Coudraie — 4 vues (face, 3/4, dos, autre 3/4) — Ordre de la Vigie, 0,80×1,74 bloc(s) ; Trousseau de clés à la ceinture, louche en bois." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">marchand_rond</span><strong>pnj-01 — Eudes de la Coudraie</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Ordre de la Vigie, 0,80×1,74 bloc(s) ; Trousseau de clés à la ceinture, louche en bois.</figcaption>
+<figcaption><span class="tag type">marchand_rond</span> <strong>pnj-01 — Eudes de la Coudraie</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Ordre de la Vigie, 0,80×1,74 bloc(s) ; Trousseau de clés à la ceinture, louche en bois.</figcaption>
 </figure>
 <figure class="capture wide">
 <a href="pnj-02-turntable.png" title="Ouvrir en plein format"><img src="pnj-02-turntable.png" width="2048" height="512" alt="colosse_forgeron pnj-02 — Tiburce Ferrand — 4 vues (face, 3/4, dos, autre 3/4) — Ordre de la Vigie, 0,88×2,05 bloc(s) ; Marteau de forgeron à la ceinture, pince." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">colosse_forgeron</span><strong>pnj-02 — Tiburce Ferrand</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Ordre de la Vigie, 0,88×2,05 bloc(s) ; Marteau de forgeron à la ceinture, pince.</figcaption>
+<figcaption><span class="tag type">colosse_forgeron</span> <strong>pnj-02 — Tiburce Ferrand</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Ordre de la Vigie, 0,88×2,05 bloc(s) ; Marteau de forgeron à la ceinture, pince.</figcaption>
 </figure>
 <figure class="capture wide">
 <a href="pnj-03-turntable.png" title="Ouvrir en plein format"><img src="pnj-03-turntable.png" width="2048" height="512" alt="adulte pnj-03 — Alixandre Marot — 4 vues (face, 3/4, dos, autre 3/4) — Moissonneurs / Ordre, 0,60×1,86 bloc(s) ; Registre sous le bras, boulier à la ceinture." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">adulte</span><strong>pnj-03 — Alixandre Marot</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Moissonneurs / Ordre, 0,60×1,86 bloc(s) ; Registre sous le bras, boulier à la ceinture.</figcaption>
+<figcaption><span class="tag type">adulte</span> <strong>pnj-03 — Alixandre Marot</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Moissonneurs / Ordre, 0,60×1,86 bloc(s) ; Registre sous le bras, boulier à la ceinture.</figcaption>
 </figure>
 <figure class="capture wide">
 <a href="pnj-04-turntable.png" title="Ouvrir en plein format"><img src="pnj-04-turntable.png" width="2048" height="512" alt="moine_encapuchonne pnj-04 — Sœur Hersende — 4 vues (face, 3/4, dos, autre 3/4) — Ordre de la Vigie, 0,64×1,92 bloc(s) ; Lanterne à la main, chapelet de cendres." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">moine_encapuchonne</span><strong>pnj-04 — Sœur Hersende</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Ordre de la Vigie, 0,64×1,92 bloc(s) ; Lanterne à la main, chapelet de cendres.</figcaption>
+<figcaption><span class="tag type">moine_encapuchonne</span> <strong>pnj-04 — Sœur Hersende</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Ordre de la Vigie, 0,64×1,92 bloc(s) ; Lanterne à la main, chapelet de cendres.</figcaption>
 </figure>
 <figure class="capture wide">
 <a href="pnj-05-turntable.png" title="Ouvrir en plein format"><img src="pnj-05-turntable.png" width="2048" height="512" alt="garde_elance pnj-05 — Capitaine Odon de Vireloup — 4 vues (face, 3/4, dos, autre 3/4) — Ordre de la Vigie, 0,68×2,10 bloc(s) ; Épée bâtarde au flanc gauche, ceinture dorée." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">garde_elance</span><strong>pnj-05 — Capitaine Odon de Vireloup</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Ordre de la Vigie, 0,68×2,10 bloc(s) ; Épée bâtarde au flanc gauche, ceinture dorée.</figcaption>
+<figcaption><span class="tag type">garde_elance</span> <strong>pnj-05 — Capitaine Odon de Vireloup</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Ordre de la Vigie, 0,68×2,10 bloc(s) ; Épée bâtarde au flanc gauche, ceinture dorée.</figcaption>
 </figure>
 <figure class="capture wide">
 <a href="pnj-06-turntable.png" title="Ouvrir en plein format"><img src="pnj-06-turntable.png" width="2048" height="512" alt="adolescent pnj-06 — Josse — 4 vues (face, 3/4, dos, autre 3/4) — Ordre de la Vigie, 0,55×1,62 bloc(s) ; Brosse à cheval, botte de foin à la ceinture." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">adolescent</span><strong>pnj-06 — Josse</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Ordre de la Vigie, 0,55×1,62 bloc(s) ; Brosse à cheval, botte de foin à la ceinture.</figcaption>
+<figcaption><span class="tag type">adolescent</span> <strong>pnj-06 — Josse</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Ordre de la Vigie, 0,55×1,62 bloc(s) ; Brosse à cheval, botte de foin à la ceinture.</figcaption>
 </figure>
 <figure class="capture wide">
 <a href="pnj-07-turntable.png" title="Ouvrir en plein format"><img src="pnj-07-turntable.png" width="2048" height="512" alt="ancien_voute pnj-07 — Sévaire l'Ancien — 4 vues (face, 3/4, dos, autre 3/4) — Ordre de la Vigie, 0,58×1,70 bloc(s) ; Lanterne-appât à la main." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">ancien_voute</span><strong>pnj-07 — Sévaire l'Ancien</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Ordre de la Vigie, 0,58×1,70 bloc(s) ; Lanterne-appât à la main.</figcaption>
-</figure>
-<figure class="capture wide">
-<a href="pnj-08-turntable.png" title="Ouvrir en plein format"><img src="pnj-08-turntable.png" width="2048" height="512" alt="garde_elance pnj-08 — Sergent Mahaut Brisevent — 4 vues (face, 3/4, dos, autre 3/4) — Ordre de la Vigie, 0,66×2,06 bloc(s) ; Hallebarde, écu de rempart dans le dos." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">garde_elance</span><strong>pnj-08 — Sergent Mahaut Brisevent</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Ordre de la Vigie, 0,66×2,06 bloc(s) ; Hallebarde, écu de rempart dans le dos.</figcaption>
+<figcaption><span class="tag type">ancien_voute</span> <strong>pnj-07 — Sévaire l'Ancien</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Ordre de la Vigie, 0,58×1,70 bloc(s) ; Lanterne-appât à la main.</figcaption>
 </figure>
 <figure class="capture wide">
 <a href="pnj-09-turntable.png" title="Ouvrir en plein format"><img src="pnj-09-turntable.png" width="2048" height="512" alt="doyenne pnj-09 — Mère Clémence — 4 vues (face, 3/4, dos, autre 3/4) — Camp des Réfugiés, 0,60×1,72 bloc(s) ; Trousse de linges et d'herbes à la ceinture." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">doyenne</span><strong>pnj-09 — Mère Clémence</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Camp des Réfugiés, 0,60×1,72 bloc(s) ; Trousse de linges et d'herbes à la ceinture.</figcaption>
+<figcaption><span class="tag type">doyenne</span> <strong>pnj-09 — Mère Clémence</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Camp des Réfugiés, 0,60×1,72 bloc(s) ; Trousse de linges et d'herbes à la ceinture.</figcaption>
 </figure>
 <figure class="capture wide">
 <a href="pnj-10-turntable.png" title="Ouvrir en plein format"><img src="pnj-10-turntable.png" width="2048" height="512" alt="bucheron_large pnj-10 — Aubry du Givre — 4 vues (face, 3/4, dos, autre 3/4) — Clan du Givre, 0,84×1,94 bloc(s) ; Bâton ferré, sac de cuir en bandoulière." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">bucheron_large</span><strong>pnj-10 — Aubry du Givre</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Clan du Givre, 0,84×1,94 bloc(s) ; Bâton ferré, sac de cuir en bandoulière.</figcaption>
+<figcaption><span class="tag type">bucheron_large</span> <strong>pnj-10 — Aubry du Givre</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Clan du Givre, 0,84×1,94 bloc(s) ; Bâton ferré, sac de cuir en bandoulière.</figcaption>
 </figure>
 <figure class="capture wide">
 <a href="pnj-11-turntable.png" title="Ouvrir en plein format"><img src="pnj-11-turntable.png" width="2048" height="512" alt="ermite_courbe pnj-11 — Frère Onfroi — 4 vues (face, 3/4, dos, autre 3/4) — Clan du Givre, 0,56×1,55 bloc(s) ; Lanterne bleue à la main." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">ermite_courbe</span><strong>pnj-11 — Frère Onfroi</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Clan du Givre, 0,56×1,55 bloc(s) ; Lanterne bleue à la main.</figcaption>
-</figure>
-<figure class="capture wide">
-<a href="pnj-12-turntable.png" title="Ouvrir en plein format"><img src="pnj-12-turntable.png" width="2048" height="512" alt="doyenne pnj-12 — Tesseline — 4 vues (face, 3/4, dos, autre 3/4) — Clan du Givre, 0,58×1,70 bloc(s) ; Couteau à poisson, panier à poissons." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">doyenne</span><strong>pnj-12 — Tesseline</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Clan du Givre, 0,58×1,70 bloc(s) ; Couteau à poisson, panier à poissons.</figcaption>
+<figcaption><span class="tag type">ermite_courbe</span> <strong>pnj-11 — Frère Onfroi</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Clan du Givre, 0,56×1,55 bloc(s) ; Lanterne bleue à la main.</figcaption>
 </figure>
 <figure class="capture wide">
 <a href="pnj-13-turntable.png" title="Ouvrir en plein format"><img src="pnj-13-turntable.png" width="2048" height="512" alt="mineur_courbe pnj-13 — Boèce le Cendreux — 4 vues (face, 3/4, dos, autre 3/4) — Clan du Givre, 0,62×1,58 bloc(s) ; Pioche de mineur à l'épaule." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">mineur_courbe</span><strong>pnj-13 — Boèce le Cendreux</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Clan du Givre, 0,62×1,58 bloc(s) ; Pioche de mineur à l'épaule.</figcaption>
-</figure>
-<figure class="capture wide">
-<a href="pnj-14-turntable.png" title="Ouvrir en plein format"><img src="pnj-14-turntable.png" width="2048" height="512" alt="adulte pnj-14 — Perrine des Racines — 4 vues (face, 3/4, dos, autre 3/4) — Veilleurs de l’Arbre, 0,62×1,86 bloc(s) ; Lanterne émeraude à la ceinture." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">adulte</span><strong>pnj-14 — Perrine des Racines</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Veilleurs de l’Arbre, 0,62×1,86 bloc(s) ; Lanterne émeraude à la ceinture.</figcaption>
+<figcaption><span class="tag type">mineur_courbe</span> <strong>pnj-13 — Boèce le Cendreux</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Clan du Givre, 0,62×1,58 bloc(s) ; Pioche de mineur à l'épaule.</figcaption>
 </figure>
 <figure class="capture wide">
 <a href="pnj-15-turntable.png" title="Ouvrir en plein format"><img src="pnj-15-turntable.png" width="2048" height="512" alt="herboriste pnj-15 — Maurelle — 4 vues (face, 3/4, dos, autre 3/4) — Veilleurs de l’Arbre, 0,56×1,68 bloc(s) ; Panier d'osier, collier de baies." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">herboriste</span><strong>pnj-15 — Maurelle</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Veilleurs de l’Arbre, 0,56×1,68 bloc(s) ; Panier d'osier, collier de baies.</figcaption>
-</figure>
-<figure class="capture wide">
-<a href="pnj-16-turntable.png" title="Ouvrir en plein format"><img src="pnj-16-turntable.png" width="2048" height="512" alt="doyenne pnj-16 — Doyenne Aloïse — 4 vues (face, 3/4, dos, autre 3/4) — Veilleurs de l’Arbre, 0,60×1,72 bloc(s) ; Codex sous le bras, chandelle à la main." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">doyenne</span><strong>pnj-16 — Doyenne Aloïse</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Veilleurs de l’Arbre, 0,60×1,72 bloc(s) ; Codex sous le bras, chandelle à la main.</figcaption>
+<figcaption><span class="tag type">herboriste</span> <strong>pnj-15 — Maurelle</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Veilleurs de l’Arbre, 0,56×1,68 bloc(s) ; Panier d'osier, collier de baies.</figcaption>
 </figure>
 <figure class="capture wide">
 <a href="pnj-17-turntable.png" title="Ouvrir en plein format"><img src="pnj-17-turntable.png" width="2048" height="512" alt="noble_robe pnj-17 — Amaury Verdier — 4 vues (face, 3/4, dos, autre 3/4) — Veilleurs de l’Arbre, 0,68×2,02 bloc(s) ; Bâton de frêne noueux." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">noble_robe</span><strong>pnj-17 — Amaury Verdier</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Veilleurs de l’Arbre, 0,68×2,02 bloc(s) ; Bâton de frêne noueux.</figcaption>
-</figure>
-<figure class="capture wide">
-<a href="pnj-18-turntable.png" title="Ouvrir en plein format"><img src="pnj-18-turntable.png" width="2048" height="512" alt="ermite_courbe pnj-18 — Ermite Théobald — 4 vues (face, 3/4, dos, autre 3/4) — Veilleurs de l’Arbre, 0,56×1,52 bloc(s) ; Lanterne blanche mate, souvenir noué." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">ermite_courbe</span><strong>pnj-18 — Ermite Théobald</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Veilleurs de l’Arbre, 0,56×1,52 bloc(s) ; Lanterne blanche mate, souvenir noué.</figcaption>
-</figure>
-<figure class="capture wide">
-<a href="pnj-19-turntable.png" title="Ouvrir en plein format"><img src="pnj-19-turntable.png" width="2048" height="512" alt="marchand_rond pnj-19 — Gervaise l'Accueillante — 4 vues (face, 3/4, dos, autre 3/4) — Moissonneurs d’Aubier, 0,78×1,74 bloc(s) ; Cruche à la main, bourse à la ceinture." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">marchand_rond</span><strong>pnj-19 — Gervaise l'Accueillante</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Moissonneurs d’Aubier, 0,78×1,74 bloc(s) ; Cruche à la main, bourse à la ceinture.</figcaption>
+<figcaption><span class="tag type">noble_robe</span> <strong>pnj-17 — Amaury Verdier</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Veilleurs de l’Arbre, 0,68×2,02 bloc(s) ; Bâton de frêne noueux.</figcaption>
 </figure>
 <figure class="capture wide">
 <a href="pnj-20-turntable.png" title="Ouvrir en plein format"><img src="pnj-20-turntable.png" width="2048" height="512" alt="colporteur_bosse pnj-20 — Pons le Colporteur — 4 vues (face, 3/4, dos, autre 3/4) — Indépendant, 0,72×1,70 bloc(s) ; Hotte chargée (pans, casseroles) soudée au dos." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">colporteur_bosse</span><strong>pnj-20 — Pons le Colporteur</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Indépendant, 0,72×1,70 bloc(s) ; Hotte chargée (pans, casseroles) soudée au dos.</figcaption>
-</figure>
-<figure class="capture wide">
-<a href="pnj-21-turntable.png" title="Ouvrir en plein format"><img src="pnj-21-turntable.png" width="2048" height="512" alt="doyenne pnj-21 — Mahaut des Chaumes — 4 vues (face, 3/4, dos, autre 3/4) — Moissonneurs d’Aubier, 0,62×1,74 bloc(s) ; Faux sur l'épaule, chapelet de grains." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">doyenne</span><strong>pnj-21 — Mahaut des Chaumes</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Moissonneurs d’Aubier, 0,62×1,74 bloc(s) ; Faux sur l'épaule, chapelet de grains.</figcaption>
-</figure>
-<figure class="capture wide">
-<a href="pnj-22-turntable.png" title="Ouvrir en plein format"><img src="pnj-22-turntable.png" width="2048" height="512" alt="bucheron_large pnj-22 — Fulbert — 4 vues (face, 3/4, dos, autre 3/4) — Moissonneurs d’Aubier, 0,84×1,92 bloc(s) ; Clé du moulin à la ceinture, sac de farine." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">bucheron_large</span><strong>pnj-22 — Fulbert</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Moissonneurs d’Aubier, 0,84×1,92 bloc(s) ; Clé du moulin à la ceinture, sac de farine.</figcaption>
-</figure>
-<figure class="capture wide">
-<a href="pnj-23-turntable.png" title="Ouvrir en plein format"><img src="pnj-23-turntable.png" width="2048" height="512" alt="moine_encapuchonne pnj-23 — Frère Blaisot — 4 vues (face, 3/4, dos, autre 3/4) — Moissonneurs d’Aubier, 0,64×1,90 bloc(s) ; Encensoir d'épis à la main." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">moine_encapuchonne</span><strong>pnj-23 — Frère Blaisot</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Moissonneurs d’Aubier, 0,64×1,90 bloc(s) ; Encensoir d'épis à la main.</figcaption>
-</figure>
-<figure class="capture wide">
-<a href="pnj-24-turntable.png" title="Ouvrir en plein format"><img src="pnj-24-turntable.png" width="2048" height="512" alt="mineur_courbe pnj-24 — Barnabé le Fouilleur — 4 vues (face, 3/4, dos, autre 3/4) — Oubliés de Pierrefendre, 0,62×1,60 bloc(s) ; Cordes en bandoulière, sac d'Éclats à la hanche." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">mineur_courbe</span><strong>pnj-24 — Barnabé le Fouilleur</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Oubliés de Pierrefendre, 0,62×1,60 bloc(s) ; Cordes en bandoulière, sac d'Éclats à la hanche.</figcaption>
-</figure>
-<figure class="capture wide">
-<a href="pnj-25-turntable.png" title="Ouvrir en plein format"><img src="pnj-25-turntable.png" width="2048" height="512" alt="adulte pnj-25 — Isabeau des Archives — 4 vues (face, 3/4, dos, autre 3/4) — Oubliés de Pierrefendre, 0,60×1,84 bloc(s) ; Lunettes de verre, plume d'oie à la main." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">adulte</span><strong>pnj-25 — Isabeau des Archives</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Oubliés de Pierrefendre, 0,60×1,84 bloc(s) ; Lunettes de verre, plume d'oie à la main.</figcaption>
-</figure>
-<figure class="capture wide">
-<a href="pnj-26-turntable.png" title="Ouvrir en plein format"><img src="pnj-26-turntable.png" width="2048" height="512" alt="marchand_rond pnj-26 — Nicaise — 4 vues (face, 3/4, dos, autre 3/4) — Oubliés de Pierrefendre, 0,80×1,76 bloc(s) ; Lanterne cuivrée à la ceinture, clef de relais." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">marchand_rond</span><strong>pnj-26 — Nicaise</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Oubliés de Pierrefendre, 0,80×1,76 bloc(s) ; Lanterne cuivrée à la ceinture, clef de relais.</figcaption>
-</figure>
-<figure class="capture wide">
-<a href="pnj-27-turntable.png" title="Ouvrir en plein format"><img src="pnj-27-turntable.png" width="2048" height="512" alt="mineur_courbe pnj-27 — Grison le Sourd — 4 vues (face, 3/4, dos, autre 3/4) — Oubliés de Pierrefendre, 0,64×1,60 bloc(s) ; Main gantée, ciseau de fouille et sac de toile." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">mineur_courbe</span><strong>pnj-27 — Grison le Sourd</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Oubliés de Pierrefendre, 0,64×1,60 bloc(s) ; Main gantée, ciseau de fouille et sac de toile.</figcaption>
+<figcaption><span class="tag type">colporteur_bosse</span> <strong>pnj-20 — Pons le Colporteur</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Indépendant, 0,72×1,70 bloc(s) ; Hotte chargée (pans, casseroles) soudée au dos.</figcaption>
 </figure>
 <figure class="capture wide">
 <a href="pnj-28-turntable.png" title="Ouvrir en plein format"><img src="pnj-28-turntable.png" width="2048" height="512" alt="marin_trapu pnj-28 — Anselme le Salé — 4 vues (face, 3/4, dos, autre 3/4) — Confrérie du Fanal, 0,78×1,78 bloc(s) ; Filet de pêche à la main." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">marin_trapu</span><strong>pnj-28 — Anselme le Salé</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Confrérie du Fanal, 0,78×1,78 bloc(s) ; Filet de pêche à la main.</figcaption>
-</figure>
-<figure class="capture wide">
-<a href="pnj-29-turntable.png" title="Ouvrir en plein format"><img src="pnj-29-turntable.png" width="2048" height="512" alt="adulte pnj-29 — Guillemette — 4 vues (face, 3/4, dos, autre 3/4) — Confrérie du Fanal, 0,62×1,84 bloc(s) ; Louche en bois à la main." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">adulte</span><strong>pnj-29 — Guillemette</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Confrérie du Fanal, 0,62×1,84 bloc(s) ; Louche en bois à la main.</figcaption>
-</figure>
-<figure class="capture wide">
-<a href="pnj-30-turntable.png" title="Ouvrir en plein format"><img src="pnj-30-turntable.png" width="2048" height="512" alt="moine_encapuchonne pnj-30 — Frère Mathurin — 4 vues (face, 3/4, dos, autre 3/4) — Confrérie du Fanal, 0,64×1,90 bloc(s) ; Lanterne de cuivre à la main." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">moine_encapuchonne</span><strong>pnj-30 — Frère Mathurin</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Confrérie du Fanal, 0,64×1,90 bloc(s) ; Lanterne de cuivre à la main.</figcaption>
-</figure>
-<figure class="capture wide">
-<a href="pnj-31-turntable.png" title="Ouvrir en plein format"><img src="pnj-31-turntable.png" width="2048" height="512" alt="marin_trapu pnj-31 — Godefrin le Borgne — 4 vues (face, 3/4, dos, autre 3/4) — Confrérie du Fanal, 0,76×1,74 bloc(s) ; Bâton-lanterne à pomme de cuivre." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">marin_trapu</span><strong>pnj-31 — Godefrin le Borgne</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Confrérie du Fanal, 0,76×1,74 bloc(s) ; Bâton-lanterne à pomme de cuivre.</figcaption>
-</figure>
-<figure class="capture wide">
-<a href="pnj-32-turntable.png" title="Ouvrir en plein format"><img src="pnj-32-turntable.png" width="2048" height="512" alt="garde_elance pnj-32 — Rozenn — 4 vues (face, 3/4, dos, autre 3/4) — Confrérie du Fanal, 0,64×2,02 bloc(s) ; Longue-vue à la main, arc de veille dans le dos." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">garde_elance</span><strong>pnj-32 — Rozenn</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Confrérie du Fanal, 0,64×2,02 bloc(s) ; Longue-vue à la main, arc de veille dans le dos.</figcaption>
-</figure>
-<figure class="capture wide">
-<a href="pnj-33-turntable.png" title="Ouvrir en plein format"><img src="pnj-33-turntable.png" width="2048" height="512" alt="bucheron_large pnj-33 — Tanneguy — 4 vues (face, 3/4, dos, autre 3/4) — Bûcherons du Silence, 0,86×1,96 bloc(s) ; Hache courte sur l'épaule." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">bucheron_large</span><strong>pnj-33 — Tanneguy</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Bûcherons du Silence, 0,86×1,96 bloc(s) ; Hache courte sur l'épaule.</figcaption>
-</figure>
-<figure class="capture wide">
-<a href="pnj-34-turntable.png" title="Ouvrir en plein format"><img src="pnj-34-turntable.png" width="2048" height="512" alt="bucheron_large pnj-34 — Colomban — 4 vues (face, 3/4, dos, autre 3/4) — Bûcherons du Silence, 0,84×1,92 bloc(s) ; Pelle en bois au repos, lanterne émeraude à la ceinture." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">bucheron_large</span><strong>pnj-34 — Colomban</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Bûcherons du Silence, 0,84×1,92 bloc(s) ; Pelle en bois au repos, lanterne émeraude à la ceinture.</figcaption>
-</figure>
-<figure class="capture wide">
-<a href="pnj-35-turntable.png" title="Ouvrir en plein format"><img src="pnj-35-turntable.png" width="2048" height="512" alt="ermite_courbe pnj-35 — Père Goustan — 4 vues (face, 3/4, dos, autre 3/4) — Bûcherons du Silence, 0,56×1,54 bloc(s) ; Bâton noueux, lanterne émeraude à la main." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">ermite_courbe</span><strong>pnj-35 — Père Goustan</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Bûcherons du Silence, 0,56×1,54 bloc(s) ; Bâton noueux, lanterne émeraude à la main.</figcaption>
-</figure>
-<figure class="capture wide">
-<a href="pnj-36-turntable.png" title="Ouvrir en plein format"><img src="pnj-36-turntable.png" width="2048" height="512" alt="adulte pnj-36 — Judicaël — 4 vues (face, 3/4, dos, autre 3/4) — Bûcherons du Silence, 0,64×1,88 bloc(s) ; Cordeau à la ceinture, égoïne de scieur." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">adulte</span><strong>pnj-36 — Judicaël</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Bûcherons du Silence, 0,64×1,88 bloc(s) ; Cordeau à la ceinture, égoïne de scieur.</figcaption>
-</figure>
-<figure class="capture wide">
-<a href="pnj-37-turntable.png" title="Ouvrir en plein format"><img src="pnj-37-turntable.png" width="2048" height="512" alt="adolescent pnj-37 — Perrot le Noir — 4 vues (face, 3/4, dos, autre 3/4) — Hors-la-loi / sans faction, 0,56×1,64 bloc(s) ; Poignard à la ceinture, main noire peinte sur la manche." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">adolescent</span><strong>pnj-37 — Perrot le Noir</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Hors-la-loi / sans faction, 0,56×1,64 bloc(s) ; Poignard à la ceinture, main noire peinte sur la manche.</figcaption>
+<figcaption><span class="tag type">marin_trapu</span> <strong>pnj-28 — Anselme le Salé</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Confrérie du Fanal, 0,78×1,78 bloc(s) ; Filet de pêche à la main.</figcaption>
 </figure>
 <figure class="capture wide">
 <a href="pnj-38-turntable.png" title="Ouvrir en plein format"><img src="pnj-38-turntable.png" width="2048" height="512" alt="tailleur_elance pnj-38 — Évain — 4 vues (face, 3/4, dos, autre 3/4) — Tailleurs de Lumière, 0,60×2,00 bloc(s) ; Bâton de cristal améthyste mat." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">tailleur_elance</span><strong>pnj-38 — Évain</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Tailleurs de Lumière, 0,60×2,00 bloc(s) ; Bâton de cristal améthyste mat.</figcaption>
-</figure>
-<figure class="capture wide">
-<a href="pnj-39-turntable.png" title="Ouvrir en plein format"><img src="pnj-39-turntable.png" width="2048" height="512" alt="tailleur_elance pnj-39 — Oriane — 4 vues (face, 3/4, dos, autre 3/4) — Tailleurs de Lumière, 0,58×1,92 bloc(s) ; Maillet léger à la ceinture, loupe de taille." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">tailleur_elance</span><strong>pnj-39 — Oriane</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Tailleurs de Lumière, 0,58×1,92 bloc(s) ; Maillet léger à la ceinture, loupe de taille.</figcaption>
-</figure>
-<figure class="capture wide">
-<a href="pnj-40-turntable.png" title="Ouvrir en plein format"><img src="pnj-40-turntable.png" width="2048" height="512" alt="moine_encapuchonne pnj-40 — Sœur Bertile — 4 vues (face, 3/4, dos, autre 3/4) — Tailleurs de Lumière, 0,62×1,88 bloc(s) ; Lanterne de cristal à la main." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">moine_encapuchonne</span><strong>pnj-40 — Sœur Bertile</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Tailleurs de Lumière, 0,62×1,88 bloc(s) ; Lanterne de cristal à la main.</figcaption>
-</figure>
-<figure class="capture wide">
-<a href="pnj-41-turntable.png" title="Ouvrir en plein format"><img src="pnj-41-turntable.png" width="2048" height="512" alt="mineur_courbe pnj-41 — Abel le Silex — 4 vues (face, 3/4, dos, autre 3/4) — Tailleurs de Lumière, 0,62×1,56 bloc(s) ; Marteau de géologue, boussole à la ceinture." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">mineur_courbe</span><strong>pnj-41 — Abel le Silex</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Tailleurs de Lumière, 0,62×1,56 bloc(s) ; Marteau de géologue, boussole à la ceinture.</figcaption>
-</figure>
-<figure class="capture wide">
-<a href="pnj-42-turntable.png" title="Ouvrir en plein format"><img src="pnj-42-turntable.png" width="2048" height="512" alt="adulte pnj-42 — Aveline du Carreau — 4 vues (face, 3/4, dos, autre 3/4) — Confrérie du Fanal, 0,60×1,82 bloc(s) ; Panier de poisson, balance à la ceinture." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">adulte</span><strong>pnj-42 — Aveline du Carreau</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Confrérie du Fanal, 0,60×1,82 bloc(s) ; Panier de poisson, balance à la ceinture.</figcaption>
-</figure>
-<figure class="capture wide">
-<a href="pnj-43-turntable.png" title="Ouvrir en plein format"><img src="pnj-43-turntable.png" width="2048" height="512" alt="marchand_rond pnj-43 — Colart le Panetier — 4 vues (face, 3/4, dos, autre 3/4) — Moissonneurs / Ordre, 0,82×1,76 bloc(s) ; Pelle à four, panier de miches." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">marchand_rond</span><strong>pnj-43 — Colart le Panetier</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Moissonneurs / Ordre, 0,82×1,76 bloc(s) ; Pelle à four, panier de miches.</figcaption>
-</figure>
-<figure class="capture wide">
-<a href="pnj-44-turntable.png" title="Ouvrir en plein format"><img src="pnj-44-turntable.png" width="2048" height="512" alt="adulte pnj-44 — Simonne de la Navette — 4 vues (face, 3/4, dos, autre 3/4) — Ordre de la Vigie, 0,60×1,80 bloc(s) ; Navette de bois à la main, écheveau de laine à l'épaule." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">adulte</span><strong>pnj-44 — Simonne de la Navette</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Ordre de la Vigie, 0,60×1,80 bloc(s) ; Navette de bois à la main, écheveau de laine à l'épaule.</figcaption>
-</figure>
-<figure class="capture wide">
-<a href="pnj-45-turntable.png" title="Ouvrir en plein format"><img src="pnj-45-turntable.png" width="2048" height="512" alt="colosse_forgeron pnj-45 — Guérin le Charron — 4 vues (face, 3/4, dos, autre 3/4) — Ordre de la Vigie, 0,86×2,02 bloc(s) ; Maillet de charron, roue de bois miniature à la ceinture." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">colosse_forgeron</span><strong>pnj-45 — Guérin le Charron</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Ordre de la Vigie, 0,86×2,02 bloc(s) ; Maillet de charron, roue de bois miniature à la ceinture.</figcaption>
-</figure>
-<figure class="capture wide">
-<a href="pnj-46-turntable.png" title="Ouvrir en plein format"><img src="pnj-46-turntable.png" width="2048" height="512" alt="garde_elance pnj-46 — Foulque de la Porte — 4 vues (face, 3/4, dos, autre 3/4) — Ordre de la Vigie, 0,68×2,08 bloc(s) ; Lance à pennon, corne de garde à la ceinture." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">garde_elance</span><strong>pnj-46 — Foulque de la Porte</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Ordre de la Vigie, 0,68×2,08 bloc(s) ; Lance à pennon, corne de garde à la ceinture.</figcaption>
-</figure>
-<figure class="capture wide">
-<a href="pnj-47-turntable.png" title="Ouvrir en plein format"><img src="pnj-47-turntable.png" width="2048" height="512" alt="marchand_rond pnj-47 — Ermessent la Commère — 4 vues (face, 3/4, dos, autre 3/4) — Indépendant, 0,80×1,74 bloc(s) ; Cabas à rumeurs, balance de marché." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">marchand_rond</span><strong>pnj-47 — Ermessent la Commère</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Indépendant, 0,80×1,74 bloc(s) ; Cabas à rumeurs, balance de marché.</figcaption>
-</figure>
-<figure class="capture wide">
-<a href="pnj-48-turntable.png" title="Ouvrir en plein format"><img src="pnj-48-turntable.png" width="2048" height="512" alt="adulte pnj-48 — Denisot le Muletier — 4 vues (face, 3/4, dos, autre 3/4) — Ordre de la Vigie, 0,62×1,88 bloc(s) ; Licol de mule à la main, fouet court à la ceinture." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">adulte</span><strong>pnj-48 — Denisot le Muletier</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Ordre de la Vigie, 0,62×1,88 bloc(s) ; Licol de mule à la main, fouet court à la ceinture.</figcaption>
-</figure>
-<figure class="capture wide">
-<a href="pnj-49-turntable.png" title="Ouvrir en plein format"><img src="pnj-49-turntable.png" width="2048" height="512" alt="doyenne pnj-49 — Jacquette la Lavandière — 4 vues (face, 3/4, dos, autre 3/4) — Indépendant, 0,60×1,68 bloc(s) ; Battoir à linge, panier de linge humide." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">doyenne</span><strong>pnj-49 — Jacquette la Lavandière</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Indépendant, 0,60×1,68 bloc(s) ; Battoir à linge, panier de linge humide.</figcaption>
+<figcaption><span class="tag type">tailleur_elance</span> <strong>pnj-38 — Évain</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Tailleurs de Lumière, 0,60×2,00 bloc(s) ; Bâton de cristal améthyste mat.</figcaption>
 </figure>
 <figure class="capture wide">
 <a href="pnj-50-turntable.png" title="Ouvrir en plein format"><img src="pnj-50-turntable.png" width="2048" height="512" alt="enfant pnj-50 — Thibaut le Garçon de Ferme — 4 vues (face, 3/4, dos, autre 3/4) — Moissonneurs d’Aubier, 0,50×1,35 bloc(s) ; Râteau à la main, panier de légumes." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">enfant</span><strong>pnj-50 — Thibaut le Garçon de Ferme</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Moissonneurs d’Aubier, 0,50×1,35 bloc(s) ; Râteau à la main, panier de légumes.</figcaption>
+<figcaption><span class="tag type">enfant</span> <strong>pnj-50 — Thibaut le Garçon de Ferme</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Moissonneurs d’Aubier, 0,50×1,35 bloc(s) ; Râteau à la main, panier de légumes.</figcaption>
 </figure>
-<figure class="capture wide">
-<a href="pnj-51-turntable.png" title="Ouvrir en plein format"><img src="pnj-51-turntable.png" width="2048" height="512" alt="marin_trapu pnj-51 — Mahiet le Saleur — 4 vues (face, 3/4, dos, autre 3/4) — Confrérie du Fanal, 0,76×1,72 bloc(s) ; Seau de sel, couteau à saler à la ceinture." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">marin_trapu</span><strong>pnj-51 — Mahiet le Saleur</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Confrérie du Fanal, 0,76×1,72 bloc(s) ; Seau de sel, couteau à saler à la ceinture.</figcaption>
-</figure>
-<figure class="capture wide">
-<a href="pnj-52-turntable.png" title="Ouvrir en plein format"><img src="pnj-52-turntable.png" width="2048" height="512" alt="bucheron_large pnj-52 — Renaud des Hauts-Sapins — 4 vues (face, 3/4, dos, autre 3/4) — Bûcherons du Silence, 0,84×1,94 bloc(s) ; Hache longue sur l'épaule, corde de traîne." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag type">bucheron_large</span><strong>pnj-52 — Renaud des Hauts-Sapins</strong> — 4 vues (face, 3/4, dos, autre 3/4) — Bûcherons du Silence, 0,84×1,94 bloc(s) ; Hache longue sur l'épaule, corde de traîne.</figcaption>
-</figure>
-
 </div>
 </details>
 </section>
 
 <section id="en-jeu">
-<h2>&#9314; En jeu &mdash; mod&egrave;les (24 captures, build 30, <code>world-passe7</code>)</h2>
-<p class="phrase">Captures r&eacute;elles 1920&times;1080, serveur de test local isol&eacute; (25585), build 30, monde migr&eacute; <code>world-passe7</code>, <code>view-distance=8</code>, PNJ <code>NoAI</code> statiques. S&eacute;lection : 2 vues du Seuil, 12 gros plans requis, 2 extras, 8 p&ocirc;les.</p>
+<h2>&#9314; It&eacute;r. 2 &mdash; enrichissement en jeu (14 gros plans + 9 recaptures, build 32)</h2>
+<p class="phrase">Captures r&eacute;elles de l'it&eacute;r. 2 : serveur de test local isol&eacute; (port 25584), <strong>build 32</strong> (JAR <code>6065464C&hellip;7303</code>), monde migr&eacute; <code>world-passe7</code>, <code>view-distance=8</code>, PNJ <code>NoAI</code> statiques, 1920&times;1080. Total it&eacute;r. 2 : 28 PNG (14 gros plans + 9 recaptures ici, 5 dialogue en &sect;&#9315; ; 1 en 854&times;480, 1 en 3840&times;2160) ; les 22 autres captures v1 <code>pm-*</code> restent consultables en rappel repliable ci-dessous.</p>
 
 <details open>
-<summary><span class="st">&#127984;</span>Le Seuil &mdash; jour et nuit<span class="cnt">2 captures</span></summary>
+<summary><span class="st">&#128100;</span>14 gros plans it&eacute;r. 2 &mdash; visages lisibles 14/14<span class="cnt">14 captures</span></summary>
+<p class="legende">Vue 3/4 face ou face, PNJ custom GeckoLib rendu, aucun villageois vanilla ; <strong>visages 14/14 lisibles</strong> (yeux peints, sourcils, barbe/moustache, joues). Paires diff&eacute;renci&eacute;es en jeu : 01/02 (rond moustachu vs colosse chauve), 04/40 (bleu-gris + lanterne vs ivoire/violet + &eacute;tole), 38/39 (cr&egrave;me brod&eacute; vs ivoire &agrave; lunettes), 45/02 (charron &agrave; casquette bleue vs colosse noirci).</p>
+<div class="duo">
+<figure class="capture">
+<a href="i2-close-pnj-01.png" title="Ouvrir en plein format"><img src="i2-close-pnj-01.png" width="1920" height="1080" alt="ITÉR. 2 pnj-01 Eudes de la Coudraie — visage lisible — marchand_rond · Ordre de la Vigie — visage : yeux, sourcils, moustache brune épaisse, joues rosées ; chemise crème/bleu, tablier de cuir brun clair à 2 poches + emblème, trousseau de clés dorées, louche en bois. Angle/défauts : 3/4 avant gauche (5,1 blocs) ; aucun défaut." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag it2">ITÉR. 2</span> <strong>pnj-01 Eudes de la Coudraie — visage lisible</strong> — marchand_rond · Ordre de la Vigie — visage : yeux, sourcils, moustache brune épaisse, joues rosées ; chemise crème/bleu, tablier de cuir brun clair à 2 poches + emblème, trousseau de clés dorées, louche en bois. Angle/défauts : 3/4 avant gauche (5,1 blocs) ; aucun défaut.</figcaption>
+</figure>
+<figure class="capture">
+<a href="i2-close-pnj-02.png" title="Ouvrir en plein format"><img src="i2-close-pnj-02.png" width="1920" height="1080" alt="ITÉR. 2 pnj-02 Tiburce Ferrand — visage lisible — colosse_forgeron · Ordre de la Vigie — visage : yeux, peau brune, crâne chauve, barbe/moustache noires ; épaules/bras élargis, tablier cuir foncé à reflets acier + boucle, marteau acier clair, avant-bras noircis de suie. Angle/défauts : 3/4 avant droit (5,1 blocs) ; aucun défaut." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag it2">ITÉR. 2</span> <strong>pnj-02 Tiburce Ferrand — visage lisible</strong> — colosse_forgeron · Ordre de la Vigie — visage : yeux, peau brune, crâne chauve, barbe/moustache noires ; épaules/bras élargis, tablier cuir foncé à reflets acier + boucle, marteau acier clair, avant-bras noircis de suie. Angle/défauts : 3/4 avant droit (5,1 blocs) ; aucun défaut.</figcaption>
+</figure>
+<figure class="capture">
+<a href="i2-close-pnj-04.png" title="Ouvrir en plein format"><img src="i2-close-pnj-04.png" width="1920" height="1080" alt="ITÉR. 2 pnj-04 Sœur Hersende — visage lisible — moine_encapuchonne · Ordre de la Vigie — visage : yeux, nez rosé, bouche fine ; coiffe/voile gris, robe bleu-gris pâle à liseré or, collerette, lanterne dorée à hauteur de poitrine. Angle/défauts : 3/4 avant droit (5,1 blocs) ; aucun défaut." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag it2">ITÉR. 2</span> <strong>pnj-04 Sœur Hersende — visage lisible</strong> — moine_encapuchonne · Ordre de la Vigie — visage : yeux, nez rosé, bouche fine ; coiffe/voile gris, robe bleu-gris pâle à liseré or, collerette, lanterne dorée à hauteur de poitrine. Angle/défauts : 3/4 avant droit (5,1 blocs) ; aucun défaut.</figcaption>
+</figure>
+<figure class="capture">
+<a href="i2-close-pnj-07.png" title="Ouvrir en plein format"><img src="i2-close-pnj-07.png" width="1920" height="1080" alt="ITÉR. 2 pnj-07 Sévaire l'Ancien — visage lisible — ancien_voute · Ordre de la Vigie — visage : œil droit + nez visibles, barbe blanche longue (visage partiellement couvert par la barbe/angle, reste lisible) ; cheveux blancs, houppelande bleue à revers or, lanterne-appât orangée. Angle/défauts : 3/4 avant gauche proche (~3,2 blocs)." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag it2">ITÉR. 2</span> <strong>pnj-07 Sévaire l'Ancien — visage lisible</strong> — ancien_voute · Ordre de la Vigie — visage : œil droit + nez visibles, barbe blanche longue (visage partiellement couvert par la barbe/angle, reste lisible) ; cheveux blancs, houppelande bleue à revers or, lanterne-appât orangée. Angle/défauts : 3/4 avant gauche proche (~3,2 blocs).</figcaption>
+</figure>
+<figure class="capture">
+<a href="i2-close-pnj-12.png" title="Ouvrir en plein format"><img src="i2-close-pnj-12.png" width="1920" height="1080" alt="ITÉR. 2 pnj-12 Tesseline — visage lisible — doyenne · Clan du Givre — visage : 2 yeux, sourcils, nez, joues roses, bouche ; coiffe blanche à bandeau bleu, pelisse blanche à motifs bleu glacier, panier et boîte tenus devant. Angle/défauts : 3/4 avant droit (~3,8) ; aucun défaut." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag it2">ITÉR. 2</span> <strong>pnj-12 Tesseline — visage lisible</strong> — doyenne · Clan du Givre — visage : 2 yeux, sourcils, nez, joues roses, bouche ; coiffe blanche à bandeau bleu, pelisse blanche à motifs bleu glacier, panier et boîte tenus devant. Angle/défauts : 3/4 avant droit (~3,8) ; aucun défaut.</figcaption>
+</figure>
+<figure class="capture">
+<a href="i2-close-pnj-15.png" title="Ouvrir en plein format"><img src="i2-close-pnj-15.png" width="1920" height="1080" alt="ITÉR. 2 pnj-15 Maurelle — visage lisible — herboriste · Veilleurs de l’Arbre — visage : yeux derrière lunettes vertes ; chevelure brune, robe verte, tablier clair, panier d'osier. Angle/défauts : 3/4 avant droit (~3,5) ; herbes hautes au premier plan masquent les pieds (décor)." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag it2">ITÉR. 2</span> <strong>pnj-15 Maurelle — visage lisible</strong> — herboriste · Veilleurs de l’Arbre — visage : yeux derrière lunettes vertes ; chevelure brune, robe verte, tablier clair, panier d'osier. Angle/défauts : 3/4 avant droit (~3,5) ; herbes hautes au premier plan masquent les pieds (décor).</figcaption>
+</figure>
+<figure class="capture">
+<a href="i2-close-pnj-20.png" title="Ouvrir en plein format"><img src="i2-close-pnj-20.png" width="1920" height="1080" alt="ITÉR. 2 pnj-20 Pons le Colporteur — visage lisible — colporteur_bosse · Indépendant — visage : yeux, moustache/barbe grise, nez ; grand chapeau à large bord brun, habit gris-bleu à pièces orange/beige, hotte. Angle/défauts : 3/4 avant gauche (5,1) ; barrière en bois au premier plan masque les jambes (décor)." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag it2">ITÉR. 2</span> <strong>pnj-20 Pons le Colporteur — visage lisible</strong> — colporteur_bosse · Indépendant — visage : yeux, moustache/barbe grise, nez ; grand chapeau à large bord brun, habit gris-bleu à pièces orange/beige, hotte. Angle/défauts : 3/4 avant gauche (5,1) ; barrière en bois au premier plan masque les jambes (décor).</figcaption>
+</figure>
+<figure class="capture">
+<a href="i2-close-pnj-31.png" title="Ouvrir en plein format"><img src="i2-close-pnj-31.png" width="1920" height="1080" alt="ITÉR. 2 pnj-31 Godefrin le Borgne — visage lisible — marin_trapu · Confrérie du Fanal — visage : vu de face à travers la fenêtre du logis ; cache-œil noir sur un œil, barbe/cheveux gris ; manteau bleu nuit à emblème, ceinture, lanterne-pomme de cuivre levée. Angle/défauts : face visible seulement par la fenêtre (PNJ en angle derrière la maison) ; la lanterne levée masque le bas du visage." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag it2">ITÉR. 2</span> <strong>pnj-31 Godefrin le Borgne — visage lisible</strong> — marin_trapu · Confrérie du Fanal — visage : vu de face à travers la fenêtre du logis ; cache-œil noir sur un œil, barbe/cheveux gris ; manteau bleu nuit à emblème, ceinture, lanterne-pomme de cuivre levée. Angle/défauts : face visible seulement par la fenêtre (PNJ en angle derrière la maison) ; la lanterne levée masque le bas du visage.</figcaption>
+</figure>
+<figure class="capture">
+<a href="i2-close-pnj-34.png" title="Ouvrir en plein format"><img src="i2-close-pnj-34.png" width="1920" height="1080" alt="ITÉR. 2 pnj-34 Colomban — visage lisible — bucheron_large · Bûcherons du Silence — visage : visage noirci de suie, 2 yeux blancs, sourcils/moustache ; capuche sombre, tablier de cuir à emblème gris/blanc, lanterne émeraude à la ceinture. Angle/défauts : 3/4 avant droit (~3,5) ; aucun défaut." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag it2">ITÉR. 2</span> <strong>pnj-34 Colomban — visage lisible</strong> — bucheron_large · Bûcherons du Silence — visage : visage noirci de suie, 2 yeux blancs, sourcils/moustache ; capuche sombre, tablier de cuir à emblème gris/blanc, lanterne émeraude à la ceinture. Angle/défauts : 3/4 avant droit (~3,5) ; aucun défaut.</figcaption>
+</figure>
+<figure class="capture">
+<a href="i2-close-pnj-38.png" title="Ouvrir en plein format"><img src="i2-close-pnj-38.png" width="1920" height="1080" alt="ITÉR. 2 pnj-38 Évain — visage lisible — tailleur_elance · Tailleurs de Lumière — visage : 2 yeux violet améthyste sur peau pâle ; capuche crème à bandeau or, robe crème à broderies violettes/or, losange violet au bas de robe. Angle/défauts : 3/4 avant droit (~2,5) ; bâton de cristal peu visible (cadrage serré)." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag it2">ITÉR. 2</span> <strong>pnj-38 Évain — visage lisible</strong> — tailleur_elance · Tailleurs de Lumière — visage : 2 yeux violet améthyste sur peau pâle ; capuche crème à bandeau or, robe crème à broderies violettes/or, losange violet au bas de robe. Angle/défauts : 3/4 avant droit (~2,5) ; bâton de cristal peu visible (cadrage serré).</figcaption>
+</figure>
+<figure class="capture">
+<a href="i2-close-pnj-39.png" title="Ouvrir en plein format"><img src="i2-close-pnj-39.png" width="1920" height="1080" alt="ITÉR. 2 pnj-39 Oriane — visage lisible — tailleur_elance · Tailleurs de Lumière — visage : lunettes violettes (verres teintés), sourcils, nez, cheveux bruns en chignon ; robe ivoire à étole violette, sacoche violette, emblème. Angle/défauts : 3/4 avant droit (~3,9) ; aucun défaut." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag it2">ITÉR. 2</span> <strong>pnj-39 Oriane — visage lisible</strong> — tailleur_elance · Tailleurs de Lumière — visage : lunettes violettes (verres teintés), sourcils, nez, cheveux bruns en chignon ; robe ivoire à étole violette, sacoche violette, emblème. Angle/défauts : 3/4 avant droit (~3,9) ; aucun défaut.</figcaption>
+</figure>
+<figure class="capture">
+<a href="i2-close-pnj-40.png" title="Ouvrir en plein format"><img src="i2-close-pnj-40.png" width="1920" height="1080" alt="ITÉR. 2 pnj-40 Sœur Bertile — visage lisible — moine_encapuchonne · Tailleurs de Lumière — visage : yeux, sourcils, joues roses ; voile crème à liseré violet, robe ivoire à bandes violettes. Angle/défauts : 3/4 avant droit (~3,9) ; aucun défaut." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag it2">ITÉR. 2</span> <strong>pnj-40 Sœur Bertile — visage lisible</strong> — moine_encapuchonne · Tailleurs de Lumière — visage : yeux, sourcils, joues roses ; voile crème à liseré violet, robe ivoire à bandes violettes. Angle/défauts : 3/4 avant droit (~3,9) ; aucun défaut.</figcaption>
+</figure>
+<figure class="capture">
+<a href="i2-close-pnj-45.png" title="Ouvrir en plein format"><img src="i2-close-pnj-45.png" width="1920" height="1080" alt="ITÉR. 2 pnj-45 Guérin le Charron — visage lisible — colosse_forgeron · Ordre de la Vigie — visage : yeux, moustache/barbe brune, casquette bleue à liseré or ; tablier de cuir clair à outils (équerre/compas doré, marteau), manches blanches à revers bleus. Angle/défauts : 3/4 avant gauche (~3,3) ; aucun défaut." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag it2">ITÉR. 2</span> <strong>pnj-45 Guérin le Charron — visage lisible</strong> — colosse_forgeron · Ordre de la Vigie — visage : yeux, moustache/barbe brune, casquette bleue à liseré or ; tablier de cuir clair à outils (équerre/compas doré, marteau), manches blanches à revers bleus. Angle/défauts : 3/4 avant gauche (~3,3) ; aucun défaut.</figcaption>
+</figure>
+<figure class="capture">
+<a href="i2-close-pnj-50.png" title="Ouvrir en plein format"><img src="i2-close-pnj-50.png" width="1920" height="1080" alt="ITÉR. 2 pnj-50 Thibaut le Garçon de Ferme — visage lisible — enfant · Moissonneurs d’Aubier — visage : grands yeux, sourcils, bouche ; chapeau de paille, chemise beige trop grande, salopette brune, râteau. Angle/défauts : 3/4 avant gauche (~3,9) ; fleurs/herbes au premier plan (décor)." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag it2">ITÉR. 2</span> <strong>pnj-50 Thibaut le Garçon de Ferme — visage lisible</strong> — enfant · Moissonneurs d’Aubier — visage : grands yeux, sourcils, bouche ; chapeau de paille, chemise beige trop grande, salopette brune, râteau. Angle/défauts : 3/4 avant gauche (~3,9) ; fleurs/herbes au premier plan (décor).</figcaption>
+</figure>
+</div>
+</details>
+
+<details open>
+<summary><span class="st">&#128247;</span>Recaptures &mdash; BOI-01, LAN-01, VAL-01, pnj-31/17/35, Seuil jour/nuit<span class="cnt">9 captures</span></summary>
+<p class="legende">Recaptures cibl&eacute;es pour lever les d&eacute;fauts v1 : BOI-01 (Tanneguy + Renaud), LAN-01 (&Eacute;vain enfin visible), VAL-01 (Pons + Gervaise), pnj-31 de face (cache-&oelig;il), pnj-17 et pnj-35 d&eacute;gag&eacute;s, Seuil jour et nuit refaits.</p>
+<div class="duo">
+<figure class="capture">
+<a href="i2-33-boi.png" title="Ouvrir en plein format"><img src="i2-33-boi.png" width="1920" height="1080" alt="BOI-01 BOI-01, jour — Tanneguy (pnj-33) de face 3/4 — bonnet vert, longue barbe blanche, tunique verte, grande hache levée ; Renaud des Hauts-Sapins (pnj-52) derrière à droite ; bannières vertes, cour et bâti dégagés. Remplace l'ancien cadrage masqué." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag jeu">BOI-01</span> <strong>BOI-01, jour — Tanneguy (pnj-33) de face 3/4</strong> — bonnet vert, longue barbe blanche, tunique verte, grande hache levée ; Renaud des Hauts-Sapins (pnj-52) derrière à droite ; bannières vertes, cour et bâti dégagés. Remplace l'ancien cadrage masqué.</figcaption>
+</figure>
+<figure class="capture">
+<a href="i2-boi-01.png" title="Ouvrir en plein format"><img src="i2-boi-01.png" width="1920" height="1080" alt="BOI-01 BOI-01, jour — Renaud des Hauts-Sapins (pnj-52) de face — yeux, capuche verte, tunique verte/brune, équipement ; Tanneguy de dos à gauche ; cour, bannières et bâtiment dégagés." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag jeu">BOI-01</span> <strong>BOI-01, jour — Renaud des Hauts-Sapins (pnj-52) de face</strong> — yeux, capuche verte, tunique verte/brune, équipement ; Tanneguy de dos à gauche ; cour, bannières et bâtiment dégagés.</figcaption>
+</figure>
+<figure class="capture">
+<a href="i2-lan-01.png" title="Ouvrir en plein format"><img src="i2-lan-01.png" width="1920" height="1080" alt="LAN-01 LAN-01, jour — Évain (pnj-38) de face dans la placette — robe crème brodée violet/or, capuche, staff ; porte et bannières orange ; l'ancien pm-20-lan-01 v1 ne montrait aucun PNJ. Note honnête : le rapport annonce ~5 blocs, la critique itér. 2 lit Évain plus loin (~10 blocs)." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag jeu">LAN-01</span> <strong>LAN-01, jour — Évain (pnj-38) de face dans la placette</strong> — robe crème brodée violet/or, capuche, staff ; porte et bannières orange ; l'ancien pm-20-lan-01 v1 ne montrait aucun PNJ. Note honnête : le rapport annonce ~5 blocs, la critique itér. 2 lit Évain plus loin (~10 blocs).</figcaption>
+</figure>
+<figure class="capture">
+<a href="i2-val-01.png" title="Ouvrir en plein format"><img src="i2-val-01.png" width="1920" height="1080" alt="VAL-01 VAL-01, jour — Pons le Colporteur (pnj-20) et Gervaise (pnj-19) — Pons au premier plan (chapeau large, habit rapiécé) et Gervaise l'Accueillante derrière, au Relais d'Aubier, vue plongeante au-dessus de la barrière." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag jeu">VAL-01</span> <strong>VAL-01, jour — Pons le Colporteur (pnj-20) et Gervaise (pnj-19)</strong> — Pons au premier plan (chapeau large, habit rapiécé) et Gervaise l'Accueillante derrière, au Relais d'Aubier, vue plongeante au-dessus de la barrière.</figcaption>
+</figure>
+<figure class="capture">
+<a href="i2-31-face.png" title="Ouvrir en plein format"><img src="i2-31-face.png" width="1920" height="1080" alt="pnj-31 pnj-31 Godefrin le Borgne — face par la fenêtre — cache-œil noir sur un œil, cheveux/barbe gris, manteau bleu nuit, lanterne à pomme de cuivre ; contrainte décor : PNJ en angle derrière la maison, seule la fenêtre donne la face ; une moitié de visage est hors champ." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag jeu">pnj-31</span> <strong>pnj-31 Godefrin le Borgne — face par la fenêtre</strong> — cache-œil noir sur un œil, cheveux/barbe gris, manteau bleu nuit, lanterne à pomme de cuivre ; contrainte décor : PNJ en angle derrière la maison, seule la fenêtre donne la face ; une moitié de visage est hors champ.</figcaption>
+</figure>
+<figure class="capture">
+<a href="i2-17-degage.png" title="Ouvrir en plein format"><img src="i2-17-degage.png" width="1920" height="1080" alt="pnj-17 pnj-17 Amaury Verdier — visage dégagé — yeux, sourcils, nez, bouche ; robe brune/verte/jaune à écharpe verte, cadre plus dégagé au centre entre deux masses de feuillage (feuillage dense encore au premier plan)." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag jeu">pnj-17</span> <strong>pnj-17 Amaury Verdier — visage dégagé</strong> — yeux, sourcils, nez, bouche ; robe brune/verte/jaune à écharpe verte, cadre plus dégagé au centre entre deux masses de feuillage (feuillage dense encore au premier plan).</figcaption>
+</figure>
+<figure class="capture">
+<a href="i2-35-degage.png" title="Ouvrir en plein format"><img src="i2-35-degage.png" width="1920" height="1080" alt="pnj-35 pnj-35 Père Goustan — décor non masquant — capuche basse verte/brune, longue barbe grise, robe verte/mousse à plaques claires, lanterne ; visage sous la capuche basse, yeux non visibles (conforme au modèle ermite_courbe)." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag jeu">pnj-35</span> <strong>pnj-35 Père Goustan — décor non masquant</strong> — capuche basse verte/brune, longue barbe grise, robe verte/mousse à plaques claires, lanterne ; visage sous la capuche basse, yeux non visibles (conforme au modèle ermite_courbe).</figcaption>
+</figure>
+<figure class="capture">
+<a href="i2-seuil-jour-aerien.png" title="Ouvrir en plein format"><img src="i2-seuil-jour-aerien.png" width="1920" height="1080" alt="SEUIL JOUR Seuil — vue aérienne de jour — place, coffre rouge central, façades, beffroi ; PNJ lointains peu discernables (même cadrage que pm-01 v1) — la lisibilité à 10–20 blocs reste non démontrée." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag jeu">SEUIL JOUR</span> <strong>Seuil — vue aérienne de jour</strong> — place, coffre rouge central, façades, beffroi ; PNJ lointains peu discernables (même cadrage que pm-01 v1) — la lisibilité à 10–20 blocs reste non démontrée.</figcaption>
+</figure>
+<figure class="capture">
+<a href="i2-seuil-nuit.png" title="Ouvrir en plein format"><img src="i2-seuil-nuit.png" width="1920" height="1080" alt="SEUIL NUIT Seuil — même cadrage de nuit — time set midnight : ciel étoilé, place et façades éclairées aux lanternes ; aucun PNJ identifiable à distance." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag jeu">SEUIL NUIT</span> <strong>Seuil — même cadrage de nuit</strong> — time set midnight : ciel étoilé, place et façades éclairées aux lanternes ; aucun PNJ identifiable à distance.</figcaption>
+</figure>
+</div>
+</details>
+
+<details>
+<summary><span class="st">&#128337;</span>Rappel v1 &mdash; captures en jeu build 30<span class="cnt">22 captures historiques</span></summary>
+<p class="legende">Captures v1 conserv&eacute;es comme historique (aucune image supprim&eacute;e) : sans visage peint, cadrages parfois masqu&eacute;s, contrairement aux recaptures it&eacute;r. 2 ci-dessus. Les paires correspondantes se comparent directement : <code>pm-10-close-pnj-01/04</code> en &sect;&#9312;, <code>pm-10-close-pnj-02/07/12/15/20/31/34/38/50</code> vs <code>i2-close-pnj-*</code>, <code>pm-20-boi-01/lan-01/val-01</code> vs <code>i2-*-01</code>.</p>
 <div class="duo">
 <figure class="capture">
 <a href="pm-01-seuil-jour-aerien.png" title="Ouvrir en plein format"><img src="pm-01-seuil-jour-aerien.png" width="1920" height="1080" alt="JOUR Seuil — vue d'ensemble aérienne de jour — cadrage spectateur sur la place dallée, cube rouge de départ au centre ; 1–3 PNJ custom discernables à distance, l'essentiel des 52 PNJ est hors cadre ou à l'intérieur (normal : 8 pôles + Seuil)." loading="lazy" decoding="async"></a>
@@ -690,23 +672,9 @@ footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
 <a href="pm-02-seuil-nuit.png" title="Ouvrir en plein format"><img src="pm-02-seuil-nuit.png" width="1920" height="1080" alt="NUIT Seuil — même cadrage de nuit — time set midnight, place éclairée aux lanternes ; aucun PNJ identifiable à distance, la nuit efface presque tout (critique designer §3.5)." loading="lazy" decoding="async"></a>
 <figcaption><span class="tag jeu">NUIT</span><strong>Seuil — même cadrage de nuit</strong> — time set midnight, place éclairée aux lanternes ; aucun PNJ identifiable à distance, la nuit efface presque tout (critique designer §3.5).</figcaption>
 </figure>
-</div>
-</details>
-
-<details open>
-<summary><span class="st">&#128100;</span>Gros plans 3/4 &mdash; 12 PNJ requis<span class="cnt">12 captures</span></summary>
-<div class="duo">
-<figure class="capture">
-<a href="pm-10-close-pnj-01.png" title="Ouvrir en plein format"><img src="pm-10-close-pnj-01.png" width="1920" height="1080" alt="marchand_rond pnj-01 Eudes de la Coudraie — gros plan 3/4 en jeu — Ordre de la Vigie ; bedaine, tablier de cuir brun à poches, chemise bleue, moustache, souliers jaunes ; à l'entrée de l'auberge. Visage peu lisible (critique §3.2)." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag jeu">marchand_rond</span><strong>pnj-01 Eudes de la Coudraie</strong> — gros plan 3/4 en jeu — Ordre de la Vigie ; bedaine, tablier de cuir brun à poches, chemise bleue, moustache, souliers jaunes ; à l'entrée de l'auberge. Visage peu lisible (critique §3.2).</figcaption>
-</figure>
 <figure class="capture">
 <a href="pm-10-close-pnj-02.png" title="Ouvrir en plein format"><img src="pm-10-close-pnj-02.png" width="1920" height="1080" alt="colosse_forgeron pnj-02 Tiburce Ferrand — gros plan 3/4 en jeu — Ordre de la Vigie ; tablier de cuir, chemise bleue, crâne rasé, barbe sombre, épaules larges devant la forge ; écart de taille avec pnj-01 peu marqué à 5 blocs (critique §3.3)." loading="lazy" decoding="async"></a>
 <figcaption><span class="tag jeu">colosse_forgeron</span><strong>pnj-02 Tiburce Ferrand</strong> — gros plan 3/4 en jeu — Ordre de la Vigie ; tablier de cuir, chemise bleue, crâne rasé, barbe sombre, épaules larges devant la forge ; écart de taille avec pnj-01 peu marqué à 5 blocs (critique §3.3).</figcaption>
-</figure>
-<figure class="capture">
-<a href="pm-10-close-pnj-04.png" title="Ouvrir en plein format"><img src="pm-10-close-pnj-04.png" width="1920" height="1080" alt="moine_encapuchonne pnj-04 Sœur Hersende — gros plan 3/4 en jeu — Ordre de la Vigie ; longue robe de bure bleu pâle rayée, coiffe-voile grise, lanterne portée à hauteur de poitrine, chapelet ; silhouette haute et étroite." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag jeu">moine_encapuchonne</span><strong>pnj-04 Sœur Hersende</strong> — gros plan 3/4 en jeu — Ordre de la Vigie ; longue robe de bure bleu pâle rayée, coiffe-voile grise, lanterne portée à hauteur de poitrine, chapelet ; silhouette haute et étroite.</figcaption>
 </figure>
 <figure class="capture">
 <a href="pm-10-close-pnj-05.png" title="Ouvrir en plein format"><img src="pm-10-close-pnj-05.png" width="1920" height="1080" alt="garde_elance pnj-05 Capitaine Odon de Vireloup — gros plan 3/4 en jeu — Ordre de la Vigie ; cuirasse bleu/gris à plastron et liserés dorés, cape bleu glacier, heaume à bandeau doré, arme au flanc ; haut et droit." loading="lazy" decoding="async"></a>
@@ -744,12 +712,6 @@ footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
 <a href="pm-10-close-pnj-50.png" title="Ouvrir en plein format"><img src="pm-10-close-pnj-50.png" width="1920" height="1080" alt="enfant pnj-50 Thibaut le Garçon de Ferme — gros plan 3/4 en jeu — Moissonneurs d’Aubier ; silhouette nettement plus petite (1,35), chemise de toile beige trop grande, salopette brune, râteau à la main ; dans les champs de VAL-01." loading="lazy" decoding="async"></a>
 <figcaption><span class="tag jeu">enfant</span><strong>pnj-50 Thibaut le Garçon de Ferme</strong> — gros plan 3/4 en jeu — Moissonneurs d’Aubier ; silhouette nettement plus petite (1,35), chemise de toile beige trop grande, salopette brune, râteau à la main ; dans les champs de VAL-01.</figcaption>
 </figure>
-</div>
-</details>
-
-<details open>
-<summary><span class="st">&#10133;</span>Extras &mdash; autres types<span class="cnt">2 captures</span></summary>
-<div class="duo">
 <figure class="capture">
 <a href="pm-10-close-pnj-24.png" title="Ouvrir en plein format"><img src="pm-10-close-pnj-24.png" width="1920" height="1080" alt="mineur_courbe Extra — pnj-24 Barnabé le Fouilleur — casque à lanterne, barbe rousse, tenue ocre poussiéreuse, feu de camp à PIE-01 ; un des visages les mieux réussis (critique §2)." loading="lazy" decoding="async"></a>
 <figcaption><span class="tag jeu">mineur_courbe</span><strong>Extra — pnj-24 Barnabé le Fouilleur</strong> — casque à lanterne, barbe rousse, tenue ocre poussiéreuse, feu de camp à PIE-01 ; un des visages les mieux réussis (critique §2).</figcaption>
@@ -758,12 +720,6 @@ footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
 <a href="pm-11-close-pnj-03.png" title="Ouvrir en plein format"><img src="pm-11-close-pnj-03.png" width="1920" height="1080" alt="adulte Extra — pnj-03 Alixandre Marot — robe bleu-gris à liserés blancs/dorés, chignon auburn, registre sous le bras ; personnage du dialogue en §④." loading="lazy" decoding="async"></a>
 <figcaption><span class="tag jeu">adulte</span><strong>Extra — pnj-03 Alixandre Marot</strong> — robe bleu-gris à liserés blancs/dorés, chignon auburn, registre sous le bras ; personnage du dialogue en §④.</figcaption>
 </figure>
-</div>
-</details>
-
-<details open>
-<summary><span class="st">&#127956;</span>Les 8 p&ocirc;les<span class="cnt">8 captures</span></summary>
-<div class="duo">
 <figure class="capture">
 <a href="pm-20-niv-01.png" title="Ouvrir en plein format"><img src="pm-20-niv-01.png" width="1920" height="1080" alt="pôle NIV-01 — Aubry du Givre (pnj-10) — manteau de fourrure blanche à bordure bleue, bonnet, bâton ferré ; gros plan (~2,5 blocs) devant le refuge, Clan du Givre." loading="lazy" decoding="async"></a>
 <figcaption><span class="tag jeu">pôle</span><strong>NIV-01 — Aubry du Givre (pnj-10)</strong> — manteau de fourrure blanche à bordure bleue, bonnet, bâton ferré ; gros plan (~2,5 blocs) devant le refuge, Clan du Givre.</figcaption>
@@ -799,175 +755,203 @@ footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
 </div>
 </details>
 
-<p class="note">Limites honn&ecirc;tes (critique §3.5 et §3.7) : dans les vues a&eacute;riennes du Seuil (jour/nuit), aucun PNJ n'est identifiable &agrave; distance ; <code>pnj-31</code> est pris de dos ; <code>pm-10-close-pnj-33</code> et <code>pm-20-boi-01</code> sont quasi identiques (6 % de pixels diff&eacute;rents) ; <code>lan-01</code> et <code>val-01</code> ne montrent aucun PNJ identifiable malgr&eacute; le rapport. Bilan de la critique : ~13 gros plans r&eacute;ellement exploitables, pas &laquo; 24 observ&eacute;s, 8/8 p&ocirc;les &raquo;. Les images &eacute;cart&eacute;es (<code>pm-10-close-pnj-33</code>, <code>pm-11-close-pnj-06/17/35</code>) ne sont pas publi&eacute;es ici.</p>
+<p class="note">Limites honn&ecirc;tes (critique it&eacute;r. 2 &sect;3) : <strong>lisibilit&eacute; 10&ndash;20 blocs non d&eacute;montr&eacute;e</strong> &mdash; les 14 gros plans sont &agrave; ~2,5&ndash;5 blocs, et les vues a&eacute;riennes du Seuil (jour/nuit) ne montrent aucun PNJ discernable ; <code>i2-31-face.png</code> ne laisse voir qu'une moiti&eacute; de visage (mur/jamb) ; <code>i2-17-degage.png</code> garde un feuillage dense ; <code>i2-35-degage.png</code> a les yeux cach&eacute;s par la capuche (design) ; premiers plans (barri&egrave;re/herbes/fleurs) sur 12/20/15/50 ; <code>pnj-28</code> n'a toujours aucune capture d&eacute;di&eacute;e ; 14/52 gros plans seulement. Captures faites sur build 32, avant les correctifs build 33.</p>
 </section>
 
 <section id="dialogue">
-<h2>&#9315; Le nouveau dialogue &mdash; portrait r&eacute;el, faction, focus, multi-r&eacute;solutions (11 captures, build 30)</h2>
-<p class="phrase">&Eacute;cran <code>PnjDialogueScreen</code> (build 30, JAR <code>6F0E07BC&hellip;0D32</code>) : portrait r&eacute;el du skin (repli m&eacute;daillon g&eacute;n&eacute;rique non rencontr&eacute;), nom + r&ocirc;le + faction toujours &eacute;crite + embl&egrave;me, corps en carte (3 lignes visuelles max), pagination si &gt; 1 page, actions contextuelles, clavier (<code>&Eacute;chap</code>, <code>Entr&eacute;e/Espace</code>, <code>Tab</code>, <code>&larr;/&rarr;</code>) et souris, responsive 854&times;480 &rarr; 4K.</p>
+<h2>&#9315; Dialogue refondu &mdash; polish it&eacute;r. 2 et rappel v1 (16 captures)</h2>
+<p class="phrase">Polish it&eacute;r. 2 de <code>PnjDialogueScreen</code> (0 changement r&eacute;seau) : bandeau d'en-t&ecirc;te encadr&eacute;, nom agrandi (1,4&times;), filet d'accent, r&ocirc;le plus clair, hint &laquo; &Eacute;chap ferme &middot; &larr;/&rarr; pages &middot; Entr&eacute;e valide &raquo;, halo de focus, portrait enrichi ; responsive 854&times;480 &rarr; 4K retest&eacute; sur le build 32. Pagination testable hors Minecraft (JUnit multi-pages) et sonde FPS <code>[fps-probe]</code> corrig&eacute;e en build 33.</p>
 
 <details open>
-<summary><span class="st">&#128172;</span>Dialogue, focus et non-r&eacute;gression des menus<span class="cnt">6 captures</span></summary>
+<summary><span class="st">&#128172;</span>Dialogue poli &mdash; it&eacute;r. 2 (build 32)<span class="cnt">5 captures</span></summary>
+<div class="duo">
+<figure class="capture">
+<a href="i2-dialogue-pnj03.png" title="Ouvrir en plein format"><img src="i2-dialogue-pnj03.png" width="1920" height="1080" alt="pnj-03 Alixandre Marot — dialogue poli (1920×1080) — bandeau d'en-tête encadré, portrait réel du skin (chignon auburn, robe bleu-gris, emblème épi), nom agrandi 1,4×, filet d'accent sous le titre, rôle « Intendante de la Halle aux Grains », faction « Moissonneurs / Ordre » + épi doré, corps 3 lignes sans troncature, hint « Échap ferme · ←/→ pages · Entrée valide », bouton Fermer avec focus visible (halo cyan). Pas de badge (PNJ sans menu : conforme)." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag dlg">pnj-03</span> <strong>Alixandre Marot — dialogue poli (1920×1080)</strong> — bandeau d'en-tête encadré, portrait réel du skin (chignon auburn, robe bleu-gris, emblème épi), nom agrandi 1,4×, filet d'accent sous le titre, rôle « Intendante de la Halle aux Grains », faction « Moissonneurs / Ordre » + épi doré, corps 3 lignes sans troncature, hint « Échap ferme · ←/→ pages · Entrée valide », bouton Fermer avec focus visible (halo cyan). Pas de badge (PNJ sans menu : conforme).</figcaption>
+</figure>
+<figure class="capture">
+<a href="i2-dialogue-autre-pnj50.png" title="Ouvrir en plein format"><img src="i2-dialogue-autre-pnj50.png" width="1920" height="1080" alt="pnj-50 Thibaut le Garçon de Ferme — autre PNJ — portrait différent (enfant blond, yeux bleus, chapeau de paille, salopette), nom/rôle/faction/textes distincts (« Valet de ferme du relais », « Moissonneurs d'Aubier » + épi), 3 lignes propres, hint, Fermer focalisé ; aucune troncature ni chevauchement ; Échap ferme." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag dlg">pnj-50</span> <strong>Thibaut le Garçon de Ferme — autre PNJ</strong> — portrait différent (enfant blond, yeux bleus, chapeau de paille, salopette), nom/rôle/faction/textes distincts (« Valet de ferme du relais », « Moissonneurs d'Aubier » + épi), 3 lignes propres, hint, Fermer focalisé ; aucune troncature ni chevauchement ; Échap ferme.</figcaption>
+</figure>
+<figure class="capture">
+<a href="i2-dialogue-854x480.png" title="Ouvrir en plein format"><img src="i2-dialogue-854x480.png" width="854" height="480" alt="854×480 Dialogue en 854×480 — panneau entier, portrait/nom/rôle/faction/3 lignes/aide/bouton lisibles, aucune troncature ni chevauchement (texte petit à cette taille, normal)." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag dlg">854×480</span> <strong>Dialogue en 854×480</strong> — panneau entier, portrait/nom/rôle/faction/3 lignes/aide/bouton lisibles, aucune troncature ni chevauchement (texte petit à cette taille, normal).</figcaption>
+</figure>
+<figure class="capture">
+<a href="i2-dialogue-4k.png" title="Ouvrir en plein format"><img src="i2-dialogue-4k.png" width="3840" height="2160" alt="4K Dialogue en 3840×2160 réel — fenêtre redimensionnée (scale 3.0), rendu net, proportions conservées (canvas logique 1280×720), aucun texte coupé ni chevauchement, bouton Fermer focalisé." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag dlg">4K</span> <strong>Dialogue en 3840×2160 réel</strong> — fenêtre redimensionnée (scale 3.0), rendu net, proportions conservées (canvas logique 1280×720), aucun texte coupé ni chevauchement, bouton Fermer focalisé.</figcaption>
+</figure>
+<figure class="capture">
+<a href="i2-marchand-eudes.png" title="Ouvrir en plein format"><img src="i2-marchand-eudes.png" width="1920" height="1080" alt="MARCHAND Marchand Eudes (pnj-01) — MenuScreen direct — ouverture directe du MenuScreen « Auberge des Quatre-Vents » (solde 0, 4 articles avec prix, Acheter, Quantité 1, Fermer), aucun PnjDialogueScreen intermédiaire, aucun double écran ; le MenuScreen reste inchangé (rupture « beau → vieux »)." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag dlg">MARCHAND</span> <strong>Marchand Eudes (pnj-01) — MenuScreen direct</strong> — ouverture directe du MenuScreen « Auberge des Quatre-Vents » (solde 0, 4 articles avec prix, Acheter, Quantité 1, Fermer), aucun PnjDialogueScreen intermédiaire, aucun double écran ; le MenuScreen reste inchangé (rupture « beau → vieux »).</figcaption>
+</figure>
+</div>
+</details>
+
+<details open>
+<summary><span class="st">&#128336;</span>Rappel v1 &mdash; dialogue build 30<span class="cnt">11 captures</span></summary>
 <div class="duo">
 <figure class="capture">
 <a href="pd-01-dialogue-page1.png" title="Ouvrir en plein format"><img src="pd-01-dialogue-page1.png" width="1920" height="1080" alt="pnj-03 Alixandre Marot — dialogue page 1 — portrait réel du skin dans le cadre, nom, rôle « Intendante de la Halle aux Grains », faction « Moissonneurs / Ordre » + épi doré, 3 lignes du catalogue, aide « Échap ferme · Entrée active le bouton », bouton Fermer avec focus visible. 3 lignes = 1 page, pas de pagination." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag dlg">pnj-03</span><strong>Alixandre Marot — dialogue page 1</strong> — portrait réel du skin dans le cadre, nom, rôle « Intendante de la Halle aux Grains », faction « Moissonneurs / Ordre » + épi doré, 3 lignes du catalogue, aide « Échap ferme · Entrée active le bouton », bouton Fermer avec focus visible. 3 lignes = 1 page, pas de pagination.</figcaption>
+<figcaption><span class="tag dlg">pnj-03</span> <strong>Alixandre Marot — dialogue page 1</strong> — portrait réel du skin dans le cadre, nom, rôle « Intendante de la Halle aux Grains », faction « Moissonneurs / Ordre » + épi doré, 3 lignes du catalogue, aide « Échap ferme · Entrée active le bouton », bouton Fermer avec focus visible. 3 lignes = 1 page, pas de pagination.</figcaption>
 </figure>
 <figure class="capture">
 <a href="pd-05-dialogue-autre-pnj.png" title="Ouvrir en plein format"><img src="pd-05-dialogue-autre-pnj.png" width="1920" height="1080" alt="pnj-50 Thibaut le Garçon de Ferme — autre PNJ — portrait enfant blond et chapeau de paille, nom/rôle/texte différents (« Valet de ferme du relais »), faction « Moissonneurs d'Aubier » + épi, bouton Fermer seul." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag dlg">pnj-50</span><strong>Thibaut le Garçon de Ferme — autre PNJ</strong> — portrait enfant blond et chapeau de paille, nom/rôle/texte différents (« Valet de ferme du relais »), faction « Moissonneurs d'Aubier » + épi, bouton Fermer seul.</figcaption>
+<figcaption><span class="tag dlg">pnj-50</span> <strong>Thibaut le Garçon de Ferme — autre PNJ</strong> — portrait enfant blond et chapeau de paille, nom/rôle/texte différents (« Valet de ferme du relais »), faction « Moissonneurs d'Aubier » + épi, bouton Fermer seul.</figcaption>
 </figure>
 <figure class="capture">
-<a href="pd-07b-pnj15-maurelle.png" title="Ouvrir en plein format"><img src="pd-07b-pnj15-maurelle.png" width="1920" height="1080" alt="pnj-15 Maurelle — Page 1/2, badge et boutons — portrait réel d'herboriste, faction « Veilleurs de l'Arbre » + arbre/feuille, badge « Donneur de quêtes » vert, 3 lignes, chevrons « ← Page 1/2 → », boutons Fermer / Continuer (focus par défaut) / Quêtes (primaire). Capture build 30 : le menu s'ouvrait en repli car le point maurelle était à 9,82 blocs (corrigé à 0,71 bloc dans le build 31 en cours de validation)." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag dlg">pnj-15</span><strong>Maurelle — Page 1/2, badge et boutons</strong> — portrait réel d'herboriste, faction « Veilleurs de l'Arbre » + arbre/feuille, badge « Donneur de quêtes » vert, 3 lignes, chevrons « ← Page 1/2 → », boutons Fermer / Continuer (focus par défaut) / Quêtes (primaire). Capture build 30 : le menu s'ouvrait en repli car le point maurelle était à 9,82 blocs (corrigé à 0,71 bloc dans le build 31 en cours de validation).</figcaption>
+<a href="pd-07b-pnj15-maurelle.png" title="Ouvrir en plein format"><img src="pd-07b-pnj15-maurelle.png" width="1920" height="1080" alt="pnj-15 Maurelle — Page 1/2, badge et boutons — portrait réel d'herboriste, faction « Veilleurs de l'Arbre » + arbre/feuille, badge « Donneur de quêtes » vert, 3 lignes, chevrons « ← Page 1/2 → », boutons Fermer / Continuer (focus par défaut) / Quêtes (primaire). Capture build 30 : le menu s'ouvrait en repli car le point maurelle était à 9,82 blocs (corrigé à 0,71 bloc en itér. 2)." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag dlg">pnj-15</span> <strong>Maurelle — Page 1/2, badge et boutons</strong> — portrait réel d'herboriste, faction « Veilleurs de l'Arbre » + arbre/feuille, badge « Donneur de quêtes » vert, 3 lignes, chevrons « ← Page 1/2 → », boutons Fermer / Continuer (focus par défaut) / Quêtes (primaire). Capture build 30 : le menu s'ouvrait en repli car le point maurelle était à 9,82 blocs (corrigé à 0,71 bloc en itér. 2).</figcaption>
 </figure>
 <figure class="capture">
 <a href="pd-02b-focus-tab.png" title="Ouvrir en plein format"><img src="pd-02b-focus-tab.png" width="1920" height="1080" alt="FOCUS Focus clavier après Tab — sur pnj-15 Maurelle, Tab déplace le focus de Continuer vers Quêtes (liseré accent visible sur Quêtes, Continuer redevenu sombre)." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag dlg">FOCUS</span><strong>Focus clavier après Tab</strong> — sur pnj-15 Maurelle, Tab déplace le focus de Continuer vers Quêtes (liseré accent visible sur Quêtes, Continuer redevenu sombre).</figcaption>
+<figcaption><span class="tag dlg">FOCUS</span> <strong>Focus clavier après Tab</strong> — sur pnj-15 Maurelle, Tab déplace le focus de Continuer vers Quêtes (liseré accent visible sur Quêtes, Continuer redevenu sombre).</figcaption>
 </figure>
 <figure class="capture">
 <a href="pd-06-marchand-eudes.png" title="Ouvrir en plein format"><img src="pd-06-marchand-eudes.png" width="1920" height="1080" alt="MARCHAND Non-régression — marchand Eudes (pnj-01) — ouverture directe du MenuScreen « Auberge des Quatre-Vents » (4 articles avec prix, solde, quantité, Fermer) ; aucun écran de dialogue intermédiaire, aucun double écran." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag dlg">MARCHAND</span><strong>Non-régression — marchand Eudes (pnj-01)</strong> — ouverture directe du MenuScreen « Auberge des Quatre-Vents » (4 articles avec prix, solde, quantité, Fermer) ; aucun écran de dialogue intermédiaire, aucun double écran.</figcaption>
+<figcaption><span class="tag dlg">MARCHAND</span> <strong>Non-régression — marchand Eudes (pnj-01)</strong> — ouverture directe du MenuScreen « Auberge des Quatre-Vents » (4 articles avec prix, solde, quantité, Fermer) ; aucun écran de dialogue intermédiaire, aucun double écran.</figcaption>
 </figure>
 <figure class="capture">
 <a href="pd-07-quetes-gervaise.png" title="Ouvrir en plein format"><img src="pd-07-quetes-gervaise.png" width="1920" height="1080" alt="QUÊTES Non-régression — quêtes Gervaise (pnj-19) — ouverture directe du MenuScreen Quêtes (entrées « Le sel des mares », « La brume des quais », badges « à accepter » / « En cours », boutons Accepter/Récupérer, pagination, Fermer) ; aucun double écran." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag dlg">QUÊTES</span><strong>Non-régression — quêtes Gervaise (pnj-19)</strong> — ouverture directe du MenuScreen Quêtes (entrées « Le sel des mares », « La brume des quais », badges « à accepter » / « En cours », boutons Accepter/Récupérer, pagination, Fermer) ; aucun double écran.</figcaption>
+<figcaption><span class="tag dlg">QUÊTES</span> <strong>Non-régression — quêtes Gervaise (pnj-19)</strong> — ouverture directe du MenuScreen Quêtes (entrées « Le sel des mares », « La brume des quais », badges « à accepter » / « En cours », boutons Accepter/Récupérer, pagination, Fermer) ; aucun double écran.</figcaption>
 </figure>
-</div>
-</details>
-
-<details open>
-<summary><span class="st">&#128421;</span>Multi-r&eacute;solutions &mdash; 854&times;480 et 3840&times;2160<span class="cnt">2 captures</span></summary>
-<div class="duo">
 <figure class="capture">
 <a href="pd-08-dialogue-854x480.png" title="Ouvrir en plein format"><img src="pd-08-dialogue-854x480.png" width="854" height="480" alt="854×480 Dialogue en 854×480 — panneau proportionné, portrait/nom/rôle/faction/3 lignes/aide/bouton Fermer lisibles, aucune troncature ni chevauchement." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag dlg">854×480</span><strong>Dialogue en 854×480</strong> — panneau proportionné, portrait/nom/rôle/faction/3 lignes/aide/bouton Fermer lisibles, aucune troncature ni chevauchement.</figcaption>
+<figcaption><span class="tag dlg">854×480</span> <strong>Dialogue en 854×480</strong> — panneau proportionné, portrait/nom/rôle/faction/3 lignes/aide/bouton Fermer lisibles, aucune troncature ni chevauchement.</figcaption>
 </figure>
 <figure class="capture">
-<a href="pd-09-dialogue-4k.png" title="Ouvrir en plein format"><img src="pd-09-dialogue-4k.png" width="3840" height="2160" alt="4K Dialogue en 3840×2160 — rendu net, mêmes proportions (canvas logique 1280×720), aucun texte coupé ni chevauchement. Note honnête : 4K obtenu par redimensionnement d'un bureau 1920×1080 (critique §5)." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag dlg">4K</span><strong>Dialogue en 3840×2160</strong> — rendu net, mêmes proportions (canvas logique 1280×720), aucun texte coupé ni chevauchement. Note honnête : 4K obtenu par redimensionnement d'un bureau 1920×1080 (critique §5).</figcaption>
+<a href="pd-09-dialogue-4k.png" title="Ouvrir en plein format"><img src="pd-09-dialogue-4k.png" width="3840" height="2160" alt="4K Dialogue en 3840×2160 — rendu net, mêmes proportions (canvas logique 1280×720), aucun texte coupé ni chevauchement. Note honnête : 4K obtenu par redimensionnement d'un bureau 1920×1080 (critique v1)." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag dlg">4K</span> <strong>Dialogue en 3840×2160</strong> — rendu net, mêmes proportions (canvas logique 1280×720), aucun texte coupé ni chevauchement. Note honnête : 4K obtenu par redimensionnement d'un bureau 1920×1080 (critique v1).</figcaption>
+</figure>
+<figure class="capture">
+<a href="pd-10a-portrait-pnj06.png" title="Ouvrir en plein format"><img src="pd-10a-portrait-pnj06.png" width="1920" height="1080" alt="pnj-06 Portrait — Josse — bonnet brun, gilet bleu, faction Ordre de la Vigie + bouclier ; portrait réel de skin (la critique v1 le lit comme un buste sans visage)." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag dlg">pnj-06</span> <strong>Portrait — Josse</strong> — bonnet brun, gilet bleu, faction Ordre de la Vigie + bouclier ; portrait réel de skin (la critique v1 le lit comme un buste sans visage).</figcaption>
+</figure>
+<figure class="capture">
+<a href="pd-10b-portrait-pnj44.png" title="Ouvrir en plein format"><img src="pd-10b-portrait-pnj44.png" width="1920" height="1080" alt="pnj-44 Portrait — Simonne de la Navette — chignon brun, tenue bleu/blanc, faction Ordre de la Vigie + bouclier ; portrait réel (buste sans visage selon la critique v1)." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag dlg">pnj-44</span> <strong>Portrait — Simonne de la Navette</strong> — chignon brun, tenue bleu/blanc, faction Ordre de la Vigie + bouclier ; portrait réel (buste sans visage selon la critique v1).</figcaption>
+</figure>
+<figure class="capture">
+<a href="pd-10c-portrait-pnj12.png" title="Ouvrir en plein format"><img src="pd-10c-portrait-pnj12.png" width="1920" height="1080" alt="pnj-12 Portrait — Tesseline — coiffe bleu pâle, tenue de pêche, faction Clan du Givre + flocon ; portrait réel (buste sans visage selon la critique v1)." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag dlg">pnj-12</span> <strong>Portrait — Tesseline</strong> — coiffe bleu pâle, tenue de pêche, faction Clan du Givre + flocon ; portrait réel (buste sans visage selon la critique v1).</figcaption>
 </figure>
 </div>
 </details>
 
-<details open>
-<summary><span class="st">&#128100;</span>Portraits r&eacute;els &mdash; pnj-06, pnj-44, pnj-12<span class="cnt">3 captures</span></summary>
-<div class="trio">
-<figure class="capture">
-<a href="pd-10a-portrait-pnj06.png" title="Ouvrir en plein format"><img src="pd-10a-portrait-pnj06.png" width="1920" height="1080" alt="pnj-06 Portrait — Josse — bonnet brun, gilet bleu, faction Ordre de la Vigie + bouclier ; portrait réel de skin (la critique §3.2 le lit comme un buste sans visage)." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag dlg">pnj-06</span><strong>Portrait — Josse</strong> — bonnet brun, gilet bleu, faction Ordre de la Vigie + bouclier ; portrait réel de skin (la critique §3.2 le lit comme un buste sans visage).</figcaption>
-</figure>
-<figure class="capture">
-<a href="pd-10b-portrait-pnj44.png" title="Ouvrir en plein format"><img src="pd-10b-portrait-pnj44.png" width="1920" height="1080" alt="pnj-44 Portrait — Simonne de la Navette — chignon brun, tenue bleu/blanc, faction Ordre de la Vigie + bouclier ; portrait réel (buste sans visage selon la critique §3.2)." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag dlg">pnj-44</span><strong>Portrait — Simonne de la Navette</strong> — chignon brun, tenue bleu/blanc, faction Ordre de la Vigie + bouclier ; portrait réel (buste sans visage selon la critique §3.2).</figcaption>
-</figure>
-<figure class="capture">
-<a href="pd-10c-portrait-pnj12.png" title="Ouvrir en plein format"><img src="pd-10c-portrait-pnj12.png" width="1920" height="1080" alt="pnj-12 Portrait — Tesseline — coiffe bleu pâle, tenue de pêche, faction Clan du Givre + flocon ; portrait réel (buste sans visage selon la critique §3.2)." loading="lazy" decoding="async"></a>
-<figcaption><span class="tag dlg">pnj-12</span><strong>Portrait — Tesseline</strong> — coiffe bleu pâle, tenue de pêche, faction Clan du Givre + flocon ; portrait réel (buste sans visage selon la critique §3.2).</figcaption>
-</figure>
-</div>
-</details>
-
-<p class="note">Limites honn&ecirc;tes (critique §3.10 &agrave; §3.13) : hi&eacute;rarchie perfectible (nom &agrave; peine plus grand que le corps, r&ocirc;le et faction petits, moiti&eacute; droite d'en-t&ecirc;te vide) ; palette bleu acier/nuit livr&eacute;e au lieu d'or/bois de la spec ; rupture avec l'ancien <code>MenuScreen</code> (env. 350&times;190 px) ; 17/19 PNJ &agrave; menu ouvrent directement <code>MenuScreen</code>, donc badge et bouton Marchand/Qu&ecirc;tes ne s'observent qu'en repli (cas <code>pnj-15</code> Maurelle) ; pagination vue que sur <code>pnj-15</code> (seuls <code>pnj-15</code> et <code>pnj-35</code> ont 4 lignes) ; erreur &laquo; Menu indisponible pour l'instant. &raquo; sans ic&ocirc;ne. L'&eacute;cart du point de menu <code>maurelle</code> (9,82 blocs) est corrig&eacute; &agrave; 0,71 bloc dans le build 31 en cours de validation (avec 8 marchands align&eacute;s) : les captures de cette page restent celles du build 30, non rejou&eacute;es apr&egrave;s correctif.</p>
+<p class="note">Limites honn&ecirc;tes : polish r&eacute;el mais pas de palier structurel &mdash; moiti&eacute; droite de l'en-t&ecirc;te vide pour les 33 PNJ sans menu (aucun badge captur&eacute; en it&eacute;r. 2), <code>MenuScreen</code> inchang&eacute; (~350&times;190 px, texte 8 px, rupture &laquo; beau &rarr; vieux &raquo;), pagination rare (2 PNJ sur 52 &agrave; 4 lignes : <code>pnj-15</code> et <code>pnj-35</code>), aucune capture it&eacute;r. 2 de page 2 / &laquo; Page X/Y &raquo; / badge / erreur ; multi-pages valid&eacute; en JUnit seulement ; <code>Fermer</code> reste l'action la plus lumineuse pour 33/52 PNJ. Correctif du point <code>maurelle</code> (9,82 &rarr; 0,71 bloc) et des 7 points hors port&eacute;e + 8 marchands align&eacute;s : test JUnit ajout&eacute;, non rejou&eacute; en jeu sur build 33.</p>
 </section>
 
 <section id="tableau">
 <h2>&#9316; Tableau des 52 PNJ</h2>
-<p class="phrase">Source : <code>docs/design/pnj-dialogues-skins.md</code> &sect;3 (52/52 uniques ; 17/17 types utilis&eacute;s ; aucun nom, r&ocirc;le, faction, ligne ni position modifi&eacute;). Colonnes : id, nom, type de silhouette, faction, accessoire cl&eacute;.</p>
+<p class="phrase">Source : <code>docs/design/pnj-dialogues-skins.md</code> &sect;3 (52/52 uniques ; 17/17 types utilis&eacute;s ; aucun nom, r&ocirc;le, faction, ligne ni position modifi&eacute;). Colonnes : id, nom, type de silhouette, faction.</p>
 <div class="tbl-wrap">
 <table>
-<thead><tr><th>id</th><th>nom</th><th>type de silhouette</th><th>faction</th><th>accessoire cl&eacute;</th></tr></thead>
+<thead><tr><th>id</th><th>nom</th><th>type de silhouette</th><th>faction</th></tr></thead>
 <tbody>
-<tr><td><code>pnj-01</code></td><td><strong>Eudes de la Coudraie</strong></td><td>marchand_rond</td><td>Ordre de la Vigie</td><td>Trousseau de clés à la ceinture, louche en bois</td></tr>
-<tr><td><code>pnj-02</code></td><td><strong>Tiburce Ferrand</strong></td><td>colosse_forgeron</td><td>Ordre de la Vigie</td><td>Marteau de forgeron à la ceinture, pince</td></tr>
-<tr><td><code>pnj-03</code></td><td><strong>Alixandre Marot</strong></td><td>adulte</td><td>Moissonneurs / Ordre</td><td>Registre sous le bras, boulier à la ceinture</td></tr>
-<tr><td><code>pnj-04</code></td><td><strong>Sœur Hersende</strong></td><td>moine_encapuchonne</td><td>Ordre de la Vigie</td><td>Lanterne à la main, chapelet de cendres</td></tr>
-<tr><td><code>pnj-05</code></td><td><strong>Capitaine Odon de Vireloup</strong></td><td>garde_elance</td><td>Ordre de la Vigie</td><td>Épée bâtarde au flanc gauche, ceinture dorée</td></tr>
-<tr><td><code>pnj-06</code></td><td><strong>Josse</strong></td><td>adolescent</td><td>Ordre de la Vigie</td><td>Brosse à cheval, botte de foin à la ceinture</td></tr>
-<tr><td><code>pnj-07</code></td><td><strong>Sévaire l'Ancien</strong></td><td>ancien_voute</td><td>Ordre de la Vigie</td><td>Lanterne-appât à la main</td></tr>
-<tr><td><code>pnj-08</code></td><td><strong>Sergent Mahaut Brisevent</strong></td><td>garde_elance</td><td>Ordre de la Vigie</td><td>Hallebarde, écu de rempart dans le dos</td></tr>
-<tr><td><code>pnj-09</code></td><td><strong>Mère Clémence</strong></td><td>doyenne</td><td>Camp des Réfugiés</td><td>Trousse de linges et d'herbes à la ceinture</td></tr>
-<tr><td><code>pnj-10</code></td><td><strong>Aubry du Givre</strong></td><td>bucheron_large</td><td>Clan du Givre</td><td>Bâton ferré, sac de cuir en bandoulière</td></tr>
-<tr><td><code>pnj-11</code></td><td><strong>Frère Onfroi</strong></td><td>ermite_courbe</td><td>Clan du Givre</td><td>Lanterne bleue à la main</td></tr>
-<tr><td><code>pnj-12</code></td><td><strong>Tesseline</strong></td><td>doyenne</td><td>Clan du Givre</td><td>Couteau à poisson, panier à poissons</td></tr>
-<tr><td><code>pnj-13</code></td><td><strong>Boèce le Cendreux</strong></td><td>mineur_courbe</td><td>Clan du Givre</td><td>Pioche de mineur à l'épaule</td></tr>
-<tr><td><code>pnj-14</code></td><td><strong>Perrine des Racines</strong></td><td>adulte</td><td>Veilleurs de l’Arbre</td><td>Lanterne émeraude à la ceinture</td></tr>
-<tr><td><code>pnj-15</code></td><td><strong>Maurelle</strong></td><td>herboriste</td><td>Veilleurs de l’Arbre</td><td>Panier d'osier, collier de baies</td></tr>
-<tr><td><code>pnj-16</code></td><td><strong>Doyenne Aloïse</strong></td><td>doyenne</td><td>Veilleurs de l’Arbre</td><td>Codex sous le bras, chandelle à la main</td></tr>
-<tr><td><code>pnj-17</code></td><td><strong>Amaury Verdier</strong></td><td>noble_robe</td><td>Veilleurs de l’Arbre</td><td>Bâton de frêne noueux</td></tr>
-<tr><td><code>pnj-18</code></td><td><strong>Ermite Théobald</strong></td><td>ermite_courbe</td><td>Veilleurs de l’Arbre</td><td>Lanterne blanche mate, souvenir noué</td></tr>
-<tr><td><code>pnj-19</code></td><td><strong>Gervaise l'Accueillante</strong></td><td>marchand_rond</td><td>Moissonneurs d’Aubier</td><td>Cruche à la main, bourse à la ceinture</td></tr>
-<tr><td><code>pnj-20</code></td><td><strong>Pons le Colporteur</strong></td><td>colporteur_bosse</td><td>Indépendant</td><td>Hotte chargée (pans, casseroles) soudée au dos</td></tr>
-<tr><td><code>pnj-21</code></td><td><strong>Mahaut des Chaumes</strong></td><td>doyenne</td><td>Moissonneurs d’Aubier</td><td>Faux sur l'épaule, chapelet de grains</td></tr>
-<tr><td><code>pnj-22</code></td><td><strong>Fulbert</strong></td><td>bucheron_large</td><td>Moissonneurs d’Aubier</td><td>Clé du moulin à la ceinture, sac de farine</td></tr>
-<tr><td><code>pnj-23</code></td><td><strong>Frère Blaisot</strong></td><td>moine_encapuchonne</td><td>Moissonneurs d’Aubier</td><td>Encensoir d'épis à la main</td></tr>
-<tr><td><code>pnj-24</code></td><td><strong>Barnabé le Fouilleur</strong></td><td>mineur_courbe</td><td>Oubliés de Pierrefendre</td><td>Cordes en bandoulière, sac d'Éclats à la hanche</td></tr>
-<tr><td><code>pnj-25</code></td><td><strong>Isabeau des Archives</strong></td><td>adulte</td><td>Oubliés de Pierrefendre</td><td>Lunettes de verre, plume d'oie à la main</td></tr>
-<tr><td><code>pnj-26</code></td><td><strong>Nicaise</strong></td><td>marchand_rond</td><td>Oubliés de Pierrefendre</td><td>Lanterne cuivrée à la ceinture, clef de relais</td></tr>
-<tr><td><code>pnj-27</code></td><td><strong>Grison le Sourd</strong></td><td>mineur_courbe</td><td>Oubliés de Pierrefendre</td><td>Main gantée, ciseau de fouille et sac de toile</td></tr>
-<tr><td><code>pnj-28</code></td><td><strong>Anselme le Salé</strong></td><td>marin_trapu</td><td>Confrérie du Fanal</td><td>Filet de pêche à la main</td></tr>
-<tr><td><code>pnj-29</code></td><td><strong>Guillemette</strong></td><td>adulte</td><td>Confrérie du Fanal</td><td>Louche en bois à la main</td></tr>
-<tr><td><code>pnj-30</code></td><td><strong>Frère Mathurin</strong></td><td>moine_encapuchonne</td><td>Confrérie du Fanal</td><td>Lanterne de cuivre à la main</td></tr>
-<tr><td><code>pnj-31</code></td><td><strong>Godefrin le Borgne</strong></td><td>marin_trapu</td><td>Confrérie du Fanal</td><td>Bâton-lanterne à pomme de cuivre</td></tr>
-<tr><td><code>pnj-32</code></td><td><strong>Rozenn</strong></td><td>garde_elance</td><td>Confrérie du Fanal</td><td>Longue-vue à la main, arc de veille dans le dos</td></tr>
-<tr><td><code>pnj-33</code></td><td><strong>Tanneguy</strong></td><td>bucheron_large</td><td>Bûcherons du Silence</td><td>Hache courte sur l'épaule</td></tr>
-<tr><td><code>pnj-34</code></td><td><strong>Colomban</strong></td><td>bucheron_large</td><td>Bûcherons du Silence</td><td>Pelle en bois au repos, lanterne émeraude à la ceinture</td></tr>
-<tr><td><code>pnj-35</code></td><td><strong>Père Goustan</strong></td><td>ermite_courbe</td><td>Bûcherons du Silence</td><td>Bâton noueux, lanterne émeraude à la main</td></tr>
-<tr><td><code>pnj-36</code></td><td><strong>Judicaël</strong></td><td>adulte</td><td>Bûcherons du Silence</td><td>Cordeau à la ceinture, égoïne de scieur</td></tr>
-<tr><td><code>pnj-37</code></td><td><strong>Perrot le Noir</strong></td><td>adolescent</td><td>Hors-la-loi / sans faction</td><td>Poignard à la ceinture, main noire peinte sur la manche</td></tr>
-<tr><td><code>pnj-38</code></td><td><strong>Évain</strong></td><td>tailleur_elance</td><td>Tailleurs de Lumière</td><td>Bâton de cristal améthyste mat</td></tr>
-<tr><td><code>pnj-39</code></td><td><strong>Oriane</strong></td><td>tailleur_elance</td><td>Tailleurs de Lumière</td><td>Maillet léger à la ceinture, loupe de taille</td></tr>
-<tr><td><code>pnj-40</code></td><td><strong>Sœur Bertile</strong></td><td>moine_encapuchonne</td><td>Tailleurs de Lumière</td><td>Lanterne de cristal à la main</td></tr>
-<tr><td><code>pnj-41</code></td><td><strong>Abel le Silex</strong></td><td>mineur_courbe</td><td>Tailleurs de Lumière</td><td>Marteau de géologue, boussole à la ceinture</td></tr>
-<tr><td><code>pnj-42</code></td><td><strong>Aveline du Carreau</strong></td><td>adulte</td><td>Confrérie du Fanal</td><td>Panier de poisson, balance à la ceinture</td></tr>
-<tr><td><code>pnj-43</code></td><td><strong>Colart le Panetier</strong></td><td>marchand_rond</td><td>Moissonneurs / Ordre</td><td>Pelle à four, panier de miches</td></tr>
-<tr><td><code>pnj-44</code></td><td><strong>Simonne de la Navette</strong></td><td>adulte</td><td>Ordre de la Vigie</td><td>Navette de bois à la main, écheveau de laine à l'épaule</td></tr>
-<tr><td><code>pnj-45</code></td><td><strong>Guérin le Charron</strong></td><td>colosse_forgeron</td><td>Ordre de la Vigie</td><td>Maillet de charron, roue de bois miniature à la ceinture</td></tr>
-<tr><td><code>pnj-46</code></td><td><strong>Foulque de la Porte</strong></td><td>garde_elance</td><td>Ordre de la Vigie</td><td>Lance à pennon, corne de garde à la ceinture</td></tr>
-<tr><td><code>pnj-47</code></td><td><strong>Ermessent la Commère</strong></td><td>marchand_rond</td><td>Indépendant</td><td>Cabas à rumeurs, balance de marché</td></tr>
-<tr><td><code>pnj-48</code></td><td><strong>Denisot le Muletier</strong></td><td>adulte</td><td>Ordre de la Vigie</td><td>Licol de mule à la main, fouet court à la ceinture</td></tr>
-<tr><td><code>pnj-49</code></td><td><strong>Jacquette la Lavandière</strong></td><td>doyenne</td><td>Indépendant</td><td>Battoir à linge, panier de linge humide</td></tr>
-<tr><td><code>pnj-50</code></td><td><strong>Thibaut le Garçon de Ferme</strong></td><td>enfant</td><td>Moissonneurs d’Aubier</td><td>Râteau à la main, panier de légumes</td></tr>
-<tr><td><code>pnj-51</code></td><td><strong>Mahiet le Saleur</strong></td><td>marin_trapu</td><td>Confrérie du Fanal</td><td>Seau de sel, couteau à saler à la ceinture</td></tr>
-<tr><td><code>pnj-52</code></td><td><strong>Renaud des Hauts-Sapins</strong></td><td>bucheron_large</td><td>Bûcherons du Silence</td><td>Hache longue sur l'épaule, corde de traîne</td></tr>
+<tr><td><code>pnj-01</code></td><td><strong>Eudes de la Coudraie</strong></td><td>marchand_rond</td><td>Ordre de la Vigie</td></tr>
+<tr><td><code>pnj-02</code></td><td><strong>Tiburce Ferrand</strong></td><td>colosse_forgeron</td><td>Ordre de la Vigie</td></tr>
+<tr><td><code>pnj-03</code></td><td><strong>Alixandre Marot</strong></td><td>adulte</td><td>Moissonneurs / Ordre</td></tr>
+<tr><td><code>pnj-04</code></td><td><strong>Sœur Hersende</strong></td><td>moine_encapuchonne</td><td>Ordre de la Vigie</td></tr>
+<tr><td><code>pnj-05</code></td><td><strong>Capitaine Odon de Vireloup</strong></td><td>garde_elance</td><td>Ordre de la Vigie</td></tr>
+<tr><td><code>pnj-06</code></td><td><strong>Josse</strong></td><td>adolescent</td><td>Ordre de la Vigie</td></tr>
+<tr><td><code>pnj-07</code></td><td><strong>Sévaire l'Ancien</strong></td><td>ancien_voute</td><td>Ordre de la Vigie</td></tr>
+<tr><td><code>pnj-08</code></td><td><strong>Sergent Mahaut Brisevent</strong></td><td>garde_elance</td><td>Ordre de la Vigie</td></tr>
+<tr><td><code>pnj-09</code></td><td><strong>Mère Clémence</strong></td><td>doyenne</td><td>Camp des Réfugiés</td></tr>
+<tr><td><code>pnj-10</code></td><td><strong>Aubry du Givre</strong></td><td>bucheron_large</td><td>Clan du Givre</td></tr>
+<tr><td><code>pnj-11</code></td><td><strong>Frère Onfroi</strong></td><td>ermite_courbe</td><td>Clan du Givre</td></tr>
+<tr><td><code>pnj-12</code></td><td><strong>Tesseline</strong></td><td>doyenne</td><td>Clan du Givre</td></tr>
+<tr><td><code>pnj-13</code></td><td><strong>Boèce le Cendreux</strong></td><td>mineur_courbe</td><td>Clan du Givre</td></tr>
+<tr><td><code>pnj-14</code></td><td><strong>Perrine des Racines</strong></td><td>adulte</td><td>Veilleurs de l’Arbre</td></tr>
+<tr><td><code>pnj-15</code></td><td><strong>Maurelle</strong></td><td>herboriste</td><td>Veilleurs de l’Arbre</td></tr>
+<tr><td><code>pnj-16</code></td><td><strong>Doyenne Aloïse</strong></td><td>doyenne</td><td>Veilleurs de l’Arbre</td></tr>
+<tr><td><code>pnj-17</code></td><td><strong>Amaury Verdier</strong></td><td>noble_robe</td><td>Veilleurs de l’Arbre</td></tr>
+<tr><td><code>pnj-18</code></td><td><strong>Ermite Théobald</strong></td><td>ermite_courbe</td><td>Veilleurs de l’Arbre</td></tr>
+<tr><td><code>pnj-19</code></td><td><strong>Gervaise l'Accueillante</strong></td><td>marchand_rond</td><td>Moissonneurs d’Aubier</td></tr>
+<tr><td><code>pnj-20</code></td><td><strong>Pons le Colporteur</strong></td><td>colporteur_bosse</td><td>Indépendant</td></tr>
+<tr><td><code>pnj-21</code></td><td><strong>Mahaut des Chaumes</strong></td><td>doyenne</td><td>Moissonneurs d’Aubier</td></tr>
+<tr><td><code>pnj-22</code></td><td><strong>Fulbert</strong></td><td>bucheron_large</td><td>Moissonneurs d’Aubier</td></tr>
+<tr><td><code>pnj-23</code></td><td><strong>Frère Blaisot</strong></td><td>moine_encapuchonne</td><td>Moissonneurs d’Aubier</td></tr>
+<tr><td><code>pnj-24</code></td><td><strong>Barnabé le Fouilleur</strong></td><td>mineur_courbe</td><td>Oubliés de Pierrefendre</td></tr>
+<tr><td><code>pnj-25</code></td><td><strong>Isabeau des Archives</strong></td><td>adulte</td><td>Oubliés de Pierrefendre</td></tr>
+<tr><td><code>pnj-26</code></td><td><strong>Nicaise</strong></td><td>marchand_rond</td><td>Oubliés de Pierrefendre</td></tr>
+<tr><td><code>pnj-27</code></td><td><strong>Grison le Sourd</strong></td><td>mineur_courbe</td><td>Oubliés de Pierrefendre</td></tr>
+<tr><td><code>pnj-28</code></td><td><strong>Anselme le Salé</strong></td><td>marin_trapu</td><td>Confrérie du Fanal</td></tr>
+<tr><td><code>pnj-29</code></td><td><strong>Guillemette</strong></td><td>adulte</td><td>Confrérie du Fanal</td></tr>
+<tr><td><code>pnj-30</code></td><td><strong>Frère Mathurin</strong></td><td>moine_encapuchonne</td><td>Confrérie du Fanal</td></tr>
+<tr><td><code>pnj-31</code></td><td><strong>Godefrin le Borgne</strong></td><td>marin_trapu</td><td>Confrérie du Fanal</td></tr>
+<tr><td><code>pnj-32</code></td><td><strong>Rozenn</strong></td><td>garde_elance</td><td>Confrérie du Fanal</td></tr>
+<tr><td><code>pnj-33</code></td><td><strong>Tanneguy</strong></td><td>bucheron_large</td><td>Bûcherons du Silence</td></tr>
+<tr><td><code>pnj-34</code></td><td><strong>Colomban</strong></td><td>bucheron_large</td><td>Bûcherons du Silence</td></tr>
+<tr><td><code>pnj-35</code></td><td><strong>Père Goustan</strong></td><td>ermite_courbe</td><td>Bûcherons du Silence</td></tr>
+<tr><td><code>pnj-36</code></td><td><strong>Judicaël</strong></td><td>adulte</td><td>Bûcherons du Silence</td></tr>
+<tr><td><code>pnj-37</code></td><td><strong>Perrot le Noir</strong></td><td>adolescent</td><td>Hors-la-loi / sans faction</td></tr>
+<tr><td><code>pnj-38</code></td><td><strong>Évain</strong></td><td>tailleur_elance</td><td>Tailleurs de Lumière</td></tr>
+<tr><td><code>pnj-39</code></td><td><strong>Oriane</strong></td><td>tailleur_elance</td><td>Tailleurs de Lumière</td></tr>
+<tr><td><code>pnj-40</code></td><td><strong>Sœur Bertile</strong></td><td>moine_encapuchonne</td><td>Tailleurs de Lumière</td></tr>
+<tr><td><code>pnj-41</code></td><td><strong>Abel le Silex</strong></td><td>mineur_courbe</td><td>Tailleurs de Lumière</td></tr>
+<tr><td><code>pnj-42</code></td><td><strong>Aveline du Carreau</strong></td><td>adulte</td><td>Confrérie du Fanal</td></tr>
+<tr><td><code>pnj-43</code></td><td><strong>Colart le Panetier</strong></td><td>marchand_rond</td><td>Moissonneurs / Ordre</td></tr>
+<tr><td><code>pnj-44</code></td><td><strong>Simonne de la Navette</strong></td><td>adulte</td><td>Ordre de la Vigie</td></tr>
+<tr><td><code>pnj-45</code></td><td><strong>Guérin le Charron</strong></td><td>colosse_forgeron</td><td>Ordre de la Vigie</td></tr>
+<tr><td><code>pnj-46</code></td><td><strong>Foulque de la Porte</strong></td><td>garde_elance</td><td>Ordre de la Vigie</td></tr>
+<tr><td><code>pnj-47</code></td><td><strong>Ermessent la Commère</strong></td><td>marchand_rond</td><td>Indépendant</td></tr>
+<tr><td><code>pnj-48</code></td><td><strong>Denisot le Muletier</strong></td><td>adulte</td><td>Ordre de la Vigie</td></tr>
+<tr><td><code>pnj-49</code></td><td><strong>Jacquette la Lavandière</strong></td><td>doyenne</td><td>Indépendant</td></tr>
+<tr><td><code>pnj-50</code></td><td><strong>Thibaut le Garçon de Ferme</strong></td><td>enfant</td><td>Moissonneurs d’Aubier</td></tr>
+<tr><td><code>pnj-51</code></td><td><strong>Mahiet le Saleur</strong></td><td>marin_trapu</td><td>Confrérie du Fanal</td></tr>
+<tr><td><code>pnj-52</code></td><td><strong>Renaud des Hauts-Sapins</strong></td><td>bucheron_large</td><td>Bûcherons du Silence</td></tr>
 </tbody>
 </table>
 </div>
 </section>
 
 <section id="honnetete">
-<h2>&#9317; Honn&ecirc;tet&eacute; &mdash; critique designer, limites et correctifs</h2>
-<div class="totaux"><span class="p0">52 mod&egrave;les 6,5 / 10</span><span class="p1">Dialogue 7,5 / 10</span><span class="p2">Note design indicative 7,0 / 10</span><span class="det">critique ind&eacute;pendante <code>docs/design/critique-pnj-dialogues-skins.md</code> (2026-12-25, HEAD <code>a33cd33</code>) &mdash; pas un 9/10</span></div>
+<h2>&#9317; Honn&ecirc;tet&eacute; &mdash; critiques v1 &rarr; it&eacute;r. 2, gains et d&eacute;fauts restants</h2>
+<div class="totaux"><span class="p0">52 mod&egrave;les 6,5 &rarr; <strong>7,5 / 10</strong></span><span class="p1">Dialogue 7,5 &rarr; <strong>7,8 / 10</strong></span><span class="p2">Note design indicative 7,0 &rarr; <strong>7,6 / 10</strong></span><span class="det">critiques ind&eacute;pendantes <code>docs/design/critique-pnj-dialogues-skins.md</code> (v1) et <code>critique-pnj-dialogues-skins-iter2.md</code> (it&eacute;r. 2, HEAD <code>485ce50</code>) &mdash; pas un 9/10</span></div>
 
 <details open>
-<summary><span class="st">&#129513;</span>52 mod&egrave;les &mdash; 6,5/10 : ce qui marche et ce qui reste perfectible</summary>
+<summary><span class="st">&#128200;</span>Gains mesurables de l'it&eacute;r. 2</summary>
 <ul>
-<li><strong>Acquis</strong> : 52/52 mod&egrave;les uniques, 17 types de silhouettes effectifs, forte vari&eacute;t&eacute; (enfant <code>pnj-50</code>, colporteur &agrave; hotte <code>pnj-20</code>, borgne au b&acirc;ton-lanterne <code>pnj-31</code>, colosses <code>pnj-45/02</code>, vo&ucirc;t&eacute;s <code>pnj-07/11/35</code>, longilignes <code>pnj-38/40</code>, garde <code>pnj-05</code>) ; palettes de faction lisibles sur les planches et en jeu (<code>pnj-05</code>, <code>pnj-38</code>, <code>pnj-15</code>) ; meilleurs visages/d&eacute;cors <code>pnj-15</code>, <code>pm-20-syl-01</code> (Perrine), <code>pnj-24</code> (Barnab&eacute;), <code>pnj-17</code>, <code>pnj-50</code>.</li>
-<li><strong>D&eacute;fauts</strong> : <strong>textures tr&egrave;s plates</strong> (52 PNG 128&times;128 de 388&ndash;700 o, 6&ndash;15 couleurs opaques, moyenne 9,7 ; bandes et aplats sans couture ni mati&egrave;re) ; <strong>visages souvent absents</strong> (<code>pnj-01/02/04/06/07</code>, portraits <code>06/44/12</code> lus comme des bustes sans visage) ; <code>pnj-01 &asymp; pnj-02</code> &agrave; distance (m&ecirc;me tablier cuir + chemise bleue, &eacute;cart de taille 0,80&times;1,74 vs 0,88&times;2,05 peu marqu&eacute; &agrave; 5&ndash;6 blocs) ; silhouettes-colonnes <code>pnj-04/40</code>, <code>pnj-38/39</code> proches ; <strong>accessoires fins peu lisibles &agrave; 10&ndash;20 blocs</strong> (lanternes, r&acirc;teau, panier, navette, cl&eacute;s, cristal, pince) ; contraste faible <code>pnj-34</code> ; 30 WARN GeckoLib cosm&eacute;tiques au chargement (corrig&eacute;s pour <code>pnj-01/05/08/11/36/37</code> dans le build 31 en cours).</li>
+<li><strong>Textures enrichies</strong> : 52 PNG 128&times;128 de <strong>1 556&ndash;2 831 o</strong> (moyenne 1 920 o ; &times;2,3 vs 388&ndash;700 o en v1), <strong>51&ndash;217 couleurs opaques</strong> (vs 6&ndash;15) ; portraits 1 161&ndash;2 814 o ; plis, ourlets, ceintures, coutures, broderies et embl&egrave;mes lisibles (visible sur <code>pnj-01/38</code>, <code>i2-close-pnj-34/45</code>, <code>planche-52</code>).</li>
+<li><strong>Visages 52/52</strong> : 24 portraits lus et 14/14 gros plans jeu confirment yeux peints (+ sourcils/bouche/barbe) ; exemples : <code>pm-10-close-pnj-01</code> (sans visage) &rarr; <code>i2-close-pnj-01</code> (yeux, sourcils, moustache, joues), <code>pm-10-close-pnj-04</code> (tube sans face) &rarr; <code>i2-close-pnj-04</code> (yeux, nez, bouche, voile, lanterne dor&eacute;e).</li>
+<li><strong>Paires diff&eacute;renci&eacute;es</strong> : 01/02, 04/40, 38/39, 45/02 nettes en jeu (gabarit, peau, barbe, tabliers, accessoires, couleurs).</li>
+<li><strong>Accessoires agrandis</strong> (+15&ndash;30 %, 3&ndash;5 blocs) : marteau 02, lanternes 04/07/31/34/35, paniers 12/15, r&acirc;teau 50, outils 45, hache lev&eacute;e 33, hotte + grand chapeau 20, staff/cristal 38, cache-&oelig;il 31.</li>
+<li><strong>Recaptures propres</strong> : <code>i2-33-boi</code>/<code>i2-boi-01</code> (Tanneguy + Renaud, cour d&eacute;gag&eacute;e), <code>i2-val-01</code> (Pons + Gervaise), <code>i2-lan-01</code> (&Eacute;vain pr&eacute;sent, absent en v1), <code>i2-17-degage</code>, <code>i2-35-degage</code>, <code>i2-seuil-jour-aerien</code>/<code>i2-seuil-nuit</code> refaits.</li>
+<li><strong>Dialogue poli</strong> : bandeau d'en-t&ecirc;te, nom 1,4&times;, filet d'accent, r&ocirc;le clair, hint <code>&larr;/&rarr;</code>, halo focus, 854&times;480 et 4K revalid&eacute;s ; portrait d'Alixandre enfin pourvu d'un visage.</li>
+<li><strong>Correctifs</strong> : points de menu hors port&eacute;e ramen&eacute;s sur le bloc de l'entit&eacute; &mdash; 7 PNJ dont <code>maurelle</code> (pnj-15) 9,82 &rarr; 0,71 bloc, <code>aubry_du_givre</code> (pnj-10) 7,65 &rarr; 0,71, <code>isabeau_des_archives</code> (pnj-25) 7,52 &rarr; 0,71 &mdash; + 8 marchands align&eacute;s (test <code>PnjMerchantsPorteeTest</code>) ; 18 WARN GeckoLib <code>Animation timestamp 0.0 is out of order</code> corrig&eacute;s &agrave; la source (6 animations <code>pnj-01/05/08/11/36/37</code>, cl&eacute;s <code>0.0/0.5/1.0</code>, <code>check_pnj.py</code> 52/52) ; sonde FPS <code>[fps-probe]</code> corrig&eacute;e (bug <code>logDue</code>, test &laquo; boucle r&eacute;elle &raquo; ajout&eacute;) en build 33.</li>
+<li><strong>Non-r&eacute;gression</strong> : 0 exception applicative serveur/client sur build 32, RAM stable ; build 33 : 1 125 tests mod / 331 launcher.</li>
 </ul>
 </details>
 
 <details open>
-<summary><span class="st">&#128172;</span>Dialogue &mdash; 7,5/10 : ce qui marche et ce qui reste perfectible</summary>
+<summary><span class="st">&#9888;</span>D&eacute;fauts et limites restants (critique it&eacute;r. 2 &sect;3)</summary>
 <ul>
-<li><strong>Acquis</strong> : progression fonctionnelle et visuelle nette &mdash; portrait r&eacute;el, faction + embl&egrave;me, focus clavier visible (<code>Tab</code>), <code>&larr;/&rarr;</code> pages, <code>&Eacute;chap</code> et clic hors bo&icirc;te ferment, autre PNJ avec portrait/texte distincts, responsive 854&times;480 et 4K, menus marchand/qu&ecirc;tes sans r&eacute;gression (0 exception applicative).</li>
-<li><strong>D&eacute;fauts</strong> : hi&eacute;rarchie perfectible (nom &agrave; peine plus grand que le corps, r&ocirc;le/faction tr&egrave;s petits, moiti&eacute; droite vide) ; palette bleu acier/nuit vs spec or/bois (deux v&eacute;rit&eacute;s documentaires) ; rupture avec l'ancien <code>MenuScreen</code> ; pagination rare (2 PNJ sur 52 : <code>pnj-15/35</code>, vue en repli sur <code>pnj-15</code>) et fl&egrave;ches peu contrast&eacute;es ; badge/action Marchand/Qu&ecirc;tes surtout en repli (17/19 PNJ &agrave; menu ouvrent <code>MenuScreen</code> direct) ; aide qui ne cite pas <code>&larr;/&rarr;</code> ; erreur sans ic&ocirc;ne ; <code>Fermer</code> trop promu quand il est seul.</li>
+<li><strong>Lisibilit&eacute; 10&ndash;20 blocs non prouv&eacute;e</strong> : gros plans &agrave; ~2,5&ndash;5 blocs ; <code>i2-seuil-jour-aerien</code> / <code>i2-seuil-nuit</code> sans PNJ discernable ; pas de s&eacute;rie 5/10/20 blocs ni de gros plan nocturne.</li>
+<li><strong>FPS/MSPT et 0 WARN GeckoLib pas encore constat&eacute;s en jeu</strong> : sonde corrig&eacute;e en build 33 (test JUnit vert), keyframes tri&eacute;s (18 &rarr; 0 attendu) mais 0 ligne <code>[fps-probe]</code> mesur&eacute;e &agrave; ce jour ; recaptures faites sur build 32 (18 WARN transitoires).</li>
+<li><strong>Portraits non homog&egrave;nes</strong> : <code>portrait_40</code> plein corps (visage ~20 px), <code>portrait_31</code> masqu&eacute; par la lanterne lev&eacute;e, <code>portrait_07</code> s'arr&ecirc;te au buste ; <code>pnj-31-3q</code> montre le m&ecirc;me masque.</li>
+<li><strong>D&eacute;cor et cadrages</strong> : <code>i2-31-face</code> demi-visage, <code>i2-17-degage</code> feuillage dense, <code>i2-35-degage</code> yeux sous capuche (design), premiers plans sur 12/15/20/50, <code>pnj-28</code> sans capture d&eacute;di&eacute;e, <code>i2-lan-01</code> &Eacute;vain plus loin que annonc&eacute;.</li>
+<li><strong>Silhouettes-colonnes persistantes</strong> : 04 am&eacute;lior&eacute; mais encore robe-tube, 40 (et <code>portrait_40</code>) colonne ivoire sans bras lisibles, <code>planche-tailleurs</code> montre 40 comme un pilier.</li>
+<li><strong>Visages fig&eacute;s et modestes</strong> : yeux 2&ndash;4 texels, pas de clignement/expression, aucun idle observ&eacute; en mouvement ; <code>i2-close-pnj-02/07</code> sobres.</li>
+<li><strong>Dialogue : polish r&eacute;el mais pas de palier</strong> : en-t&ecirc;te vide &agrave; droite pour 33 PNJ sans menu, <code>MenuScreen</code> inchang&eacute;, th&egrave;me bleu acier (pas or/bois), <code>Fermer</code> trop lumineux seul, badge/multi-pages/erreur non captur&eacute;s en it&eacute;r. 2, pagination rare (2/52 PNJ &agrave; 4 lignes), <code>maurelle</code> corrig&eacute; mais non rejou&eacute; en jeu.</li>
+<li><strong>Accessoires fins restants</strong> : b&acirc;ton 38 coup&eacute; au cadrage, clef/louche 01 petites, lanterne 35 discr&egrave;te, pince 02 ; <strong>&eacute;chantillon</strong> : 14/52 gros plans, 24/52 portraits lus, 19/52 vues 3/4, 4/10 planches lues.</li>
+<li><strong>PNJ statiques</strong> (<code>NoAI</code>) : aucune animation <code>idle</code> observ&eacute;e en mouvement, captures statiques ; <strong>structures/terrain gel&eacute;s</strong> (builder ami) ; <strong>axe 1 <code>mmorpg-9-10</code> en pause</strong> (note 7,71/10 conserv&eacute;e comme r&eacute;f&eacute;rence).</li>
 </ul>
 </details>
 
 <details open>
-<summary><span class="st">&#9888;</span>Limites et correctifs en cours</summary>
+<summary><span class="st">&#128640;</span>It&eacute;r. 3 en cours &mdash; top 5 annonc&eacute; (non livr&eacute; ici)</summary>
 <ul>
-<li><strong>0 FPS mesur&eacute;</strong> : F3 non pilotable via le harnais ; seule la RAM est relev&eacute;e (3307,8 &rarr; 3488,9 Mo client+serveur) ; aucune mesure avant/apr&egrave;s avec 52 idle sur 8 p&ocirc;les.</li>
-<li><strong>PNJ statiques</strong> (<code>NoAI</code>) : aucune animation <code>idle</code> observ&eacute;e en mouvement, captures statiques ; culling/rendu de 52 entit&eacute;s anim&eacute;es non &eacute;prouv&eacute; visuellement.</li>
-<li><strong>Structures/terrain gel&eacute;s</strong> (builder ami) : <code>world-passe8</code> non appliqu&eacute; ; axe 1 en pause (note globale h&eacute;rit&eacute;e du cycle MMORPG 7,71/10 conserv&eacute;e comme r&eacute;f&eacute;rence). Seule la migration des entit&eacute;s PNJ a touch&eacute; <code>world-passe7</code>.</li>
-<li><strong>Correctifs int&eacute;gr&eacute;s au build 31 en cours de validation</strong> (non rejou&eacute;s en jeu ici) : points de menu ramen&eacute;s sur le bloc de l'entit&eacute; &mdash; <code>maurelle</code> 9,82 &rarr; 0,71 bloc, <code>aubry_du_givre</code> 7,65 &rarr; 0,71, <code>isabeau_des_archives</code> 7,52 &rarr; 0,71, <code>soeur_bertile</code> 5,70 &rarr; 0,71, <code>pere_goustan</code> 3,81 &rarr; 0,71, <code>judicael</code> 2,92 &rarr; 0,71, <code>barnabe_le_fouilleur</code> 2,92 &rarr; 0,71, 8 marchands align&eacute;s &agrave; 0,71 bloc (&plusmn; 1,22 pour 4 points) ; animations <code>pnj-01/05/08/11/36/37</code> remises en ordre croissant des cl&eacute;s (<code>0.0</code>, <code>0.5</code>, <code>1</code>) &mdash; JSON s&eacute;mantiquement &eacute;gal, tests JUnit 1 117 (1 115 + 2).</li>
-<li><strong>Preuves en jeu</strong> : une seule session, un seul client, 1 harnais ; 4K obtenu par redimensionnement d'un bureau 1920&times;1080 ; captures build 30 ant&eacute;rieures aux correctifs build 31.</li>
+<li>1. Visages expressifs + cadrages portraits 40/31/07 (repositionner la lanterne de 31, sortir les cubes du voile de l'os <code>tete</code> de 40, cadrer 07 t&ecirc;te/&eacute;paules, r&eacute;-g&eacute;n&eacute;rer les 52 portraits).</li>
+<li>2. Prouver la lisibilit&eacute; 10&ndash;20 blocs (s&eacute;rie 5/10/20 blocs jour + nuit, gros plans nocturnes, d&eacute;gager 31/17, capture d&eacute;di&eacute;e <code>pnj-28</code>, recaptures 52/52 ou &ge; 30).</li>
+<li>3. Mesurer la perf en jeu (build 33) : &ge; 2 lignes <code>[fps-probe]</code> espac&eacute;es de 5 s, confirmer 0 WARN GeckoLib, chiffrer FPS/MSPT/RAM.</li>
+<li>4. Dialogue : harmoniser <code>MenuScreen</code>, capturer badge / Page 1-Y / page 2 / erreur, 4&ndash;6 lignes pour 2&ndash;3 PNJ, att&eacute;nuer <code>Fermer</code> sans menu.</li>
+<li>5. Micro-animation d'idle des accessoires (lanterne/cape/hotte) et capture en mouvement.</li>
 </ul>
+<p class="note">Aucune promesse tenue n'est avanc&eacute;e : ces points sont annonc&eacute;s pour l'it&eacute;r. 3 en cours, pas livr&eacute;s dans cette galerie it&eacute;r. 2.</p>
 </details>
 </section>
 
-<footer>Tideworn &mdash; galerie <code>pnj-custom/</code>, 2026-12-25 &middot; sources : <code>docs/rapports/captures/pnj-custom/</code>, <code>docs/design/pnj-dialogues-skins.md</code>, <code>docs/design/critique-pnj-dialogues-skins.md</code> &middot; page statique, CSS embarqu&eacute;, carrousel lightbox local, 0 ressource externe.</footer>
+<footer>Tideworn &mdash; galerie <code>pnj-custom/</code>, it&eacute;r. 2, 2026-12-25 &middot; sources : <code>docs/rapports/captures/pnj-custom/</code>, <code>docs/design/pnj-dialogues-skins.md</code>, <code>docs/design/critique-pnj-dialogues-skins-iter2.md</code>, <code>docs/rapports/test-en-jeu-pnj-iter2-recaptures.md</code> &middot; preuves : <code>publication-pnj-custom-it2-preuves.json</code>, <code>publication-pnj-custom-it2-http.txt</code> &middot; page statique, CSS embarqu&eacute;, carrousel lightbox local, 0 ressource externe.</footer>
 </div>
 <!-- tc-lightbox:start -->
 <style data-tc-lightbox>
