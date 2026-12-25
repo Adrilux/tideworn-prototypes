@@ -1,0 +1,2084 @@
+{
+  "budgetTextures": {
+    "maxPng": 8,
+    "octetsMaxParPng": 409600,
+    "octetsTotalMax": 2621440,
+    "tailleMax": 512,
+    "tailleMin": 256
+  },
+  "directionArtistique": {
+    "nom": "Fantasy classique",
+    "palette": {
+      "ardoise": "#6C82A0",
+      "azur": "#0A5AA8",
+      "cristal": "#7E66FF",
+      "ecarlate": "#E03612",
+      "feuBlanc": "#FFFFFF",
+      "feuJaune": "#FFE870",
+      "feuOrange": "#FF8E1C",
+      "feuRouge": "#E03612",
+      "gres": "#C9A876",
+      "or": "#F0BC48",
+      "violet": "#5B3FE0"
+    }
+  },
+  "effets": {
+    "effet_boule_de_feu": {
+      "braises": {
+        "impact": [
+          {
+            "alpha": 0.68,
+            "ancre": "entite",
+            "etendueNaissanceTicks": 3,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 12
+            },
+            "graine": 4217,
+            "gravite": -0.016,
+            "id": "gerbe_impact",
+            "nombre": 22,
+            "offset": [
+              0,
+              0.12,
+              0
+            ],
+            "rayon": 0.18,
+            "tailleMax": 0.22,
+            "tailleMin": 0.09,
+            "teinte": "eclat",
+            "texture": "braise",
+            "vieMaxTicks": 11,
+            "vieMinTicks": 5,
+            "vitesseBase": [
+              0,
+              0.1,
+              0
+            ],
+            "vitesseMax": 0.24,
+            "vitesseMin": 0.08
+          }
+        ],
+        "primaire": [
+          {
+            "alpha": 0.85,
+            "ancre": "entite",
+            "etendueNaissanceTicks": 20,
+            "fenetre": {
+              "debutTick": 1,
+              "dureeTicks": 29
+            },
+            "graine": 4111,
+            "gravite": -0.004,
+            "id": "braises_vol",
+            "nombre": 14,
+            "offset": [
+              0,
+              0.05,
+              0
+            ],
+            "rayon": 0.34,
+            "tailleMax": 0.18,
+            "tailleMin": 0.09,
+            "teinte": "eclat",
+            "texture": "braise",
+            "vieMaxTicks": 15,
+            "vieMinTicks": 8,
+            "vitesseBase": [
+              0,
+              0.022,
+              0
+            ],
+            "vitesseMax": 0.06,
+            "vitesseMin": 0.015
+          }
+        ]
+      },
+      "id": "effet_boule_de_feu",
+      "lueurs": {
+        "impact": [
+          {
+            "alpha": 0.34,
+            "ancre": "entite",
+            "battement": {
+              "amplitude": 0,
+              "periodeTicks": 12,
+              "phase": 0
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 1,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 12
+            },
+            "hauteur": 3.2,
+            "id": "lueur_sol_impact",
+            "largeur": 3.2,
+            "offset": [
+              0,
+              0.03,
+              0
+            ],
+            "orientation": "sol",
+            "pulsationEchelle": {
+              "amplitude": 0,
+              "periodeTicks": 12,
+              "phase": 0
+            },
+            "roulisDeg": 0,
+            "teinte": "lueur",
+            "texture": "lueur_sol",
+            "vitesseUv": [
+              0,
+              0
+            ]
+          }
+        ],
+        "primaire": []
+      },
+      "maillages": {
+        "impact": "boule_impact",
+        "primaire": "boule_vol"
+      },
+      "plans": {
+        "impact": [
+          {
+            "alpha": 0.43,
+            "ancre": "entite",
+            "battement": {
+              "amplitude": 0.035,
+              "periodeTicks": 10,
+              "phase": 0
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 12
+            },
+            "hauteur": 2.4,
+            "id": "colonne_bord_0",
+            "largeur": 0.9,
+            "offset": [
+              0,
+              1,
+              0
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.06,
+              "periodeTicks": 9,
+              "phase": 0.2
+            },
+            "roulisDeg": 0,
+            "teinte": "bord",
+            "texture": "flamme_bord",
+            "vitesseUv": [
+              0.0005,
+              -0.0022
+            ]
+          },
+          {
+            "alpha": 0.4,
+            "ancre": "entite",
+            "battement": {
+              "amplitude": 0.038,
+              "periodeTicks": 9,
+              "phase": 1.2
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 12
+            },
+            "hauteur": 2.15,
+            "id": "colonne_bord_1",
+            "largeur": 0.82,
+            "offset": [
+              0.24,
+              0.86,
+              -0.12
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.07,
+              "periodeTicks": 8,
+              "phase": 1.4
+            },
+            "roulisDeg": 11,
+            "teinte": "bord",
+            "texture": "flamme_bord",
+            "vitesseUv": [
+              0.0006,
+              -0.002
+            ]
+          },
+          {
+            "alpha": 0.39,
+            "ancre": "entite",
+            "battement": {
+              "amplitude": 0.032,
+              "periodeTicks": 11,
+              "phase": 2.4
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 12
+            },
+            "hauteur": 2,
+            "id": "colonne_bord_2",
+            "largeur": 0.78,
+            "offset": [
+              -0.22,
+              0.82,
+              0.14
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.06,
+              "periodeTicks": 10,
+              "phase": 2.6
+            },
+            "roulisDeg": -12,
+            "teinte": "bordClair",
+            "texture": "flamme_bord",
+            "vitesseUv": [
+              -0.0004,
+              -0.0018
+            ]
+          },
+          {
+            "alpha": 0.38,
+            "ancre": "entite",
+            "battement": {
+              "amplitude": 0.03,
+              "periodeTicks": 10,
+              "phase": 3.6
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 12
+            },
+            "hauteur": 1.75,
+            "id": "colonne_bord_3",
+            "largeur": 0.68,
+            "offset": [
+              0.1,
+              0.72,
+              0.22
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.06,
+              "periodeTicks": 9,
+              "phase": 3.8
+            },
+            "roulisDeg": 6,
+            "teinte": "bordClair",
+            "texture": "flamme_bord",
+            "vitesseUv": [
+              0.0004,
+              -0.0016
+            ]
+          },
+          {
+            "alpha": 0.44,
+            "ancre": "entite",
+            "battement": {
+              "amplitude": 0.026,
+              "periodeTicks": 9,
+              "phase": 0.8
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 12
+            },
+            "hauteur": 1.75,
+            "id": "colonne_coeur_0",
+            "largeur": 0.58,
+            "offset": [
+              0,
+              0.82,
+              0
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.05,
+              "periodeTicks": 8,
+              "phase": 0.6
+            },
+            "roulisDeg": 0,
+            "teinte": "coeurChaud",
+            "texture": "flamme_coeur",
+            "vitesseUv": [
+              0.0004,
+              -0.002
+            ]
+          },
+          {
+            "alpha": 0.41,
+            "ancre": "entite",
+            "battement": {
+              "amplitude": 0.024,
+              "periodeTicks": 8,
+              "phase": 2
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 12
+            },
+            "hauteur": 1.5,
+            "id": "colonne_coeur_1",
+            "largeur": 0.5,
+            "offset": [
+              0.16,
+              0.7,
+              0.1
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.05,
+              "periodeTicks": 9,
+              "phase": 1.8
+            },
+            "roulisDeg": 8,
+            "teinte": "coeur",
+            "texture": "flamme_coeur",
+            "vitesseUv": [
+              0.0003,
+              -0.0018
+            ]
+          },
+          {
+            "alpha": 0.39,
+            "ancre": "entite",
+            "battement": {
+              "amplitude": 0.022,
+              "periodeTicks": 10,
+              "phase": 3.1
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 12
+            },
+            "hauteur": 1.4,
+            "id": "colonne_coeur_2",
+            "largeur": 0.48,
+            "offset": [
+              -0.15,
+              0.66,
+              -0.1
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.045,
+              "periodeTicks": 10,
+              "phase": 3
+            },
+            "roulisDeg": -8,
+            "teinte": "coeur",
+            "texture": "flamme_coeur",
+            "vitesseUv": [
+              -0.0003,
+              -0.0016
+            ]
+          },
+          {
+            "alpha": 0.38,
+            "ancre": "entite",
+            "battement": {
+              "amplitude": 0.02,
+              "periodeTicks": 9,
+              "phase": 4.2
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 12
+            },
+            "hauteur": 1.25,
+            "id": "colonne_coeur_3",
+            "largeur": 0.42,
+            "offset": [
+              0.04,
+              1.05,
+              -0.05
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.05,
+              "periodeTicks": 11,
+              "phase": 4.2
+            },
+            "roulisDeg": 3,
+            "teinte": "coeurChaud",
+            "texture": "flamme_coeur",
+            "vitesseUv": [
+              0.0002,
+              -0.0014
+            ]
+          },
+          {
+            "alpha": 0.34,
+            "ancre": "entite",
+            "battement": {
+              "amplitude": 0,
+              "periodeTicks": 12,
+              "phase": 0
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 12
+            },
+            "hauteur": 2.4,
+            "id": "flash_0",
+            "largeur": 2.4,
+            "offset": [
+              0,
+              0.2,
+              0
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.08,
+              "periodeTicks": 10,
+              "phase": 0
+            },
+            "roulisDeg": 0,
+            "teinte": "coeurChaud",
+            "texture": "halo",
+            "vitesseUv": [
+              0,
+              0
+            ]
+          },
+          {
+            "alpha": 0.26,
+            "ancre": "entite",
+            "battement": {
+              "amplitude": 0,
+              "periodeTicks": 12,
+              "phase": 0
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 12
+            },
+            "hauteur": 2,
+            "id": "flash_1",
+            "largeur": 2,
+            "offset": [
+              0.1,
+              0.16,
+              0
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.06,
+              "periodeTicks": 12,
+              "phase": 0.8
+            },
+            "roulisDeg": 32,
+            "teinte": "lueur",
+            "texture": "halo",
+            "vitesseUv": [
+              0,
+              0
+            ]
+          },
+          {
+            "alpha": 0.29,
+            "ancre": "entite",
+            "battement": {
+              "amplitude": 0,
+              "periodeTicks": 12,
+              "phase": 0
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 12
+            },
+            "hauteur": 1.6,
+            "id": "flash_2",
+            "largeur": 1.6,
+            "offset": [
+              -0.05,
+              0.24,
+              0
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.07,
+              "periodeTicks": 9,
+              "phase": 1.6
+            },
+            "roulisDeg": -24,
+            "teinte": "coeur",
+            "texture": "halo",
+            "vitesseUv": [
+              0,
+              0
+            ]
+          }
+        ],
+        "primaire": [
+          {
+            "alpha": 0.54,
+            "ancre": "entite",
+            "battement": {
+              "amplitude": 0.035,
+              "periodeTicks": 11,
+              "phase": 0.2
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 30
+            },
+            "hauteur": 1.95,
+            "id": "flamme_bord_0",
+            "largeur": 1.15,
+            "offset": [
+              0,
+              0.18,
+              0
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.06,
+              "periodeTicks": 10,
+              "phase": 0
+            },
+            "roulisDeg": 0,
+            "teinte": "bord",
+            "texture": "flamme_bord",
+            "vitesseUv": [
+              0.0006,
+              -0.0026
+            ]
+          },
+          {
+            "alpha": 0.49,
+            "ancre": "entite",
+            "battement": {
+              "amplitude": 0.04,
+              "periodeTicks": 11,
+              "phase": 1.4
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 30
+            },
+            "hauteur": 1.75,
+            "id": "flamme_bord_1",
+            "largeur": 0.95,
+            "offset": [
+              0.22,
+              0.1,
+              -0.12
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.07,
+              "periodeTicks": 9,
+              "phase": 1.2
+            },
+            "roulisDeg": 14,
+            "teinte": "bord",
+            "texture": "flamme_bord",
+            "vitesseUv": [
+              0.0008,
+              -0.0026
+            ]
+          },
+          {
+            "alpha": 0.48,
+            "ancre": "entite",
+            "battement": {
+              "amplitude": 0.038,
+              "periodeTicks": 13,
+              "phase": 2.7
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 30
+            },
+            "hauteur": 1.65,
+            "id": "flamme_bord_2",
+            "largeur": 0.9,
+            "offset": [
+              -0.24,
+              0.14,
+              0.1
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.06,
+              "periodeTicks": 11,
+              "phase": 2.1
+            },
+            "roulisDeg": -16,
+            "teinte": "bord",
+            "texture": "flamme_bord",
+            "vitesseUv": [
+              -0.0005,
+              -0.0024
+            ]
+          },
+          {
+            "alpha": 0.47,
+            "ancre": "entite",
+            "battement": {
+              "amplitude": 0.03,
+              "periodeTicks": 10,
+              "phase": 0.9
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 30
+            },
+            "hauteur": 1.5,
+            "id": "flamme_bord_3",
+            "largeur": 0.75,
+            "offset": [
+              0.12,
+              0.32,
+              0.2
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.07,
+              "periodeTicks": 8,
+              "phase": 0.6
+            },
+            "roulisDeg": 7,
+            "teinte": "bordClair",
+            "texture": "flamme_bord",
+            "vitesseUv": [
+              0.0004,
+              -0.0026
+            ]
+          },
+          {
+            "alpha": 0.44,
+            "ancre": "entite",
+            "battement": {
+              "amplitude": 0.032,
+              "periodeTicks": 12,
+              "phase": 3.3
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 30
+            },
+            "hauteur": 1.4,
+            "id": "flamme_bord_4",
+            "largeur": 0.7,
+            "offset": [
+              -0.14,
+              0.28,
+              -0.18
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.06,
+              "periodeTicks": 10,
+              "phase": 2.8
+            },
+            "roulisDeg": -8,
+            "teinte": "bordClair",
+            "texture": "flamme_bord",
+            "vitesseUv": [
+              -0.0004,
+              -0.0022
+            ]
+          },
+          {
+            "alpha": 0.42,
+            "ancre": "entite",
+            "battement": {
+              "amplitude": 0.028,
+              "periodeTicks": 9,
+              "phase": 4.1
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 30
+            },
+            "hauteur": 1.3,
+            "id": "flamme_bord_5",
+            "largeur": 0.62,
+            "offset": [
+              0.05,
+              -0.05,
+              -0.26
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.05,
+              "periodeTicks": 12,
+              "phase": 3.6
+            },
+            "roulisDeg": 5,
+            "teinte": "bord",
+            "texture": "flamme_bord",
+            "vitesseUv": [
+              0.0005,
+              -0.002
+            ]
+          },
+          {
+            "alpha": 0.41,
+            "ancre": "entite",
+            "battement": {
+              "amplitude": 0.026,
+              "periodeTicks": 10,
+              "phase": 5
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 30
+            },
+            "hauteur": 1.25,
+            "id": "flamme_bord_6",
+            "largeur": 0.58,
+            "offset": [
+              -0.06,
+              -0.08,
+              0.27
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.05,
+              "periodeTicks": 9,
+              "phase": 4.4
+            },
+            "roulisDeg": -6,
+            "teinte": "bord",
+            "texture": "flamme_bord",
+            "vitesseUv": [
+              -0.0003,
+              -0.0018
+            ]
+          },
+          {
+            "alpha": 0.55,
+            "ancre": "entite",
+            "battement": {
+              "amplitude": 0.028,
+              "periodeTicks": 10,
+              "phase": 1.8
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 30
+            },
+            "hauteur": 1.35,
+            "id": "flamme_coeur_0",
+            "largeur": 0.62,
+            "offset": [
+              0,
+              0.1,
+              0
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.05,
+              "periodeTicks": 9,
+              "phase": 0.4
+            },
+            "roulisDeg": 0,
+            "teinte": "coeurChaud",
+            "texture": "flamme_coeur",
+            "vitesseUv": [
+              0.0005,
+              -0.0025
+            ]
+          },
+          {
+            "alpha": 0.51,
+            "ancre": "entite",
+            "battement": {
+              "amplitude": 0.025,
+              "periodeTicks": 9,
+              "phase": 2.6
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 30
+            },
+            "hauteur": 1.15,
+            "id": "flamme_coeur_1",
+            "largeur": 0.5,
+            "offset": [
+              0.16,
+              0.06,
+              0.12
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.05,
+              "periodeTicks": 8,
+              "phase": 1.9
+            },
+            "roulisDeg": 9,
+            "teinte": "coeur",
+            "texture": "flamme_coeur",
+            "vitesseUv": [
+              0.0004,
+              -0.0022
+            ]
+          },
+          {
+            "alpha": 0.49,
+            "ancre": "entite",
+            "battement": {
+              "amplitude": 0.024,
+              "periodeTicks": 11,
+              "phase": 3.8
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 30
+            },
+            "hauteur": 1.1,
+            "id": "flamme_coeur_2",
+            "largeur": 0.48,
+            "offset": [
+              -0.17,
+              0.1,
+              -0.1
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.045,
+              "periodeTicks": 10,
+              "phase": 3
+            },
+            "roulisDeg": -10,
+            "teinte": "coeur",
+            "texture": "flamme_coeur",
+            "vitesseUv": [
+              -0.0004,
+              -0.002
+            ]
+          },
+          {
+            "alpha": 0.48,
+            "ancre": "entite",
+            "battement": {
+              "amplitude": 0.022,
+              "periodeTicks": 8,
+              "phase": 4.6
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 30
+            },
+            "hauteur": 0.95,
+            "id": "flamme_coeur_3",
+            "largeur": 0.42,
+            "offset": [
+              0.03,
+              0.3,
+              -0.06
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.05,
+              "periodeTicks": 9,
+              "phase": 4.1
+            },
+            "roulisDeg": 3,
+            "teinte": "coeurChaud",
+            "texture": "flamme_coeur",
+            "vitesseUv": [
+              0.0003,
+              -0.0018
+            ]
+          },
+          {
+            "alpha": 0.47,
+            "ancre": "entite",
+            "battement": {
+              "amplitude": 0.02,
+              "periodeTicks": 10,
+              "phase": 5.4
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 30
+            },
+            "hauteur": 0.92,
+            "id": "flamme_coeur_4",
+            "largeur": 0.4,
+            "offset": [
+              -0.04,
+              0.26,
+              0.14
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.045,
+              "periodeTicks": 11,
+              "phase": 5
+            },
+            "roulisDeg": -4,
+            "teinte": "coeur",
+            "texture": "flamme_coeur",
+            "vitesseUv": [
+              -0.0003,
+              -0.0016
+            ]
+          },
+          {
+            "alpha": 0.2,
+            "ancre": "entite",
+            "battement": {
+              "amplitude": 0,
+              "periodeTicks": 12,
+              "phase": 0
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 30
+            },
+            "hauteur": 2.35,
+            "id": "halo_vol",
+            "largeur": 2.35,
+            "offset": [
+              0,
+              0.12,
+              0
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.04,
+              "periodeTicks": 12,
+              "phase": 0
+            },
+            "roulisDeg": 0,
+            "teinte": "lueur",
+            "texture": "halo",
+            "vitesseUv": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "quads": {
+        "impact": 109,
+        "maxParInstance": 250,
+        "primaire": 200
+      },
+      "stades": {
+        "impact": {
+          "dureeTicks": 12,
+          "fonduEntreeTicks": 2,
+          "fonduSortieTicks": 4,
+          "libelle": "impact"
+        },
+        "primaire": {
+          "boucleTicks": 12,
+          "dureeTicks": 30,
+          "fonduEntreeTicks": 3,
+          "fonduSortieTicks": 3,
+          "libelle": "vol"
+        }
+      },
+      "teintes": {
+        "anneau": "lueur",
+        "volume": "volume"
+      },
+      "varianteDefaut": "trident",
+      "variantes": {
+        "focalisateur": {
+          "blanc": "#CFEFFF",
+          "bord": "#0A5AA8",
+          "bordClair": "#1E86D8",
+          "coeur": "#1680D0",
+          "coeurChaud": "#9AD8FF",
+          "eclat": "#4FB6F0",
+          "lueur": "#1880D0",
+          "volume": "#106FBE"
+        },
+        "trident": {
+          "blanc": "#FFE28A",
+          "bord": "#E03612",
+          "bordClair": "#FF6A14",
+          "coeur": "#F5A623",
+          "coeurChaud": "#FFD24A",
+          "eclat": "#FFB020",
+          "lueur": "#F08A18",
+          "volume": "#FF9A1F"
+        }
+      }
+    },
+    "effet_meteore": {
+      "braises": {
+        "primaire": [
+          {
+            "alpha": 0.85,
+            "ancre": "roche",
+            "etendueNaissanceTicks": 18,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 28
+            },
+            "graine": 4331,
+            "gravite": 0,
+            "id": "braises_chute",
+            "nombre": 12,
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "rayon": 0.6,
+            "tailleMax": 0.22,
+            "tailleMin": 0.12,
+            "teinte": "eclat",
+            "texture": "braise",
+            "vieMaxTicks": 13,
+            "vieMinTicks": 6,
+            "vitesseBase": [
+              0,
+              0.06,
+              0
+            ],
+            "vitesseMax": 0.05,
+            "vitesseMin": 0.01
+          },
+          {
+            "alpha": 0.68,
+            "ancre": "entite",
+            "etendueNaissanceTicks": 2,
+            "fenetre": {
+              "debutTick": 22,
+              "dureeTicks": 6
+            },
+            "graine": 4441,
+            "gravite": -0.015,
+            "id": "gerbe_meteore",
+            "nombre": 18,
+            "offset": [
+              0,
+              0.2,
+              0
+            ],
+            "rayon": 0.34,
+            "tailleMax": 0.26,
+            "tailleMin": 0.12,
+            "teinte": "eclat",
+            "texture": "braise",
+            "vieMaxTicks": 6,
+            "vieMinTicks": 3,
+            "vitesseBase": [
+              0,
+              0.1,
+              0
+            ],
+            "vitesseMax": 0.34,
+            "vitesseMin": 0.12
+          }
+        ]
+      },
+      "id": "effet_meteore",
+      "lueurs": {
+        "primaire": [
+          {
+            "alpha": 0.34,
+            "ancre": "entite",
+            "battement": {
+              "amplitude": 0,
+              "periodeTicks": 12,
+              "phase": 0
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 1,
+            "fenetre": {
+              "debutTick": 22,
+              "dureeTicks": 6
+            },
+            "hauteur": 3.4,
+            "id": "lueur_sol_meteore",
+            "largeur": 3.4,
+            "offset": [
+              0,
+              0.03,
+              0
+            ],
+            "orientation": "sol",
+            "pulsationEchelle": {
+              "amplitude": 0,
+              "periodeTicks": 12,
+              "phase": 0
+            },
+            "roulisDeg": 0,
+            "teinte": "lueur",
+            "texture": "lueur_sol",
+            "vitesseUv": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "maillages": {
+        "primaire": "roche_meteore"
+      },
+      "plans": {
+        "primaire": [
+          {
+            "alpha": 0.51,
+            "ancre": "roche",
+            "battement": {
+              "amplitude": 0.034,
+              "periodeTicks": 11,
+              "phase": 0.4
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 22
+            },
+            "hauteur": 3.2,
+            "id": "trainee_bord_0",
+            "largeur": 1.35,
+            "offset": [
+              0,
+              1.45,
+              0
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.06,
+              "periodeTicks": 10,
+              "phase": 0
+            },
+            "roulisDeg": 0,
+            "teinte": "bord",
+            "texture": "flamme_bord",
+            "vitesseUv": [
+              0.0004,
+              0.0028
+            ]
+          },
+          {
+            "alpha": 0.48,
+            "ancre": "roche",
+            "battement": {
+              "amplitude": 0.038,
+              "periodeTicks": 10,
+              "phase": 1.5
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 22
+            },
+            "hauteur": 2.9,
+            "id": "trainee_bord_1",
+            "largeur": 1.15,
+            "offset": [
+              0.34,
+              1.15,
+              -0.16
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.07,
+              "periodeTicks": 9,
+              "phase": 1.3
+            },
+            "roulisDeg": 9,
+            "teinte": "bord",
+            "texture": "flamme_bord",
+            "vitesseUv": [
+              0.0005,
+              0.003
+            ]
+          },
+          {
+            "alpha": 0.47,
+            "ancre": "roche",
+            "battement": {
+              "amplitude": 0.036,
+              "periodeTicks": 12,
+              "phase": 2.6
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 22
+            },
+            "hauteur": 2.8,
+            "id": "trainee_bord_2",
+            "largeur": 1.1,
+            "offset": [
+              -0.36,
+              1.2,
+              0.14
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.06,
+              "periodeTicks": 11,
+              "phase": 2.4
+            },
+            "roulisDeg": -10,
+            "teinte": "bord",
+            "texture": "flamme_bord",
+            "vitesseUv": [
+              -0.0004,
+              0.0026
+            ]
+          },
+          {
+            "alpha": 0.46,
+            "ancre": "roche",
+            "battement": {
+              "amplitude": 0.03,
+              "periodeTicks": 10,
+              "phase": 3.7
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 22
+            },
+            "hauteur": 2.5,
+            "id": "trainee_bord_3",
+            "largeur": 0.95,
+            "offset": [
+              0.2,
+              1.9,
+              0.18
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.06,
+              "periodeTicks": 8,
+              "phase": 3.5
+            },
+            "roulisDeg": 6,
+            "teinte": "bordClair",
+            "texture": "flamme_bord",
+            "vitesseUv": [
+              0.0003,
+              0.0022
+            ]
+          },
+          {
+            "alpha": 0.44,
+            "ancre": "roche",
+            "battement": {
+              "amplitude": 0.028,
+              "periodeTicks": 11,
+              "phase": 4.8
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 22
+            },
+            "hauteur": 2.4,
+            "id": "trainee_bord_4",
+            "largeur": 0.9,
+            "offset": [
+              -0.22,
+              1.85,
+              -0.2
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.05,
+              "periodeTicks": 10,
+              "phase": 4.6
+            },
+            "roulisDeg": -7,
+            "teinte": "bordClair",
+            "texture": "flamme_bord",
+            "vitesseUv": [
+              -0.0003,
+              0.002
+            ]
+          },
+          {
+            "alpha": 0.42,
+            "ancre": "roche",
+            "battement": {
+              "amplitude": 0.026,
+              "periodeTicks": 9,
+              "phase": 5.6
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 22
+            },
+            "hauteur": 2.1,
+            "id": "trainee_bord_5",
+            "largeur": 0.8,
+            "offset": [
+              0.06,
+              2.35,
+              -0.06
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.05,
+              "periodeTicks": 12,
+              "phase": 5.4
+            },
+            "roulisDeg": 4,
+            "teinte": "bord",
+            "texture": "flamme_bord",
+            "vitesseUv": [
+              0.0003,
+              0.0018
+            ]
+          },
+          {
+            "alpha": 0.41,
+            "ancre": "roche",
+            "battement": {
+              "amplitude": 0.024,
+              "periodeTicks": 10,
+              "phase": 6.4
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 22
+            },
+            "hauteur": 2,
+            "id": "trainee_bord_6",
+            "largeur": 0.75,
+            "offset": [
+              -0.08,
+              2.3,
+              0.08
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.05,
+              "periodeTicks": 9,
+              "phase": 6
+            },
+            "roulisDeg": -4,
+            "teinte": "bord",
+            "texture": "flamme_bord",
+            "vitesseUv": [
+              -0.0002,
+              0.0016
+            ]
+          },
+          {
+            "alpha": 0.54,
+            "ancre": "roche",
+            "battement": {
+              "amplitude": 0.026,
+              "periodeTicks": 10,
+              "phase": 0.9
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 22
+            },
+            "hauteur": 2.2,
+            "id": "trainee_coeur_0",
+            "largeur": 0.8,
+            "offset": [
+              0,
+              0.75,
+              0
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.05,
+              "periodeTicks": 9,
+              "phase": 0.5
+            },
+            "roulisDeg": 0,
+            "teinte": "coeur",
+            "texture": "flamme_coeur",
+            "vitesseUv": [
+              0.0003,
+              0.0024
+            ]
+          },
+          {
+            "alpha": 0.51,
+            "ancre": "roche",
+            "battement": {
+              "amplitude": 0.024,
+              "periodeTicks": 9,
+              "phase": 2
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 22
+            },
+            "hauteur": 1.85,
+            "id": "trainee_coeur_1",
+            "largeur": 0.62,
+            "offset": [
+              0.16,
+              1,
+              0.12
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.05,
+              "periodeTicks": 8,
+              "phase": 1.8
+            },
+            "roulisDeg": 6,
+            "teinte": "coeurChaud",
+            "texture": "flamme_coeur",
+            "vitesseUv": [
+              0.0003,
+              0.0022
+            ]
+          },
+          {
+            "alpha": 0.49,
+            "ancre": "roche",
+            "battement": {
+              "amplitude": 0.022,
+              "periodeTicks": 11,
+              "phase": 3.1
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 22
+            },
+            "hauteur": 1.8,
+            "id": "trainee_coeur_2",
+            "largeur": 0.6,
+            "offset": [
+              -0.17,
+              1.05,
+              -0.12
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.045,
+              "periodeTicks": 10,
+              "phase": 3
+            },
+            "roulisDeg": -6,
+            "teinte": "coeur",
+            "texture": "flamme_coeur",
+            "vitesseUv": [
+              -0.0003,
+              0.002
+            ]
+          },
+          {
+            "alpha": 0.47,
+            "ancre": "roche",
+            "battement": {
+              "amplitude": 0.02,
+              "periodeTicks": 9,
+              "phase": 4.2
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 22
+            },
+            "hauteur": 1.5,
+            "id": "trainee_coeur_3",
+            "largeur": 0.5,
+            "offset": [
+              0.05,
+              1.45,
+              0.04
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.05,
+              "periodeTicks": 11,
+              "phase": 4.1
+            },
+            "roulisDeg": 3,
+            "teinte": "coeurChaud",
+            "texture": "flamme_coeur",
+            "vitesseUv": [
+              0.0002,
+              0.0016
+            ]
+          },
+          {
+            "alpha": 0.44,
+            "ancre": "roche",
+            "battement": {
+              "amplitude": 0.02,
+              "periodeTicks": 10,
+              "phase": 5.2
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 22
+            },
+            "hauteur": 1.45,
+            "id": "trainee_coeur_4",
+            "largeur": 0.48,
+            "offset": [
+              -0.04,
+              1.4,
+              0.06
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.045,
+              "periodeTicks": 9,
+              "phase": 5
+            },
+            "roulisDeg": -3,
+            "teinte": "coeur",
+            "texture": "flamme_coeur",
+            "vitesseUv": [
+              -0.0002,
+              0.0015
+            ]
+          },
+          {
+            "alpha": 0.16,
+            "ancre": "roche",
+            "battement": {
+              "amplitude": 0,
+              "periodeTicks": 12,
+              "phase": 0
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 0,
+              "dureeTicks": 22
+            },
+            "hauteur": 3.4,
+            "id": "halo_trainee",
+            "largeur": 2.6,
+            "offset": [
+              0,
+              1.15,
+              0
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.04,
+              "periodeTicks": 12,
+              "phase": 0
+            },
+            "roulisDeg": 0,
+            "teinte": "lueur",
+            "texture": "halo",
+            "vitesseUv": [
+              0,
+              0
+            ]
+          },
+          {
+            "alpha": 0.35,
+            "ancre": "entite",
+            "battement": {
+              "amplitude": 0,
+              "periodeTicks": 12,
+              "phase": 0
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 22,
+              "dureeTicks": 6
+            },
+            "hauteur": 2.7,
+            "id": "flash_meteore",
+            "largeur": 2.7,
+            "offset": [
+              0,
+              0.3,
+              0
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.09,
+              "periodeTicks": 6,
+              "phase": 0
+            },
+            "roulisDeg": 0,
+            "teinte": "coeurChaud",
+            "texture": "halo",
+            "vitesseUv": [
+              0,
+              0
+            ]
+          },
+          {
+            "alpha": 0.44,
+            "ancre": "entite",
+            "battement": {
+              "amplitude": 0,
+              "periodeTicks": 12,
+              "phase": 0
+            },
+            "echelleDebut": 0.55,
+            "echelleFin": 1.65,
+            "faces": 1,
+            "fenetre": {
+              "debutTick": 22,
+              "dureeTicks": 6
+            },
+            "hauteur": 3.4,
+            "id": "anneau_meteore",
+            "largeur": 3.4,
+            "offset": [
+              0,
+              0.05,
+              0
+            ],
+            "orientation": "sol",
+            "pulsationEchelle": {
+              "amplitude": 0,
+              "periodeTicks": 12,
+              "phase": 0
+            },
+            "roulisDeg": 0,
+            "teinte": "lueur",
+            "texture": "anneau_impact",
+            "vitesseUv": [
+              0,
+              0
+            ]
+          },
+          {
+            "alpha": 0.42,
+            "ancre": "entite",
+            "battement": {
+              "amplitude": 0.03,
+              "periodeTicks": 6,
+              "phase": 0
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 22,
+              "dureeTicks": 6
+            },
+            "hauteur": 2.6,
+            "id": "gerbe_bord_0",
+            "largeur": 0.95,
+            "offset": [
+              0,
+              1.15,
+              0
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.06,
+              "periodeTicks": 6,
+              "phase": 0.2
+            },
+            "roulisDeg": 0,
+            "teinte": "bord",
+            "texture": "flamme_bord",
+            "vitesseUv": [
+              0.0003,
+              0.0016
+            ]
+          },
+          {
+            "alpha": 0.4,
+            "ancre": "entite",
+            "battement": {
+              "amplitude": 0.032,
+              "periodeTicks": 6,
+              "phase": 1.2
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 22,
+              "dureeTicks": 6
+            },
+            "hauteur": 2.4,
+            "id": "gerbe_bord_1",
+            "largeur": 0.85,
+            "offset": [
+              0.25,
+              1.1,
+              -0.14
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.06,
+              "periodeTicks": 6,
+              "phase": 1.4
+            },
+            "roulisDeg": 9,
+            "teinte": "bordClair",
+            "texture": "flamme_bord",
+            "vitesseUv": [
+              0.0003,
+              0.0014
+            ]
+          },
+          {
+            "alpha": 0.44,
+            "ancre": "entite",
+            "battement": {
+              "amplitude": 0.024,
+              "periodeTicks": 6,
+              "phase": 0.8
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 22,
+              "dureeTicks": 6
+            },
+            "hauteur": 2,
+            "id": "gerbe_coeur_0",
+            "largeur": 0.62,
+            "offset": [
+              0,
+              1,
+              0
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.05,
+              "periodeTicks": 6,
+              "phase": 0.6
+            },
+            "roulisDeg": 0,
+            "teinte": "coeurChaud",
+            "texture": "flamme_coeur",
+            "vitesseUv": [
+              0.0002,
+              0.0015
+            ]
+          },
+          {
+            "alpha": 0.42,
+            "ancre": "entite",
+            "battement": {
+              "amplitude": 0.022,
+              "periodeTicks": 6,
+              "phase": 2
+            },
+            "echelleDebut": 1,
+            "echelleFin": 1,
+            "faces": 2,
+            "fenetre": {
+              "debutTick": 22,
+              "dureeTicks": 6
+            },
+            "hauteur": 1.8,
+            "id": "gerbe_coeur_1",
+            "largeur": 0.52,
+            "offset": [
+              -0.18,
+              0.95,
+              0.12
+            ],
+            "orientation": "billboard",
+            "pulsationEchelle": {
+              "amplitude": 0.045,
+              "periodeTicks": 6,
+              "phase": 1.9
+            },
+            "roulisDeg": -7,
+            "teinte": "coeur",
+            "texture": "flamme_coeur",
+            "vitesseUv": [
+              -0.0002,
+              0.0013
+            ]
+          }
+        ]
+      },
+      "quads": {
+        "maxParInstance": 250,
+        "primaire": 248
+      },
+      "stades": {
+        "primaire": {
+          "boucleTicks": 12,
+          "chuteTicks": 22,
+          "debutImpactTick": 22,
+          "dureeTicks": 28,
+          "fonduEntreeTicks": 3,
+          "fonduSortieTicks": 4,
+          "hauteurChute": 2.25,
+          "libelle": "chute"
+        }
+      },
+      "teintes": {
+        "volume": "volume"
+      },
+      "varianteDefaut": "arcaniste",
+      "variantes": {
+        "arcaniste": {
+          "blanc": "#E8E0FF",
+          "bord": "#5B3FE0",
+          "bordClair": "#7A5CFF",
+          "coeur": "#7E66FF",
+          "coeurChaud": "#C8B8FF",
+          "eclat": "#8A70FF",
+          "lueur": "#6A4CE8",
+          "volume": "#5B3FE0"
+        }
+      }
+    }
+  },
+  "maillages": {
+    "boule_impact": {
+      "echelleDebut": 0.55,
+      "echelleFin": 1.75,
+      "epaisseur": 0.34,
+      "hauteur": 0.06,
+      "normales": "lisse",
+      "plan": "xz",
+      "quads": 64,
+      "rayonExterne": 1,
+      "rayonInterne": 0.42,
+      "segments": 64,
+      "type": "anneau"
+    },
+    "boule_vol": {
+      "anneaux": 10,
+      "echelle": [
+        1,
+        0.95,
+        1
+      ],
+      "echelleUv": 0.94,
+      "normales": "lisse",
+      "projection": "camera_radiale",
+      "pulsation": {
+        "amplitude": 0.03,
+        "periodeTicks": 10,
+        "phase": 0
+      },
+      "quads": 160,
+      "rayon": 0.52,
+      "rotationUvParTick": 0.035,
+      "segments": 16,
+      "type": "ellipsoide"
+    },
+    "partitionRoche": {
+      "algorithme": "bruit_coherent",
+      "frequence": 1.5,
+      "graine": 733,
+      "octaves": 2,
+      "seuilBas": -0.05,
+      "seuilGres": 0.22,
+      "seuilHaut": 0.3,
+      "teinteArdoise": [
+        67,
+        94,
+        137
+      ],
+      "teinteGres": [
+        240,
+        177,
+        111
+      ],
+      "textureArdoise": "roche_ardoise",
+      "textureGres": "roche_gres"
+    },
+    "roche_meteore": {
+      "amplitudeBruit": 0.15,
+      "anneaux": 10,
+      "frequenceBruit": 2,
+      "graineBruit": 1327,
+      "normales": "recalculees_lissees",
+      "octaves": 2,
+      "quads": 180,
+      "rayon": 0.66,
+      "rotationParTick": [
+        0.025,
+        0.07,
+        0.018
+      ],
+      "segments": 18,
+      "type": "sphere_bruitee"
+    }
+  },
+  "plafondQuadsParInstance": 250,
+  "projet": "effets-3d-realistes",
+  "textures": [
+    {
+      "alpha": "degrade",
+      "fichier": "flamme_coeur.png",
+      "hauteur": 256,
+      "id": "flamme_coeur",
+      "largeur": 256,
+      "role": "langue de flamme interieure effilee (alpha degrade, luminance neutre blanc/gris), majorite transparente"
+    },
+    {
+      "alpha": "degrade",
+      "fichier": "flamme_bord.png",
+      "hauteur": 256,
+      "id": "flamme_bord",
+      "largeur": 256,
+      "role": "langue de flamme exterieure torsadee et dechiree (alpha plus diffus, deux langues, luminance neutre), majorite transparente"
+    },
+    {
+      "alpha": "degrade",
+      "fichier": "halo.png",
+      "hauteur": 256,
+      "id": "halo",
+      "largeur": 256,
+      "role": "halo radial et coeur de volume (luminance neutre, volutes claires, bord transparent)"
+    },
+    {
+      "alpha": "degrade",
+      "fichier": "lueur_sol.png",
+      "hauteur": 256,
+      "id": "lueur_sol",
+      "largeur": 256,
+      "role": "lueur au sol radiale (luminance neutre, centre clair, anneau doux, stries, bord transparent)"
+    },
+    {
+      "alpha": "degrade",
+      "fichier": "braise.png",
+      "hauteur": 256,
+      "id": "braise",
+      "largeur": 256,
+      "role": "sprite de braise/etincelle detachee (luminance neutre, coeur clair, halo doux, bord transparent)"
+    },
+    {
+      "alpha": "degrade",
+      "fichier": "anneau_impact.png",
+      "hauteur": 256,
+      "id": "anneau_impact",
+      "largeur": 256,
+      "role": "bande d anneau d impact ondulee (luminance neutre, cercle clair doux, interieur et exterieur transparents)"
+    },
+    {
+      "alpha": "opaque",
+      "fichier": "roche_ardoise.png",
+      "hauteur": 512,
+      "id": "roche_ardoise",
+      "largeur": 512,
+      "role": "roche ardoise bleu-gris 0x6C82A0 a veines et fissures organiques basse frequence, alpha 255"
+    },
+    {
+      "alpha": "opaque",
+      "fichier": "roche_gres.png",
+      "hauteur": 512,
+      "id": "roche_gres",
+      "largeur": 512,
+      "role": "roche gres chaud 0xC9A876 a strates ondulees et veines douces, alpha 255"
+    }
+  ],
+  "version": 1
+}
