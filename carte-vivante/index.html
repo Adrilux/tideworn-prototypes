@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tideworn — La carte vivante : densification, vie et zones sauvages. Avant/après par pôle, compteurs, carte des 6 zones sauvages, critique honnête et limites. Passe 2, build 22, 52 PNJ.">
+<title>Tideworn &mdash; La carte vivante : densification, vie et zones sauvages</title>
+<style>
+:root {
+  --nuit: #0A1424;
+  --nuit2: #0E1A2E;
+  --carte: #101B2E;
+  --carte2: #14243C;
+  --bord: #23374F;
+  --glacier: #6FD3FF;
+  --emeraude: #5AE6B5;
+  --platine: #C9D6E8;
+  --texte: #EAF2F7;
+  --doux: #A9BCD0;
+  --ok: #5AE6B5;
+  --encours: #FFB65C;
+  --avenir: #8FA3B8;
+  --or: #F6DE92;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: radial-gradient(circle at 20% 0%, #12233c 0%, var(--nuit) 55%);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.page { max-width: 1440px; margin: 0 auto; padding: 10px 12px 28px; }
+a { color: var(--glacier); }
+a:hover, a:focus { color: #FFFFFF; }
+.retour { font-size: 0.85rem; margin: 0 0 4px; }
+header { margin: 0 0 8px; }
+h1 { font-size: 1.25rem; line-height: 1.2; margin: 0 0 3px; color: var(--platine); }
+.meta { margin: 0 0 6px; color: var(--doux); font-size: 0.8rem; }
+.etat {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px;
+  background: var(--carte); border: 1px solid var(--bord);
+  border-left: 3px solid var(--ok); border-radius: 8px;
+  padding: 7px 10px; margin: 0 0 6px; font-size: 0.96rem; font-weight: 600;
+}
+.etat .badge { color: var(--ok); }
+.etat .suite { color: var(--doux); font-weight: 400; font-size: 0.82rem; }
+.etat.encours { border-left-color: var(--encours); }
+.etat.encours .badge { color: var(--encours); }
+.sous { margin: 0 0 5px; color: var(--texte); font-size: 0.9rem; }
+.mention { margin: 0 0 8px; color: var(--doux); font-size: 0.8rem; }
+.chips {
+  display: flex; flex-wrap: wrap; gap: 5px; list-style: none;
+  margin: 0 0 8px; padding: 0;
+}
+.chips li { margin: 0; }
+.chips a {
+  display: inline-block; text-decoration: none; font-size: 0.78rem;
+  padding: 3px 7px; border-radius: 999px; border: 1px solid var(--bord);
+  background: var(--nuit2); color: var(--texte); white-space: nowrap;
+}
+.chips a:hover, a:focus { border-color: var(--glacier); color: #FFFFFF; }
+h2 { font-size: 1.02rem; margin: 12px 0 5px; color: var(--platine); }
+h3 { font-size: 0.92rem; margin: 9px 0 4px; color: var(--platine); }
+h4 { font-size: 0.86rem; margin: 8px 0 3px; color: var(--platine); }
+section { scroll-margin-top: 8px; margin: 0 0 10px; }
+section > p { margin: 4px 0; color: var(--doux); font-size: 0.84rem; }
+section > ul { margin: 4px 0 6px; padding-left: 18px; color: var(--doux); font-size: 0.84rem; }
+section > ul li { margin: 0 0 3px; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: 0.82em; color: var(--platine); background: #0b1626; padding: 0 3px; border-radius: 3px; }
+details {
+  background: var(--carte); border: 1px solid var(--bord); border-radius: 9px;
+  padding: 0 9px; margin: 0 0 7px; scroll-margin-top: 8px;
+}
+details[open] { padding-bottom: 9px; }
+summary {
+  cursor: pointer; padding: 7px 0; font-weight: 600; font-size: 0.9rem;
+  color: var(--texte); list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary .st { display: inline-block; margin-right: 5px; }
+summary .cnt { color: var(--doux); font-weight: 400; font-size: 0.78rem; margin-left: 5px; }
+details p, details ul { margin: 5px 0; color: var(--doux); font-size: 0.82rem; }
+details li { margin: 0 0 3px; }
+details h3, details h4 { margin-top: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.78rem; margin: 5px 0; }
+th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--bord); vertical-align: top; }
+th { color: var(--platine); font-weight: 600; }
+td strong { color: var(--texte); }
+.tbl-wrap { overflow-x: auto; }
+.phrase {
+  margin: 0 0 8px; padding: 7px 10px; border-radius: 8px;
+  background: var(--carte); border: 1px solid var(--bord);
+  border-left: 3px solid var(--glacier); color: var(--texte); font-size: 0.86rem;
+}
+.bloc {
+  background: var(--carte); border: 1px solid var(--bord); border-radius: 9px;
+  padding: 8px 10px; margin: 0 0 7px; font-size: 0.82rem; color: var(--doux);
+}
+.bloc strong { color: var(--texte); }
+.bloc ol, .bloc ul { margin: 4px 0; padding-left: 18px; }
+.bloc li { margin: 0 0 3px; }
+.totaux {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline;
+  background: var(--carte); border: 1px solid var(--bord); border-left: 3px solid var(--or);
+  border-radius: 8px; padding: 7px 10px; margin: 0 0 7px; font-size: 0.9rem; font-weight: 600;
+}
+.totaux .p0 { color: var(--or); }
+.totaux .p1 { color: var(--platine); }
+.totaux .p2 { color: var(--avenir); }
+.totaux .det { color: var(--doux); font-weight: 400; font-size: 0.78rem; }
+figure.carte-principale {
+  margin: 0 0 6px; background: var(--nuit2); border: 1px solid var(--bord);
+  border-radius: 9px; padding: 6px; text-align: center;
+}
+figure.carte-principale a { display: block; }
+figure.carte-principale img {
+  display: block; width: 100%; max-width: 1100px; height: auto;
+  margin: 0 auto; border-radius: 6px; border: 1px solid var(--bord);
+}
+.duo, .trio { display: grid; gap: 8px; margin: 0 0 8px; }
+.duo { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.trio { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+figure.capture {
+  margin: 0; background: var(--nuit2); border: 1px solid var(--bord);
+  border-radius: 9px; padding: 6px; text-align: center;
+}
+figure.capture a { display: block; }
+figure.capture img {
+  display: block; width: 100%; max-width: 320px; height: auto;
+  margin: 0 auto; border-radius: 6px; border: 1px solid var(--bord);
+}
+figure.capture figcaption { text-align: left; }
+.tag {
+  display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em;
+  padding: 1px 5px; border-radius: 4px; border: 1px solid var(--bord);
+  background: var(--carte2); color: var(--avenir); margin-right: 4px;
+}
+.tag.avant { color: var(--encours); border-color: #5a4630; }
+.tag.apres { color: var(--ok); border-color: #2c5a4c; }
+.tag.originel { color: var(--doux); }
+.legende { margin: 0 0 8px; color: var(--doux); font-size: 0.8rem; }
+.legende strong { color: var(--texte); }
+.note { color: var(--avenir); font-size: 0.78rem; font-style: italic; margin: 5px 0 0; }
+figcaption { margin-top: 5px; font-size: 0.78rem; color: var(--doux); }
+figcaption strong { color: var(--texte); }
+.ok-t { color: var(--ok); font-weight: 600; }
+.ko-t { color: var(--encours); font-weight: 600; }
+footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+<p class="retour"><a href="../">&larr; Retour aux prototypes</a></p>
+
+<header>
+<h1>Tideworn &mdash; La carte vivante : densification, vie et zones sauvages</h1>
+<p class="sous">Du plateau vide au bourg habit&eacute;, puis aux hameaux des p&ocirc;les et aux for&ecirc;ts peupl&eacute;es &mdash; avant / apr&egrave;s par p&ocirc;le, chiffres, carte des zones sauvages et critique honn&ecirc;te</p>
+<p class="meta">Date : 2026-12-25 &middot; Chantiers <code>vie-densite-carte</code> + <code>zones-sauvages-batiments</code> &middot; build 22 (build 23 en cours) &middot; 32 PNG &middot; mondes de test isol&eacute;s, captures r&eacute;elles 1920&times;1080 &middot; base : galerie <a href="../carte-habitations/">carte-habitations/</a></p>
+<div class="etat"><span class="badge">&#9989; Passe 2 &mdash; 51+38 b&acirc;timents, 244+126 props, 743 arbres, 52 PNJ, 6 zones sauvages, build 22 (23 en cours)</span><span class="suite">32 PNG : 2 &laquo; originel &raquo;, 15 passe 1 (<code>avant-*</code>), 14 passe 2 (<code>apres-*</code>), 1 carte des zones sauvages</span></div>
+<p class="mention">R&eacute;ponse directe au retour &laquo; trop de vide / on voit que c'est fait par IA &raquo; : le saut est mesurable et visible, mais le rendu n'est pas encore celui d'un serveur RP haut de gamme &mdash; voir <a href="#critique">critique honn&ecirc;te</a> et <a href="#limites">limites</a>. Aucun texte ni image externe, galerie statique avec carrousel local.</p>
+</header>
+
+<nav aria-label="Sommaire">
+<ul class="chips">
+<li><a href="#saut">&#128202; R&eacute;sum&eacute; du saut</a></li>
+<li><a href="#pole-seuil">&#127984; Le Seuil</a></li>
+<li><a href="#pole-hameaux">&#127742; Hameaux passe 1</a></li>
+<li><a href="#pole-p2">&#127794; P&ocirc;les passe 2</a></li>
+<li><a href="#carte-sauvage">&#128506; Carte des zones sauvages</a></li>
+<li><a href="#critique">&#9878; Critique honn&ecirc;te</a></li>
+<li><a href="#limites">&#9888; Limites / report&eacute;s</a></li>
+</ul>
+</nav>
+
+<section id="saut">
+<h2>R&eacute;sum&eacute; du saut (chiffres v&eacute;rifi&eacute;s)</h2>
+<p class="phrase">Avant : 2,5 % de b&acirc;ti dans un disque de 200 blocs, 76 % d'herbe rase, 0 prop, des maisons pos&eacute;es &agrave; 26&ndash;133 blocs les unes des autres. Apr&egrave;s deux passes : des &icirc;lots compacts, une place dall&eacute;e, 89 b&acirc;timents neufs, 370 props, des for&ecirc;ts &eacute;paisses, 52 PNJ et des cr&eacute;atures confin&eacute;es &agrave; des zones sauvages d&eacute;limit&eacute;es.</p>
+<div class="totaux">
+<span class="p0">Passe 1 : 51 b&acirc;timents + 244 props</span>
+<span class="p1">Passe 2 : +38 b&acirc;timents + 126 props + 743 arbres</span>
+<span class="p2">52 PNJ (41 + 11) &middot; 6 zones SPAWN sauvages &middot; build 22</span>
+</div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>M&eacute;trique</th><th>Avant densification</th><th>Cible design</th><th>Apr&egrave;s passe 1</th><th>Apr&egrave;s passe 2 (final)</th></tr></thead>
+<tbody>
+<tr><td><strong>Occupation sol travaill&eacute; &mdash; Seuil r &le; 100</strong></td><td>15,7 %</td><td>60&ndash;70 %</td><td>63,1 %</td><td><strong>68,3 %</strong> (57,9 &rarr; 68,3 sur la passe 2)</td></tr>
+<tr><td><strong>B&acirc;timents + props neufs (passe 1)</strong></td><td>0 / 0</td><td>+25&ndash;33 b&acirc;t., +140&ndash;190 props au Seuil, +5&ndash;12 b&acirc;t. / hameau</td><td><strong>51 b&acirc;timents + 244 props</strong> : Seuil 27+118 ; VAL-01 8+34 ; COT-01 6+34 ; BOI-01 6+32 ; LAN-01 4+26</td><td>conserv&eacute;s + compl&eacute;ments finition (toits, sols, fa&ccedil;ades, lanternes, murets, place dall&eacute;e)</td></tr>
+<tr><td><strong>B&acirc;timents + props neufs (passe 2)</strong></td><td>&mdash;</td><td>Nivemont, Sylve, Pierrefendre + compl&eacute;ments, 40&ndash;60 % de sauvage par zone</td><td>&mdash;</td><td><strong>+38 b&acirc;timents + 126 props</strong> (NIV-01/04, SYL-01/02, PIE-01/04)</td></tr>
+<tr><td><strong>For&ecirc;ts et relief v&eacute;g&eacute;tal</strong></td><td>canop&eacute;e clairsem&eacute;e</td><td>for&ecirc;ts &eacute;paisses en secteurs sauvages</td><td>&mdash;</td><td><strong>743 arbres</strong> (304 sapins, 224 ch&ecirc;nes, 150 bouleaux, 65 dark oak), <strong>336 sous-bois</strong>, <strong>22 rochers</strong>, <strong>15 clairi&egrave;res</strong> ; 100 % en zone sauvage</td></tr>
+<tr><td><strong>PNJ en jeu</strong></td><td>41</td><td>41 + 11 (= 52)</td><td>41 (catalogue inchang&eacute;)</td><td><strong>52 PNJ uniques</strong> (41 + 11 : Aveline du Carreau, Colart le Panetier, Simonne de la Navette, Gu&eacute;rin le Charron, Foulque de la Porte, Ermessent la Comm&egrave;re, Denisot le Muletier, Jacquette la Lavandi&egrave;re, Thibaut le Gar&ccedil;on de Ferme, Mahiet le Saleur, Renaud des Hauts-Sapins)</td></tr>
+<tr><td><strong>V&eacute;rifications atelier</strong></td><td>&mdash;</td><td>0 violation, spawn/place/axes/portes/rempart libres</td><td>188 VERIF-OK / 4 faux KO t&eacute;moins connus</td><td><strong>624 VERIF-OK / 0 VERIF-KO</strong>, 0 erreur, border 2000, 0 <code>tideworn:*</code> &plusmn;150 ; build 22 : 897 tests verts, <code>check-lang</code> 0</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Faune &mdash; compteurs relev&eacute;s en jeu (build 22, nuit, entit&eacute;s charg&eacute;es)</strong> : 6 zones <code>SPAWN</code> sauvages avec <code>priority 12</code>, caps 24&ndash;44, esp&egrave;ces <code>rodeur</code> / <code>noy&eacute;</code> / <code>crabier</code> / <code>m&eacute;duse</code> / <code>golem</code> + <code>roi_noy&eacute;</code> rare nocturne (for&ecirc;t, poids 3). Comptes observ&eacute;s : <code>foret_sauvage_bois_profonds</code> <strong>38</strong> (30 rodeur / 3 noy&eacute; / 5 crabier), <code>sylve_sauvage</code> <strong>28</strong> (= cap), <code>cote_sauvage</code> <strong>30</strong>, <code>nivemont_sauvage</code> <strong>29</strong> ; <code>pierrefendre_sauvage</code> contr&ocirc;l&eacute;e indirectement (6 cr&eacute;atures hors hameau). <span class="ok-t">Claims / &eacute;tablissements = 0 cr&eacute;ature</span> : spawn &plusmn;150, PIE-01 &plusmn;25 et VAL-01 &plusmn;40.</p>
+<div class="etat encours"><span class="badge">&#9888; Correction en cours &mdash; build 23</span><span class="suite">Le test final a relev&eacute; <strong>9 cr&eacute;atures &agrave; COT-01 &plusmn;25</strong> : le hameau est couvert par l'ancienne zone SPAWN v1 <code>cote_des_brisants</code> (les 6 zones sauvages neuves excluent bien les 42 sites et claims). Correctif en cours de d&eacute;ploiement : claims de protection autour des hameaux (COT-01 et autres) via l'installeur v3, <strong>build 23 non encore re-test&eacute; en jeu au moment de cette page</strong> &mdash; aucun r&eacute;sultat de validation anticip&eacute; ici.</span></div>
+</section>
+
+<section id="pole-seuil">
+<h2>Avant / Apr&egrave;s par p&ocirc;le &mdash; Le Seuil</h2>
+<p class="legende"><span class="tag originel">ORIGINEL</span> avant toute densification (build 21) &middot; <span class="tag avant">AVANT PASSE 1</span> &eacute;tat vide audité (15,7 %) &middot; <span class="tag apres">APR&ÈS PASSE 2</span> &eacute;tat final build 22. Miniatures cliquables pour plein &eacute;cran / carrousel.</p>
+<details id="seuil-jour" open>
+<summary><span class="st">&#9728;</span>Le Seuil &mdash; jour, vue a&eacute;rienne et g&eacute;n&eacute;rale<span class="cnt">originel + avant passe 1 &rarr; 3 vues passe 2</span></summary>
+<div class="duo">
+<figure class="capture">
+<a href="originel-01-seuil-aerien-1080p.png" title="Ouvrir en plein format"><img src="originel-01-seuil-aerien-1080p.png" width="1920" height="1080" alt="Le Seuil originel en vue aérienne avant densification : rempart, place herbeuse et bâtiments très espacés" loading="lazy" decoding="async"></a>
+<figcaption><span class="tag originel">ORIGINEL</span><strong>Seuil a&eacute;rien, avant toute densification</strong> &mdash; b&acirc;ti 2,5 %, pelouses 76 %, aucun prop.</figcaption>
+</figure>
+<figure class="capture">
+<a href="avant-01-seuil-aerien-jour-1080p.png" title="Ouvrir en plein format"><img src="avant-01-seuil-aerien-jour-1080p.png" width="1920" height="1080" alt="Le Seuil après passe 1 en vue aérienne jour : îlots compacts mais place encore herbeuse et toits rouges à redents" loading="lazy" decoding="async"></a>
+<figcaption><span class="tag avant">AVANT PASSE 1 &rarr; &Eacute;TAT PASS&Eacute; 1</span><strong>Seuil a&eacute;rien jour (passe 1)</strong> &mdash; 27 b&acirc;timents + 118 props, 63,1 %, mais place en herbe et redents r&eacute;p&eacute;t&eacute;s.</figcaption>
+</figure>
+<figure class="capture">
+<a href="apres-01-seuil-aerien-jour-1080p.png" title="Ouvrir en plein format"><img src="apres-01-seuil-aerien-jour-1080p.png" width="1920" height="1080" alt="Le Seuil après passe 2 en vue aérienne jour : place dallée, toits variés et quartiers compacts" loading="lazy" decoding="async"></a>
+<figcaption><span class="tag apres">APR&Egrave;S PASSE 2</span><strong>Seuil a&eacute;rien jour</strong> &mdash; place dall&eacute;e, toits diversifi&eacute;s (4 mat&eacute;riaux), 68,3 % de sol travaill&eacute;.</figcaption>
+</figure>
+<figure class="capture">
+<a href="apres-02-seuil-place-dallee-1080p.png" title="Ouvrir en plein format"><img src="apres-02-seuil-place-dallee-1080p.png" width="1920" height="1080" alt="Place des Quatre-Vents au sol après passe 2 : dallage mêlé, bande de pierre, étals et lanternes" loading="lazy" decoding="async"></a>
+<figcaption><span class="tag apres">APR&Egrave;S PASSE 2</span><strong>Place dall&eacute;e au sol</strong> &mdash; motif m&ecirc;l&eacute; au lieu de l'herbe rase ; petit bloc rouge/blanc pr&eacute;existant pr&egrave;s du spawn.</figcaption>
+</figure>
+<figure class="capture">
+<a href="apres-06-seuil-aerien-oblique-1080p.png" title="Ouvrir en plein format"><img src="apres-06-seuil-aerien-oblique-1080p.png" width="1920" height="1080" alt="Le Seuil après passe 2 en vue aérienne oblique : ensemble compact, place travaillée, rempart et terrasses" loading="lazy" decoding="async"></a>
+<figcaption><span class="tag apres">APR&Egrave;S PASSE 2</span><strong>Vue oblique</strong> &mdash; ensemble compact et place travaill&eacute;e ; terrasses ext&eacute;rieures encore en gradins.</figcaption>
+</figure>
+<figure class="capture">
+<a href="originel-02-seuil-aerien-finitions-1080p.png" title="Ouvrir en plein format"><img src="originel-02-seuil-aerien-finitions-1080p.png" width="1920" height="1080" alt="Le Seuil en vue aérienne après les finitions build 21, avant toute densification : place vide et quartiers espacés" loading="lazy" decoding="async"></a>
+<figcaption><span class="tag originel">ORIGINEL</span><strong>Seuil a&eacute;rien, finitions build 21</strong> &mdash; dernier &eacute;tat avant le chantier de densification : pelouses et axes nus.</figcaption>
+</figure>
+<figure class="capture">
+<a href="avant-07-seuil-aerien-oblique-1080p.png" title="Ouvrir en plein format"><img src="avant-07-seuil-aerien-oblique-1080p.png" width="1920" height="1080" alt="Le Seuil en vue aérienne oblique après passe 1 : quartier nord-ouest, forêt, rempart et place en patchwork terre/gravier" loading="lazy" decoding="async"></a>
+<figcaption><span class="tag avant">PASSE 1</span><strong>Vue oblique O (passe 1)</strong> &mdash; rempart, for&ecirc;t, quartier NO ; place encore en patchwork terre/gravier.</figcaption>
+</figure>
+</div>
+<p class="note">Brume sur les bords des vues a&eacute;riennes : <code>view-distance=8</code> sur l'instance de test (pas un d&eacute;faut de b&acirc;ti).</p>
+</details>
+<details id="seuil-nuit">
+<summary><span class="st">&#127769;</span>Le Seuil &mdash; nuit<span class="cnt">avant passe 1 &rarr; passe 2 ; progr&egrave;s mais encore sombre</span></summary>
+<div class="duo">
+<figure class="capture">
+<a href="avant-06-seuil-nuit-1080p.png" title="Ouvrir en plein format"><img src="avant-06-seuil-nuit-1080p.png" width="1920" height="1080" alt="Le Seuil de nuit après passe 1 : un seul fanal visible, rues neuves non éclairées" loading="lazy" decoding="async"></a>
+<figcaption><span class="tag avant">AVANT PASSE 2</span><strong>Minuit (passe 1)</strong> &mdash; 0 lanterne P01 sur les 118 props du Seuil, 1 fanal ancien, rues noires (3,5/10 &agrave; l'audit).</figcaption>
+</figure>
+<figure class="capture">
+<a href="apres-05-seuil-nuit-1080p.png" title="Ouvrir en plein format"><img src="apres-05-seuil-nuit-1080p.png" width="1920" height="1080" alt="Le Seuil de nuit après passe 2 : lanternes ajoutées et fenêtres allumées, mais place et flanc droit encore sombres" loading="lazy" decoding="async"></a>
+<figcaption><span class="tag apres">APR&Egrave;S PASSE 2</span><strong>Minuit (build 22)</strong> &mdash; lanternes P01 ajout&eacute;es (30 au total, 22 au Seuil) et fen&ecirc;tres ; place et flanc droit encore sombres.</figcaption>
+</figure>
+</div>
+</details>
+<details id="seuil-rues">
+<summary><span class="st">&#127963;</span>Le Seuil &mdash; place, rues, march&eacute; et toits<span class="cnt">4 vues passe 1 &rarr; 3 vues passe 2</span></summary>
+<div class="duo">
+<figure class="capture">
+<a href="avant-02-seuil-place-sol-1080p.png" title="Ouvrir en plein format"><img src="avant-02-seuil-place-sol-1080p.png" width="1920" height="1080" alt="Place du Seuil au sol après passe 1 : herbe rase et plaques rectangulaires terre/gravier" loading="lazy" decoding="async"></a>
+<figcaption><span class="tag avant">PASSE 1</span><strong>Place au sol</strong> &mdash; herbe rase + plaques terre/gravier en patchwork.</figcaption>
+</figure>
+<figure class="capture">
+<a href="avant-03-seuil-marche-etals-1080p.png" title="Ouvrir en plein format"><img src="avant-03-seuil-marche-etals-1080p.png" width="1920" height="1080" alt="Marché du Seuil après passe 1 : échoppes, auvents cubes de laine, terrasses de terre brute" loading="lazy" decoding="async"></a>
+<figcaption><span class="tag avant">PASSE 1</span><strong>March&eacute; / &eacute;tals</strong> &mdash; auvents en cubes de laine, terrasses de terre brute &agrave; droite.</figcaption>
+</figure>
+<figure class="capture">
+<a href="avant-04-seuil-ruelle-cour-1080p.png" title="Ouvrir en plein format"><img src="avant-04-seuil-ruelle-cour-1080p.png" width="1920" height="1080" alt="Ruelle du Seuil après passe 1 : pavage rectiligne et escalier de terre brute au fond" loading="lazy" decoding="async"></a>
+<figcaption><span class="tag avant">PASSE 1</span><strong>Ruelle / cour</strong> &mdash; bande de stone bricks rectiligne, escalier de terre brute au fond.</figcaption>
+</figure>
+<figure class="capture">
+<a href="avant-05-seuil-quartier-artisan-1080p.png" title="Ouvrir en plein format"><img src="avant-05-seuil-quartier-artisan-1080p.png" width="1920" height="1080" alt="Quartier artisanal du Seuil après passe 1 : toits rouges à redents, bannières géantes, damier de sol" loading="lazy" decoding="async"></a>
+<figcaption><span class="tag avant">PASSE 1</span><strong>Quartier artisanal NO</strong> &mdash; redents &laquo; dents de scie &raquo;, banni&egrave;res surdimensionn&eacute;es, damier.</figcaption>
+</figure>
+<figure class="capture">
+<a href="apres-03-seuil-rue-lanternes-1080p.png" title="Ouvrir en plein format"><img src="apres-03-seuil-rue-lanternes-1080p.png" width="1920" height="1080" alt="Ruelle du Seuil après passe 2 : lanterne de rue, gravier et pavés mêlés, toit ardoise et muret" loading="lazy" decoding="async"></a>
+<figcaption><span class="tag apres">PASSE 2</span><strong>Ruelle &eacute;clair&eacute;e</strong> &mdash; lanterne P01, sol m&ecirc;l&eacute;, toit ardoise, muret ; gradin de terre brut en fond persistant.</figcaption>
+</figure>
+<figure class="capture">
+<a href="apres-04-seuil-quartier-toits-varies-1080p.png" title="Ouvrir en plein format"><img src="apres-04-seuil-quartier-toits-varies-1080p.png" width="1920" height="1080" alt="Quartier artisanal du Seuil après passe 2 : brique rouge, ardoise, tuff et terre cuite, sans redents" loading="lazy" decoding="async"></a>
+<figcaption><span class="tag apres">PASSE 2</span><strong>Toits vari&eacute;s</strong> &mdash; brique rouge, ardoise, tuff, terre cuite ; redents supprim&eacute;s, 19 toits refaits, 80 volets / 40 fa&ccedil;ades.</figcaption>
+</figure>
+</div>
+<p class="note">Les 5 corrections prioritaires de l'audit passe 1 (toits &agrave; redents, gradins de terre, place herbeuse, &eacute;clairage nuit, props surdimensionn&eacute;s) ont &eacute;t&eacute; attaqu&eacute;es en passe 2 (3 209 cellules de place, 12 562 cellules de sols, 30 lanternes, 20 murets, 15 banni&egrave;res retir&eacute;es) ; les gradins de terre nue et l'obscurit&eacute; partielle subsistent.</p>
+</details>
+</section>
+
+<section id="pole-hameaux">
+<h2>Hameaux de la passe 1 &mdash; captures non recaptur&eacute;es en passe 2</h2>
+<p class="legende"><strong>L&eacute;gende honn&ecirc;te</strong> : les 8 captures ci-dessous (<code>avant-08</code> &agrave; <code>avant-15</code>) documentent l'&eacute;tat apr&egrave;s <strong>passe 1</strong> de VAL-01, COT-01, BOI-01 et LAN-01. Aucune vue d&eacute;di&eacute;e de ces quatre hameaux n'a &eacute;t&eacute; recaptur&eacute;e apr&egrave;s la passe 2 ; la passe 2 y a ajout&eacute; finitions (toits, sols, lanternes, murets, rattachement de 5 sites / 10 props) sans nouvelle preuve photographique.</p>
+<details id="val01">
+<summary><span class="st">&#127807;</span>VAL-01 Relais d'Aubier<span class="cnt">8 b&acirc;timents + 34 props (passe 1) &middot; non recaptur&eacute; en passe 2</span></summary>
+<div class="duo">
+<figure class="capture">
+<a href="avant-08-val01-aerien-1080p.png" title="Ouvrir en plein format"><img src="avant-08-val01-aerien-1080p.png" width="1920" height="1080" alt="VAL-01 en vue aérienne après passe 1 : amas de huit bâtiments en clairière avec jardins et chemin" loading="lazy" decoding="async"></a>
+<figcaption><span class="tag avant">PASSE 1</span><strong>VAL-01 a&eacute;rien</strong> &mdash; amas de 8 b&acirc;timents en clairi&egrave;re, jardins eau/cultures, chemin.</figcaption>
+</figure>
+<figure class="capture">
+<a href="avant-09-val01-sol-1080p.png" title="Ouvrir en plein format"><img src="avant-09-val01-sol-1080p.png" width="1920" height="1080" alt="VAL-01 au sol après passe 1 : colombages, puits, clôtures, charrette, jardins et arbres" loading="lazy" decoding="async"></a>
+<figcaption><span class="tag avant">PASSE 1</span><strong>VAL-01 sol</strong> &mdash; colombages, puits, cl&ocirc;tures, charrette, jardins, arbres (fa&ccedil;ades encore nues &agrave; l'audit 6/10).</figcaption>
+</figure>
+</div>
+</details>
+<details id="cot01">
+<summary><span class="st">&#127754;</span>COT-01 Brisants<span class="cnt">6 b&acirc;timents + 34 props (passe 1) &middot; non recaptur&eacute; en passe 2</span></summary>
+<div class="duo">
+<figure class="capture">
+<a href="avant-10-cot01-aerien-1080p.png" title="Ouvrir en plein format"><img src="avant-10-cot01-aerien-1080p.png" width="1920" height="1080" alt="COT-01 en vue aérienne après passe 1 : amas compact au pied d'une falaise en gradins, plage et cabanes isolées" loading="lazy" decoding="async"></a>
+<figcaption><span class="tag avant">PASSE 1</span><strong>COT-01 a&eacute;rien</strong> &mdash; amas au pied de la falaise en gradins, plage, cabanes anciennes isol&eacute;es.</figcaption>
+</figure>
+<figure class="capture">
+<a href="avant-11-cot01-sol-1080p.png" title="Ouvrir en plein format"><img src="avant-11-cot01-sol-1080p.png" width="1920" height="1080" alt="COT-01 au sol après passe 1 : toits serrés, PNJ en rue, étals, versant brut à droite" loading="lazy" decoding="async"></a>
+<figcaption><span class="tag avant">PASSE 1</span><strong>COT-01 sol</strong> &mdash; toits serr&eacute;s, PNJ en rue, &eacute;tals ; versant brut &agrave; droite (5,5/10 &agrave; l'audit). &Eacute;galement le site du d&eacute;faut 9 cr&eacute;atures en build 22, voir <a href="#saut">correction en cours</a>.</figcaption>
+</figure>
+</div>
+</details>
+<details id="boi01">
+<summary><span class="st">&#127795;</span>BOI-01 Grand-Sapin<span class="cnt">6 b&acirc;timents + 32 props (passe 1) &middot; non recaptur&eacute; en passe 2</span></summary>
+<div class="duo">
+<figure class="capture">
+<a href="avant-12-boi01-aerien-1080p.png" title="Ouvrir en plein format"><img src="avant-12-boi01-aerien-1080p.png" width="1920" height="1080" alt="BOI-01 en vue aérienne après passe 1 : six bâtiments en lisière, jardins, bottes de foin, route droite" loading="lazy" decoding="async"></a>
+<figcaption><span class="tag avant">PASSE 1</span><strong>BOI-01 a&eacute;rien</strong> &mdash; 6 b&acirc;timents en lisi&egrave;re, jardins, bottes de foin, route encore droite.</figcaption>
+</figure>
+<figure class="capture">
+<a href="avant-13-boi01-sol-1080p.png" title="Ouvrir en plein format"><img src="avant-13-boi01-sol-1080p.png" width="1920" height="1080" alt="BOI-01 au sol après passe 1 : maison de rondins, lanternes, bannières vertes et clôture moussue" loading="lazy" decoding="async"></a>
+<figcaption><span class="tag avant">PASSE 1</span><strong>BOI-01 sol</strong> &mdash; maison rondins, lanternes, banni&egrave;res vertes, cl&ocirc;ture moussue, botte de foin.</figcaption>
+</figure>
+</div>
+</details>
+<details id="lan01">
+<summary><span class="st">&#128053;</span>LAN-01 Tailleurs<span class="cnt">4 b&acirc;timents + 26 props (passe 1) &middot; non recaptur&eacute; en passe 2</span></summary>
+<div class="duo">
+<figure class="capture">
+<a href="avant-14-lan01-aerien-1080p.png" title="Ouvrir en plein format"><img src="avant-14-lan01-aerien-1080p.png" width="1920" height="1080" alt="LAN-01 en vue aérienne après passe 1 : tour, encorbellement, atelier et immenses gradins gris" loading="lazy" decoding="async"></a>
+<figcaption><span class="tag avant">PASSE 1</span><strong>LAN-01 a&eacute;rien</strong> &mdash; tour V09, V03 en encorbellement, V10, immenses gradins gris.</figcaption>
+</figure>
+<figure class="capture">
+<a href="avant-15-lan01-sol-1080p.png" title="Ouvrir en plein format"><img src="avant-15-lan01-sol-1080p.png" width="1920" height="1080" alt="LAN-01 au sol après passe 1 : tour à bannière, maisons jaune et ardoise, atelier, dallage, versant rocheux" loading="lazy" decoding="async"></a>
+<figcaption><span class="tag avant">PASSE 1</span><strong>LAN-01 sol</strong> &mdash; tour &agrave; banni&egrave;re, maisons jaune/ardoise, atelier, dallage, versant rocheux (5/10 &agrave; l'audit).</figcaption>
+</figure>
+</div>
+</details>
+</section>
+
+<section id="pole-p2">
+<h2>P&ocirc;les et for&ecirc;ts de la passe 2 (build 22)</h2>
+<p class="legende">Nouveaux p&ocirc;les <strong>Nivemont, Sylve, Pierrefendre</strong> (+38 b&acirc;timents, +126 props, 11 PNJ) et for&ecirc;ts &eacute;paissies (743 arbres). Aucune capture &laquo; avant &raquo; sp&eacute;cifique &agrave; ces p&ocirc;les : ils sont pr&eacute;sent&eacute;s &agrave; l'&eacute;tat final, avec les d&eacute;fauts visibles.</p>
+<details id="nivemont" open>
+<summary><span class="st">&#127988;</span>Nivemont &mdash; refuge et pin&egrave;de<span class="cnt">2 captures finales</span></summary>
+<div class="duo">
+<figure class="capture">
+<a href="apres-07-nivemont-aerien-1080p.png" title="Ouvrir en plein format"><img src="apres-07-nivemont-aerien-1080p.png" width="1920" height="1080" alt="NIV-01 en vue aérienne après passe 2 : refuge aux toits sombres dans les pins, longs gradins gris nus autour" loading="lazy" decoding="async"></a>
+<figcaption><span class="tag apres">PASSE 2</span><strong>NIV-01 a&eacute;rien</strong> &mdash; refuge aux toits sombres dans les pins ; longs gradins gris nus autour.</figcaption>
+</figure>
+<figure class="capture">
+<a href="apres-08-nivemont-sol-1080p.png" title="Ouvrir en plein format"><img src="apres-08-nivemont-sol-1080p.png" width="1920" height="1080" alt="NIV-01 au sol après passe 2 : maisons, pins denses, sentier, PNJ, relief nu dominant" loading="lazy" decoding="async"></a>
+<figcaption><span class="tag apres">PASSE 2</span><strong>NIV-01 sol</strong> &mdash; maisons, pins denses, sentier, PNJ ; relief nu dominant, maisons partiellement masqu&eacute;es par les pins.</figcaption>
+</figure>
+</div>
+</details>
+<details id="sylve">
+<summary><span class="st">&#127807;</span>La Sylve &Eacute;carlate &mdash; hameau forestier<span class="cnt">2 captures finales</span></summary>
+<div class="duo">
+<figure class="capture">
+<a href="apres-09-sylve-aerien-1080p.png" title="Ouvrir en plein format"><img src="apres-09-sylve-aerien-1080p.png" width="1920" height="1080" alt="SYL-01 en vue aérienne après passe 2 : tour et toits rouges en clairière au milieu d'une forêt dense" loading="lazy" decoding="async"></a>
+<figcaption><span class="tag apres">PASSE 2</span><strong>SYL-01 a&eacute;rien</strong> &mdash; tour et toits rouges en clairi&egrave;re au milieu d'une for&ecirc;t nettement &eacute;paissie.</figcaption>
+</figure>
+<figure class="capture">
+<a href="apres-10-sylve-sol-1080p.png" title="Ouvrir en plein format"><img src="apres-10-sylve-sol-1080p.png" width="1920" height="1080" alt="SYL-01 au sol après passe 2 : ruelle ombragée entre maisons serrées et PNJ Ferrine des Racines" loading="lazy" decoding="async"></a>
+<figcaption><span class="tag apres">PASSE 2</span><strong>SYL-01 sol</strong> &mdash; ruelle ombrag&eacute;e entre maisons serr&eacute;es, PNJ &laquo; Ferrine des Racines &raquo;.</figcaption>
+</figure>
+</div>
+</details>
+<details id="pierrefendre">
+<summary><span class="st">&#128105;</span>Pierrefendre &mdash; camp et atelier<span class="cnt">2 captures finales</span></summary>
+<div class="duo">
+<figure class="capture">
+<a href="apres-11-pierrefendre-aerien-1080p.png" title="Ouvrir en plein format"><img src="apres-11-pierrefendre-aerien-1080p.png" width="1920" height="1080" alt="PIE-04 en vue aérienne après passe 2 : amas compact aux toits rouges et ardoise au pied d'un versant en gradins" loading="lazy" decoding="async"></a>
+<figcaption><span class="tag apres">PASSE 2</span><strong>PIE-04 a&eacute;rien</strong> &mdash; amas compact (toits rouges/ardoise, pins, props) au pied du versant en gradins.</figcaption>
+</figure>
+<figure class="capture">
+<a href="apres-12-pierrefendre-sol-1080p.png" title="Ouvrir en plein format"><img src="apres-12-pierrefendre-sol-1080p.png" width="1920" height="1080" alt="PIE-04 au sol après passe 2 : cinq bâtiments, soubassements pierre, lanterne, immenses gradins terre et herbe" loading="lazy" decoding="async"></a>
+<figcaption><span class="tag apres">PASSE 2</span><strong>PIE-04 sol</strong> &mdash; 5 b&acirc;timents, soubassements pierre, lanterne ; immenses gradins terre/herbe &agrave; droite.</figcaption>
+</figure>
+</div>
+</details>
+<details id="forets">
+<summary><span class="st">&#127794;</span>For&ecirc;ts sauvages<span class="cnt">2 captures finales &middot; 743 arbres / 336 sous-bois / 22 rochers / 15 clairi&egrave;res</span></summary>
+<div class="duo">
+<figure class="capture">
+<a href="apres-13-foret-bois-profonds-1080p.png" title="Ouvrir en plein format"><img src="apres-13-foret-bois-profonds-1080p.png" width="1920" height="1080" alt="Forêt sauvage des Bois Profonds après passe 2 : canopée dense de conifères, clairières, aucun bâtiment" loading="lazy" decoding="async"></a>
+<figcaption><span class="tag apres">PASSE 2</span><strong><code>foret_sauvage_bois_profonds</code></strong> &mdash; canop&eacute;e dense de conif&egrave;res, clairi&egrave;res, 0 b&acirc;ti ; 38 cr&eacute;atures compt&eacute;es en jeu.</figcaption>
+</figure>
+<figure class="capture">
+<a href="apres-14-foret-cote-ou-nivemont-1080p.png" title="Ouvrir en plein format"><img src="apres-14-foret-cote-ou-nivemont-1080p.png" width="1920" height="1080" alt="Zone nivemont_sauvage après passe 2 : pinède dense sur pente rocheuse en gradins" loading="lazy" decoding="async"></a>
+<figcaption><span class="tag apres">PASSE 2</span><strong><code>nivemont_sauvage</code></strong> &mdash; pin&egrave;de dense sur pente rocheuse en gradins ; 29 cr&eacute;atures compt&eacute;es en jeu.</figcaption>
+</figure>
+</div>
+</details>
+</section>
+
+<section id="carte-sauvage">
+<h2>Carte des 6 zones SPAWN sauvages</h2>
+<figure class="carte-principale">
+<a href="carte-zones-sauvages-2000.png" title="Ouvrir la carte des zones sauvages en plein format"><img src="carte-zones-sauvages-2000.png" width="2000" height="2000" alt="Carte Tideworn 2000 × 2000 avec les 6 zones SPAWN sauvages colorées et étiquetées, les 3 zones SPAWN v1 en cadre clair et les 3 claims en rayures rouges" loading="lazy" decoding="async"></a>
+<figcaption><strong>Carte des zones sauvages (2000 &times; 2000, 1 px = 1 bloc)</strong> &mdash; 6 zones neuves color&eacute;es/&eacute;tiquet&eacute;es, 3 zones SPAWN v1 en cadre clair, 3 claims en rayures rouges, l&eacute;gende, boussole et &eacute;chelle. Cliquer pour plein &eacute;cran.</figcaption>
+</figure>
+<p class="legende"><strong>R&egrave;gle de peuplement</strong> : les 6 zones sauvages sont de type <code>SPAWN</code>, <code>priority 12</code> (inf&eacute;rieure &agrave; celle des claims = 20), exclues des claims &plusmn;150, des 42 sites d'habitation (marge 25), des axes/sentiers (marge 15), de l'eau, des chemins et du Gouffre. <code>verifier-zones-sauvages.mjs</code> : 0 recouvrement. Les cr&eacute;atures ne doivent appara&icirc;tre <strong>que hors &eacute;tablissements</strong> &mdash; l'exception COT-01 / <code>cote_des_brisants</code> v1 est la correction en cours du build 23.</p>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>Zone sauvage</th><th>Bornes (minX,minY,minZ &rarr; maxX,maxY,maxZ)</th><th>Densit&eacute;</th><th>Cap</th><th>Esp&egrave;ces (poids)</th><th>Compteur observ&eacute; en jeu</th></tr></thead>
+<tbody>
+<tr><td><code>foret_sauvage_bois_profonds</code></td><td>-780,58,130 &rarr; -480,119,400</td><td>0.45</td><td>44</td><td>rodeur 40, noy&eacute; 35, crabier 25, <strong>roi_noy&eacute; 3</strong> (nuit)</td><td><strong>38</strong> (30/3/5) &mdash; v&eacute;rifi&eacute;</td></tr>
+<tr><td><code>sylve_sauvage</code></td><td>135,72,-410 &rarr; 300,113,-175</td><td>0.35</td><td>28</td><td>rodeur 40, noy&eacute; 35, crabier 25</td><td><strong>28</strong> (= cap, 16/12) &mdash; v&eacute;rifi&eacute;</td></tr>
+<tr><td><code>nivemont_sauvage</code></td><td>-735,69,-625 &rarr; -440,258,-310</td><td>0.35</td><td>40</td><td>rodeur 70, golem 30</td><td><strong>29</strong> (24/5) &mdash; v&eacute;rifi&eacute;</td></tr>
+<tr><td><code>pierrefendre_sauvage</code></td><td>700,59,365 &rarr; 815,168,530</td><td>0.30</td><td>24</td><td>rodeur 45, noy&eacute; 30, crabier 25</td><td>6 hors hameau (vues depuis PIE-01) &mdash; indirect</td></tr>
+<tr><td><code>landres_sauvages</code></td><td>-885,61,-145 &rarr; -615,160,125</td><td>0.35</td><td>36</td><td>rodeur 40, crabier 35, golem 25</td><td><strong>non visit&eacute;e</strong></td></tr>
+<tr><td><code>cote_sauvage</code></td><td>220,63,360 &rarr; 420,147,640</td><td>0.35</td><td>32</td><td>m&eacute;duse 40, noy&eacute; 35, crabier 25</td><td><strong>30</strong> (0/9/6/15) &mdash; v&eacute;rifi&eacute;</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Claims / &eacute;tablissements</strong> : 0 cr&eacute;ature sur 6 esp&egrave;ces dans le claim spawn &plusmn;150 (avant et apr&egrave;s nettoyage), PIE-01 &plusmn;25 et VAL-01 &plusmn;40 ; <strong>COT-01 &plusmn;25 = 9</strong> (d&eacute;faut majeur du build 22, corrig&eacute; en cours en build 23). Le <code>roi_noy&eacute;</code> (poids 3, nuit) n'a pas &eacute;t&eacute; observ&eacute; : raret&eacute; attendue.</p>
+</section>
+
+<section id="critique">
+<h2>Critique honn&ecirc;te (designer, passe 2)</h2>
+<p class="phrase"><strong>Verdict global : &approx;6,7&ndash;6,8/10</strong> (<strong>+1,2&ndash;1,3</strong> vs passe 1 &approx;5,5/10 ; <strong>+4,3</strong> vs avant &approx;2,5/10). Le niveau « builder humain pro / serveur RP haut de gamme » (&approx;7,5&ndash;8/10) est <strong>atteint uniquement sur la vue a&eacute;rienne du Seuil de jour</strong> ; le Seuil au sol, la nuit et les trois nouveaux p&ocirc;les restent &agrave; 5&ndash;6/10, donc <strong>non atteint sur la carte enti&egrave;re</strong>. Grille : vide 3, silhouettes 2, props 2, terrain 2, nuit 1. D&eacute;tail complet : <code>docs/design/critique-vie-densite-passe2.md</code>.</p>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>P&ocirc;le</th><th>Avant</th><th>Passe 1</th><th>Passe 2</th><th>Preuve / motif</th></tr></thead>
+<tbody>
+<tr><td>Seuil jour (a&eacute;rien + sol)</td><td>2,5</td><td>5,5</td><td><strong>7,5&ndash;8</strong></td><td><code>apres-01/02/04/06</code> : place dall&eacute;e, 68,3 %, 4 mat&eacute;riaux de toit, &icirc;lots compacts ; sol encore nu / fa&ccedil;ades lisses.</td></tr>
+<tr><td>Seuil nuit</td><td>~2</td><td>3,5</td><td><strong>5</strong></td><td><code>apres-05</code> : 22 lanternes + fen&ecirc;tres, mais place et flanc droit encore noirs.</td></tr>
+<tr><td>Val-Aubier (VAL-01)</td><td>2</td><td>6</td><td><strong>&approx;6,5 *</strong></td><td>amas 56,3 %, colombages/volets ; <strong>aucune capture finale</strong> (extrapol&eacute;).</td></tr>
+<tr><td>Brisants (COT-01)</td><td>3,5</td><td>5,5</td><td><strong>&approx;6 *</strong></td><td>amas 43,6 % + fa&ccedil;ades ; falaise inchang&eacute;e, 9 cr&eacute;atures en SPAWN v1.</td></tr>
+<tr><td>Bois Profonds (BOI-01)</td><td>3</td><td>6</td><td><strong>&approx;6 *</strong></td><td>amas 30,1 % (le plus faible P0), for&ecirc;t &eacute;paisse ; <strong>aucune capture finale</strong>.</td></tr>
+<tr><td>Landres (LAN-01)</td><td>3</td><td>5</td><td><strong>&approx;5,5 *</strong></td><td>amas 29,3 % ; plateau gris / gradins quasi intacts.</td></tr>
+<tr><td>Nivemont (NIV-01)</td><td>&mdash;</td><td>&mdash;</td><td><strong>5,5</strong></td><td><code>apres-07/08</code> : pins denses + toits ardoise, mais immenses gradins et maisons masqu&eacute;es.</td></tr>
+<tr><td>Sylve (SYL-01/02)</td><td>&mdash;</td><td>&mdash;</td><td><strong>6</strong></td><td><code>apres-09/10</code> : tour + toits en clairi&egrave;re, PNJ ; vue sol = couloir herbeux sous canop&eacute;e ferm&eacute;e.</td></tr>
+<tr><td>Pierrefendre (PIE-01/04)</td><td>&mdash;</td><td>&mdash;</td><td><strong>5,5</strong></td><td><code>apres-11/12</code> : amas compact, mais relief en marches g&eacute;antes domine 60 % du cadre.</td></tr>
+<tr><td>Zones sauvages / for&ecirc;ts</td><td>&mdash;</td><td>&mdash;</td><td><strong>6,5</strong></td><td><code>apres-13/14</code> + compteurs 38/28/30/29 : 743 arbres, 0 b&acirc;ti, mais conif&egrave;res uniformes et clairi&egrave;res g&eacute;om&eacute;triques.</td></tr>
+<tr><td><strong>Global pond&eacute;r&eacute;</strong></td><td><strong>&approx;2,5</strong></td><td><strong>&approx;5,5</strong></td><td><strong>&approx;6,7&ndash;6,8</strong></td><td><strong>+1,2&ndash;1,3 vs passe 1 ; +4,3 vs avant.</strong> * extrapol&eacute; des captures passe 1 + compteurs passe 2.</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Vide r&eacute;siduel / effet IA</strong> : Seuil ~20&ndash;25 % (68,3 % travaill&eacute;, place encore vide de vie au sol), hameaux P0 ~35&ndash;55 % hors noyau (BOI/LAN ~70 %), nouveaux p&ocirc;les ~35&ndash;45 % de relief nu ; zones sauvages 40&ndash;60 % de vide voulu. <strong>Effet IA restant &approx; 40&ndash;45 %</strong> (vs 60&ndash;65 % passe 1, ~90 % avant) : gradins r&eacute;guliers en escalier, conif&egrave;res/redents r&eacute;p&eacute;t&eacute;s, fa&ccedil;ades de planches nues, pavage &agrave; bords dentel&eacute;s, 0 int&eacute;rieur.</p>
+<p><strong>Top d&eacute;fauts r&eacute;siduels (passe 2)</strong> : (1) <em>s&eacute;v&egrave;re</em> gradins de terre/gris au c&oelig;ur du Seuil et sur ~50 % de NIV/PIE (<code>apres-03/04/05/06/07/08/11/12/14</code>) ; (2) <em>s&eacute;v&egrave;re</em> vues sol &eacute;troites et p&ocirc;les masqu&eacute;s (ruelle herbeuse &agrave; SYL, maisons cach&eacute;es par les pins &agrave; NIV) ; (3) <em>moyenne-s&eacute;v&egrave;re</em> nuit sombre (2&ndash;3 points lumineux sur <code>apres-05</code>) ; (4) <em>moyenne</em> fa&ccedil;ades nues / fen&ecirc;tres-trous 1&times;1 et soubassements lisses ; (5) <em>moyenne</em> toits encore proches (pignons rouges &agrave; redents, pentes identiques) ; (6) <em>moyenne</em> place au sol vide de mobilier et bande stone-bricks trop sym&eacute;trique ; (7) <em>moyenne</em> arbres uniformes (conif&egrave;res seuls) et clairi&egrave;res g&eacute;om&eacute;triques ; (8) <em>mineure</em> banni&egrave;res bleues surdimensionn&eacute;es et bloc rouge/blanc pr&eacute;existant &agrave; l'axe du spawn ; (9) <em>fonctionnelle</em> COT-01 &plusmn;25 = 9 cr&eacute;atures (SPAWN v1, correctif build 23 en cours).</p>
+<p><strong>Ce qui a progress&eacute;</strong> : place dall&eacute;e (3 209 cellules), 19 toits diversifi&eacute;s / 40 fa&ccedil;ades / 80 volets, 30 lanternes P01, +38 b&acirc;timents / +126 props / +11 PNJ, 3 nouveaux p&ocirc;les, 6 zones SPAWN actives, 743 arbres / 336 sous-bois / 15 clairi&egrave;res. Pour atteindre 8/10 : it&eacute;ration 3 cibl&eacute;e terrasses, &eacute;clairage et vues sol, puis int&eacute;rieurs, POI sculpt&eacute;s et remaillage lourd du relief.</p>
+</section>
+
+<section id="limites">
+<h2>Limites et report&eacute;s honn&ecirc;tes</h2>
+<ul>
+<li><strong>Temps / gris r&eacute;manents</strong> : gradins de terre nue au c&oelig;ur du Seuil (captures <code>apres-03</code>, <code>apres-05</code>) et flancs en escaliers r&eacute;guliers autour de NIV-01 / PIE-04 (<code>apres-07</code>, <code>apres-08</code>, <code>apres-11</code>, <code>apres-12</code>) ; adoucissement local uniquement, remaillage lourd report&eacute;.</li>
+<li><strong>Nuit encore sombre par endroits</strong> : <code>apres-05</code> montre peu de points lumineux sur la place et les escaliers ; objectif ~1 lanterne / 12 blocs non encore atteint partout.</li>
+<li><strong>Banni&egrave;res g&eacute;antes</strong> : encore visibles sur certaines ruelles (<code>apres-03</code>) et petits &eacute;l&eacute;ments pr&eacute;existants pr&egrave;s du spawn (<code>apres-02</code>).</li>
+<li><strong>Captures manquantes</strong> : pas de vue finale VAL-01, COT-01, BOI-01 ni LAN-01 en passe 2 (les 8 vues <code>avant-08</code>&hellip;<code>avant-15</code> sont des &eacute;tats passe 1) ; aucune capture &laquo; avant &raquo; d&eacute;di&eacute;e aux nouveaux p&ocirc;les NIV/SYL/PIE.</li>
+<li><strong>Zones sauvages</strong> : 4/6 visit&eacute;es avec attente d&eacute;di&eacute;e ; <code>pierrefendre_sauvage</code> contr&ocirc;l&eacute;e indirectement depuis PIE-01, <code>landres_sauvages</code> non visit&eacute;e ; <code>roi_noy&eacute;</code> rare non observ&eacute; ; comptages sur entit&eacute;s charg&eacute;es (rayon simulation 6 chunks), pas sur le monde entier.</li>
+<li><strong>View-distance 6/8</strong> : brume sur les vues a&eacute;riennes larges ; cam&eacute;ra spectateur, pas de mesure FPS d&eacute;di&eacute;e ni de benchmark de performance.</li>
+<li><strong>PNJ et jeu</strong> : 52 PNJ pr&eacute;sents et compt&eacute;s, mais pnj-42..52 <strong>non test&eacute;s au dialogue en jeu</strong> ; pas de test des axes/chemins principaux ni des collisions PNJ.</li>
+<li><strong>Terrain et b&acirc;ti</strong> : terrain non enti&egrave;rement remaill&eacute; ; POI sculpt&eacute;s, int&eacute;rieurs riches et props sur mesure hors blocs vanilla report&eacute;s ; sites P1/P2 hors NIV/SYL/PIE non repris.</li>
+<li><strong>Build 23</strong> : claims de protection autour des hameaux (COT-01 et autres, installeur v3) en cours de d&eacute;ploiement, <strong>non encore re-test&eacute; en jeu</strong> au moment de cette page ; la correction du d&eacute;faut COT-01 n'est donc pas pr&eacute;sent&eacute;e comme valid&eacute;e.</li>
+</ul>
+</section>
+
+<footer>Tideworn &mdash; galerie <code>carte-vivante/</code>, 2026-12-25 &middot; sources : <code>docs/rapports/vie-densite-carte-test-en-jeu.md</code>, <code>docs/rapports/vie-densite-carte-test-final.md</code>, <code>docs/design/vie-densite-carte.md</code>, <code>docs/design/critique-vie-densite-passe2.md</code>, <code>_work/logs/vie-*-resume.md</code> &middot; 32 PNG, toutes les images sont locales et cliquables (carrousel inclus).</footer>
+</div>
+<!-- tc-lightbox:start -->
+<style data-tc-lightbox>
+#tc-lightbox{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:52px 12px 96px;background:rgba(0,0,0,.88);opacity:0;transition:opacity .16s ease;touch-action:pan-y pinch-zoom;overscroll-behavior:contain;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#tc-lightbox[hidden]{display:none !important}
+#tc-lightbox.tc-lb-show{opacity:1}
+#tc-lightbox *{box-sizing:border-box}
+#tc-lightbox .tc-lb-img{display:block;width:auto;height:auto;max-width:min(92vw,1600px);max-height:min(82vh,1000px);object-fit:contain;border-radius:4px;background:#0b1018;box-shadow:0 8px 40px rgba(0,0,0,.6);transform:scale(.985);transition:transform .16s ease;user-select:none;-webkit-user-drag:none}
+#tc-lightbox.tc-lb-show .tc-lb-img{transform:none}
+#tc-lightbox .tc-lb-btn{position:absolute;display:flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;margin:0;padding:0;border:1px solid rgba(255,255,255,.24);border-radius:999px;background:rgba(18,26,38,.78);color:#eaf2f7;font:400 28px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+#tc-lightbox .tc-lb-btn:hover{background:rgba(38,54,76,.95);border-color:#6fd3ff;color:#fff}
+#tc-lightbox .tc-lb-btn:focus-visible{outline:2px solid #6fd3ff;outline-offset:2px}
+#tc-lightbox .tc-lb-btn[hidden]{display:none !important}
+#tc-lightbox .tc-lb-close{top:max(10px,env(safe-area-inset-top));right:12px;font-size:26px}
+#tc-lightbox .tc-lb-prev{left:12px;top:50%;transform:translateY(-50%)}
+#tc-lightbox .tc-lb-next{right:12px;top:50%;transform:translateY(-50%)}
+#tc-lightbox .tc-lb-bar{position:absolute;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:2px;padding:0 16px;pointer-events:none;text-align:center}
+#tc-lightbox .tc-lb-caption{margin:0;max-width:min(86vw,900px);max-height:22vh;overflow:auto;pointer-events:auto;color:#dbe4ee;font-size:.82rem;line-height:1.35;text-shadow:0 1px 2px rgba(0,0,0,.9)}
+#tc-lightbox .tc-lb-caption:empty{display:none}
+#tc-lightbox .tc-lb-counter{margin:0;color:#a9bcd0;font-size:.78rem;font-variant-numeric:tabular-nums;letter-spacing:.04em;text-shadow:0 1px 2px rgba(0,0,0,.9)}
+@media (max-width:600px){#tc-lightbox{padding:52px 4px 104px}#tc-lightbox .tc-lb-img{max-width:94vw;max-height:70vh}#tc-lightbox .tc-lb-btn{width:42px;height:42px;min-width:42px;min-height:42px;font-size:26px}#tc-lightbox .tc-lb-prev{left:8px}#tc-lightbox .tc-lb-next{right:8px}#tc-lightbox .tc-lb-caption{max-height:26vh;font-size:.78rem}}
+@media (prefers-reduced-motion:reduce){#tc-lightbox,#tc-lightbox .tc-lb-img,#tc-lightbox .tc-lb-btn{transition:none !important}#tc-lightbox .tc-lb-img{transform:none}}
+</style>
+<script data-tc-lightbox>
+(function () {
+  'use strict';
+  var IMG_RE = /\.(png|jpe?g|webp|gif|avif)(\?.*)?$/i;
+  var items = [];
+  var idx = 0;
+  var lastFocus = null;
+  var prevBodyOverflow = '';
+  var prevHtmlOverflow = '';
+  var overlay, imgEl, captionEl, counterEl, closeBtn, prevBtn, nextBtn;
+
+  function collapse(s) {
+    return String(s || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+  }
+
+  function collect() {
+    var links = document.querySelectorAll('a[href]');
+    var out = [];
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      var href = a.getAttribute('href') || '';
+      if (!IMG_RE.test(href)) continue;
+      var img = a.querySelector('img');
+      if (!img) continue;
+      var caption = '';
+      var fig = a.closest ? a.closest('figure') : null;
+      if (fig) {
+        var fc = fig.querySelector('figcaption');
+        if (fc) caption = collapse(fc.textContent);
+      }
+      out.push({ anchor: a, href: href, alt: img.getAttribute('alt') || '', caption: caption });
+    }
+    return out;
+  }
+
+  function makeBtn(cls, label, glyph) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tc-lb-btn ' + cls;
+    b.setAttribute('aria-label', label);
+    var s = document.createElement('span');
+    s.setAttribute('aria-hidden', 'true');
+    s.textContent = glyph;
+    b.appendChild(s);
+    return b;
+  }
+
+  function build() {
+    overlay = document.createElement('div');
+    overlay.id = 'tc-lightbox';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', "Visionneuse d'images");
+    overlay.hidden = true;
+    closeBtn = makeBtn('tc-lb-close', 'Fermer la visionneuse', '\u00D7');
+    prevBtn = makeBtn('tc-lb-prev', 'Image pr\u00E9c\u00E9dente', '\u2039');
+    nextBtn = makeBtn('tc-lb-next', 'Image suivante', '\u203A');
+    imgEl = document.createElement('img');
+    imgEl.className = 'tc-lb-img';
+    imgEl.alt = '';
+    imgEl.decoding = 'async';
+    imgEl.setAttribute('draggable', 'false');
+    var bar = document.createElement('div');
+    bar.className = 'tc-lb-bar';
+    captionEl = document.createElement('p');
+    captionEl.className = 'tc-lb-caption';
+    counterEl = document.createElement('p');
+    counterEl.className = 'tc-lb-counter';
+    counterEl.setAttribute('aria-live', 'polite');
+    bar.appendChild(captionEl);
+    bar.appendChild(counterEl);
+    overlay.appendChild(closeBtn);
+    overlay.appendChild(prevBtn);
+    overlay.appendChild(imgEl);
+    overlay.appendChild(nextBtn);
+    overlay.appendChild(bar);
+    document.body.appendChild(overlay);
+  }
+
+  function preload(href) {
+    if (!href) return;
+    var im = new Image();
+    im.src = href;
+  }
+
+  function show(i) {
+    var n = items.length;
+    if (!n) return;
+    idx = ((i % n) + n) % n;
+    var it = items[idx];
+    imgEl.src = it.href;
+    imgEl.alt = it.alt;
+    captionEl.textContent = it.caption || it.alt;
+    counterEl.textContent = (idx + 1) + ' / ' + n;
+    if (n > 1) {
+      preload(items[(idx + 1) % n].href);
+      preload(items[(idx + n - 1) % n].href);
+    }
+  }
+
+  function open(i, trigger) {
+    if (!items.length) return;
+    lastFocus = trigger || null;
+    show(i);
+    prevBodyOverflow = document.body.style.overflow;
+    prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+    overlay.hidden = false;
+    void overlay.offsetWidth;
+    overlay.classList.add('tc-lb-show');
+    closeBtn.focus();
+  }
+
+  function close() {
+    if (!overlay || overlay.hidden) return;
+    overlay.classList.remove('tc-lb-show');
+    overlay.hidden = true;
+    document.body.style.overflow = prevBodyOverflow;
+    document.documentElement.style.overflow = prevHtmlOverflow;
+    var f = lastFocus;
+    lastFocus = null;
+    if (f && typeof f.focus === 'function') f.focus();
+  }
+
+  function onKey(e) {
+    if (!overlay || overlay.hidden) return;
+    var k = e.key;
+    if (k === 'Escape' || k === 'Esc') {
+      e.preventDefault();
+      close();
+    } else if (k === 'ArrowLeft') {
+      e.preventDefault();
+      show(idx - 1);
+    } else if (k === 'ArrowRight') {
+      e.preventDefault();
+      show(idx + 1);
+    } else if (k === 'Tab') {
+      var f = [closeBtn, prevBtn, nextBtn].filter(function (b) { return !b.hidden; });
+      if (!f.length) return;
+      var first = f[0];
+      var last = f[f.length - 1];
+      var active = document.activeElement;
+      if (!overlay.contains(active)) {
+        e.preventDefault();
+        first.focus();
+      } else if (e.shiftKey && active === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  }
+
+  function bindSwipe() {
+    var sx = 0, sy = 0, tracking = false;
+    overlay.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) { tracking = false; return; }
+      sx = e.touches[0].clientX;
+      sy = e.touches[0].clientY;
+      tracking = true;
+    }, { passive: true });
+    overlay.addEventListener('touchend', function (e) {
+      if (!tracking || !e.changedTouches.length) { tracking = false; return; }
+      tracking = false;
+      var dx = e.changedTouches[0].clientX - sx;
+      var dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy)) return;
+      show(dx < 0 ? idx + 1 : idx - 1);
+    }, { passive: true });
+  }
+
+  function init() {
+    items = collect();
+    if (items.length < 2) return;
+    build();
+    if (items.length < 2) { prevBtn.hidden = true; nextBtn.hidden = true; }
+    for (var i = 0; i < items.length; i++) {
+      (function (anchor, n) {
+        anchor.addEventListener('click', function (e) {
+          if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          open(n, anchor);
+        });
+      })(items[i].anchor, i);
+    }
+    closeBtn.addEventListener('click', function (e) { e.stopPropagation(); close(); });
+    prevBtn.addEventListener('click', function (e) { e.stopPropagation(); show(idx - 1); });
+    nextBtn.addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+    imgEl.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    document.addEventListener('keydown', onKey);
+    bindSwipe();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+<!-- tc-lightbox:end -->
+</body>
+</html>
