@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Preview interactive Three.js des effets boule de feu et météore généralisés : texture projetée, flammes, braises, commutateur jour/nuit et variante azur.">
+<title>Effets 3D réalistes généralisés (phase A) — Tideworn Prototypes</title>
+<style>
+:root {
+  --fond: #08090c;
+  --carte: #0d0f14;
+  --carte2: #141821;
+  --carte-bord: #263041;
+  --or: #c9a24a;
+  --or-clair: #e8ce80;
+  --texte: #eef1f7;
+  --texte-doux: #c2c9d6;
+  --bordure: #2a3445;
+  --ok: #7fd6a4;
+  --alerte: #e8a06a;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.page { max-width: 1120px; margin: 0 auto; padding: 14px 14px 40px; }
+a { color: var(--or-clair); }
+a:hover, a:focus { color: #ffffff; }
+.retour { font-size: 0.95rem; margin: 0 0 10px; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 0.3rem 0 0.5rem; color: var(--or-clair); }
+h2 {
+  font-size: 1.2rem;
+  margin: 2rem 0 0.8rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--bordure);
+  color: var(--or-clair);
+}
+h3 { font-size: 1rem; margin: 0 0 4px; color: var(--or-clair); }
+.intro { margin: 0 0 0.8rem; color: var(--texte-doux); }
+.encadre {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 0 0 12px;
+  font-size: 0.92rem;
+  color: var(--texte-doux);
+}
+.encadre p { margin: 0.25rem 0; }
+.encadre strong { color: var(--texte); }
+code, .mono {
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+}
+code {
+  background: #111621;
+  border: 1px solid var(--bordure);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+.meta { font-size: 0.86rem; color: var(--texte-doux); margin: 0 0 4px; }
+
+/* ---------- Preview Three.js ---------- */
+.viewer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 14px;
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .viewer { grid-template-columns: 1fr; }
+}
+.scene-cadre {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #05060a;
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  overflow: hidden;
+}
+#scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+#scene:active { cursor: grabbing; }
+.pastille {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  background: rgba(8, 9, 12, 0.82);
+  border: 1px solid var(--carte-bord);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  color: var(--texte-doux);
+  pointer-events: none;
+  max-width: calc(100% - 20px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pastille.ok { color: var(--ok); }
+.pastille.erreur { color: var(--alerte); }
+.msg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 18px;
+  background: rgba(8, 9, 12, 0.94);
+  color: var(--texte);
+  margin: 0;
+  z-index: 2;
+}
+.msg[hidden] { display: none; }
+.aide { font-size: 0.84rem; color: var(--texte-doux); margin: 8px 0 0; }
+.panneau {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 0.9rem;
+}
+.groupe { display: flex; flex-direction: column; gap: 6px; }
+.etiquette {
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+}
+.boutons { display: flex; flex-wrap: wrap; gap: 6px; }
+.btn {
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--texte);
+  background: var(--carte2);
+  border: 1px solid var(--bordure);
+  border-radius: 7px;
+  padding: 5px 9px;
+  cursor: pointer;
+  line-height: 1.25;
+}
+.btn:hover { border-color: var(--or); }
+.btn:focus-visible { outline: 2px solid var(--or-clair); outline-offset: 1px; }
+.btn[aria-pressed="true"] {
+  background: var(--or);
+  border-color: var(--or-clair);
+  color: #10150f;
+  font-weight: 600;
+}
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn[hidden] { display: none; }
+.ligne { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.case { display: flex; align-items: center; gap: 6px; font-size: 0.84rem; color: var(--texte-doux); cursor: pointer; }
+.case input { accent-color: var(--or); width: 15px; height: 15px; }
+.curseur { display: flex; flex-direction: column; gap: 2px; font-size: 0.84rem; color: var(--texte-doux); }
+.curseur span { display: flex; justify-content: space-between; gap: 8px; }
+.curseur input[type="range"] { width: 100%; accent-color: var(--or); }
+.clips, .poids-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; font-size: 0.8rem; }
+.clips li { display: flex; justify-content: space-between; gap: 8px; color: var(--texte-doux); }
+.clips li strong { color: var(--texte); font-weight: 600; }
+.poids-courant {
+  font-size: 0.78rem;
+  color: var(--texte);
+  background: #0a0d13;
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+  padding: 5px 7px;
+  overflow-wrap: anywhere;
+}
+.poids-liste li {
+  border-left: 2px solid transparent;
+  padding: 2px 0 2px 6px;
+  color: var(--texte-doux);
+  overflow-wrap: anywhere;
+}
+.poids-liste li.courant { border-left-color: var(--or); color: var(--texte); }
+.poids-liste .nom-item { color: var(--texte); }
+
+/* ---------- Liens ---------- */
+.liens { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (min-width: 760px) {
+  .liens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.lien-carte {
+  display: block;
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  padding: 10px 12px;
+  text-decoration: none;
+  color: var(--texte);
+}
+.lien-carte:hover, .lien-carte:focus { border-color: var(--or); color: #ffffff; }
+.lien-carte span { display: block; font-size: 0.8rem; color: var(--texte-doux); margin-top: 2px; }
+footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
+</style>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body class="site-page site-galerie" id="top" data-slug="effets-3d-generalises" data-statut="actuel">
+<a class="site-skip" href="#contenu">Aller au contenu</a>
+<header class="site-header" id="site-header">
+<div class="site-header-in">
+<a class="site-brand" href="../"><span class="site-brand-embleme" aria-hidden="true">⛰</span> Tideworn <span>Prototypes</span></a>
+<button type="button" class="site-burger" aria-expanded="false" aria-controls="site-menu"><span aria-hidden="true">☰</span> Menu</button>
+<nav class="site-nav" id="site-menu" aria-label="Navigation principale">
+<a href="../">Accueil</a><a href="../#cat-monde"><span class="site-nav-icone" aria-hidden="true">🗺️</span>Monde &amp; Carte</a><a href="../#cat-pnj"><span class="site-nav-icone" aria-hidden="true">🧙</span>PNJ</a><a href="../#cat-ui"><span class="site-nav-icone" aria-hidden="true">🖥️</span>UI / HUD</a><a href="../#cat-combat" class="actif" aria-current="location"><span class="site-nav-icone" aria-hidden="true">⚔️</span>Combat &amp; Équipement</a><a href="../#cat-economie"><span class="site-nav-icone" aria-hidden="true">💰</span>Économie &amp; Launcher</a><a href="../#cat-archives"><span class="site-nav-icone" aria-hidden="true">📦</span>Archives</a>
+</nav>
+<form class="site-search" action="../" method="get" role="search">
+<label class="site-skip" for="site-q-nav">Rechercher une galerie</label>
+<input id="site-q-nav" type="search" name="q" placeholder="Rechercher…" autocomplete="off">
+<button class="site-search-valider" type="submit">OK</button>
+</form>
+</div>
+</header>
+<nav class="site-fil" aria-label="Fil d’Ariane">
+<ol>
+<li><a href="../">Accueil</a></li>
+<li><a href="../#cat-combat">⚔️ Combat &amp; Équipement</a></li>
+<li aria-current="page">Effets 3D réalistes généralisés (phase A)</li>
+</ol>
+</nav>
+<main id="contenu" class="site-main">
+<div class="site-galerie-tete">
+<p class="site-retour"><a href="../">← Retour à l’accueil</a></p>
+<h1 class="site-titre">Effets 3D réalistes généralisés (phase A)</h1>
+<p class="site-chapo">Preview interactive Three.js des effets boule de feu et météore généralisés : texture projetée, flammes, braises, commutateur jour/nuit et variante azur.</p>
+<ul class="site-badges">
+<li><span class="site-badge site-badge-actuel">✅ À jour</span></li>
+<li><span class="site-badge site-badge-cat">⚔️ Combat &amp; Équipement</span></li>
+<li class="site-badge-info">📅 <strong>2026-12-22</strong></li>
+<li class="site-badge-info">📦 lot <strong>effets-3d-pouvoirs</strong></li>
+<li class="site-badge-info">🖼️ <strong>0</strong> image + preview interactive</li>
+</ul>
+<p class="site-justif"><strong>Statut (✅ À jour) :</strong> État le plus récent des effets 3D (phase A) ; remplace effets-3d-realistes ; galerie locale publiée pour la première fois dans cette refonte.</p>
+</div>
+<div class="site-toolbar">
+<span class="site-toolbar-note">Preview interactive locale (Three.js) : utilisez les contrôles de la scène ci-dessous.</span>
+</div>
+
+<div class="page">
+
+
+
+
+
+<main>
+
+<section id="preview">
+  <h2>Preview 3D interactive (Three.js local)</h2>
+  <div class="viewer">
+    <div class="scene-col">
+      <div class="scene-cadre" id="scene-cadre">
+        <canvas id="scene" aria-label="Aperçu 3D interactif de l'effet réaliste sélectionné"></canvas>
+        <noscript><p class="msg">La preview 3D interactive nécessite JavaScript.</p></noscript>
+        <div id="msg-webgl" class="msg" hidden>WebGL n'est pas disponible dans ce navigateur : la preview 3D interactive est désactivée.</div>
+        <div id="etat-chargement" class="pastille">Chargement des textures et paramètres…</div>
+      </div>
+      <p class="aide">Souris ou tactile : glisser pour orbiter, molette ou pincer pour zoomer, clic droit ou deux doigts pour déplacer la cible. Choisissez l'effet, la variante et le stade (vol, impact, chute) ; le curseur de temps, la vitesse et la boucle pilotent l'animation. Le commutateur d'ambiance (jour / nuit) applique la même modulation additive que le mod (facteur 0,20 le jour, 1,00 la nuit) et affiche la couche, le facteur et l'assombrissement du ciel. Pour la <strong>Boule de feu</strong>, la séquence enchaîne <code>vol</code> puis <code>impact</code> ; décochez « Boucle de la séquence » pour une lecture unique.</p>
+    </div>
+    <aside class="panneau" aria-label="Contrôles de la preview">
+      <div class="groupe" role="group" aria-label="Choisir l'effet">
+        <span class="etiquette">Effet</span>
+        <div class="boutons" id="boutons-item">
+          <button type="button" class="btn" data-item="effet_boule_de_feu" aria-pressed="true" disabled>Boule de feu</button>
+          <button type="button" class="btn" data-item="effet_meteore" aria-pressed="false" disabled>Météore</button>
+        </div>
+      </div>
+      <div class="groupe" role="group" aria-label="Choisir la variante">
+        <span class="etiquette">Variante</span>
+        <div class="boutons" id="boutons-variante">
+          <button type="button" class="btn" data-variante="trident" aria-pressed="true" disabled>Trident</button>
+          <button type="button" class="btn" data-variante="focalisateur" aria-pressed="false" disabled>Focalisateur (azur)</button>
+          <button type="button" class="btn" data-variante="arcaniste" aria-pressed="false" disabled hidden>Arcaniste</button>
+        </div>
+      </div>
+      <div class="groupe" role="group" aria-label="Choisir l'ambiance">
+        <span class="etiquette">Ambiance</span>
+        <div class="boutons" id="boutons-ambiance">
+          <button type="button" class="btn" data-ambiance="jour" aria-pressed="true" disabled>Jour (skyDarken=0)</button>
+          <button type="button" class="btn" data-ambiance="nuit" aria-pressed="false" disabled>Nuit (skyDarken=11)</button>
+        </div>
+        <div id="valeur-facteur" class="mono poids-courant">Couche additive C1 et facteur : —</div>
+      </div>
+      <div class="groupe" role="group" aria-label="Choisir le stade">
+        <span class="etiquette">Stade</span>
+        <div class="boutons" id="boutons-anim">
+          <button type="button" class="btn" data-anim="primaire" aria-pressed="true" disabled>Vol</button>
+          <button type="button" class="btn" data-anim="impact" aria-pressed="false" disabled>Impact</button>
+        </div>
+      </div>
+      <div class="groupe">
+        <span class="etiquette">Lecture</span>
+        <div class="ligne">
+          <button type="button" id="btn-lecture" class="btn" aria-pressed="true" disabled>Pause</button>
+          <label class="case"><input type="checkbox" id="chk-boucle" checked disabled> Boucle de la séquence</label>
+        </div>
+        <label class="curseur">Temps
+          <span><span id="val-temps" class="mono">0,00 / 0,00 s</span></span>
+          <input type="range" id="scrub" min="0" max="1" step="0.005" value="0" disabled>
+        </label>
+        <label class="curseur">Vitesse
+          <span><span id="val-vitesse" class="mono">1,00×</span></span>
+          <input type="range" id="vitesse" min="0.25" max="2" step="0.05" value="1" disabled>
+        </label>
+        <label class="case"><input type="checkbox" id="chk-rotation" disabled> Rotation auto de la caméra</label>
+      </div>
+      <div class="groupe">
+        <span class="etiquette">Stades (durées réelles)</span>
+        <ul id="clips" class="clips"></ul>
+      </div>
+      <div class="groupe">
+        <span class="etiquette">Poids (textures)</span>
+        <div id="poids-courant" class="mono poids-courant">—</div>
+        <ul id="poids-liste" class="poids-liste"></ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="liens">
+  <h2>Retour</h2>
+  <div class="liens">
+    <a class="lien-carte" href="../">Hub des prototypes<span>Toutes les galeries</span></a>
+    <a class="lien-carte" href="../effets-3d-realistes/">Galerie effets-3d-realistes<span>POC précédent (2 effets, galerie gelée)</span></a>
+    <a class="lien-carte" href="../effets-3d/">Galerie effets-3d<span>POC GeckoLib, cubes</span></a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Tideworn — galerie <code>effets-3d-generalises/</code> (source phase A) · page autonome sans dépendance réseau · Three.js 0.188.0 (MIT) vendorisé localement · <a href="../">retour au hub</a>.
+</footer>
+
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const TICKS_PAR_SECONDE = 20;
+const RAYON_SOL = 5.0;
+const VOL_HOVER_Y = 0.8;
+
+const ITEMS = [
+  {
+    id: 'effet_boule_de_feu',
+    nom: 'Boule de feu',
+    camera: { theta: 0.62, phi: 1.22, rayon: 4.15, cibleY: 0.86 },
+    sequence: ['primaire', 'impact']
+  },
+  {
+    id: 'effet_meteore',
+    nom: 'Météore',
+    camera: { theta: 0.62, phi: 1.22, rayon: 10.8, cibleY: 2.1 },
+    sequence: ['primaire']
+  }
+];
+
+/* Couche additive C1 unique (A1 itération 4) : mêmes formules que Effet3dRealisteCatalogue.
+   L'assombrissement du ciel du niveau (skyDarken = Level.getSkyDarken(), 0 midi .. 11 minuit)
+   module l'alpha de toutes les couches additives, rendues en AdditiveBlending. La roche
+   éclairée n'est pas modulée.
+   Formule : facteur = 1 - 0.80 * clamp((8 - skyDarken) / 8, 0, 1) : jour (0) 0.20,
+   crépuscule (4) 0.60, nuit (>= 8) 1.0, borné [0.20, 1.0]. */
+const SKY_JOUR = 0;
+const SKY_NUIT = 11;
+const SKY_NUIT_MIN = 8;
+const SKY_JOUR_MAX = 2;
+const REDUCTION_ADDITIVE_JOUR = 0.80;
+const FACTEUR_ADDITIF_MIN = 1.0 - REDUCTION_ADDITIVE_JOUR;
+function facteurAdditif(skyDarken) {
+  const jour = Math.max(0, Math.min(1, (SKY_NUIT_MIN - skyDarken) / SKY_NUIT_MIN));
+  const facteur = 1.0 - REDUCTION_ADDITIVE_JOUR * jour;
+  return Math.max(FACTEUR_ADDITIF_MIN, Math.min(1.0, facteur));
+}
+function estNuit(skyDarken) {
+  return skyDarken >= SKY_NUIT_MIN;
+}
+function estJour(skyDarken) {
+  return skyDarken <= SKY_JOUR_MAX;
+}
+
+/* ---------------------------------------------------------------- hash et bruit (portables, identiques a maillages.mjs) */
+function hash2(graine, x, y) {
+  let h = (Math.imul(graine | 0, 0x9e3779b1) ^ Math.imul(x | 0, 0x85ebca6b) ^ Math.imul(y | 0, 0xc2b2ae35)) >>> 0;
+  h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d) >>> 0;
+  h = Math.imul(h ^ (h >>> 12), 0x297a2d39) >>> 0;
+  return (h ^ (h >>> 15)) >>> 0;
+}
+
+function hash3(graine, x, y, z) {
+  let h = (Math.imul(graine | 0, 0x9e3779b1)
+    ^ Math.imul(x | 0, 0x85ebca6b)
+    ^ Math.imul(y | 0, 0xc2b2ae35)
+    ^ Math.imul(z | 0, 0x27d4eb2f)) >>> 0;
+  h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d) >>> 0;
+  h = Math.imul(h ^ (h >>> 12), 0x297a2d39) >>> 0;
+  return (h ^ (h >>> 15)) >>> 0;
+}
+
+const FADE = function (t) { return t * t * t * (t * (t * 6 - 15) + 10); };
+const lerp = function (a, b, t) { return a + (b - a) * t; };
+const versUn = function (h) { return h / 4294967295; };
+
+function bruitValeur3(graine, x, y, z) {
+  const xi = Math.floor(x);
+  const yi = Math.floor(y);
+  const zi = Math.floor(z);
+  const u = FADE(x - xi);
+  const v = FADE(y - yi);
+  const w = FADE(z - zi);
+  const c000 = versUn(hash3(graine, xi, yi, zi));
+  const c100 = versUn(hash3(graine, xi + 1, yi, zi));
+  const c010 = versUn(hash3(graine, xi, yi + 1, zi));
+  const c110 = versUn(hash3(graine, xi + 1, yi + 1, zi));
+  const c001 = versUn(hash3(graine, xi, yi, zi + 1));
+  const c101 = versUn(hash3(graine, xi + 1, yi, zi + 1));
+  const c011 = versUn(hash3(graine, xi, yi + 1, zi + 1));
+  const c111 = versUn(hash3(graine, xi + 1, yi + 1, zi + 1));
+  const x00 = lerp(c000, c100, u);
+  const x10 = lerp(c010, c110, u);
+  const x01 = lerp(c001, c101, u);
+  const x11 = lerp(c011, c111, u);
+  return lerp(lerp(x00, x10, v), lerp(x01, x11, v), w) * 2 - 1;
+}
+
+function fbm3(graine, x, y, z, octaves) {
+  let somme = 0;
+  let amplitude = 0.5;
+  let norme = 0;
+  let frequence = 1;
+  for (let o = 0; o < octaves; o++) {
+    somme += amplitude * bruitValeur3(graine + o * 7919, x * frequence, y * frequence, z * frequence);
+    norme += amplitude;
+    amplitude *= 0.5;
+    frequence *= 2;
+  }
+  return somme / norme;
+}
+
+function estQuadGres(partition, quadIndex, segments, anneaux) {
+  const j = Math.floor(quadIndex / segments);
+  const i = quadIndex % segments;
+  const theta = 2 * Math.PI * (i + 0.5) / segments;
+  const phi = Math.PI * (j + 0.5) / anneaux;
+  const dx = Math.sin(phi) * Math.cos(theta);
+  const dy = Math.cos(phi);
+  const dz = Math.sin(phi) * Math.sin(theta);
+  return fbm3(partition.graine, dx * partition.frequence, dy * partition.frequence,
+    dz * partition.frequence, partition.octaves) > partition.seuilGres;
+}
+
+function facteurGresRoche(partition, dx, dy, dz) {
+  const n = fbm3(partition.graine, dx * partition.frequence, dy * partition.frequence,
+    dz * partition.frequence, partition.octaves);
+  let t = (n - partition.seuilBas) / (partition.seuilHaut - partition.seuilBas);
+  t = t < 0 ? 0 : t > 1 ? 1 : t;
+  return t * t * (3 - 2 * t);
+}
+
+function teinteRocheJS(partition, dx, dy, dz) {
+  const t = facteurGresRoche(partition, dx, dy, dz);
+  const a = partition.teinteArdoise;
+  const b = partition.teinteGres;
+  return [
+    Math.round(a[0] + (b[0] - a[0]) * t),
+    Math.round(a[1] + (b[1] - a[1]) * t),
+    Math.round(a[2] + (b[2] - a[2]) * t)
+  ];
+}
+
+/* ---------------------------------------------------------------- maillages lisses */
+function geometrieEllipsoide(m) {
+  const seg = m.segments;
+  const ann = m.anneaux;
+  const pos = [];
+  const norm = [];
+  const uv = [];
+  const idx = [];
+  for (let j = 0; j <= ann; j++) {
+    const phi = Math.PI * j / ann;
+    const sp = Math.sin(phi);
+    const cp = Math.cos(phi);
+    for (let i = 0; i <= seg; i++) {
+      const th = 2 * Math.PI * i / seg;
+      const dx = sp * Math.cos(th);
+      const dy = cp;
+      const dz = sp * Math.sin(th);
+      pos.push(dx * m.rayon * m.echelle[0], dy * m.rayon * m.echelle[1], dz * m.rayon * m.echelle[2]);
+      const nx = dx / m.echelle[0];
+      const ny = dy / m.echelle[1];
+      const nz = dz / m.echelle[2];
+      const l = Math.hypot(nx, ny, nz) || 1;
+      norm.push(nx / l, ny / l, nz / l);
+      uv.push(i / seg, 1 - j / ann);
+    }
+  }
+  for (let j = 0; j < ann; j++) {
+    for (let i = 0; i < seg; i++) {
+      const a = j * (seg + 1) + i;
+      const b = a + 1;
+      const c = a + seg + 1;
+      const d = c + 1;
+      idx.push(a, c, b, b, c, d);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(norm, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  return g;
+}
+
+function geometrieAnneau(m) {
+  const seg = m.segments;
+  const pos = [];
+  const norm = [];
+  const uv = [];
+  const idx = [];
+  const y = m.hauteur;
+  for (let i = 0; i <= seg; i++) {
+    const a = 2 * Math.PI * i / seg;
+    const ca = Math.cos(a);
+    const sa = Math.sin(a);
+    for (let k = 0; k < 2; k++) {
+      const r = k === 0 ? m.rayonInterne : m.rayonExterne;
+      const x = ca * r;
+      const z = sa * r;
+      pos.push(x, y, z);
+      norm.push(0, 1, 0);
+      uv.push(0.5 + x / (2 * m.rayonExterne), 0.5 + z / (2 * m.rayonExterne));
+    }
+  }
+  for (let i = 0; i < seg; i++) {
+    const a = i * 2;
+    const b = a + 1;
+    const c = a + 2;
+    const d = a + 3;
+    idx.push(a, b, c, c, b, d);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(norm, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  return g;
+}
+
+function geometrieRoche(m, partition) {
+  const seg = m.segments;
+  const ann = m.anneaux;
+  const brut = new Float64Array((ann + 1) * seg * 3);
+  const teintesGrille = new Array((ann + 1) * seg);
+  function indice(j, i) { return j * seg + ((i % seg) + seg) % seg; }
+  for (let j = 0; j <= ann; j++) {
+    const phi = Math.PI * j / ann;
+    const sp = Math.sin(phi);
+    const cp = Math.cos(phi);
+    for (let i = 0; i < seg; i++) {
+      const th = 2 * Math.PI * i / seg;
+      const dx = sp * Math.cos(th);
+      const dy = cp;
+      const dz = sp * Math.sin(th);
+      const b = fbm3(m.graineBruit, dx * m.frequenceBruit, dy * m.frequenceBruit, dz * m.frequenceBruit, m.octaves);
+      const r = m.rayon * (1 + m.amplitudeBruit * b);
+      const idx = indice(j, i);
+      const o = idx * 3;
+      brut[o] = dx * r;
+      brut[o + 1] = dy * r;
+      brut[o + 2] = dz * r;
+      teintesGrille[idx] = teinteRocheJS(partition, dx, dy, dz);
+    }
+  }
+  const norm = new Float64Array((ann + 1) * seg * 3);
+  function ajouterTriangle(a, b, c) {
+    const ax = brut[a * 3], ay = brut[a * 3 + 1], az = brut[a * 3 + 2];
+    const ux = brut[b * 3] - ax, uy = brut[b * 3 + 1] - ay, uz = brut[b * 3 + 2] - az;
+    const vx = brut[c * 3] - ax, vy = brut[c * 3 + 1] - ay, vz = brut[c * 3 + 2] - az;
+    const nx = uy * vz - uz * vy;
+    const ny = uz * vx - ux * vz;
+    const nz = ux * vy - uy * vx;
+    for (const k of [a, b, c]) {
+      norm[k * 3] += nx;
+      norm[k * 3 + 1] += ny;
+      norm[k * 3 + 2] += nz;
+    }
+  }
+  for (let j = 0; j < ann; j++) {
+    for (let i = 0; i < seg; i++) {
+      const a = indice(j, i);
+      const b = indice(j, i + 1);
+      const c = indice(j + 1, i);
+      const d = indice(j + 1, i + 1);
+      ajouterTriangle(a, b, c);
+      ajouterTriangle(b, d, c);
+    }
+  }
+  let signe = 0;
+  const nbSommets = (ann + 1) * seg;
+  for (let k = 0; k < nbSommets; k++) {
+    signe += norm[k * 3] * brut[k * 3] + norm[k * 3 + 1] * brut[k * 3 + 1] + norm[k * 3 + 2] * brut[k * 3 + 2];
+  }
+  const s = signe < 0 ? -1 : 1;
+  for (let k = 0; k < nbSommets; k++) {
+    const l = Math.hypot(norm[k * 3], norm[k * 3 + 1], norm[k * 3 + 2]) || 1;
+    norm[k * 3] = norm[k * 3] * s / l;
+    norm[k * 3 + 1] = norm[k * 3 + 1] * s / l;
+    norm[k * 3 + 2] = norm[k * 3 + 2] * s / l;
+  }
+  const groupes = {
+    ardoise: { pos: [], norm: [], uv: [], col: [] },
+    gres: { pos: [], norm: [], uv: [], col: [] }
+  };
+  function pousser(g, k, u, v) {
+    g.pos.push(brut[k * 3], brut[k * 3 + 1], brut[k * 3 + 2]);
+    g.norm.push(norm[k * 3], norm[k * 3 + 1], norm[k * 3 + 2]);
+    g.uv.push(u, v);
+    const t = teintesGrille[k];
+    g.col.push(t[0] / 255, t[1] / 255, t[2] / 255);
+  }
+  for (let j = 0; j < ann; j++) {
+    for (let i = 0; i < seg; i++) {
+      const q = j * seg + i;
+      const g = estQuadGres(partition, q, seg, ann) ? groupes.gres : groupes.ardoise;
+      const a = indice(j, i);
+      const b = indice(j, i + 1);
+      const c = indice(j + 1, i);
+      const d = indice(j + 1, i + 1);
+      const u0 = (i / seg) * 2;
+      const u1 = ((i + 1) / seg) * 2;
+      const v0 = 1 - j / ann;
+      const v1 = 1 - (j + 1) / ann;
+      pousser(g, a, u0, v0);
+      pousser(g, b, u1, v0);
+      pousser(g, c, u0, v1);
+      pousser(g, b, u1, v0);
+      pousser(g, d, u1, v1);
+      pousser(g, c, u0, v1);
+    }
+  }
+  const sortie = {};
+  for (const nom of Object.keys(groupes)) {
+    const g = groupes[nom];
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(g.pos, 3));
+    geo.setAttribute('normal', new THREE.Float32BufferAttribute(g.norm, 3));
+    geo.setAttribute('uv', new THREE.Float32BufferAttribute(g.uv, 2));
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(g.col, 3));
+    sortie[nom] = geo;
+  }
+  return sortie;
+}
+
+/* ---------------------------------------------------------------- etat global */
+const canvas = document.getElementById('scene');
+const cadre = document.getElementById('scene-cadre');
+const msgWebgl = document.getElementById('msg-webgl');
+const badgeEtat = document.getElementById('etat-chargement');
+const composer = document.createElement('canvas');
+
+const paramsUrl = new URLSearchParams(location.search);
+const itemInitial = ITEMS.some(function (i) { return i.id === paramsUrl.get('item'); }) ? paramsUrl.get('item') : ITEMS[0].id;
+const varianteInitiale = paramsUrl.get('variante') || null;
+const animInitiale = paramsUrl.get('anim') || null;
+const tempsInitial = paramsUrl.has('t') ? Number(paramsUrl.get('t')) : 0;
+const pauseInitiale = paramsUrl.get('pause') === '1';
+
+let params = null;
+let textures = {};
+let octetsTextures = {};
+let etats = {};
+const erreurs = [];
+let pret = false;
+
+let renderer = null;
+let scene = null;
+let camera = null;
+let controls = null;
+let holder = null;
+let webglOk = false;
+let fondJour = null;
+let fondNuit = null;
+let lumieresScene = null;
+let solMateriau = null;
+let grilleMateriau = null;
+let anneauSolMateriau = null;
+
+let itemCourant = null;
+let varianteCourante = 'trident';
+let animCourante = 'primaire';
+let ambiance = paramsUrl.get('ambiance') === 'nuit' ? 'nuit' : 'jour';
+let facteurCourant = facteurAdditif(ambiance === 'jour' ? SKY_JOUR : SKY_NUIT);
+let lecture = true;
+let boucleSequence = true;
+let vitesse = 1;
+let tempsCourant = 0;
+let tailleForcee = null;
+
+function fmtKo(o) { return (o / 1024).toFixed(1).replace('.', ',') + ' Ko'; }
+function fmtNombre(v, d) { return Number(v).toFixed(d).replace('.', ','); }
+function majBadge(texte, classe) {
+  if (!badgeEtat) return;
+  badgeEtat.textContent = texte;
+  badgeEtat.className = 'pastille' + (classe ? ' ' + classe : '');
+}
+function webglDisponible() {
+  try {
+    const c = document.createElement('canvas');
+    return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')));
+  } catch (e) { return false; }
+}
+function hexCouleur(hex) { return new THREE.Color(hex); }
+function itemParId(id) { return ITEMS.find(function (i) { return i.id === id; }) || null; }
+function paramsEffet(id) { return params && params.effets ? params.effets[id] : null; }
+function clipDe(id, stageKey) {
+  const pe = paramsEffet(id);
+  if (!pe || !pe.stades || !pe.stades[stageKey]) return 0;
+  return pe.stades[stageKey].dureeTicks / TICKS_PAR_SECONDE;
+}
+function dureeCourante() { return itemCourant ? clipDe(itemCourant, animCourante) : 0; }
+
+/* ---------------------------------------------------------------- scene Three.js */
+function fondDegrade(nuit) {
+  const c = document.createElement('canvas');
+  c.width = 16;
+  c.height = 256;
+  const g = c.getContext('2d');
+  const grad = g.createLinearGradient(0, 0, 0, 256);
+  if (nuit) {
+    grad.addColorStop(0, '#161a24');
+    grad.addColorStop(0.55, '#0a0c12');
+    grad.addColorStop(1, '#040508');
+  } else {
+    grad.addColorStop(0, '#7c97b4');
+    grad.addColorStop(0.52, '#c8b892');
+    grad.addColorStop(1, '#8c7c5e');
+  }
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 16, 256);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function creerScene() {
+  renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.1;
+
+  scene = new THREE.Scene();
+  fondNuit = fondDegrade(true);
+  fondJour = fondDegrade(false);
+  scene.background = ambiance === 'jour' ? fondJour : fondNuit;
+
+  camera = new THREE.PerspectiveCamera(40, 16 / 9, 0.05, 90);
+
+  const hemi = new THREE.HemisphereLight(0x9fb4e0, 0x0b0d14, 0.85);
+  scene.add(hemi);
+  const cle = new THREE.DirectionalLight(0xffe8c8, 2.2);
+  cle.position.set(4.2, 7.5, 5.0);
+  scene.add(cle);
+  const contre = new THREE.DirectionalLight(0x86a8ff, 1.0);
+  contre.position.set(-5.0, 3.2, -4.0);
+  scene.add(contre);
+  const remplissage = new THREE.DirectionalLight(0xc9a24a, 0.45);
+  remplissage.position.set(-2.4, 1.4, 4.0);
+  scene.add(remplissage);
+  lumieresScene = { hemi: hemi, cle: cle, contre: contre, remplissage: remplissage };
+
+  const sol = new THREE.Mesh(
+    new THREE.CircleGeometry(RAYON_SOL, 72),
+    new THREE.MeshStandardMaterial({ color: 0x11141c, roughness: 0.88, metalness: 0.18 })
+  );
+  sol.rotation.x = -Math.PI / 2;
+  sol.position.y = 0;
+  scene.add(sol);
+  solMateriau = sol.material;
+
+  const anneauSol = new THREE.Mesh(
+    new THREE.TorusGeometry(RAYON_SOL - 0.08, 0.02, 8, 96),
+    new THREE.MeshStandardMaterial({ color: 0xc9a24a, roughness: 0.32, metalness: 0.85, emissive: 0x2c220d })
+  );
+  anneauSol.rotation.x = Math.PI / 2;
+  anneauSol.position.y = 0.004;
+  scene.add(anneauSol);
+  anneauSolMateriau = anneauSol.material;
+
+  const grille = new THREE.GridHelper(RAYON_SOL * 2, 40, 0x2a3445, 0x161b26);
+  grille.position.y = 0.002;
+  grille.material.transparent = true;
+  grille.material.opacity = 0.4;
+  scene.add(grille);
+  grilleMateriau = grille.material;
+
+  holder = new THREE.Group();
+  scene.add(holder);
+
+  controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.09;
+  controls.minDistance = 1.2;
+  controls.maxDistance = 16;
+  controls.maxPolarAngle = 1.55;
+  controls.enablePan = true;
+  controls.autoRotateSpeed = 1.6;
+
+  positionnerCamera(ITEMS[0].camera);
+  appliquerAmbiance(ambiance, { silencieux: true });
+  webglOk = true;
+}
+
+/* Applique l'ambiance jour (skyDarken=0, facteur 0.20) ou nuit (skyDarken=11, facteur 1.00) :
+   couche additive C1 unique, mêmes formules que le renderer ; la roche éclairée garde son
+   opacité de stade. */
+function appliquerAmbiance(nom, opts) {
+  const o = opts || {};
+  ambiance = nom === 'nuit' ? 'nuit' : 'jour';
+  facteurCourant = facteurAdditif(ambiance === 'jour' ? SKY_JOUR : SKY_NUIT);
+  const jour = ambiance === 'jour';
+  if (scene) scene.background = jour ? fondJour : fondNuit;
+  if (lumieresScene) {
+    lumieresScene.hemi.intensity = jour ? 1.55 : 0.85;
+    lumieresScene.cle.intensity = jour ? 3.1 : 2.2;
+    lumieresScene.contre.intensity = jour ? 1.15 : 1.0;
+    lumieresScene.remplissage.intensity = jour ? 0.55 : 0.45;
+    if (jour) {
+      lumieresScene.hemi.color.set(0xd6e4ff);
+      lumieresScene.hemi.groundColor.set(0x6b6048);
+      lumieresScene.cle.color.set(0xfff2da);
+    } else {
+      lumieresScene.hemi.color.set(0x9fb4e0);
+      lumieresScene.hemi.groundColor.set(0x0b0d14);
+      lumieresScene.cle.color.set(0xffe8c8);
+    }
+  }
+  if (solMateriau) solMateriau.color.set(jour ? 0x7d7259 : 0x11141c);
+  if (grilleMateriau) grilleMateriau.opacity = jour ? 0.28 : 0.4;
+  if (anneauSolMateriau && anneauSolMateriau.emissive) anneauSolMateriau.emissive.set(jour ? 0x3a2f12 : 0x2c220d);
+  if (renderer) renderer.toneMappingExposure = jour ? 1.0 : 1.1;
+  if (!o.silencieux) {
+    majUI();
+    dessinerMaintenant();
+  }
+  return facteurCourant;
+}
+
+function positionnerCamera(opts) {
+  const o = Object.assign({ theta: 0.62, phi: 1.22, rayon: 4.6, cibleY: 0.6 }, opts || {});
+  const cible = new THREE.Vector3(0, o.cibleY, 0);
+  const sp = Math.sin(o.phi);
+  const cp = Math.cos(o.phi);
+  camera.position.set(
+    cible.x + o.rayon * sp * Math.sin(o.theta),
+    cible.y + o.rayon * cp,
+    cible.z + o.rayon * sp * Math.cos(o.theta)
+  );
+  camera.lookAt(cible);
+  if (controls) controls.target.copy(cible);
+  camera.updateMatrixWorld();
+}
+
+function appliquerTaille() {
+  if (!renderer || !camera) return;
+  if (tailleForcee) {
+    renderer.setPixelRatio(1);
+    renderer.setSize(tailleForcee.largeur, tailleForcee.hauteur, false);
+    camera.aspect = tailleForcee.largeur / tailleForcee.hauteur;
+    camera.updateProjectionMatrix();
+    return;
+  }
+  const l = Math.max(1, Math.round(cadre.clientWidth));
+  const h = Math.max(1, Math.round(cadre.clientHeight));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(l, h, false);
+  camera.aspect = l / h;
+  camera.updateProjectionMatrix();
+}
+
+/* ---------------------------------------------------------------- construction des effets */
+function creerPlan(plan) {
+  const base = textures[plan.texture];
+  const tex = base.clone();
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(1, 1);
+  tex.offset.set(0, 0);
+  tex.needsUpdate = true;
+  const mat = new THREE.MeshBasicMaterial({
+    map: tex,
+    color: 0xffffff,
+    transparent: true,
+    opacity: 0,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    depthTest: true,
+    side: THREE.DoubleSide,
+    toneMapped: true
+  });
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
+  mesh.frustumCulled = false;
+  mesh.visible = false;
+  return { plan: plan, mesh: mesh, mat: mat, tex: tex };
+}
+
+const planGeoPartage = new THREE.PlaneGeometry(1, 1);
+
+function construireEffet(id) {
+  const pe = paramsEffet(id);
+  const racine = new THREE.Group();
+  racine.visible = false;
+  const stades = {};
+  for (const stageKey of Object.keys(pe.stades)) {
+    const stade = pe.stades[stageKey];
+    const groupe = new THREE.Group();
+    groupe.visible = false;
+    if (id === 'effet_boule_de_feu' && stageKey === 'primaire') groupe.position.y = VOL_HOVER_Y;
+    racine.add(groupe);
+    const entree = {
+      groupe: groupe, stade: stade, plans: [], lueurs: [], braises: [],
+      meshBoule: null, bouleGeo: null, bouleDef: null,
+      meshAnneau: null, anneauMat: null,
+      rocheGroupe: null, rocheCorps: null, rocheDef: null, rocheMeshes: [], rocheMats: []
+    };
+    const meshDef = params.maillages[pe.maillages[stageKey]];
+    if (meshDef && meshDef.type === 'ellipsoide') {
+      const geo = geometrieEllipsoide(meshDef);
+      const mat = new THREE.MeshBasicMaterial({
+        map: textures.halo, color: 0xffffff, transparent: true, opacity: 0,
+        blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true,
+        side: THREE.DoubleSide, toneMapped: true
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.frustumCulled = false;
+      mesh.renderOrder = 1;
+      groupe.add(mesh);
+      entree.meshBoule = mesh;
+      entree.bouleGeo = geo;
+      entree.bouleDef = meshDef;
+    } else if (meshDef && meshDef.type === 'anneau') {
+      const mat = new THREE.MeshBasicMaterial({
+        map: textures.anneau_impact, color: 0xffffff, transparent: true, opacity: 0,
+        blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true,
+        side: THREE.DoubleSide, toneMapped: true
+      });
+      const mesh = new THREE.Mesh(geometrieAnneau(meshDef), mat);
+      mesh.frustumCulled = false;
+      mesh.visible = false;
+      mesh.renderOrder = 1;
+      groupe.add(mesh);
+      entree.meshAnneau = mesh;
+      entree.anneauMat = mat;
+    } else if (meshDef && meshDef.type === 'sphere_bruitee') {
+      const geos = geometrieRoche(meshDef, params.maillages.partitionRoche);
+      const rocheGroupe = new THREE.Group();
+      groupe.add(rocheGroupe);
+      const rocheCorps = new THREE.Group();
+      rocheCorps.position.y = meshDef.rayon * 0.95;
+      rocheGroupe.add(rocheCorps);
+      for (const nom of ['ardoise', 'gres']) {
+        const texId = params.maillages.partitionRoche[nom === 'ardoise' ? 'textureArdoise' : 'textureGres'];
+        const mat = new THREE.MeshStandardMaterial({
+          map: textures[texId], color: 0xffffff, roughness: 0.88, metalness: 0.03,
+          vertexColors: true, transparent: true, opacity: 1, side: THREE.DoubleSide,
+          depthWrite: true
+        });
+        const mesh = new THREE.Mesh(geos[nom], mat);
+        mesh.frustumCulled = false;
+        mesh.renderOrder = 0;
+        rocheCorps.add(mesh);
+        entree.rocheMeshes.push(mesh);
+        entree.rocheMats.push(mat);
+      }
+      entree.rocheGroupe = rocheGroupe;
+      entree.rocheCorps = rocheCorps;
+      entree.rocheDef = meshDef;
+    }
+    for (const plan of (pe.plans[stageKey] || [])) {
+      const ePlan = creerPlan(plan);
+      ePlan.mesh.renderOrder = 2;
+      const surRoche = plan.ancre === 'roche' && entree.rocheCorps;
+      (surRoche ? entree.rocheCorps : groupe).add(ePlan.mesh);
+      entree.plans.push(ePlan);
+    }
+    for (const lueur of (pe.lueurs[stageKey] || [])) {
+      const eLueur = creerPlan(lueur);
+      eLueur.mesh.renderOrder = 4;
+      groupe.add(eLueur.mesh);
+      entree.lueurs.push(eLueur);
+    }
+    for (const g of (pe.braises && pe.braises[stageKey] || [])) {
+      const chuteTicks = stade.chuteTicks || 0;
+      const hauteur = stade.hauteurChute || 0;
+      const decalage = meshDef && meshDef.rayon ? meshDef.rayon * 0.95 : 0;
+      const fin = g.fenetre.debutTick + g.fenetre.dureeTicks;
+      for (let k = 0; k < g.nombre; k++) {
+        const fr = function (c) { return hash2(g.graine, k, c) / 4294967295; };
+        const etendue = g.etendueNaissanceTicks;
+        const naissance = g.fenetre.debutTick + (etendue > 0 ? Math.floor(fr(1) * etendue) : 0);
+        let vie = g.vieMinTicks + Math.floor(fr(2) * (g.vieMaxTicks - g.vieMinTicks + 1));
+        const max = fin - naissance;
+        if (max < 1) vie = 1; else if (vie > max) vie = max;
+        let baseY = 0;
+        if (g.ancre === 'roche' && chuteTicks > 0 && hauteur > 0) {
+          const pC = Math.max(0, Math.min(1, naissance / chuteTicks));
+          const reste = 1 - pC;
+          baseY = hauteur * reste * reste + decalage;
+        }
+        const az1 = 2 * Math.PI * fr(3);
+        const ce1 = 2 * fr(4) - 1;
+        const se1 = Math.sqrt(Math.max(0, 1 - ce1 * ce1));
+        const dep = [
+          g.offset[0] + g.rayon * se1 * Math.cos(az1),
+          g.offset[1] + baseY + g.rayon * ce1,
+          g.offset[2] + g.rayon * se1 * Math.sin(az1)
+        ];
+        const az2 = 2 * Math.PI * fr(5);
+        const ce2 = 2 * fr(6) - 1;
+        const se2 = Math.sqrt(Math.max(0, 1 - ce2 * ce2));
+        const vit = g.vitesseMin + fr(7) * (g.vitesseMax - g.vitesseMin);
+        const v = [
+          g.vitesseBase[0] + vit * se2 * Math.cos(az2),
+          g.vitesseBase[1] + vit * ce2,
+          g.vitesseBase[2] + vit * se2 * Math.sin(az2)
+        ];
+        const mat = new THREE.MeshBasicMaterial({
+          map: textures[g.texture], color: 0xffffff, transparent: true, opacity: 0,
+          blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true,
+          side: THREE.DoubleSide, toneMapped: true
+        });
+        const mesh = new THREE.Mesh(planGeoPartage, mat);
+        mesh.frustumCulled = false;
+        mesh.visible = false;
+        mesh.renderOrder = 3;
+        groupe.add(mesh);
+        entree.braises.push({
+          groupe: g, mesh: mesh, mat: mat, naissance: naissance, vie: vie,
+          fenetreDebut: g.fenetre.debutTick, fenetreFin: fin,
+          dep: dep, v: v, gravite: g.gravite,
+          tailleBase: g.tailleMin + fr(8) * (g.tailleMax - g.tailleMin),
+          alphaMax: g.alpha, rotDeg: fr(9) * 360
+        });
+      }
+    }
+    stades[stageKey] = entree;
+  }
+  holder.add(racine);
+  return { id: id, racine: racine, stades: stades };
+}
+
+function appliquerVariante(id, varianteNom) {
+  const pe = paramsEffet(id);
+  const rt = etats[id];
+  if (!pe || !rt) return;
+  const v = pe.variantes[varianteNom] || pe.variantes[pe.varianteDefaut] || { blanc: '#FFFFFF' };
+  const teintes = pe.teintes || {};
+  for (const stageKey of Object.keys(rt.stades)) {
+    const e = rt.stades[stageKey];
+    if (e.meshBoule && teintes.volume) {
+      e.meshBoule.material.color.copy(hexCouleur(v[teintes.volume] || '#FFFFFF'));
+    }
+    if (e.meshAnneau && teintes.anneau) {
+      e.meshAnneau.material.color.copy(hexCouleur(v[teintes.anneau] || '#FFFFFF'));
+    }
+    for (const ePlan of e.plans.concat(e.lueurs)) {
+      ePlan.mat.color.copy(hexCouleur(v[ePlan.plan.teinte] || '#FFFFFF'));
+    }
+    for (const b of e.braises) {
+      b.mat.color.copy(hexCouleur(v[b.groupe.teinte] || '#FFFFFF'));
+    }
+  }
+}
+
+const qRoulis = new THREE.Quaternion();
+const axeZ = new THREE.Vector3(0, 0, 1);
+
+function majPlan(e, tick, alphaStade, camera3d) {
+  const p = e.plan;
+  const fen = p.fenetre || { debutTick: 0, dureeTicks: 100000 };
+  const dansFenetre = tick >= fen.debutTick && tick < fen.debutTick + fen.dureeTicks;
+  const visible = dansFenetre && alphaStade > 0.001;
+  e.mesh.visible = visible;
+  if (!visible) return;
+  const batt = p.battement || { amplitude: 0, periodeTicks: 12, phase: 0 };
+  const du = (p.vitesseUv ? p.vitesseUv[0] : 0) * tick + batt.amplitude * Math.sin(2 * Math.PI * tick / batt.periodeTicks + batt.phase);
+  const dv = (p.vitesseUv ? p.vitesseUv[1] : 0) * tick;
+  e.tex.offset.x = du;
+  e.tex.offset.y = -dv;
+  const ed = p.echelleDebut !== undefined ? p.echelleDebut : 1;
+  const ef = p.echelleFin !== undefined ? p.echelleFin : 1;
+  const prog = fen.dureeTicks > 0 ? Math.max(0, Math.min(1, (tick - fen.debutTick) / fen.dureeTicks)) : 0;
+  const ech = ed + (ef - ed) * prog;
+  const puls = p.pulsationEchelle || { amplitude: 0, periodeTicks: 12, phase: 0 };
+  const fac = ech * (1 + puls.amplitude * Math.sin(2 * Math.PI * tick / puls.periodeTicks + puls.phase));
+  const off = p.offset || [0, 0, 0];
+  if (p.orientation === 'sol') {
+    e.mesh.quaternion.identity();
+    e.mesh.rotation.set(-Math.PI / 2, 0, 0);
+    e.mesh.position.set(off[0], off[1], off[2]);
+    e.mesh.scale.set(p.largeur * fac, p.hauteur * fac, 1);
+  } else {
+    qRoulis.setFromAxisAngle(axeZ, (p.roulisDeg || 0) * Math.PI / 180);
+    e.mesh.quaternion.copy(camera3d.quaternion).multiply(qRoulis);
+    e.mesh.position.set(off[0], off[1], off[2]);
+    e.mesh.scale.set(p.largeur * fac, p.hauteur * fac, 1);
+  }
+  e.mat.opacity = Math.max(0, Math.min(1, (p.alpha !== undefined ? p.alpha : 1) * alphaStade * facteurCourant));
+}
+
+function majVolume(e, tick, alphaStade, camera3d) {
+  const md = e.bouleDef;
+  const geo = e.bouleGeo;
+  const pos = geo.attributes.position.array;
+  const uv = geo.attributes.uv.array;
+  const q = camera3d.quaternion;
+  const rx = 1 - 2 * (q.y * q.y + q.z * q.z);
+  const ry = 2 * (q.x * q.y + q.w * q.z);
+  const rz = 2 * (q.x * q.z - q.w * q.y);
+  const ux = 2 * (q.x * q.y - q.w * q.z);
+  const uy = 1 - 2 * (q.x * q.x + q.z * q.z);
+  const uz = 2 * (q.y * q.z + q.w * q.x);
+  const angle = tick * md.rotationUvParTick;
+  const ca = Math.cos(angle);
+  const sa = Math.sin(angle);
+  const inv = 1 / (2 * md.rayon);
+  const ech = md.echelleUv;
+  for (let i = 0, j = 0; i < pos.length; i += 3, j += 2) {
+    const x = pos[i], y = pos[i + 1], z = pos[i + 2];
+    const du = (x * rx + y * ry + z * rz) * inv;
+    const dv = (x * ux + y * uy + z * uz) * inv;
+    uv[j] = 0.5 + ech * (du * ca - dv * sa);
+    uv[j + 1] = 0.5 + ech * (du * sa + dv * ca);
+  }
+  geo.attributes.uv.needsUpdate = true;
+  const puls = md.pulsation || { amplitude: 0, periodeTicks: 12, phase: 0 };
+  const pulse = 1 + puls.amplitude * Math.sin(2 * Math.PI * tick / puls.periodeTicks + puls.phase);
+  e.meshBoule.scale.set(pulse, pulse, pulse);
+  e.meshBoule.material.opacity = Math.max(0, Math.min(1, 0.36 * alphaStade * facteurCourant));
+  e.meshBoule.visible = alphaStade > 0.001;
+}
+
+function mettreAJourEffet(id, stageKey, tSec) {
+  const rt = etats[id];
+  const pe = paramsEffet(id);
+  if (!rt || !pe) return;
+  const stade = pe.stades[stageKey];
+  if (!stade) return;
+  for (const k of Object.keys(rt.stades)) rt.stades[k].groupe.visible = (k === stageKey);
+  const e = rt.stades[stageKey];
+  const dureeTicks = stade.dureeTicks;
+  const tick = Math.max(0, Math.min(dureeTicks, tSec * TICKS_PAR_SECONDE));
+  const fonduIn = stade.fonduEntreeTicks > 0 ? Math.max(0, Math.min(1, tick / stade.fonduEntreeTicks)) : 1;
+  const fonduOut = stade.fonduSortieTicks > 0 ? Math.max(0, Math.min(1, (dureeTicks - tick) / stade.fonduSortieTicks)) : 1;
+  const alphaStade = Math.max(0, Math.min(fonduIn, fonduOut));
+  const progression = dureeTicks > 0 ? tick / dureeTicks : 0;
+
+  if (e.meshBoule) {
+    majVolume(e, tick, alphaStade, camera);
+  }
+  if (e.meshAnneau) {
+    const m = params.maillages[pe.maillages[stageKey]];
+    const ech = m.echelleDebut + (m.echelleFin - m.echelleDebut) * progression;
+    e.meshAnneau.scale.setScalar(ech);
+    e.anneauMat.opacity = Math.max(0, Math.min(1, 0.42 * alphaStade * facteurCourant));
+    e.meshAnneau.visible = alphaStade > 0.001;
+  }
+  if (e.rocheGroupe) {
+    const md = e.rocheDef;
+    const chuteTicks = stade.chuteTicks || 0;
+    const hauteur = stade.hauteurChute || 0;
+    let chuteY = 0;
+    if (chuteTicks > 0 && hauteur > 0) {
+      const pChute = Math.max(0, Math.min(1, tick / chuteTicks));
+      const reste = 1 - pChute;
+      chuteY = hauteur * reste * reste;
+    }
+    e.rocheGroupe.position.y = chuteY;
+    const rot = md.rotationParTick || [0.025, 0.07, 0.018];
+    for (const mesh of e.rocheMeshes) mesh.rotation.set(tick * rot[0], tick * rot[1], tick * rot[2]);
+    for (const mat of e.rocheMats) {
+      mat.opacity = alphaStade;
+      mat.transparent = alphaStade < 0.999;
+    }
+    e.rocheGroupe.visible = alphaStade > 0.001;
+  }
+  for (const ePlan of e.plans) majPlan(ePlan, tick, alphaStade, camera);
+  for (const b of e.braises) {
+    const age = tick - b.naissance;
+    const visible = age > 0 && age < b.vie && tick >= b.fenetreDebut && tick < b.fenetreFin;
+    b.mesh.visible = visible;
+    if (!visible) continue;
+    const p2 = age / b.vie;
+    const x = b.dep[0] + b.v[0] * age;
+    const y = b.dep[1] + b.v[1] * age + 0.5 * b.gravite * age * age;
+    const z = b.dep[2] + b.v[2] * age;
+    const taille = b.tailleBase * (1 - 0.55 * p2);
+    const alpha = b.alphaMax * Math.sin(Math.PI * p2) * alphaStade;
+    qRoulis.setFromAxisAngle(axeZ, b.rotDeg * Math.PI / 180);
+    b.mesh.quaternion.copy(camera.quaternion).multiply(qRoulis);
+    b.mesh.position.set(x, y, z);
+    b.mesh.scale.set(taille, taille, 1);
+    b.mat.opacity = Math.max(0, Math.min(1, alpha * facteurCourant));
+  }
+  for (const eLueur of e.lueurs) majPlan(eLueur, tick, alphaStade, camera);
+}
+
+function mettreAJourScenes() {
+  for (const it of ITEMS) {
+    const rt = etats[it.id];
+    if (rt) rt.racine.visible = (it.id === itemCourant);
+  }
+  if (itemCourant && etats[itemCourant]) mettreAJourEffet(itemCourant, animCourante, tempsCourant);
+}
+
+function dessinerMaintenant() {
+  if (!renderer || !scene || !camera) return;
+  camera.updateMatrixWorld();
+  mettreAJourScenes();
+  renderer.render(scene, camera);
+}
+
+function composerLegende(titre, sousTitre) {
+  const l = canvas.width;
+  const h = canvas.height;
+  composer.width = l;
+  composer.height = h;
+  const g = composer.getContext('2d');
+  g.drawImage(canvas, 0, 0, l, h);
+  const haut = h * 0.72;
+  const grad = g.createLinearGradient(0, haut, 0, h);
+  grad.addColorStop(0, 'rgba(5,6,10,0)');
+  grad.addColorStop(1, 'rgba(5,6,10,0.84)');
+  g.fillStyle = grad;
+  g.fillRect(0, haut, l, h - haut);
+  g.fillStyle = '#c9a24a';
+  g.fillRect(30, 28, 5, 52);
+  g.textBaseline = 'top';
+  g.textAlign = 'left';
+  g.fillStyle = '#e8ce80';
+  g.font = '600 32px "Segoe UI", system-ui, sans-serif';
+  g.fillText(String(titre || ''), 48, 28);
+  g.fillStyle = '#c2c9d6';
+  g.font = '20px "Segoe UI", system-ui, sans-serif';
+  g.fillText(String(sousTitre || ''), 48, 67);
+  g.textAlign = 'right';
+  g.fillStyle = '#e8ce80';
+  g.font = '600 18px "Segoe UI", system-ui, sans-serif';
+  g.fillText('Tideworn · Effets 3D réalistes · phase A', l - 30, 32);
+  g.textAlign = 'left';
+  return composer.toDataURL('image/png');
+}
+
+/* ---------------------------------------------------------------- poids et selection */
+function texturesDe(id) {
+  const pe = paramsEffet(id);
+  const set = new Set();
+  if (!pe) return [];
+  for (const stageKey of Object.keys(pe.stades)) {
+    for (const p of (pe.plans[stageKey] || [])) set.add(p.texture);
+    for (const l of (pe.lueurs[stageKey] || [])) set.add(l.texture);
+    for (const b of (pe.braises && pe.braises[stageKey] || [])) set.add(b.texture);
+    const md = params.maillages[pe.maillages[stageKey]];
+    if (md) {
+      if (md.type === 'anneau') set.add('anneau_impact');
+      if (md.type === 'sphere_bruitee') {
+        set.add(params.maillages.partitionRoche.textureArdoise);
+        set.add(params.maillages.partitionRoche.textureGres);
+      }
+    }
+  }
+  return Array.from(set).sort();
+}
+
+function poidsTexturesDe(id) {
+  return texturesDe(id).reduce(function (s, t) { return s + (octetsTextures[t] || 0); }, 0);
+}
+
+function poidsTexturesTotal() {
+  return Object.keys(octetsTextures).reduce(function (s, k) { return s + (octetsTextures[k] || 0); }, 0);
+}
+
+function selectionnerAnimation(nom, opts) {
+  const o = opts || {};
+  const pe = paramsEffet(itemCourant);
+  if (!pe || !pe.stades || !pe.stades[nom]) return false;
+  animCourante = nom;
+  const d = clipDe(itemCourant, nom);
+  let t = Number.isFinite(o.temps) ? o.temps : 0;
+  if (d > 0) t = Math.max(0, Math.min(d, t));
+  tempsCourant = t;
+  if (!o.silencieux) {
+    majUI();
+    dessinerMaintenant();
+  }
+  return true;
+}
+
+function selectionnerItem(id, opts) {
+  const o = opts || {};
+  const pe = paramsEffet(id);
+  if (!etats[id] || !pe) return Promise.reject(new Error('effet non chargé : ' + id));
+  itemCourant = id;
+  const variantes = Object.keys(pe.variantes);
+  const vDemandee = o.variante || varianteCourante;
+  varianteCourante = variantes.indexOf(vDemandee) !== -1 ? vDemandee : pe.varianteDefaut;
+  appliquerVariante(id, varianteCourante);
+  if (typeof o.pause === 'boolean') lecture = !o.pause;
+  const seq = itemParId(id).sequence;
+  const anim = o.anim && pe.stades[o.anim] ? o.anim : seq[0];
+  selectionnerAnimation(anim, { silencieux: true, temps: Number.isFinite(o.temps) ? o.temps : 0 });
+  positionnerCamera(o.camera || itemParId(id).camera);
+  appliquerTaille();
+  majUI();
+  dessinerMaintenant();
+  return Promise.resolve(true);
+}
+
+function selectionnerVariante(nom) {
+  const pe = paramsEffet(itemCourant);
+  if (!pe || !pe.variantes || !pe.variantes[nom]) return false;
+  varianteCourante = nom;
+  appliquerVariante(itemCourant, nom);
+  majUI();
+  dessinerMaintenant();
+  return true;
+}
+
+function reglerTemps(t) {
+  const d = dureeCourante();
+  const v = Math.max(0, Math.min(d, Number(t) || 0));
+  lecture = false;
+  tempsCourant = v;
+  majUI();
+  dessinerMaintenant();
+  return v;
+}
+
+function reglerVitesse(v) {
+  vitesse = Math.max(0.25, Math.min(2, Number(v) || 1));
+  majUI();
+  return vitesse;
+}
+
+function reglerLecture(actif) {
+  lecture = !!actif;
+  majUI();
+  return lecture;
+}
+
+function reglerBoucle(actif) {
+  boucleSequence = !!actif;
+  majUI();
+  return boucleSequence;
+}
+
+function reglerRotationAuto(actif) {
+  if (controls) controls.autoRotate = !!actif;
+  majUI();
+  return controls ? controls.autoRotate : false;
+}
+
+function reglerAmbiance(nom, opts) {
+  return appliquerAmbiance(nom, opts);
+}
+
+function reglerCamera(opts) {
+  const o = opts || {};
+  positionnerCamera({ theta: o.theta, phi: o.phi, rayon: o.rayon, cibleY: o.cibleY });
+  if (controls) {
+    controls.autoRotate = false;
+    controls.update();
+  }
+  dessinerMaintenant();
+  return true;
+}
+
+function tailleCapture(l, h) {
+  if (l === null || l === undefined) {
+    tailleForcee = null;
+  } else {
+    tailleForcee = { largeur: Math.max(16, Math.round(l)), hauteur: Math.max(16, Math.round(h)) };
+  }
+  appliquerTaille();
+  dessinerMaintenant();
+  return tailleForcee ? Object.assign({}, tailleForcee) : null;
+}
+
+async function rendreFrame(opts) {
+  const o = opts || {};
+  if (o.ambiance && o.ambiance !== ambiance) {
+    appliquerAmbiance(o.ambiance, { silencieux: true });
+  }
+  if (o.item && o.item !== itemCourant) {
+    await selectionnerItem(o.item, { silencieux: true, variante: o.variante });
+  } else if (o.variante && o.variante !== varianteCourante) {
+    selectionnerVariante(o.variante);
+  }
+  const pe = paramsEffet(itemCourant);
+  if (!pe) throw new Error('aucun effet charge');
+  const anim = o.anim && pe.stades[o.anim] ? o.anim : itemParId(itemCourant).sequence[0];
+  const d = clipDe(itemCourant, anim);
+  let t = Number.isFinite(o.temps) ? o.temps : 0;
+  if (o.boucle !== false && d > 0) t = ((t % d) + d) % d;
+  t = Math.max(0, Math.min(d, t));
+  animCourante = anim;
+  tempsCourant = t;
+  lecture = false;
+  positionnerCamera(o.camera || itemParId(itemCourant).camera);
+  appliquerTaille();
+  dessinerMaintenant();
+  if (o.legende === false) return canvas.toDataURL('image/png');
+  return composerLegende(o.legende || '', o.sousLegende || '');
+}
+
+/* ---------------------------------------------------------------- UI */
+const boutonsItem = Array.from(document.querySelectorAll('[data-item]'));
+const boutonsVariante = Array.from(document.querySelectorAll('[data-variante]'));
+const boutonsAnim = Array.from(document.querySelectorAll('[data-anim]'));
+const boutonsAmbiance = Array.from(document.querySelectorAll('[data-ambiance]'));
+const btnLecture = document.getElementById('btn-lecture');
+const chkBoucle = document.getElementById('chk-boucle');
+const chkRotation = document.getElementById('chk-rotation');
+const scrub = document.getElementById('scrub');
+const curseurVitesse = document.getElementById('vitesse');
+const valTemps = document.getElementById('val-temps');
+const valVitesse = document.getElementById('val-vitesse');
+const listeClips = document.getElementById('clips');
+const poidsCourant = document.getElementById('poids-courant');
+const poidsListe = document.getElementById('poids-liste');
+const valeurFacteur = document.getElementById('valeur-facteur');
+
+function activerControles(actif) {
+  boutonsItem.forEach(function (b) { b.disabled = !actif; });
+  const pe = itemCourant ? paramsEffet(itemCourant) : null;
+  const variantes = pe ? Object.keys(pe.variantes) : [];
+  boutonsVariante.forEach(function (b) {
+    const dispo = variantes.indexOf(b.dataset.variante) !== -1;
+    b.hidden = !dispo;
+    b.disabled = !actif || !dispo;
+  });
+  boutonsAmbiance.forEach(function (b) { b.disabled = !actif; });
+  boutonsAnim.forEach(function (b) {
+    const dispo = !!(pe && pe.stades && pe.stades[b.dataset.anim]);
+    b.disabled = !actif || !dispo;
+  });
+  [btnLecture, chkBoucle, chkRotation, scrub, curseurVitesse].forEach(function (el) { if (el) el.disabled = !actif; });
+}
+
+function majUI() {
+  const pe = itemCourant ? paramsEffet(itemCourant) : null;
+  const it = itemCourant ? itemParId(itemCourant) : null;
+  const variantes = pe ? Object.keys(pe.variantes) : [];
+  boutonsItem.forEach(function (b) {
+    b.setAttribute('aria-pressed', b.dataset.item === itemCourant ? 'true' : 'false');
+    b.disabled = !pret;
+  });
+  boutonsVariante.forEach(function (b) {
+    const dispo = variantes.indexOf(b.dataset.variante) !== -1;
+    b.hidden = !dispo;
+    b.disabled = !pret || !dispo;
+    b.setAttribute('aria-pressed', (dispo && b.dataset.variante === varianteCourante) ? 'true' : 'false');
+  });
+  if (pe && pe.stades && pe.stades.primaire) {
+    const bPrim = document.querySelector('[data-anim="primaire"]');
+    if (bPrim) {
+      const lib = pe.stades.primaire.libelle || 'primaire';
+      bPrim.textContent = lib.charAt(0).toUpperCase() + lib.slice(1);
+    }
+  }
+  boutonsAnim.forEach(function (b) {
+    const dispo = !!(pe && pe.stades && pe.stades[b.dataset.anim]);
+    b.disabled = !pret || !dispo;
+    b.setAttribute('aria-pressed', (dispo && b.dataset.anim === animCourante) ? 'true' : 'false');
+  });
+  boutonsAmbiance.forEach(function (b) {
+    b.disabled = !pret;
+    b.setAttribute('aria-pressed', b.dataset.ambiance === ambiance ? 'true' : 'false');
+  });
+  if (valeurFacteur) {
+    const skyDarken = ambiance === 'jour' ? SKY_JOUR : SKY_NUIT;
+    valeurFacteur.textContent = 'Couche additive C1 : facteur ' + fmtNombre(facteurCourant, 2) +
+      ' (' + ambiance + ', skyDarken=' + skyDarken + ')';
+  }
+  if (btnLecture) {
+    btnLecture.textContent = lecture ? 'Pause' : 'Lecture';
+    btnLecture.setAttribute('aria-pressed', lecture ? 'true' : 'false');
+    btnLecture.disabled = !pret;
+  }
+  if (chkBoucle) { chkBoucle.checked = boucleSequence; chkBoucle.disabled = !pret; }
+  if (chkRotation) { chkRotation.checked = !!(controls && controls.autoRotate); chkRotation.disabled = !pret; }
+  const d = dureeCourante();
+  if (scrub) {
+    scrub.disabled = !pret;
+    scrub.max = d > 0 ? String(d) : '1';
+    scrub.step = '0.005';
+    scrub.value = String(tempsCourant);
+  }
+  if (curseurVitesse) { curseurVitesse.disabled = !pret; curseurVitesse.value = String(vitesse); }
+  if (valVitesse) valVitesse.textContent = fmtNombre(vitesse, 2) + '×';
+  if (valTemps) valTemps.textContent = fmtNombre(tempsCourant, 2) + ' / ' + fmtNombre(d, 2) + ' s';
+
+  if (listeClips) {
+    listeClips.textContent = '';
+    if (pe && it) {
+      for (const nom of it.sequence) {
+        if (!pe.stades[nom]) continue;
+        const st = pe.stades[nom];
+        const li = document.createElement('li');
+        const gauche = document.createElement('strong');
+        gauche.textContent = st.libelle || nom;
+        const droite = document.createElement('span');
+        droite.className = 'mono';
+        let info = fmtNombre(clipDe(itemCourant, nom), 2) + ' s';
+        if (st.boucleTicks) info += ' · boucle ' + st.boucleTicks + ' t';
+        droite.textContent = info;
+        li.appendChild(gauche);
+        li.appendChild(droite);
+        listeClips.appendChild(li);
+      }
+    }
+  }
+
+  if (poidsCourant) {
+    if (pe && it) {
+      const texIds = texturesDe(itemCourant);
+      const octetsTex = poidsTexturesDe(itemCourant);
+      poidsCourant.textContent = itemCourant + ' : textures ' + octetsTex + ' o (' + texIds.length + ' PNG)';
+    } else {
+      poidsCourant.textContent = '—';
+    }
+  }
+  if (poidsListe) {
+    poidsListe.textContent = '';
+    for (const it2 of ITEMS) {
+      const pe2 = paramsEffet(it2.id);
+      const e = etats[it2.id];
+      const li = document.createElement('li');
+      if (it2.id === itemCourant) li.className = 'courant';
+      const nom = document.createElement('span');
+      nom.className = 'nom-item';
+      nom.textContent = it2.nom + ' — ';
+      li.appendChild(nom);
+      if (e && pe2) {
+        const texIds = texturesDe(it2.id);
+        const octetsTex = poidsTexturesDe(it2.id);
+        li.appendChild(document.createTextNode(
+          'textures ' + octetsTex + ' o (' + texIds.length + ' PNG)'
+        ));
+      } else {
+        li.appendChild(document.createTextNode('non chargé'));
+      }
+      poidsListe.appendChild(li);
+    }
+    const liTotal = document.createElement('li');
+    const nomTotal = document.createElement('span');
+    nomTotal.className = 'nom-item';
+    nomTotal.textContent = 'Ensemble — ';
+    liTotal.appendChild(nomTotal);
+    const totalTex = poidsTexturesTotal();
+    const nbTex = params && params.textures ? params.textures.length : Object.keys(octetsTextures).length;
+    liTotal.appendChild(document.createTextNode(
+      nbTex + ' PNG ' + totalTex + ' o (' + fmtKo(totalTex) + ')'
+    ));
+    poidsListe.appendChild(liTotal);
+  }
+  activerControles(pret);
+  if (pret) {
+    majBadge('Prêt · ' + Object.keys(etats).length + '/' + ITEMS.length + ' effets · ' + Object.keys(textures).length + ' textures · Three.js r' + THREE.REVISION, 'ok');
+  }
+}
+
+boutonsItem.forEach(function (b) {
+  b.addEventListener('click', function () {
+    if (!pret) return;
+    lecture = true;
+    const suite = itemParId(b.dataset.item).sequence;
+    selectionnerItem(b.dataset.item, { anim: suite[0], temps: 0 }).catch(function (e) { erreurs.push(String(e)); });
+  });
+});
+boutonsVariante.forEach(function (b) {
+  b.addEventListener('click', function () {
+    if (!pret || b.disabled || b.hidden) return;
+    selectionnerVariante(b.dataset.variante);
+  });
+});
+boutonsAnim.forEach(function (b) {
+  b.addEventListener('click', function () {
+    if (!pret || b.disabled) return;
+    lecture = true;
+    selectionnerAnimation(b.dataset.anim, { temps: 0 });
+  });
+});
+if (btnLecture) btnLecture.addEventListener('click', function () { reglerLecture(!lecture); });
+if (chkBoucle) chkBoucle.addEventListener('change', function () { reglerBoucle(chkBoucle.checked); });
+if (chkRotation) chkRotation.addEventListener('change', function () { reglerRotationAuto(chkRotation.checked); });
+boutonsAmbiance.forEach(function (b) {
+  b.addEventListener('click', function () {
+    if (!pret || b.disabled) return;
+    reglerAmbiance(b.dataset.ambiance);
+  });
+});
+if (scrub) scrub.addEventListener('input', function () { reglerTemps(Number(scrub.value)); });
+if (curseurVitesse) curseurVitesse.addEventListener('input', function () { reglerVitesse(Number(curseurVitesse.value)); });
+
+/* ---------------------------------------------------------------- API de test */
+const api = {
+  pret: false,
+  version: '1.0',
+  selectionnerItem: function (id, opts) { return selectionnerItem(id, opts); },
+  selectionnerAnimation: function (nom, opts) { return selectionnerAnimation(nom, opts); },
+  selectionnerVariante: function (nom) { return selectionnerVariante(nom); },
+  reglerTemps: function (t) { return reglerTemps(t); },
+  reglerLecture: function (b) { return reglerLecture(b); },
+  reglerVitesse: function (v) { return reglerVitesse(v); },
+  reglerBoucle: function (b) { return reglerBoucle(b); },
+  reglerAmbiance: function (nom) { return reglerAmbiance(nom); },
+  facteurAdditif: function (skyDarken) { return facteurAdditif(skyDarken); },
+  estNuit: function (skyDarken) { return estNuit(skyDarken); },
+  estJour: function (skyDarken) { return estJour(skyDarken); },
+  reglerCamera: function (opts) { return reglerCamera(opts); },
+  rotationAuto: function (b) { return reglerRotationAuto(b); },
+  tailleCapture: function (l, h) { return tailleCapture(l, h); },
+  capturerPNG: function (opts) {
+    const o = opts || {};
+    dessinerMaintenant();
+    if (o.legende === false) return canvas.toDataURL('image/png');
+    return composerLegende(o.legende || '', o.sousLegende || '');
+  },
+  rendreFrame: function (opts) { return rendreFrame(opts); },
+  etat: function () {
+    const pe = itemCourant ? paramsEffet(itemCourant) : null;
+    const it = itemCourant ? itemParId(itemCourant) : null;
+    const clips = {};
+    const stades = {};
+    if (pe) {
+      for (const k of Object.keys(pe.stades)) {
+        clips[k] = clipDe(itemCourant, k);
+        stades[k] = {
+          libelle: pe.stades[k].libelle,
+          dureeTicks: pe.stades[k].dureeTicks,
+          duree: clipDe(itemCourant, k),
+          fonduEntreeTicks: pe.stades[k].fonduEntreeTicks,
+          fonduSortieTicks: pe.stades[k].fonduSortieTicks
+        };
+      }
+    }
+    const octetsTexCourant = itemCourant ? poidsTexturesDe(itemCourant) : null;
+    return {
+      pret: pret,
+      webgl: webglOk,
+      trois: THREE.REVISION,
+      item: itemCourant,
+      nom: it ? it.nom : null,
+      variante: varianteCourante,
+      variantes: pe ? Object.keys(pe.variantes) : [],
+      varianteDefaut: pe ? pe.varianteDefaut : null,
+      ambiance: ambiance,
+      couche: 'additive',
+      blending: 'additive',
+      skyDarken: ambiance === 'jour' ? SKY_JOUR : SKY_NUIT,
+      estJour: estJour(ambiance === 'jour' ? SKY_JOUR : SKY_NUIT),
+      estNuit: estNuit(ambiance === 'jour' ? SKY_JOUR : SKY_NUIT),
+      facteurAdditif: facteurCourant,
+      facteurCourant: facteurCourant,
+      animation: animCourante,
+      sequence: itemCourant ? itemParId(itemCourant).sequence.slice() : [],
+      duree: dureeCourante(),
+      temps: Math.round(tempsCourant * 1000) / 1000,
+      lecture: lecture,
+      vitesse: vitesse,
+      boucle: boucleSequence,
+      rotationAuto: controls ? controls.autoRotate : false,
+      clips: clips,
+      stades: stades,
+      items: ITEMS.map(function (i2) {
+        const e = etats[i2.id];
+        const pe2 = paramsEffet(i2.id);
+        const texIds = pe2 ? texturesDe(i2.id) : [];
+        const clips2 = {};
+        if (pe2) {
+          for (const k of i2.sequence) if (pe2.stades[k]) clips2[k] = clipDe(i2.id, k);
+        }
+        return {
+          id: i2.id,
+          nom: i2.nom,
+          charge: !!e,
+          variantes: pe2 ? Object.keys(pe2.variantes) : [],
+          varianteDefaut: pe2 ? pe2.varianteDefaut : null,
+          animations: pe2 ? i2.sequence.filter(function (k) { return !!pe2.stades[k]; }) : [],
+          clips: clips2,
+          maillages: pe2 ? pe2.maillages : {},
+          quads: pe2 ? pe2.quads : {},
+          textures: texIds,
+          octetsTextures: texIds.reduce(function (s, t) { return s + (octetsTextures[t] || 0); }, 0)
+        };
+      }),
+      poids: {
+        textures: {
+          total: poidsTexturesTotal(),
+          nombre: Object.keys(octetsTextures).length,
+          detail: Object.assign({}, octetsTextures)
+        },
+        courant: { textures: octetsTexCourant, total: (octetsTexCourant || 0) }
+      },
+      camera: camera ? (function () {
+        const cible = controls ? controls.target : new THREE.Vector3(0, 0.6, 0);
+        const v = camera.position.clone().sub(cible);
+        const r = v.length() || 1;
+        return {
+          theta: Math.round(Math.atan2(v.x, v.z) * 1000) / 1000,
+          phi: Math.round(Math.acos(Math.max(-1, Math.min(1, v.y / r))) * 1000) / 1000,
+          rayon: Math.round(r * 1000) / 1000,
+          cibleY: Math.round(cible.y * 1000) / 1000
+        };
+      })() : null,
+      canvas: { largeur: canvas.width, hauteur: canvas.height },
+      tailleForcee: tailleForcee ? Object.assign({}, tailleForcee) : null,
+      controles: {
+        items: boutonsItem.length,
+        animations: boutonsAnim.length,
+        variantes: boutonsVariante.length,
+        ambiances: boutonsAmbiance.length,
+        orbit: !!controls
+      },
+      erreurs: erreurs.slice()
+    };
+  }
+};
+window.__twPreview = api;
+
+/* ---------------------------------------------------------------- chargement */
+async function chargerPoids() {
+  const taches = params.textures.map(function (t) {
+    return fetch('./textures/' + t.fichier, { method: 'HEAD' }).then(function (r) {
+      return r.ok ? r.headers.get('content-length') : null;
+    }).catch(function () { return null; }).then(function (n) {
+      if (n !== null && Number.isFinite(Number(n))) octetsTextures[t.id] = Number(n);
+    });
+  });
+  await Promise.all(taches);
+}
+
+function afficherFallbackWebgl() {
+  webglOk = false;
+  pret = false;
+  api.pret = false;
+  if (msgWebgl) msgWebgl.hidden = false;
+  if (canvas) canvas.style.visibility = 'hidden';
+  majBadge('WebGL indisponible — preview désactivée', 'erreur');
+  activerControles(false);
+}
+
+function afficherErreur(texte) {
+  if (msgWebgl) {
+    msgWebgl.hidden = false;
+    msgWebgl.textContent = 'Impossible de charger les ressources de la preview : ' + texte;
+  }
+  majBadge('Erreur de chargement : ' + texte, 'erreur');
+  majUI();
+}
+
+async function chargerTout() {
+  if (!webglDisponible()) {
+    afficherFallbackWebgl();
+    return;
+  }
+  try {
+    creerScene();
+  } catch (e) {
+    erreurs.push('Initialisation WebGL : ' + (e && e.message ? e.message : String(e)));
+    afficherFallbackWebgl();
+    return;
+  }
+  appliquerTaille();
+  if (window.ResizeObserver) {
+    const ro = new ResizeObserver(function () {
+      if (!tailleForcee) { appliquerTaille(); dessinerMaintenant(); }
+    });
+    ro.observe(cadre);
+  }
+  window.addEventListener('resize', function () {
+    if (!tailleForcee) { appliquerTaille(); dessinerMaintenant(); }
+  });
+
+  majBadge('Chargement des paramètres…');
+  try {
+    const rep = await fetch('./params.json');
+    if (!rep.ok) throw new Error('réponse ' + rep.status + ' pour params.json');
+    params = await rep.json();
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    erreurs.push('Chargement params.json : ' + msg);
+    afficherErreur(msg);
+    return;
+  }
+
+  majBadge('Chargement des textures…');
+  const loader = new THREE.TextureLoader();
+  let chargees = 0;
+  try {
+    await Promise.all(params.textures.map(async function (t) {
+      const tex = await loader.loadAsync('./textures/' + t.fichier);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.anisotropy = 4;
+      tex.needsUpdate = true;
+      textures[t.id] = tex;
+      chargees += 1;
+      majBadge('Chargement des textures… ' + chargees + '/' + params.textures.length);
+    }));
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    erreurs.push('Chargement textures : ' + msg);
+    afficherErreur(msg);
+    return;
+  }
+
+  await chargerPoids();
+  for (const it of ITEMS) {
+    try {
+      etats[it.id] = construireEffet(it.id);
+    } catch (e) {
+      erreurs.push('Construction ' + it.id + ' : ' + (e && e.message ? e.message : String(e)));
+    }
+  }
+
+  if (ITEMS.every(function (it) { return !!etats[it.id]; })) {
+    pret = true;
+    api.pret = true;
+    await selectionnerItem(itemInitial, {
+      variante: varianteInitiale || undefined,
+      anim: animInitiale || undefined,
+      temps: Number.isFinite(tempsInitial) ? tempsInitial : 0,
+      pause: pauseInitiale,
+      silencieux: true
+    });
+    majUI();
+    dessinerMaintenant();
+  } else {
+    afficherErreur(erreurs[0] || 'ressource absente');
+  }
+}
+
+/* ---------------------------------------------------------------- boucle de rendu */
+let dernierTemps = performance.now();
+function boucle(now) {
+  requestAnimationFrame(boucle);
+  const dt = Math.min(0.1, Math.max(0, (now - dernierTemps) / 1000));
+  dernierTemps = now;
+  if (pret && lecture) {
+    tempsCourant += dt * vitesse;
+    const d = dureeCourante();
+    if (d > 0 && tempsCourant >= d) {
+      const seq = itemParId(itemCourant).sequence;
+      const idx = seq.indexOf(animCourante);
+      let suivant = null;
+      if (idx >= 0 && idx + 1 < seq.length) suivant = seq[idx + 1];
+      else if (boucleSequence && seq.length > 0) suivant = seq[0];
+      if (suivant) {
+        animCourante = suivant;
+        tempsCourant = 0;
+        majUI();
+      } else {
+        tempsCourant = d;
+        lecture = false;
+        majUI();
+      }
+    }
+  }
+  if (controls) controls.update();
+  if (renderer && scene && camera) {
+    camera.updateMatrixWorld();
+    mettreAJourScenes();
+    renderer.render(scene, camera);
+  }
+  if (pret) {
+    const d = dureeCourante();
+    if (scrub && document.activeElement !== scrub) scrub.value = String(tempsCourant);
+    if (valTemps) valTemps.textContent = fmtNombre(tempsCourant, 2) + ' / ' + fmtNombre(d, 2) + ' s';
+  }
+}
+
+majUI();
+chargerTout().then(function () {
+  requestAnimationFrame(boucle);
+});
+</script>
+
+</main>
+<nav class="site-voisins" aria-label="Galeries voisines">
+<a class="site-voisin precedent" href="../carte-woW/"><span>← Galerie précédente</span><strong>Maquette de la carte 2000×2000</strong></a>
+<a class="site-voisin suivant" href="../effets-3d-realistes/"><span>Galerie suivante →</span><strong>Effets 3D réalistes (POC)</strong></a>
+</nav>
+<footer class="site-footer">
+<div class="site-footer-in">
+<p><strong>Tideworn — Prototypes</strong> · mise à jour 2026-12-25 · dernier build 35 · 30 fiches (26 galeries + 4 prototypes lot 1 archivés)</p>
+<nav aria-label="Liens de pied de page"><a href="../">Accueil</a> <a href="../#cat-combat">Combat &amp; Équipement</a> <a href="#top">Haut de page</a></nav>
+<p>Site statique GitHub Pages — zéro dépendance externe, zéro URL externe, zéro eval.</p>
+</div>
+</footer>
+<script src="../site/site.js" defer></script>
+</body>
+</html>
