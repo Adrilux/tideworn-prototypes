@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tideworn — chantier MMORPG 9/10 : passe 7 du monde (world-passe7, build 29), intérieurs meublés et PNJ, avant/après, UI et gameplay. Critique honnête : 7,64/10, 9/10 non atteint.">
+<title>Tideworn &mdash; chantier MMORPG 9/10 : passe 7, intérieurs, avant/après, UI</title>
+<style>
+:root {
+  --nuit: #0A1424;
+  --nuit2: #0E1A2E;
+  --carte: #101B2E;
+  --carte2: #14243C;
+  --bord: #23374F;
+  --glacier: #6FD3FF;
+  --emeraude: #5AE6B5;
+  --platine: #C9D6E8;
+  --texte: #EAF2F7;
+  --doux: #A9BCD0;
+  --ok: #5AE6B5;
+  --encours: #FFB65C;
+  --avenir: #8FA3B8;
+  --or: #F6DE92;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: radial-gradient(circle at 20% 0%, #12233c 0%, var(--nuit) 55%);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.page { max-width: 1440px; margin: 0 auto; padding: 10px 12px 28px; }
+a { color: var(--glacier); }
+a:hover, a:focus { color: #FFFFFF; }
+.retour { font-size: 0.85rem; margin: 0 0 4px; }
+header { margin: 0 0 8px; }
+h1 { font-size: 1.25rem; line-height: 1.2; margin: 0 0 3px; color: var(--platine); }
+.meta { margin: 0 0 6px; color: var(--doux); font-size: 0.8rem; }
+.etat {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px;
+  background: var(--carte); border: 1px solid var(--bord);
+  border-left: 3px solid var(--ok); border-radius: 8px;
+  padding: 7px 10px; margin: 0 0 6px; font-size: 0.96rem; font-weight: 600;
+}
+.etat .badge { color: var(--ok); }
+.etat .suite { color: var(--doux); font-weight: 400; font-size: 0.82rem; }
+.etat.encours { border-left-color: var(--encours); }
+.etat.encours .badge { color: var(--encours); }
+.sous { margin: 0 0 5px; color: var(--texte); font-size: 0.9rem; }
+.mention { margin: 0 0 8px; color: var(--doux); font-size: 0.8rem; }
+.chips {
+  display: flex; flex-wrap: wrap; gap: 5px; list-style: none;
+  margin: 0 0 8px; padding: 0;
+}
+.chips li { margin: 0; }
+.chips a {
+  display: inline-block; text-decoration: none; font-size: 0.78rem;
+  padding: 3px 7px; border-radius: 999px; border: 1px solid var(--bord);
+  background: var(--nuit2); color: var(--texte); white-space: nowrap;
+}
+.chips a:hover, a:focus { border-color: var(--glacier); color: #FFFFFF; }
+h2 { font-size: 1.02rem; margin: 12px 0 5px; color: var(--platine); }
+h3 { font-size: 0.92rem; margin: 9px 0 4px; color: var(--platine); }
+section { scroll-margin-top: 8px; margin: 0 0 10px; }
+section > p { margin: 4px 0; color: var(--doux); font-size: 0.84rem; }
+section > ul { margin: 4px 0 6px; padding-left: 18px; color: var(--doux); font-size: 0.84rem; }
+section > ul li { margin: 0 0 3px; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: 0.82em; color: var(--platine); background: #0b1626; padding: 0 3px; border-radius: 3px; }
+details {
+  background: var(--carte); border: 1px solid var(--bord); border-radius: 9px;
+  padding: 0 9px; margin: 0 0 7px; scroll-margin-top: 8px;
+}
+details[open] { padding-bottom: 9px; }
+summary {
+  cursor: pointer; padding: 7px 0; font-weight: 600; font-size: 0.9rem;
+  color: var(--texte); list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary .st { display: inline-block; margin-right: 5px; }
+summary .cnt { color: var(--doux); font-weight: 400; font-size: 0.78rem; margin-left: 5px; }
+details p, details ul { margin: 5px 0; color: var(--doux); font-size: 0.82rem; }
+details li { margin: 0 0 3px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.78rem; margin: 5px 0; }
+th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--bord); vertical-align: top; }
+th { color: var(--platine); font-weight: 600; }
+td strong { color: var(--texte); }
+.tbl-wrap { overflow-x: auto; }
+.phrase {
+  margin: 0 0 8px; padding: 7px 10px; border-radius: 8px;
+  background: var(--carte); border: 1px solid var(--bord);
+  border-left: 3px solid var(--glacier); color: var(--texte); font-size: 0.86rem;
+}
+.bloc {
+  background: var(--carte); border: 1px solid var(--bord); border-radius: 9px;
+  padding: 8px 10px; margin: 0 0 7px; font-size: 0.82rem; color: var(--doux);
+}
+.bloc strong { color: var(--texte); }
+.bloc ol, .bloc ul { margin: 4px 0; padding-left: 18px; }
+.bloc li { margin: 0 0 3px; }
+.totaux {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline;
+  background: var(--carte); border: 1px solid var(--bord); border-left: 3px solid var(--or);
+  border-radius: 8px; padding: 7px 10px; margin: 0 0 7px; font-size: 0.9rem; font-weight: 600;
+}
+.totaux .p0 { color: var(--or); }
+.totaux .p1 { color: var(--platine); }
+.totaux .p2 { color: var(--avenir); }
+.totaux .det { color: var(--doux); font-weight: 400; font-size: 0.78rem; }
+.duo, .trio { display: grid; gap: 8px; margin: 0 0 8px; }
+.duo { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.trio { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.paire { display: grid; gap: 8px; margin: 0 0 10px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+figure.capture {
+  margin: 0; background: var(--nuit2); border: 1px solid var(--bord);
+  border-radius: 9px; padding: 6px; text-align: center;
+}
+figure.capture a { display: block; }
+figure.capture img {
+  display: block; width: 100%; max-width: 420px; height: auto;
+  margin: 0 auto; border-radius: 6px; border: 1px solid var(--bord);
+}
+figure.capture figcaption { text-align: left; }
+.tag {
+  display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em;
+  padding: 1px 5px; border-radius: 4px; border: 1px solid var(--bord);
+  background: var(--carte2); color: var(--avenir); margin-right: 4px;
+}
+.tag.avant { color: var(--encours); border-color: #5a4630; }
+.tag.apres { color: var(--ok); border-color: #2c5a4c; }
+.tag.p7 { color: var(--or); border-color: #5a4f30; }
+.tag.p6 { color: var(--glacier); border-color: #2c4a5a; }
+.tag.ui { color: var(--platine); }
+.legende { margin: 0 0 8px; color: var(--doux); font-size: 0.8rem; }
+.legende strong { color: var(--texte); }
+.note { color: var(--avenir); font-size: 0.78rem; font-style: italic; margin: 5px 0 0; }
+figcaption { margin-top: 5px; font-size: 0.78rem; color: var(--doux); }
+figcaption strong { color: var(--texte); }
+.ok-t { color: var(--ok); font-weight: 600; }
+.ko-t { color: var(--encours); font-weight: 600; }
+footer { margin-top: 12px; color: var(--avenir); font-size: 0.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+<p class="retour"><a href="../">&larr; Retour aux prototypes</a></p>
+
+<header>
+<h1>Tideworn &mdash; chantier MMORPG 9/10</h1>
+<p class="sous">Passe 7 du monde, int&eacute;rieurs meubl&eacute;s et PNJ, avant / apr&egrave;s, UI et gameplay &mdash; galerie honn&ecirc;te du chantier MMORPG 9/10</p>
+<p class="meta">Date : 2026-12-25 &middot; build en service <strong>29</strong> (JAR <code>DBB05FDD&hellip;7615</code>, 1 095 tests mod / 331 launcher) &middot; monde <code>world-passe7</code> int&eacute;gr&eacute; &middot; 46 PNG &middot; captures r&eacute;elles 1920&times;1080 &middot; galeries li&eacute;es : <a href="../carte-vivante/">carte-vivante/</a></p>
+<div class="etat"><span class="badge">&#9989; Build 29 &mdash; monde <code>world-passe7</code> int&eacute;gr&eacute;</span><span class="suite">46 PNG : 16 passe 7, 6 passe 6 (int&eacute;rieurs / PNJ), 8 avant / apr&egrave;s (4 paires), 16 UI / gameplay</span></div>
+<p class="mention"><strong>Honn&ecirc;tet&eacute;</strong> : critique ind&eacute;pendante de fin de cycle 4 (<code>docs/design/critique-cycle4.md</code>) : <strong>A1 7,3 &middot; A2 7,8 &middot; A3 7,6 &middot; A4 7,4 &middot; A5 8,6 &middot; A6 8,0 &rarr; global 7,64/10</strong> ; <strong>9/10 non atteint</strong>. Critique visuelle passe 8 sur les captures passe 7 (<code>docs/design/critique-vie-densite-passe8.md</code>) : <strong>axe 1 &asymp; 7,3</strong> (&Delta; &asymp; 0,0), terrain 5,9&ndash;6,1 ; d&eacute;fauts r&eacute;siduels : redents / pignons, fa&icirc;ti&egrave;res ajour&eacute;es, cube rouge non identifi&eacute;, gradins et terres nues dans les claims, pas de rampes continues, semis de murets, damier / confettis. Aucun texte ni image externe, galerie statique avec carrousel local.</p>
+</header>
+
+<nav aria-label="Sommaire">
+<ul class="chips">
+<li><a href="#passe7">&#127984; Passe 7 &mdash; monde actuel (16)</a></li>
+<li><a href="#interieurs">&#128715; Int&eacute;rieurs et PNJ (6)</a></li>
+<li><a href="#avant-apres">&#128257; Avant / apr&egrave;s (4 paires)</a></li>
+<li><a href="#ui">&#127918; UI et gameplay (16)</a></li>
+<li><a href="#honnetete">&#9878; Chiffres et honn&ecirc;tet&eacute;</a></li>
+</ul>
+</nav>
+
+<section id="passe7">
+<h2>&#9312; Passe 7 &mdash; monde actuel (16 captures)</h2>
+<p class="phrase">16 captures 1920&times;1080 de <code>world-passe7</code> (build 29), aux <strong>m&ecirc;mes cadrages</strong> que la passe 6 pour comparaison directe : Seuil jour / place / toits / oblique / rue / nuit, Nivemont, Sylve, Pierrefendre, PIE-04, LAN-01, COT-01, VAL-01. Une seule s&eacute;ance, vue spectateur statique, <code>view-distance=8</code> (brume sur les a&eacute;riens), une seule vue de nuit.</p>
+<details open>
+<summary><span class="st">&#127984;</span>Le Seuil &mdash; jour, place, toits, oblique, rue, nuit<span class="cnt">6 captures</span></summary>
+<div class="duo">
+<figure class="capture">
+<a href="p7-01-seuil-aerien-jour.png" title="Ouvrir en plein format"><img src="p7-01-seuil-aerien-jour.png" width="1920" height="1080" alt="PASSE 7Seuil aérien jour — enceinte crénelée, place dallée à damier herbe/pierre très marqué, maisons colombages, toits à faîtières/cheminées, talus à murets, pilier haut." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag p7">PASSE 7</span><strong>Seuil a&eacute;rien jour</strong> &mdash; enceinte cr&eacute;nel&eacute;e, place dall&eacute;e &agrave; damier herbe/pierre tr&egrave;s marqu&eacute;, maisons colombages, toits &agrave; fa&icirc;ti&egrave;res/chemin&eacute;es, talus &agrave; murets, pilier haut.</figcaption>
+</figure>
+<figure class="capture">
+<a href="p7-02-seuil-place-dallee.png" title="Ouvrir en plein format"><img src="p7-02-seuil-place-dallee.png" width="1920" height="1080" alt="PASSE 7Seuil place dallée — axe dallé, bancs et bacs, cube rouge 1×1 toujours présent au centre, taches d'herbe sur les bords, pignons à redents au fond." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag p7">PASSE 7</span><strong>Seuil place dall&eacute;e</strong> &mdash; axe dall&eacute;, bancs et bacs, <strong>cube rouge 1&times;1 toujours pr&eacute;sent au centre</strong>, taches d'herbe sur les bords, pignons &agrave; redents au fond.</figcaption>
+</figure>
+<figure class="capture">
+<a href="p7-03-seuil-quartier-toits.png" title="Ouvrir en plein format"><img src="p7-03-seuil-quartier-toits.png" width="1920" height="1080" alt="PASSE 7Seuil quartier des toits — toits variés, rempart ; flanc extérieur gauche toujours en damier diagonal terre/herbe en gradins." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag p7">PASSE 7</span><strong>Seuil quartier des toits</strong> &mdash; toits vari&eacute;s, rempart ; <strong>flanc ext&eacute;rieur gauche toujours en damier diagonal terre/herbe en gradins</strong>.</figcaption>
+</figure>
+<figure class="capture">
+<a href="p7-04-seuil-aerien-oblique.png" title="Ouvrir en plein format"><img src="p7-04-seuil-aerien-oblique.png" width="1920" height="1080" alt="PASSE 7Seuil aérien oblique — place, remparts, gradins pierre à marches de terre apparentes, damier d'herbe sur la cour." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag p7">PASSE 7</span><strong>Seuil a&eacute;rien oblique</strong> &mdash; place, remparts, gradins pierre &agrave; marches de terre apparentes, damier d'herbe sur la cour.</figcaption>
+</figure>
+<figure class="capture">
+<a href="p7-05-seuil-rue.png" title="Ouvrir en plein format"><img src="p7-05-seuil-rue.png" width="1920" height="1080" alt="PASSE 7Seuil rue — rue couverte bois/pierre, bibliothèque/table à droite, front au fond pierre moussue + 2–3 niveaux de terre brune en gradins." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag p7">PASSE 7</span><strong>Seuil rue</strong> &mdash; rue couverte bois/pierre, biblioth&egrave;que/table &agrave; droite, front au fond pierre moussue + <strong>2&ndash;3 niveaux de terre brune en gradins</strong>.</figcaption>
+</figure>
+<figure class="capture">
+<a href="p7-06-seuil-nuit.png" title="Ouvrir en plein format"><img src="p7-06-seuil-nuit.png" width="1920" height="1080" alt="PASSE 7Seuil nuit — place de nuit, fanaux allumés, pignon central à redents brique/ardoise, terrasses terre/herbe à droite dans l'ombre." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag p7">PASSE 7</span><strong>Seuil nuit</strong> &mdash; place de nuit, fanaux allum&eacute;s, <strong>pignon central &agrave; redents brique/ardoise</strong>, terrasses terre/herbe &agrave; droite dans l'ombre.</figcaption>
+</figure>
+</div>
+</details>
+<details open>
+<summary><span class="st">&#127794;</span>Nivemont, Sylve, Pierrefendre &mdash; p&ocirc;les de la passe 2<span class="cnt">6 captures</span></summary>
+<div class="duo">
+<figure class="capture">
+<a href="p7-07-nivemont-aerien.png" title="Ouvrir en plein format"><img src="p7-07-nivemont-aerien.png" width="1920" height="1080" alt="PASSE 7Nivemont aérien (NIV-01) — cône à mosaïque 1 bloc pierre/terre/herbe dense, flanc gauche en bandes brunes à degrés + gradins pierre, toits ardoise à faîtières/cheminées, sapins." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag p7">PASSE 7</span><strong>Nivemont a&eacute;rien (NIV-01)</strong> &mdash; c&ocirc;ne &agrave; mosaïque 1 bloc pierre/terre/herbe dense, flanc gauche en bandes brunes &agrave; degr&eacute;s + gradins pierre, toits ardoise &agrave; fa&icirc;ti&egrave;res/chemin&eacute;es, sapins.</figcaption>
+</figure>
+<figure class="capture">
+<a href="p7-08-nivemont-sol.png" title="Ouvrir en plein format"><img src="p7-08-nivemont-sol.png" width="1920" height="1080" alt="PASSE 7Nivemont sol (NIV-01) — bandes de terre brune en gradins à gauche, murets pierre/terre étagés au centre, mosaïque du cône, cheminées." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag p7">PASSE 7</span><strong>Nivemont sol (NIV-01)</strong> &mdash; bandes de terre brune en gradins &agrave; gauche, murets pierre/terre &eacute;tag&eacute;s au centre, mosaïque du c&ocirc;ne, chemin&eacute;es.</figcaption>
+</figure>
+<figure class="capture">
+<a href="p7-09-sylve-aerien.png" title="Ouvrir en plein format"><img src="p7-09-sylve-aerien.png" width="1920" height="1080" alt="PASSE 7Sylve aérien (SYL-01) — conifères denses, tour de pierre, toits briques en longues barres/rives saillantes, gradins briques/pierre sur les flancs." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag p7">PASSE 7</span><strong>Sylve a&eacute;rien (SYL-01)</strong> &mdash; conif&egrave;res denses, tour de pierre, <strong>toits briques en longues barres/rives saillantes</strong>, gradins briques/pierre sur les flancs.</figcaption>
+</figure>
+<figure class="capture">
+<a href="p7-10-sylve-ruelle.png" title="Ouvrir en plein format"><img src="p7-10-sylve-ruelle.png" width="1920" height="1080" alt="PASSE 7Sylve ruelle (SYL-01) — pavage gravier + dalles moussues, 0 tronc dans l'axe, PNJ « Ferrine des Racines », faîtières/briques en barres surplombantes ajourées." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag p7">PASSE 7</span><strong>Sylve ruelle (SYL-01)</strong> &mdash; pavage gravier + dalles moussues, 0 tronc dans l'axe, PNJ &laquo; Ferrine des Racines &raquo;, <strong>fa&icirc;ti&egrave;res/briques en barres surplombantes ajour&eacute;es</strong>.</figcaption>
+</figure>
+<figure class="capture">
+<a href="p7-11-pierrefendre-aerien.png" title="Ouvrir en plein format"><img src="p7-11-pierrefendre-aerien.png" width="1920" height="1080" alt="PASSE 7Pierrefendre aérien (PIE-01) — forteresse sur piton, flanc gauche densément mosaïqué pierre/mousse/herbe, flanc droit toujours en gradins concentriques pierre/terre/herbe très réguliers, chemin ocre." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag p7">PASSE 7</span><strong>Pierrefendre a&eacute;rien (PIE-01)</strong> &mdash; forteresse sur piton, flanc gauche dens&eacute;ment mosaïqu&eacute; pierre/mousse/herbe, <strong>flanc droit toujours en gradins concentriques pierre/terre/herbe tr&egrave;s r&eacute;guliers</strong>, chemin ocre.</figcaption>
+</figure>
+<figure class="capture">
+<a href="p7-12-pierrefendre-sol.png" title="Ouvrir en plein format"><img src="p7-12-pierrefendre-sol.png" width="1920" height="1080" alt="PASSE 7Pierrefendre sol (PIE-01) — faîtières en 2–3 barres sombres horizontales ajourées au-dessus des faîtes ardoise, façades pierre/bois, escaliers, talus moussus." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag p7">PASSE 7</span><strong>Pierrefendre sol (PIE-01)</strong> &mdash; <strong>fa&icirc;ti&egrave;res en 2&ndash;3 barres sombres horizontales ajour&eacute;es au-dessus des fa&icirc;tes ardoise</strong>, fa&ccedil;ades pierre/bois, escaliers, talus moussus.</figcaption>
+</figure>
+</div>
+</details>
+<details open>
+<summary><span class="st">&#127956;</span>PIE-04, LAN-01, COT-01, VAL-01 &mdash; hameaux et relief<span class="cnt">4 captures</span></summary>
+<div class="duo">
+<figure class="capture">
+<a href="p7-13-pie04-aerien.png" title="Ouvrir en plein format"><img src="p7-13-pie04-aerien.png" width="1920" height="1080" alt="PASSE 7PIE-04 aérien — premier plan gauche densément parsemé de fragments de murets pierre/mousse sur herbe, droite toujours en bandes de gradins pierre/terre/herbe régulières." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag p7">PASSE 7</span><strong>PIE-04 a&eacute;rien</strong> &mdash; premier plan gauche dens&eacute;ment parsem&eacute; de fragments de murets pierre/mousse sur herbe, <strong>droite toujours en bandes de gradins pierre/terre/herbe r&eacute;guli&egrave;res</strong>.</figcaption>
+</figure>
+<figure class="capture">
+<a href="p7-14-lan01-aerien.png" title="Ouvrir en plein format"><img src="p7-14-lan01-aerien.png" width="1920" height="1080" alt="PASSE 7LAN-01 aérien — place dallée à carrés d'herbe/terre réguliers plus marqués, tour, toits à cheminées, grands gradins pierre concentriques à droite, crête boisée." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag p7">PASSE 7</span><strong>LAN-01 a&eacute;rien</strong> &mdash; place dall&eacute;e &agrave; <strong>carr&eacute;s d'herbe/terre r&eacute;guliers plus marqu&eacute;s</strong>, tour, toits &agrave; chemin&eacute;es, grands gradins pierre concentriques &agrave; droite, cr&ecirc;te bois&eacute;e.</figcaption>
+</figure>
+<figure class="capture">
+<a href="p7-15-cot01-aerien.png" title="Ouvrir en plein format"><img src="p7-15-cot01-aerien.png" width="1920" height="1080" alt="PASSE 7COT-01 aérien — cirque de gradins terre/herbe/pierre occupant ~65–70 % du cadre, mosaïque pierre/terre plus dense sur la paroi gauche, plage sableuse à droite, toits du hameau." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag p7">PASSE 7</span><strong>COT-01 a&eacute;rien</strong> &mdash; cirque de gradins terre/herbe/pierre occupant <strong>~65&ndash;70 % du cadre</strong>, mosaïque pierre/terre plus dense sur la paroi gauche, plage sableuse &agrave; droite, toits du hameau.</figcaption>
+</figure>
+<figure class="capture">
+<a href="p7-16-val01-aerien.png" title="Ouvrir en plein format"><img src="p7-16-val01-aerien.png" width="1920" height="1080" alt="PASSE 7VAL-01 aérien — hameau en clairière, redents persistants sur pignons (gauche/centre), jardins eau/cultures, petites taches carrées terre/pierre dispersées sur l'herbe." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag p7">PASSE 7</span><strong>VAL-01 a&eacute;rien</strong> &mdash; hameau en clairi&egrave;re, <strong>redents persistants sur pignons (gauche/centre)</strong>, jardins eau/cultures, petites taches carr&eacute;es terre/pierre dispers&eacute;es sur l'herbe.</figcaption>
+</figure>
+</div>
+</details>
+<p class="note">Brume sur les bords des vues a&eacute;riennes : <code>view-distance=8</code> sur l'instance de test (pas un d&eacute;faut de b&acirc;ti). Les m&eacute;triques terrain-v4 de l'atelier (damier, faces nues) ne sont pas recalcul&eacute;es ici et ne pr&eacute;jugent pas du rendu : la critique visuelle passe 8 conclut &agrave; un gain quasi imperceptible sur ces angles (&Delta; axe 1 &asymp; 0,0).</p>
+</section>
+
+<section id="interieurs">
+<h2>&#9313; Int&eacute;rieurs meubl&eacute;s et PNJ (6 captures, passe 6)</h2>
+<p class="phrase">Captures de la <strong>passe 6</strong> (build 28, <code>world-passe6</code>) : deux int&eacute;rieurs meubl&eacute;s &eacute;chantillonn&eacute;s au Seuil, les PNJ 49 et 50 repositionn&eacute;s, plus deux vues de r&eacute;f&eacute;rence (quartier des toits du Seuil, Pierrefendre sol). <strong>Aucune nouvelle capture d'int&eacute;rieur ni de PNJ n'a &eacute;t&eacute; prise en passe 7</strong> : ces preuves restent celles du build 28.</p>
+<div class="duo">
+<figure class="capture">
+<a href="p6-17-interieur-seuil-1.png" title="Ouvrir en plein format"><img src="p6-17-interieur-seuil-1.png" width="1920" height="1080" alt="PASSE 6Intérieur meublé du Seuil (1) — lit à couverture rouge, bibliothèque garnie, table/étagère, mur pierre/bois, PNJ « Guérin le Charron » visible par la porte, 0 coffre." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag p6">PASSE 6</span><strong>Int&eacute;rieur meubl&eacute; du Seuil (1)</strong> &mdash; lit &agrave; couverture rouge, biblioth&egrave;que garnie, table/&eacute;tag&egrave;re, mur pierre/bois, PNJ &laquo; Gu&eacute;rin le Charron &raquo; visible par la porte, <strong>0 coffre</strong>.</figcaption>
+</figure>
+<figure class="capture">
+<a href="p6-18-interieur-seuil-2.png" title="Ouvrir en plein format"><img src="p6-18-interieur-seuil-2.png" width="1920" height="1080" alt="PASSE 6Intérieur meublé du Seuil (2) — lanterne allumée posée, tables/bibliothèques, chaise, tapis/plancher, plafond tuiles, porte ouverte sur la rue, 0 coffre." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag p6">PASSE 6</span><strong>Int&eacute;rieur meubl&eacute; du Seuil (2)</strong> &mdash; lanterne allum&eacute;e pos&eacute;e, tables/biblioth&egrave;ques, chaise, tapis/plancher, plafond tuiles, porte ouverte sur la rue, <strong>0 coffre</strong>.</figcaption>
+</figure>
+<figure class="capture">
+<a href="p6-19-pnj49-ok.png" title="Ouvrir en plein format"><img src="p6-19-pnj49-ok.png" width="1920" height="1080" alt="PASSE 6PNJ-49 « Jacquette la Lavandière » — repositionnée au puits/lavoir du quartier est du Seuil (~50,5 / 68 / 11,5), à côté de « Josse »." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag p6">PASSE 6</span><strong>PNJ-49 &laquo; Jacquette la Lavandi&egrave;re &raquo;</strong> &mdash; repositionn&eacute;e au puits/lavoir du quartier est du Seuil (~50,5 / 68 / 11,5), &agrave; c&ocirc;t&eacute; de &laquo; Josse &raquo;.</figcaption>
+</figure>
+<figure class="capture">
+<a href="p6-20-pnj50-ok.png" title="Ouvrir en plein format"><img src="p6-20-pnj50-ok.png" width="1920" height="1080" alt="PASSE 6PNJ-50 « Thibaut le Garçon de Ferme » — repositionné au relais d'Aubier (VAL-01, ~244,5 / 75 / 87,5), devant les bâtiments." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag p6">PASSE 6</span><strong>PNJ-50 &laquo; Thibaut le Gar&ccedil;on de Ferme &raquo;</strong> &mdash; repositionn&eacute; au relais d'Aubier (VAL-01, ~244,5 / 75 / 87,5), devant les b&acirc;timents.</figcaption>
+</figure>
+<figure class="capture">
+<a href="p6-03-seuil-quartier-toits.png" title="Ouvrir en plein format"><img src="p6-03-seuil-quartier-toits.png" width="1920" height="1080" alt="PASSE 6Seuil quartier des toits (référence) — toits variés, rempart, flanc extérieur gauche en murets pierre + bandes terre/herbe en damier diagonal." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag p6">PASSE 6</span><strong>Seuil quartier des toits (r&eacute;f&eacute;rence)</strong> &mdash; toits vari&eacute;s, rempart, flanc ext&eacute;rieur gauche en murets pierre + bandes terre/herbe en damier diagonal.</figcaption>
+</figure>
+<figure class="capture">
+<a href="p6-12-pierrefendre-sol.png" title="Ouvrir en plein format"><img src="p6-12-pierrefendre-sol.png" width="1920" height="1080" alt="PASSE 6Pierrefendre sol (PIE-01, référence) — toits ardoise à cheminées/faîtières ajourées, façades pierre/bois, escaliers pierre, talus pierre/mousse, gradins terre/pierre à droite." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag p6">PASSE 6</span><strong>Pierrefendre sol (PIE-01, r&eacute;f&eacute;rence)</strong> &mdash; toits ardoise &agrave; chemin&eacute;es/fa&icirc;ti&egrave;res ajour&eacute;es, fa&ccedil;ades pierre/bois, escaliers pierre, talus pierre/mousse, gradins terre/pierre &agrave; droite.</figcaption>
+</figure>
+</div>
+<p class="note">Limite honn&ecirc;te : 2 pi&egrave;ces meubl&eacute;es &eacute;chantillonn&eacute;es sur ~30+ b&acirc;timents, cadrages serr&eacute;s ; 0 conteneur &agrave; butin observ&eacute; ; les PNJ 49/50 sont confirm&eacute;s visuellement en build 28, non recaptur&eacute;s en build 29.</p>
+</section>
+
+<section id="avant-apres">
+<h2>&#9314; Avant / apr&egrave;s (4 paires)</h2>
+<p class="legende"><span class="tag avant">AVANT</span> passe 2 (build 22) pour le Seuil, passe 3 (build 23) pour la Sylve &middot; <span class="tag apres">APR&Egrave;S</span> passe 7 (build 29, <code>world-passe7</code>). Cadrages v&eacute;rifi&eacute;s visuellement comme correspondants ; miniatures cliquables pour plein &eacute;cran / carrousel.</p>
+<h3>Seuil a&eacute;rien jour</h3>
+<div class="paire">
+<figure class="capture">
+<a href="avant-01-seuil-aerien-jour.png" title="Ouvrir en plein format"><img src="avant-01-seuil-aerien-jour.png" width="1920" height="1080" alt="AVANT · PASSE 2Seuil aérien jour (build 22) — place dallée, toits rouges sans faîtières ni cheminées, place sans mobilier, façades lisses." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag avant">AVANT &middot; PASSE 2</span><strong>Seuil a&eacute;rien jour (build 22)</strong> &mdash; place dall&eacute;e, toits rouges sans fa&icirc;ti&egrave;res ni chemin&eacute;es, place sans mobilier, fa&ccedil;ades lisses.</figcaption>
+</figure>
+<figure class="capture">
+<a href="apres-01-seuil-aerien-jour.png" title="Ouvrir en plein format"><img src="apres-01-seuil-aerien-jour.png" width="1920" height="1080" alt="APRÈS · PASSE 7Seuil aérien jour (build 29) — toits à faîtières/cheminées/rives, façades habillées, mobilier sur la place ; damier herbe/dalle plus marqué." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag apres">APR&Egrave;S &middot; PASSE 7</span><strong>Seuil a&eacute;rien jour (build 29)</strong> &mdash; toits &agrave; fa&icirc;ti&egrave;res/chemin&eacute;es/rives, fa&ccedil;ades habill&eacute;es, mobilier sur la place ; <strong>damier herbe/dalle plus marqu&eacute;</strong>.</figcaption>
+</figure>
+</div>
+<h3>Seuil place dall&eacute;e</h3>
+<div class="paire">
+<figure class="capture">
+<a href="avant-02-seuil-place-dallee.png" title="Ouvrir en plein format"><img src="avant-02-seuil-place-dallee.png" width="1920" height="1080" alt="AVANT · PASSE 2Place dallée (build 22) — axe dallé, cube rouge 1×1 au centre, bancs rares, façades peu meublées." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag avant">AVANT &middot; PASSE 2</span><strong>Place dall&eacute;e (build 22)</strong> &mdash; axe dall&eacute;, cube rouge 1&times;1 au centre, bancs rares, fa&ccedil;ades peu meubl&eacute;es.</figcaption>
+</figure>
+<figure class="capture">
+<a href="apres-02-seuil-place-dallee.png" title="Ouvrir en plein format"><img src="apres-02-seuil-place-dallee.png" width="1920" height="1080" alt="APRÈS · PASSE 7Place dallée (build 29) — bancs, bacs et lanternes ajoutés, façades plus denses ; cube rouge toujours présent, pignons à redents au fond." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag apres">APR&Egrave;S &middot; PASSE 7</span><strong>Place dall&eacute;e (build 29)</strong> &mdash; bancs, bacs et lanternes ajout&eacute;s, fa&ccedil;ades plus denses ; <strong>cube rouge toujours pr&eacute;sent</strong>, pignons &agrave; redents au fond.</figcaption>
+</figure>
+</div>
+<h3>Seuil nuit</h3>
+<div class="paire">
+<figure class="capture">
+<a href="avant-03-seuil-nuit.png" title="Ouvrir en plein format"><img src="avant-03-seuil-nuit.png" width="1920" height="1080" alt="AVANT · PASSE 2Seuil nuit (build 22) — quelques fanaux allumés, place et terrasses de droite sombres." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag avant">AVANT &middot; PASSE 2</span><strong>Seuil nuit (build 22)</strong> &mdash; quelques fanaux allum&eacute;s, place et terrasses de droite sombres.</figcaption>
+</figure>
+<figure class="capture">
+<a href="apres-03-seuil-nuit.png" title="Ouvrir en plein format"><img src="apres-03-seuil-nuit.png" width="1920" height="1080" alt="APRÈS · PASSE 7Seuil nuit (build 29) — davantage de fanaux et de mobilier ; terrasses à droite encore dans l'ombre, pignon à redents." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag apres">APR&Egrave;S &middot; PASSE 7</span><strong>Seuil nuit (build 29)</strong> &mdash; davantage de fanaux et de mobilier ; terrasses &agrave; droite encore dans l'ombre, pignon &agrave; redents.</figcaption>
+</figure>
+</div>
+<h3>Sylve ruelle</h3>
+<div class="paire">
+<figure class="capture">
+<a href="avant-04-sylve-ruelle.png" title="Ouvrir en plein format"><img src="avant-04-sylve-ruelle.png" width="1920" height="1080" alt="AVANT · PASSE 3Sylve ruelle (build 23) — sol herbeux, troncs dans l'axe, PNJ « Ferrine des Racines », rives briques saillantes." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag avant">AVANT &middot; PASSE 3</span><strong>Sylve ruelle (build 23)</strong> &mdash; sol herbeux, troncs dans l'axe, PNJ &laquo; Ferrine des Racines &raquo;, rives briques saillantes.</figcaption>
+</figure>
+<figure class="capture">
+<a href="apres-04-sylve-ruelle.png" title="Ouvrir en plein format"><img src="apres-04-sylve-ruelle.png" width="1920" height="1080" alt="APRÈS · PASSE 7Sylve ruelle (build 29) — pavage gravier + dalles moussues, 0 tronc dans l'axe, PNJ « Ferrine des Racines » ; rives briques surplombantes ajourées." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag apres">APR&Egrave;S &middot; PASSE 7</span><strong>Sylve ruelle (build 29)</strong> &mdash; pavage gravier + dalles moussues, 0 tronc dans l'axe, PNJ &laquo; Ferrine des Racines &raquo; ; <strong>rives briques surplombantes ajour&eacute;es</strong>.</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="ui">
+<h2>&#9315; UI et gameplay (16 captures, builds 24&ndash;27)</h2>
+<p class="phrase">Captures r&eacute;elles des builds 24 &agrave; 27 : mon&eacute;tisation ECUS <strong>sans avantage de puissance</strong> (site web seule surface de paiement, ici catalogue sandbox sans paiement r&eacute;el), 36 qu&ecirc;tes, &eacute;v&eacute;nement, march&eacute; sous escrow (taxe 5 %), coop&eacute;ration 2&ndash;5, endgame. <strong>Honn&ecirc;tet&eacute;</strong> : ces captures ne sont pas un re-test UI du build 29 ; plusieurs montrent des d&eacute;fauts corrig&eacute;s plus tard (placeholders bruts au build 24, lignes de chat serr&eacute;es &agrave; <code>guiScale=1</code>).</p>
+<details open>
+<summary><span class="st">&#128176;</span>Mon&eacute;tisation ECUS &mdash; boutique, refus, solde, achat<span class="cnt">4 captures</span></summary>
+<div class="duo">
+<figure class="capture">
+<a href="ui-01-boutique-ecus.png" title="Ouvrir en plein format"><img src="ui-01-boutique-ecus.png" width="1920" height="1080" alt="BUILD 24Boutique ECUS — /tw shop offers : catalogue sandbox (20 offres en écus d'azur, aucun paiement réel, help-to-win) ; lignes de chat serrées/chevauchantes avec le HUD à guiScale=1." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag ui">BUILD 24</span><strong>Boutique ECUS</strong> &mdash; <code>/tw shop offers</code> : catalogue sandbox (20 offres en &eacute;cus d'azur, aucun paiement r&eacute;el, help-to-win) ; lignes de chat serr&eacute;es/chevauchantes avec le HUD &agrave; <code>guiScale=1</code>.</figcaption>
+</figure>
+<figure class="capture">
+<a href="ui-02-ecus-refus.png" title="Ouvrir en plein format"><img src="ui-02-ecus-refus.png" width="1920" height="1080" alt="BUILD 24Refus ECUS — « Solde ECUS insuffisant pour cette offre : confort.statut_profil. » sans débit (solde reste 3)." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag ui">BUILD 24</span><strong>Refus ECUS</strong> &mdash; &laquo; Solde ECUS insuffisant pour cette offre : confort.statut_profil. &raquo; sans d&eacute;bit (solde reste 3).</figcaption>
+</figure>
+<figure class="capture">
+<a href="ui-06-solde-ecus.png" title="Ouvrir en plein format"><img src="ui-06-solde-ecus.png" width="1920" height="1080" alt="BUILD 26Solde ECUS — « Solde ECUS (Écus d'azur) de C2I18n : 1000 ECUS. » : ligne de solde corrigée (plus de clé brute ni d'erreur Netty)." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag ui">BUILD 26</span><strong>Solde ECUS</strong> &mdash; &laquo; Solde ECUS (&Eacute;cus d'azur) de C2I18n : 1000 ECUS. &raquo; : ligne de solde corrig&eacute;e (plus de cl&eacute; brute ni d'erreur Netty).</figcaption>
+</figure>
+<figure class="capture">
+<a href="ui-07-shop-achat.png" title="Ouvrir en plein format"><img src="ui-07-shop-achat.png" width="1920" height="1080" alt="BUILD 26Achat boutique — achat cosmetique.icone_profil_ancre (99 ECUS), solde 901 ECUS, historique sandbox-purchase (aucun encaissement)." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag ui">BUILD 26</span><strong>Achat boutique</strong> &mdash; achat <code>cosmetique.icone_profil_ancre</code> (99 ECUS), solde 901 ECUS, historique <code>sandbox-purchase</code> (aucun encaissement).</figcaption>
+</figure>
+</div>
+</details>
+<details open>
+<summary><span class="st">&#128220;</span>Onboarding, qu&ecirc;tes, objectifs et endgame<span class="cnt">4 captures</span></summary>
+<div class="duo">
+<figure class="capture">
+<a href="ui-04-onboarding.png" title="Ouvrir en plein format"><img src="ui-04-onboarding.png" width="1920" height="1080" alt="BUILD 25Onboarding — overlay « Étape 2/5 · Réclamez « Le sel des mares » dans le carnet des quêtes », Colart le Panetier en vue." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag ui">BUILD 25</span><strong>Onboarding</strong> &mdash; overlay &laquo; &Eacute;tape 2/5 &middot; R&eacute;clamez &laquo; Le sel des mares &raquo; dans le carnet des qu&ecirc;tes &raquo;, Colart le Panetier en vue.</figcaption>
+</figure>
+<figure class="capture">
+<a href="ui-05-quetes-ecran.png" title="Ouvrir en plein format"><img src="ui-05-quetes-ecran.png" width="1920" height="1080" alt="BUILD 25Journal de quêtes — écran Quêtes : 36 quêtes (26 actives, 0 à réclamer, 10 à venir), « Le sel des mares » sélectionnée, bouton Suivre." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag ui">BUILD 25</span><strong>Journal de qu&ecirc;tes</strong> &mdash; &eacute;cran Qu&ecirc;tes : 36 qu&ecirc;tes (26 actives, 0 &agrave; r&eacute;clamer, 10 &agrave; venir), &laquo; Le sel des mares &raquo; s&eacute;lectionn&eacute;e, bouton Suivre.</figcaption>
+</figure>
+<figure class="capture">
+<a href="ui-08-endgame.png" title="Ouvrir en plein format"><img src="ui-08-endgame.png" width="1920" height="1080" alt="BUILD 26Endgame — /tw endgame : « Palier : Aucun palier (niveau 1) », 6 contrats en français (900–1 350 XP, 50 COINS), 0/3 réclamations." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag ui">BUILD 26</span><strong>Endgame</strong> &mdash; <code>/tw endgame</code> : &laquo; Palier : Aucun palier (niveau 1) &raquo;, 6 contrats en fran&ccedil;ais (900&ndash;1 350 XP, 50 COINS), 0/3 r&eacute;clamations.</figcaption>
+</figure>
+<figure class="capture">
+<a href="ui-16-quete-reclamee.png" title="Ouvrir en plein format"><img src="ui-16-quete-reclamee.png" width="1920" height="1080" alt="BUILD 27Quête réclamée — écran Quêtes : « Le pain des Chaumes » 40/40, « Récompense récupérée », « Récompense réclamée : 95 XP et 60 pièces d'or »." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag ui">BUILD 27</span><strong>Qu&ecirc;te r&eacute;clam&eacute;e</strong> &mdash; &eacute;cran Qu&ecirc;tes : &laquo; Le pain des Chaumes &raquo; 40/40, &laquo; R&eacute;compense r&eacute;cup&eacute;r&eacute;e &raquo;, &laquo; R&eacute;compense r&eacute;clam&eacute;e : 95 XP et 60 pi&egrave;ces d'or &raquo;.</figcaption>
+</figure>
+</div>
+</details>
+<details open>
+<summary><span class="st">&#129309;</span>March&eacute; escrow, coop&eacute;ration 2 clients, r&eacute;tention, exp&eacute;dition<span class="cnt">5 captures</span></summary>
+<div class="duo">
+<figure class="capture">
+<a href="ui-03-expedition.png" title="Ouvrir en plein format"><img src="ui-03-expedition.png" width="1920" height="1080" alt="BUILD 24Expédition — zone sauvage, HUD « Expédition « {0} » : {1}/{2} créatures… » et « Étape (0)/(1) » : placeholders bruts non substitués (défaut corrigé au build 26), vie 10/20." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag ui">BUILD 24</span><strong>Exp&eacute;dition</strong> &mdash; zone sauvage, HUD &laquo; Exp&eacute;dition &laquo; {0} &raquo; : {1}/{2} cr&eacute;atures&hellip; &raquo; et &laquo; &Eacute;tape (0)/(1) &raquo; : <strong>placeholders bruts non substitu&eacute;s</strong> (d&eacute;faut corrig&eacute; au build 26), vie 10/20.</figcaption>
+</figure>
+<figure class="capture">
+<a href="ui-09-marche-lot.png" title="Ouvrir en plein format"><img src="ui-09-marche-lot.png" width="1920" height="1080" alt="BUILD 26Marché — lot — dépôt d'un lot 10 COINS (taxe 1, net 9), « === Marché des Quais — page 1 === », #1 | Oak Planks x1 | 10 COINS | vendeur : C2I18n | expire dans 71 h." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag ui">BUILD 26</span><strong>March&eacute; &mdash; lot</strong> &mdash; d&eacute;p&ocirc;t d'un lot 10 COINS (taxe 1, net 9), &laquo; === March&eacute; des Quais &mdash; page 1 === &raquo;, <code>#1 | Oak Planks x1 | 10 COINS | vendeur : C2I18n | expire dans 71 h</code>.</figcaption>
+</figure>
+<figure class="capture">
+<a href="ui-11-marche-2clients.png" title="Ouvrir en plein format"><img src="ui-11-marche-2clients.png" width="1920" height="1080" alt="BUILD 26Marché 2 clients — HUD 2 clients après achat du lot #1 (5 lingots de fer, 50 COINS, taxe 3, net 47) ; chat marché lisible." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag ui">BUILD 26</span><strong>March&eacute; 2 clients</strong> &mdash; HUD 2 clients apr&egrave;s achat du lot #1 (5 lingots de fer, 50 COINS, taxe 3, net 47) ; chat march&eacute; lisible.</figcaption>
+</figure>
+<figure class="capture">
+<a href="ui-12-coop-2clients.png" title="Ouvrir en plein format"><img src="ui-12-coop-2clients.png" width="1920" height="1080" alt="BUILD 26Coopération 2 clients — bossbar « Expédition « La brume de la côte » — 6/12 créatures », HUD C2A 462 pièces d'or, niveau 2, zone cote_sauvage." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag ui">BUILD 26</span><strong>Coop&eacute;ration 2 clients</strong> &mdash; bossbar &laquo; Exp&eacute;dition &laquo; La brume de la c&ocirc;te &raquo; &mdash; 6/12 cr&eacute;atures &raquo;, HUD C2A 462 pi&egrave;ces d'or, niveau 2, zone <code>cote_sauvage</code>.</figcaption>
+</figure>
+<figure class="capture">
+<a href="ui-13-retention-claim.png" title="Ouvrir en plein format"><img src="ui-13-retention-claim.png" width="1920" height="1080" alt="BUILD 26Rétention — HUD C2B 99 pièces d'or après claim chasse_du_jour (+40 COINS, +100 XP), niveau 3, 65/200 XP." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag ui">BUILD 26</span><strong>R&eacute;tention</strong> &mdash; HUD C2B 99 pi&egrave;ces d'or apr&egrave;s claim <code>chasse_du_jour</code> (+40 COINS, +100 XP), niveau 3, 65/200 XP.</figcaption>
+</figure>
+</div>
+</details>
+<details open>
+<summary><span class="st">&#9876;</span>&Eacute;v&eacute;nement &mdash; Veill&eacute;e des Sept (build 27)<span class="cnt">2 captures</span></summary>
+<div class="duo">
+<figure class="capture">
+<a href="ui-14-event-vague-combat.png" title="Ouvrir en plein format"><img src="ui-14-event-vague-combat.png" width="1920" height="1080" alt="BUILD 27Événement — vague de combat — « Veillée des Sept — Vague 2 / 3 », notification « ce que la mer rend », épée en diamant, E1 35/100 XP." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag ui">BUILD 27</span><strong>&Eacute;v&eacute;nement &mdash; vague de combat</strong> &mdash; &laquo; Veill&eacute;e des Sept &mdash; Vague 2 / 3 &raquo;, notification &laquo; ce que la mer rend &raquo;, &eacute;p&eacute;e en diamant, E1 35/100 XP.</figcaption>
+</figure>
+<figure class="capture">
+<a href="ui-15-event-fin.png" title="Ouvrir en plein format"><img src="ui-15-event-fin.png" width="1920" height="1080" alt="BUILD 27Événement — fin — après fin naturelle : « Aucun événement en cours », « Dernier bilan : kills=3 - coins=20 - wornium=0 - claimsToday=2 », « Récompenses attribuées aujourd'hui : 2 »." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag ui">BUILD 27</span><strong>&Eacute;v&eacute;nement &mdash; fin</strong> &mdash; apr&egrave;s fin naturelle : &laquo; Aucun &eacute;v&eacute;nement en cours &raquo;, &laquo; Dernier bilan : kills=3 - coins=20 - wornium=0 - claimsToday=2 &raquo;, &laquo; R&eacute;compenses attribu&eacute;es aujourd'hui : 2 &raquo;.</figcaption>
+</figure>
+</div>
+</details>
+<details open>
+<summary><span class="st">&#128241;</span>HUD compact 854&times;480<span class="cnt">1 capture</span></summary>
+<div class="duo">
+<figure class="capture">
+<a href="ui-10-hud-854x480.png" title="Ouvrir en plein format"><img src="ui-10-hud-854x480.png" width="854" height="480" alt="BUILD 26HUD compact 854×480 — boussole, minicarte, carte de personnage, barres vie/mana/XP et hotbar lisibles ; rappel de touches réduit à « Carnet de survie » chevauchant légèrement « Expérience »." loading="lazy" decoding="async"></a>
+<figcaption><span class="tag ui">BUILD 26</span><strong>HUD compact 854&times;480</strong> &mdash; boussole, minicarte, carte de personnage, barres vie/mana/XP et hotbar lisibles ; rappel de touches r&eacute;duit &agrave; &laquo; Carnet de survie &raquo; chevauchant l&eacute;g&egrave;rement &laquo; Exp&eacute;rience &raquo;.</figcaption>
+</figure>
+</div>
+</details>
+</section>
+
+<section id="honnetete">
+<h2>&#9878; Chiffres, honn&ecirc;tet&eacute; et limites</h2>
+<div class="totaux">
+<span class="p0">Build 29</span>
+<span class="p1">JAR <code>DBB05FDD&hellip;7615</code> &middot; 1 095 tests mod / 331 launcher</span>
+<span class="p2">Monde <code>world-passe7</code> int&eacute;gr&eacute; &middot; 52 PNJ &middot; 28 zones / 14 claims</span>
+</div>
+<p class="phrase"><strong>Verdict honn&ecirc;te : 9/10 non atteint.</strong> Critique ind&eacute;pendante de fin de cycle 4 (<code>docs/design/critique-cycle4.md</code>) : <strong>A1 7,3 &middot; A2 7,8 &middot; A3 7,6 &middot; A4 7,4 &middot; A5 8,6 &middot; A6 8,0 &rarr; global 7,64/10</strong> (&minus;1,37 pt de la cible 9,0 ; 5 axes sur 6 sous 8,5 ; A5 premier axe au-dessus). Critique visuelle passe 8 sur les captures passe 7 (<code>docs/design/critique-vie-densite-passe8.md</code>) : <strong>axe 1 &asymp; 7,3</strong> (&Delta; &asymp; 0,0 vs passe 7, seuil +0,5 non approch&eacute;), terrain 5,9&ndash;6,1, &eacute;cart &minus;1,2 &agrave; 8,5 ; global fig&eacute; &agrave; 7,64.</p>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>Axe (poids)</th><th>Cycle 4</th><th>Cible</th><th>&Eacute;cart</th><th>Verdict court</th></tr></thead>
+<tbody>
+<tr><td><strong>1 Monde, b&acirc;ti, ambiance (35 %)</strong></td><td><strong>7,3</strong></td><td>8,5</td><td>&minus;1,2</td><td>It&eacute;r. 7 quasi imperceptible sur les angles livr&eacute;s ; claims / budget terrain-v4 ; pas de rampes continues.</td></tr>
+<tr><td><strong>2 Vie, lore, contenu (20 %)</strong></td><td><strong>7,8</strong></td><td>8,5</td><td>&minus;0,7</td><td>D1 &laquo; Accepter &raquo; livr&eacute; (non re-test&eacute; jeu au cycle 4), PNJ 49/50 confirm&eacute;s ; 13/16 qu&ecirc;tes non jou&eacute;es bout-en-bout ; &eacute;tage B non activ&eacute;.</td></tr>
+<tr><td><strong>3 Boucle MMORPG &amp; &eacute;conomie (20 %)</strong></td><td><strong>7,6</strong></td><td>8,5</td><td>&minus;0,9</td><td>March&eacute; escrow 5 %, r&eacute;tention, coop 2&ndash;5, endgame ; journ&eacute;e-type 450 COINS/j non mesur&eacute;e.</td></tr>
+<tr><td><strong>4 Multijoueur &amp; technique (10 %)</strong></td><td><strong>7,4</strong></td><td>8,5</td><td>&minus;1,1</td><td>Charge 2 clients TPS 20,0 et boot <code>online-mode=true</code> OK, mais sur build 27 ; pas de 5 joueurs ni Microsoft.</td></tr>
+<tr><td><strong>5 Mon&eacute;tisation help-to-win (10 %)</strong></td><td><strong>8,6</strong></td><td>8,5</td><td>+0,1</td><td>ECUS <strong>sans avantage de puissance</strong>, site web seule surface de paiement ; PSP 100 % sandbox, aucun encaissement r&eacute;el.</td></tr>
+<tr><td><strong>6 Finition &amp; UX (5 %)</strong></td><td><strong>8,0</strong></td><td>8,5</td><td>&minus;0,5</td><td>D4/D5/D6 et HUD compact corrig&eacute;s avec tests ; aucun re-test UI sur build 28/29.</td></tr>
+<tr><td><strong>Global pond&eacute;r&eacute;</strong></td><td><strong>7,64 / 10</strong></td><td>9,0</td><td>&minus;1,37</td><td><strong>9/10 non atteint.</strong></td></tr>
+</tbody>
+</table>
+</div>
+<div class="bloc">
+<strong>D&eacute;fauts r&eacute;siduels (critique visuelle passe 8)</strong>
+<ol>
+<li><strong>Majeur &mdash; aucune rampe continue</strong> : gradins concentriques &agrave; marches de 1 bloc dominants sur NIV-01, PIE-01 droite, PIE-04 droite, LAN-01, SYL-01, COT-01 droite.</li>
+<li><strong>Majeur &mdash; couverture / budget terrain-v4</strong> : Seuil couronne 0/34 776 colonnes, NIV-01 10/576 ; les p&ocirc;les les plus photographi&eacute;s changent le moins.</li>
+<li><strong>Moyen &mdash; semis de murets</strong> lisibles en d&eacute;bris/ruines &eacute;pars plut&ocirc;t qu'en talus (PIE-04 gauche, COT-01 avant-plan, VAL-01 avant-plan).</li>
+<li><strong>Moyen &mdash; damier / confettis</strong> non r&eacute;duits, localement accrus : damier herbe/dalle du Seuil, carr&eacute;s d'herbe de LAN-01, taches carr&eacute;es de VAL-01.</li>
+<li><strong>Mineur &mdash; fa&icirc;ti&egrave;res / rives ajour&eacute;es</strong> : 2&ndash;3 barres sombres flottantes au-dessus des fa&icirc;tes ardoise de PIE-01, rives briques saillantes de SYL-01.</li>
+<li><strong>Mineur &mdash; redents r&eacute;siduels</strong> sur pignons : Seuil place, quartier des toits, pignon central de nuit, VAL-01.</li>
+<li><strong>Mineur &mdash; cube rouge 1&times;1</strong> toujours au centre de l'axe du Seuil, non identifi&eacute; / non retir&eacute;.</li>
+<li><strong>Mineur &mdash; nuit quasi inchang&eacute;e</strong> et une seule capture nocturne ; <strong>faible</strong> : pack relief non activ&eacute;, <code>vertical_slab</code> cod&eacute; non pos&eacute;.</li>
+</ol>
+</div>
+<div class="bloc">
+<strong>Volet UI et gameplay (builds 24&ndash;29)</strong>
+<ul>
+<li><strong>Mon&eacute;tisation ECUS sans avantage de puissance</strong> : boutique cosm&eacute;tique/confort, packs ECUS vendus uniquement sur le site web (seule surface de paiement), aucun paiement r&eacute;el en jeu ; PSP simul&eacute; sandbox, ECUS non convertibles en COINS.</li>
+<li><strong>36 qu&ecirc;tes</strong> (5 principales, 28 secondaires, 3 secr&egrave;tes), journal, suivi, r&eacute;clamation ; <strong>&eacute;v&eacute;nement</strong> Veill&eacute;e des Sept (3 vagues, fin naturelle 180 s) ; <strong>march&eacute; sous escrow</strong> (taxe 5 %) ; <strong>coop&eacute;ration 2&ndash;5</strong> (groupe, exp&eacute;dition partag&eacute;e) ; <strong>endgame</strong> (paliers I&ndash;IV, 6 contrats).</li>
+<li>Limites : captures UI des builds 24&ndash;27, non re-test&eacute;es sur build 29 ; 13/16 qu&ecirc;tes non test&eacute;es bout-en-bout au cycle 4 ; 1 seul &eacute;v&eacute;nement couvert ; PSP 100 % sandbox ; parit&eacute; payant/gratuit non d&eacute;montr&eacute;e en jeu.</li>
+</ul>
+</div>
+<div class="bloc">
+<strong>Limites des captures</strong>
+<ul>
+<li>Passe 7 : une seule s&eacute;ance de 16 PNG 1920&times;1080, <code>view-distance=8</code> (brume sur les a&eacute;riens), <code>time set day</code> / <code>midnight</code> fig&eacute;, 1 seule vue de nuit, vue spectateur statique, 0 vid&eacute;o, 0 benchmark FPS/TPS.</li>
+<li>Int&eacute;rieurs et PNJ : captures de la passe 6 (build 28), non recaptur&eacute;es en passe 7 ; 2 pi&egrave;ces &eacute;chantillonn&eacute;es sur ~30+ b&acirc;timents.</li>
+<li>Avant / apr&egrave;s : comparaison qualitative sans diff pixel ; l'avant Seuil est la passe 2 (build 22), l'avant Sylve est la passe 3 (build 23).</li>
+</ul>
+</div>
+</section>
+
+<footer>Tideworn &mdash; galerie <code>mmorpg-9-10/</code>, 2026-12-25 &middot; sources : <code>docs/rapports/test-en-jeu-cycle5-captures-passe7.md</code>, <code>docs/rapports/test-en-jeu-cycle4-captures-passe6.md</code>, <code>docs/design/critique-cycle4.md</code>, <code>docs/design/critique-vie-densite-passe8.md</code>, <code>docs/rapports/mmorpg-9-10-cycle4.md</code>, rapports de test builds 24&ndash;27 &middot; 46 PNG, toutes les images sont locales et cliquables (carrousel inclus) &middot; <a href="../carte-vivante/">galerie carte-vivante/</a> &middot; <a href="../">retour aux prototypes</a>.</footer>
+</div>
+<!-- tc-lightbox:start -->
+<style data-tc-lightbox>
+#tc-lightbox{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:52px 12px 96px;background:rgba(0,0,0,.88);opacity:0;transition:opacity .16s ease;touch-action:pan-y pinch-zoom;overscroll-behavior:contain;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#tc-lightbox[hidden]{display:none !important}
+#tc-lightbox.tc-lb-show{opacity:1}
+#tc-lightbox *{box-sizing:border-box}
+#tc-lightbox .tc-lb-img{display:block;width:auto;height:auto;max-width:min(92vw,1600px);max-height:min(82vh,1000px);object-fit:contain;border-radius:4px;background:#0b1018;box-shadow:0 8px 40px rgba(0,0,0,.6);transform:scale(.985);transition:transform .16s ease;user-select:none;-webkit-user-drag:none}
+#tc-lightbox.tc-lb-show .tc-lb-img{transform:none}
+#tc-lightbox .tc-lb-btn{position:absolute;display:flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;margin:0;padding:0;border:1px solid rgba(255,255,255,.24);border-radius:999px;background:rgba(18,26,38,.78);color:#eaf2f7;font:400 28px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+#tc-lightbox .tc-lb-btn:hover{background:rgba(38,54,76,.95);border-color:#6fd3ff;color:#fff}
+#tc-lightbox .tc-lb-btn:focus-visible{outline:2px solid #6fd3ff;outline-offset:2px}
+#tc-lightbox .tc-lb-btn[hidden]{display:none !important}
+#tc-lightbox .tc-lb-close{top:max(10px,env(safe-area-inset-top));right:12px;font-size:26px}
+#tc-lightbox .tc-lb-prev{left:12px;top:50%;transform:translateY(-50%)}
+#tc-lightbox .tc-lb-next{right:12px;top:50%;transform:translateY(-50%)}
+#tc-lightbox .tc-lb-bar{position:absolute;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:2px;padding:0 16px;pointer-events:none;text-align:center}
+#tc-lightbox .tc-lb-caption{margin:0;max-width:min(86vw,900px);max-height:22vh;overflow:auto;pointer-events:auto;color:#dbe4ee;font-size:.82rem;line-height:1.35;text-shadow:0 1px 2px rgba(0,0,0,.9)}
+#tc-lightbox .tc-lb-caption:empty{display:none}
+#tc-lightbox .tc-lb-counter{margin:0;color:#a9bcd0;font-size:.78rem;font-variant-numeric:tabular-nums;letter-spacing:.04em;text-shadow:0 1px 2px rgba(0,0,0,.9)}
+@media (max-width:600px){#tc-lightbox{padding:52px 4px 104px}#tc-lightbox .tc-lb-img{max-width:94vw;max-height:70vh}#tc-lightbox .tc-lb-btn{width:42px;height:42px;min-width:42px;min-height:42px;font-size:26px}#tc-lightbox .tc-lb-prev{left:8px}#tc-lightbox .tc-lb-next{right:8px}#tc-lightbox .tc-lb-caption{max-height:26vh;font-size:.78rem}}
+@media (prefers-reduced-motion:reduce){#tc-lightbox,#tc-lightbox .tc-lb-img,#tc-lightbox .tc-lb-btn{transition:none !important}#tc-lightbox .tc-lb-img{transform:none}}
+</style>
+<script data-tc-lightbox>
+(function () {
+  'use strict';
+  var IMG_RE = /\.(png|jpe?g|webp|gif|avif)(\?.*)?$/i;
+  var items = [];
+  var idx = 0;
+  var lastFocus = null;
+  var prevBodyOverflow = '';
+  var prevHtmlOverflow = '';
+  var overlay, imgEl, captionEl, counterEl, closeBtn, prevBtn, nextBtn;
+
+  function collapse(s) {
+    return String(s || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+  }
+
+  function collect() {
+    var links = document.querySelectorAll('a[href]');
+    var out = [];
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      var href = a.getAttribute('href') || '';
+      if (!IMG_RE.test(href)) continue;
+      var img = a.querySelector('img');
+      if (!img) continue;
+      var caption = '';
+      var fig = a.closest ? a.closest('figure') : null;
+      if (fig) {
+        var fc = fig.querySelector('figcaption');
+        if (fc) caption = collapse(fc.textContent);
+      }
+      out.push({ anchor: a, href: href, alt: img.getAttribute('alt') || '', caption: caption });
+    }
+    return out;
+  }
+
+  function makeBtn(cls, label, glyph) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tc-lb-btn ' + cls;
+    b.setAttribute('aria-label', label);
+    var s = document.createElement('span');
+    s.setAttribute('aria-hidden', 'true');
+    s.textContent = glyph;
+    b.appendChild(s);
+    return b;
+  }
+
+  function build() {
+    overlay = document.createElement('div');
+    overlay.id = 'tc-lightbox';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', "Visionneuse d'images");
+    overlay.hidden = true;
+    closeBtn = makeBtn('tc-lb-close', 'Fermer la visionneuse', '\u00D7');
+    prevBtn = makeBtn('tc-lb-prev', 'Image pr\u00E9c\u00E9dente', '\u2039');
+    nextBtn = makeBtn('tc-lb-next', 'Image suivante', '\u203A');
+    imgEl = document.createElement('img');
+    imgEl.className = 'tc-lb-img';
+    imgEl.alt = '';
+    imgEl.decoding = 'async';
+    imgEl.setAttribute('draggable', 'false');
+    var bar = document.createElement('div');
+    bar.className = 'tc-lb-bar';
+    captionEl = document.createElement('p');
+    captionEl.className = 'tc-lb-caption';
+    counterEl = document.createElement('p');
+    counterEl.className = 'tc-lb-counter';
+    counterEl.setAttribute('aria-live', 'polite');
+    bar.appendChild(captionEl);
+    bar.appendChild(counterEl);
+    overlay.appendChild(closeBtn);
+    overlay.appendChild(prevBtn);
+    overlay.appendChild(imgEl);
+    overlay.appendChild(nextBtn);
+    overlay.appendChild(bar);
+    document.body.appendChild(overlay);
+  }
+
+  function preload(href) {
+    if (!href) return;
+    var im = new Image();
+    im.src = href;
+  }
+
+  function show(i) {
+    var n = items.length;
+    if (!n) return;
+    idx = ((i % n) + n) % n;
+    var it = items[idx];
+    imgEl.src = it.href;
+    imgEl.alt = it.alt;
+    captionEl.textContent = it.caption || it.alt;
+    counterEl.textContent = (idx + 1) + ' / ' + n;
+    if (n > 1) {
+      preload(items[(idx + 1) % n].href);
+      preload(items[(idx + n - 1) % n].href);
+    }
+  }
+
+  function open(i, trigger) {
+    if (!items.length) return;
+    lastFocus = trigger || null;
+    show(i);
+    prevBodyOverflow = document.body.style.overflow;
+    prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+    overlay.hidden = false;
+    void overlay.offsetWidth;
+    overlay.classList.add('tc-lb-show');
+    closeBtn.focus();
+  }
+
+  function close() {
+    if (!overlay || overlay.hidden) return;
+    overlay.classList.remove('tc-lb-show');
+    overlay.hidden = true;
+    document.body.style.overflow = prevBodyOverflow;
+    document.documentElement.style.overflow = prevHtmlOverflow;
+    var f = lastFocus;
+    lastFocus = null;
+    if (f && typeof f.focus === 'function') f.focus();
+  }
+
+  function onKey(e) {
+    if (!overlay || overlay.hidden) return;
+    var k = e.key;
+    if (k === 'Escape' || k === 'Esc') {
+      e.preventDefault();
+      close();
+    } else if (k === 'ArrowLeft') {
+      e.preventDefault();
+      show(idx - 1);
+    } else if (k === 'ArrowRight') {
+      e.preventDefault();
+      show(idx + 1);
+    } else if (k === 'Tab') {
+      var f = [closeBtn, prevBtn, nextBtn].filter(function (b) { return !b.hidden; });
+      if (!f.length) return;
+      var first = f[0];
+      var last = f[f.length - 1];
+      var active = document.activeElement;
+      if (!overlay.contains(active)) {
+        e.preventDefault();
+        first.focus();
+      } else if (e.shiftKey && active === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  }
+
+  function bindSwipe() {
+    var sx = 0, sy = 0, tracking = false;
+    overlay.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) { tracking = false; return; }
+      sx = e.touches[0].clientX;
+      sy = e.touches[0].clientY;
+      tracking = true;
+    }, { passive: true });
+    overlay.addEventListener('touchend', function (e) {
+      if (!tracking || !e.changedTouches.length) { tracking = false; return; }
+      tracking = false;
+      var dx = e.changedTouches[0].clientX - sx;
+      var dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy)) return;
+      show(dx < 0 ? idx + 1 : idx - 1);
+    }, { passive: true });
+  }
+
+  function init() {
+    items = collect();
+    if (items.length < 2) return;
+    build();
+    if (items.length < 2) { prevBtn.hidden = true; nextBtn.hidden = true; }
+    for (var i = 0; i < items.length; i++) {
+      (function (anchor, n) {
+        anchor.addEventListener('click', function (e) {
+          if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          open(n, anchor);
+        });
+      })(items[i].anchor, i);
+    }
+    closeBtn.addEventListener('click', function (e) { e.stopPropagation(); close(); });
+    prevBtn.addEventListener('click', function (e) { e.stopPropagation(); show(idx - 1); });
+    nextBtn.addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+    imgEl.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    document.addEventListener('keydown', onKey);
+    bindSwipe();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+<!-- tc-lightbox:end -->
+</body>
+</html>
