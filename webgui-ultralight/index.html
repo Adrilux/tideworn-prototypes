@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="POC WebGUI Ultralight (Phase 0) : 2 pages HTML/CSS/JS 100 % locales — hub /menu (bandeau joueur, navigation à 9 entrées, cartes E1–E8, quête et bouton Accepter) et coffre à butin (roulette horizontale façon CS:GO 2,72 s, bouton Passer, révélation à bouton unique Continuer) — 12 previews PNG (1080p, 854×480, survols, bonus 4K), rendues par Chrome headless local en attendant la parité moteur Ultralight en jeu. Validation visuelle demandée avant tout portage.">
+<title>WebGUI Ultralight — POC previews : hub /menu et coffre à butin — Tideworn Prototypes</title>
+<style>
+:root {
+  --wgu-nuit: #040a16;
+  --wgu-nuit2: #0c1a30;
+  --wgu-verre: rgba(12, 26, 48, 0.74);
+  --wgu-verre2: rgba(20, 40, 74, 0.62);
+  --wgu-or: #E8C15A;
+  --wgu-or-clair: #F8E7B0;
+  --wgu-or-fonce: #B48C36;
+  --wgu-glacier: #6FD3FF;
+  --wgu-glacier-clair: #9BE4FF;
+  --wgu-emeraude: #5AE6B5;
+  --wgu-texte: #EAF2F7;
+  --wgu-doux: #9FB2C9;
+  --wgu-bord: rgba(159, 178, 201, 0.26);
+  --wgu-bord-or: rgba(232, 193, 90, 0.46);
+}
+* { box-sizing: border-box; }
+.page { max-width: 1180px; margin: 0 auto; padding: 6px 8px 30px; }
+.wgu-hero {
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(circle at 86% -10%, rgba(232, 193, 90, 0.16) 0%, rgba(232, 193, 90, 0) 46%),
+    radial-gradient(circle at 8% 0%, rgba(111, 211, 255, 0.14) 0%, rgba(111, 211, 255, 0) 44%),
+    linear-gradient(150deg, rgba(20, 40, 74, 0.94) 0%, rgba(9, 20, 40, 0.96) 58%, rgba(4, 10, 22, 0.98) 100%);
+  border: 1px solid var(--wgu-bord-or); border-radius: 16px;
+  padding: 16px 18px 14px; margin: 0 0 14px;
+  box-shadow: 0 16px 36px rgba(2, 6, 12, 0.5), inset 0 1px 0 rgba(155, 228, 255, 0.16);
+}
+.wgu-surtitre { margin: 0 0 6px; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--wgu-or-clair); font-weight: 700; }
+.wgu-pastilles { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; padding: 0; list-style: none; }
+.wgu-pastilles li { display: inline-flex; margin: 0; }
+.wgu-pastille {
+  display: inline-block; padding: 3px 9px; border-radius: 999px;
+  border: 1px solid var(--wgu-bord-or); background: rgba(232, 193, 90, 0.12);
+  color: var(--wgu-or-clair); font-size: 0.78rem; font-weight: 700;
+}
+.wgu-pastille-date { border-color: rgba(111, 211, 255, 0.5); background: rgba(111, 211, 255, 0.12); color: var(--wgu-glacier-clair); }
+.wgu-pastille-build { border-color: rgba(159, 178, 201, 0.4); background: rgba(159, 178, 201, 0.12); color: var(--wgu-texte); }
+.wgu-hero p { margin: 0 0 8px; color: var(--wgu-texte); font-size: 0.94rem; }
+.wgu-hero p.wgu-doux { color: var(--wgu-doux); font-size: 0.86rem; }
+.wgu-faits { margin: 6px 0 0; padding-left: 18px; color: var(--wgu-doux); font-size: 0.86rem; }
+.wgu-faits li { margin: 0 0 4px; }
+.wgu-faits strong { color: var(--wgu-texte); }
+.wgu-code, .page code { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; font-size: 0.84em; color: var(--wgu-glacier-clair); background: rgba(4, 10, 22, 0.78); border: 1px solid var(--wgu-bord); border-radius: 5px; padding: 1px 5px; overflow-wrap: anywhere; }
+.wgu-chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0 0 12px; padding: 0; }
+.wgu-chips a {
+  display: inline-block; text-decoration: none; font-size: 0.8rem; padding: 4px 10px;
+  border-radius: 999px; border: 1px solid var(--wgu-bord); background: rgba(12, 26, 48, 0.8); color: var(--wgu-texte);
+}
+.wgu-chips a:hover, .wgu-chips a:focus { border-color: var(--wgu-or); color: var(--wgu-or-clair); }
+.wgu-section { margin: 0 0 16px; padding: 14px 16px; border: 1px solid var(--wgu-bord); border-radius: 14px; background: var(--wgu-verre); scroll-margin-top: 72px; }
+.wgu-section h2 { margin: 0 0 6px; font-size: 1.14rem; color: var(--wgu-or-clair); }
+.wgu-section h3 { margin: 12px 0 5px; font-size: 0.98rem; color: var(--wgu-glacier-clair); }
+.wgu-phrase { margin: 0 0 10px; color: var(--wgu-texte); font-size: 0.94rem; }
+.wgu-doux { color: var(--wgu-doux); font-size: 0.86rem; }
+.wgu-principale { margin: 0 0 12px; }
+.wgu-principale a, .wgu-figure a { display: block; text-decoration: none; }
+.wgu-principale img, .wgu-figure img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--wgu-bord-or); background: var(--wgu-nuit); box-shadow: 0 10px 26px rgba(2, 6, 12, 0.45); }
+.wgu-principale figcaption, .wgu-figure figcaption { margin-top: 6px; color: var(--wgu-doux); font-size: 0.82rem; line-height: 1.4; }
+.wgu-principale figcaption strong, .wgu-figure figcaption strong { color: var(--wgu-texte); }
+.wgu-etat { display: inline-block; margin-right: 6px; padding: 1px 6px; border-radius: 5px; border: 1px solid var(--wgu-bord-or); background: rgba(232, 193, 90, 0.12); color: var(--wgu-or-clair); font-size: 0.7rem; font-weight: 700; vertical-align: baseline; }
+.wgu-galerie { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 0 0 10px; }
+.wgu-galerie .wgu-figure { margin: 0; }
+.wgu-galerie-large { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+.wgu-paire { display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; align-items: start; margin: 0 0 10px; }
+.wgu-paire .wgu-figure { margin: 0; }
+.wgu-encadre { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--wgu-bord); border-left: 3px solid var(--wgu-glacier); border-radius: 10px; background: var(--wgu-verre2); }
+.wgu-encadre p { margin: 0 0 6px; color: var(--wgu-texte); font-size: 0.88rem; }
+.wgu-encadre p:last-child { margin-bottom: 0; }
+.wgu-encadre strong { color: var(--wgu-or-clair); }
+.wgu-tbl { overflow-x: auto; margin: 8px 0 0; }
+.wgu-tbl table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+.wgu-tbl caption { text-align: left; color: var(--wgu-doux); font-size: 0.8rem; padding: 0 0 6px; }
+.wgu-tbl th, .wgu-tbl td { text-align: left; vertical-align: top; padding: 7px 9px; border: 1px solid var(--wgu-bord); }
+.wgu-tbl thead th { background: rgba(20, 40, 74, 0.86); color: var(--wgu-or-clair); font-size: 0.8rem; }
+.wgu-tbl tbody th { width: 30%; color: var(--wgu-texte); background: rgba(12, 26, 48, 0.6); font-weight: 600; }
+.wgu-tbl tbody td { color: var(--wgu-doux); }
+.wgu-tbl tbody td strong { color: var(--wgu-texte); }
+.wgu-liste { margin: 4px 0 8px; padding-left: 20px; color: var(--wgu-doux); font-size: 0.88rem; }
+.wgu-liste li { margin: 0 0 5px; }
+.wgu-liste strong { color: var(--wgu-texte); }
+.wgu-valid { margin: 8px 0 0; padding: 10px 12px; border: 1px solid var(--wgu-bord-or); border-radius: 10px; background: rgba(232, 193, 90, 0.08); }
+.wgu-valid legend { padding: 0 6px; color: var(--wgu-or-clair); font-weight: 700; font-size: 0.9rem; }
+.wgu-valid p { margin: 0 0 6px; color: var(--wgu-texte); font-size: 0.88rem; }
+.wgu-valid p:last-child { margin-bottom: 0; }
+.wgu-pied { margin: 10px 0 0; color: var(--wgu-doux); font-size: 0.8rem; }
+@media (max-width: 720px) {
+  .wgu-paire { grid-template-columns: 1fr; }
+  .wgu-section { padding: 12px 12px; }
+  .wgu-tbl tbody th { width: 38%; }
+}
+</style>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body class="site-page site-galerie" id="top" data-slug="webgui-ultralight" data-statut="actuel">
+<a class="site-skip" href="#contenu">Aller au contenu</a>
+<header class="site-header" id="site-header">
+<div class="site-header-in">
+<a class="site-brand" href="../"><span class="site-brand-embleme" aria-hidden="true">⛰</span> Tideworn <span>Prototypes</span></a>
+<button type="button" class="site-burger" aria-expanded="false" aria-controls="site-menu"><span aria-hidden="true">☰</span> Menu</button>
+<nav class="site-nav" id="site-menu" aria-label="Navigation principale">
+<a href="../">Accueil</a><a href="../#cat-monde"><span class="site-nav-icone" aria-hidden="true">🗺️</span>Monde &amp; Carte</a><a href="../#cat-pnj"><span class="site-nav-icone" aria-hidden="true">🧙</span>PNJ</a><a href="../#cat-ui" class="actif" aria-current="location"><span class="site-nav-icone" aria-hidden="true">🖥️</span>UI / HUD</a><a href="../#cat-combat"><span class="site-nav-icone" aria-hidden="true">⚔️</span>Combat &amp; Équipement</a><a href="../#cat-economie"><span class="site-nav-icone" aria-hidden="true">💰</span>Économie &amp; Launcher</a><a href="../#cat-archives"><span class="site-nav-icone" aria-hidden="true">📦</span>Archives</a>
+</nav>
+<form class="site-search" action="../" method="get" role="search">
+<label class="site-skip" for="site-q-nav">Rechercher une galerie</label>
+<input id="site-q-nav" type="search" name="q" placeholder="Rechercher…" autocomplete="off">
+<button class="site-search-valider" type="submit">OK</button>
+</form>
+</div>
+</header>
+<nav class="site-fil" aria-label="Fil d’Ariane">
+<ol>
+<li><a href="../">Accueil</a></li>
+<li><a href="../#cat-ui">🖥️ UI / HUD</a></li>
+<li aria-current="page">WebGUI Ultralight — POC previews : hub /menu et coffre à butin</li>
+</ol>
+</nav>
+<main id="contenu" class="site-main">
+<div class="site-galerie-tete">
+<p class="site-retour"><a href="../">← Retour à l’accueil</a></p>
+<h1 class="site-titre">WebGUI Ultralight — POC previews : hub /menu et coffre à butin</h1>
+<p class="site-chapo">POC WebGUI Ultralight (Phase 0) : 2 pages HTML/CSS/JS 100 % locales — hub /menu (bandeau joueur, navigation à 9 entrées, cartes E1–E8, quête et bouton Accepter) et coffre à butin (roulette horizontale façon CS:GO 2,72 s, bouton Passer, révélation à bouton unique Continuer) — 12 previews PNG (1080p, 854×480, survols, bonus 4K), rendues par Chrome headless local en attendant la parité moteur Ultralight en jeu. Validation visuelle demandée avant tout portage.</p>
+<ul class="site-badges">
+<li><span class="site-badge site-badge-actuel">✅ À jour</span></li>
+<li><span class="site-badge site-badge-cat">🖥️ UI / HUD</span></li>
+<li class="site-badge-info">📅 <strong>2026-12-25</strong></li>
+<li class="site-badge-info">🔨 build <strong>POC — Phase 0, non intégré au build 37</strong></li>
+<li class="site-badge-info">📦 lot <strong>webgui-ultralight</strong></li>
+<li class="site-badge-info">🖼️ <strong>12</strong> images</li>
+</ul>
+<p class="site-justif"><strong>Statut (✅ À jour) :</strong> POC Phase 0 présenté pour validation utilisateur (go/no-go visuel) avant portage Phase 1 ; non intégré au build 37, mod principal inchangé. Previews rendues par Chrome headless local (SDK Ultralight non encore extrait au moment de la capture) : la parité moteur Ultralight reste à confirmer en jeu.</p>
+</div>
+<div class="site-toolbar">
+<button type="button" class="site-btn" data-site-carousel-open>▶ Ouvrir le carrousel (12 images)</button>
+<span class="site-toolbar-note">Cliquez une image pour l’ouvrir : flèches ← →, Échap, Tab, zoom 1:1 (Z ou clic).</span>
+</div>
+
+<div class="page">
+
+<section class="wgu-hero" id="apercu" aria-label="Présentation du POC">
+  <p class="wgu-surtitre">Tideworn · WebGUI Ultralight · POC Phase 0</p>
+  <ul class="wgu-pastilles">
+    <li><span class="wgu-pastille">POC · validation avant portage</span></li>
+    <li><span class="wgu-pastille wgu-pastille-date">Date 2026-12-25</span></li>
+    <li><span class="wgu-pastille wgu-pastille-build">POC — Phase 0, non intégré au build 37</span></li>
+  </ul>
+  <p>Deux pages vitrine <strong>HTML/CSS/JS 100 % locales</strong> pour trancher le pari de la future interface de Tideworn : ① le <strong>hub <code class="wgu-code">/menu</code></strong> (bandeau joueur, navigation horizontale à 9 entrées, cartes E1–E8, quête et bouton « Accepter ») et ② le <strong>coffre à butin</strong> (roulette horizontale façon CS:GO, bouton « Passer », révélation à bouton unique). Objectif : <strong>valider le rendu visuel avant tout portage</strong> dans le mod, et avant tout build de jeu.</p>
+  <p class="wgu-doux">Les 12 aperçus PNG ci-dessous sont des rendus <strong>Chrome headless local</strong> des pages du POC : le SDK Ultralight n'était pas encore extrait au moment de la capture. Ils montrent le HTML/CSS/JS tel qu'il est écrit, mais <strong>ne constituent pas une mesure de parité moteur Ultralight</strong> — cette parité reste à confirmer en jeu dans la phase suivante (voir <a href="#limites">Limites</a> et <a href="#validation">À valider</a>).</p>
+  <ul class="wgu-faits">
+    <li><strong>Périmètre</strong> : module Gradle isolé <code class="wgu-code">webgui-poc/</code> ; le mod principal, le build 37, les 1 482 tests, le protocole 2 et les sauvegardes ne sont pas touchés.</li>
+    <li><strong>Pages</strong> : <code class="wgu-code">hub/index.html</code> et <code class="wgu-code">chest/index.html</code> dans <code class="wgu-code">webgui-poc/src/main/resources/assets/webgui-poc/web/</code>, polices système, SVG local, aucune dépendance.</li>
+    <li><strong>Bridge</strong> : contrat <code class="wgu-code">window.tideworn</code> version 1.0 (états Java → JS par <code class="wgu-code">receive</code>, actions JS → Java par <code class="wgu-code">onAction</code>, démo autonome sans hôte).</li>
+    <li><strong>Preuves</strong> : <code class="wgu-code">docs/rapports/captures/webgui-ultralight/preview/manifest.json</code> (dimensions, octets, SHA-256, paramètres de capture) ; capture rejouable par <code class="wgu-code">node tools/webgui/preview/capture-previews.mjs</code>.</li>
+  </ul>
+</section>
+
+<nav aria-label="Sommaire">
+  <ul class="wgu-chips">
+    <li><a href="#hub">① Hub /menu</a></li>
+    <li><a href="#coffre">② Coffre à butin</a></li>
+    <li><a href="#limites">Limites honnêtes</a></li>
+    <li><a href="#validation">À valider par l'utilisateur</a></li>
+    <li><a href="#sources">Sources et rapports</a></li>
+  </ul>
+</nav>
+
+<section class="wgu-section" id="hub">
+  <h2>① Hub <code class="wgu-code">/menu</code> — navigation, cartes E1–E8, quête et bouton « Accepter »</h2>
+  <p class="wgu-phrase">L'écran d'accueil de la WebGUI : barre joueur (Aëlys, « Veilleur du quai », niveau 24, 3 420 / 5 200 XP, 12 850 pièces, 180 Wornium), navigation horizontale à 9 entrées (Menu, Personnage, Compétences, Argent, Quêtes, Équipement, Coffres, Réglages, Inventaire) avec les accents <code class="wgu-code">PortAccents</code>, grille des cartes E1–E8 et panneau « Quêtes » mettant en avant « Les lanternes du quai » (rare, niveau 22, 450 pièces + 820 XP) avec son bouton « Accepter ».</p>
+
+  <figure class="wgu-principale">
+    <a href="hub-1920x1080.png" title="Ouvrir en plein format"><img src="hub-1920x1080.png" width="1920" height="1080" alt="Hub WebGUI Tideworn en 1920×1080 : bandeau joueur Aëlys, navigation horizontale à 9 entrées, grille de cartes E1–E8 et panneau Quêtes avec le bouton Accepter" loading="lazy" decoding="async"></a>
+    <figcaption><span class="wgu-etat">NOMINAL 1080p</span><strong>Hub <code class="wgu-code">/menu</code>, 1920×1080</strong> — verre bleu nuit, halo or, liserés glacier, entrée en cascade des cartes ; état de démonstration hors hôte (bridge en mode démo).</figcaption>
+  </figure>
+
+  <div class="wgu-galerie">
+    <figure class="wgu-figure">
+      <a href="hub-1920x1080-hover.png" title="Ouvrir en plein format"><img src="hub-1920x1080-hover.png" width="1920" height="1080" alt="Hub 1920×1080 avec la carte Coffres (E8) survolée : élévation, liseré accent et reflet" loading="lazy" decoding="async"></a>
+      <figcaption><span class="wgu-etat">SURVOL E8</span><strong>Carte « Coffres » survolée</strong> — élévation, liseré accent et reflet ; un clic ouvre le coffre.</figcaption>
+    </figure>
+    <figure class="wgu-figure">
+      <a href="hub-1920x1080-hover-accept.png" title="Ouvrir en plein format"><img src="hub-1920x1080-hover-accept.png" width="1920" height="1080" alt="Hub 1920×1080 avec le bouton Accepter de la quête survolé" loading="lazy" decoding="async"></a>
+      <figcaption><span class="wgu-etat">SURVOL ACCEPTER</span><strong>Bouton « Accepter » survolé</strong> — état survol du bouton or ; le clic émet l'action <code class="wgu-code">accept</code>.</figcaption>
+    </figure>
+    <figure class="wgu-figure">
+      <a href="hub-854x480.png" title="Ouvrir en plein format"><img src="hub-854x480.png" width="854" height="480" alt="Hub WebGUI en format compact 854×480" loading="lazy" decoding="async"></a>
+      <figcaption><span class="wgu-etat">COMPACT 854×480</span><strong>Hub en 854×480</strong> — grille et panneaux adaptés par <code class="wgu-code">clamp()</code>, proportions conservées.</figcaption>
+    </figure>
+    <figure class="wgu-figure">
+      <a href="hub-854x480-hover.png" title="Ouvrir en plein format"><img src="hub-854x480-hover.png" width="854" height="480" alt="Hub format compact 854×480 avec la carte Coffres survolée" loading="lazy" decoding="async"></a>
+      <figcaption><span class="wgu-etat">COMPACT + SURVOL</span><strong>854×480, carte « Coffres » survolée</strong> — le survol reste lisible à petite taille.</figcaption>
+    </figure>
+    <figure class="wgu-figure">
+      <a href="hub-3840x2160.png" title="Ouvrir en plein format"><img src="hub-3840x2160.png" width="3840" height="2160" alt="Hub WebGUI en 3840×2160 (viewport 1920×1080 à l'échelle 2)" loading="lazy" decoding="async"></a>
+      <figcaption><span class="wgu-etat">BONUS 4K</span><strong>Hub 3840×2160</strong> — viewport 1920×1080 rendu à l'échelle 2 ; vérifie que les dégradés et le verre tiennent en haute définition.</figcaption>
+    </figure>
+  </div>
+
+  <div class="wgu-encadre">
+    <p><strong>Ce que montre l'écran</strong> — hiérarchie visuelle complète d'un menu de jeu : bandeau joueur, navigation par accents de page, cartes d'accès E1–E8 avec icônes SVG locales, panneau de quête (titre, donneur, rareté, récompenses), boutons avec survol et pression, animations d'entrée.</p>
+    <p><strong>Ce que le POC prouve</strong> — les pages se chargent et se rendent entièrement hors ligne à partir de ressources locales ; l'état JSON (joueur, quête) s'affiche via le contrat <code class="wgu-code">window.tideworn</code> 1.0 ; un clic sur « Accepter » met à jour l'interface (« Quête en cours · Rare », bouton « Quête acceptée » désactivé) et émet l'action <code class="wgu-code">accept</code> vers l'hôte Java ; la carte « Coffres » (E8) navigue vers <code class="wgu-code">chest/index.html</code> en démo.</p>
+    <p><strong>Ce qui reste à prouver en jeu</strong> — rendu du même HTML/CSS/JS par le moteur Ultralight 2.0 dans le client Fabric 26.3 (OpenGL ou repli CPU), saisie du filtre avec accents, souris/clavier/curseur, redimensionnement, FPS et RAM.</p>
+  </div>
+</section>
+
+<section class="wgu-section" id="coffre">
+  <h2>② Coffre à butin — roulette horizontale façon CS:GO et révélation à bouton unique</h2>
+  <p class="wgu-phrase">Le coffre en 4 variantes (Écume 10, Quais 20, Abysses 40, Marée noire 60 Wornium). La bande affiche <strong>5 cellules visibles</strong> autour d'un curseur central fixe (2 px <code class="wgu-code">#9BE4FF</code>, contour <code class="wgu-code">#06101C</code>) et s'immobilise exactement sur la cellule du butin fourni par le serveur (<code class="wgu-code">stopIndex</code>). L'animation dure <strong>2,72 s</strong> (lancement 0–300 ms, défilé 300–900 ms, freinage cubique 900–2 600 ms, maintien 120 ms) ; le bouton « Passer » saute à l'arrêt exact, puis la modale de révélation n'offre qu'un seul bouton, « Continuer ».</p>
+
+  <h3>Nominal — avant ouverture (variante Abysses sélectionnée)</h3>
+  <div class="wgu-paire">
+    <figure class="wgu-figure">
+      <a href="chest-nominal-1920x1080.png" title="Ouvrir en plein format"><img src="chest-nominal-1920x1080.png" width="1920" height="1080" alt="Coffre à butin WebGUI au repos en 1920×1080 : variantes, bande de 5 cellules, curseur central et bouton Ouvrir" loading="lazy" decoding="async"></a>
+      <figcaption><span class="wgu-etat">NOMINAL 1080p</span><strong>Coffre des Abysses, 1920×1080</strong> — sélecteur des 4 variantes, chances par rareté, bande prête, bouton « Ouvrir ».</figcaption>
+    </figure>
+    <figure class="wgu-figure">
+      <a href="chest-nominal-854x480.png" title="Ouvrir en plein format"><img src="chest-nominal-854x480.png" width="854" height="480" alt="Coffre à butin WebGUI au repos en format compact 854×480" loading="lazy" decoding="async"></a>
+      <figcaption><span class="wgu-etat">COMPACT 854×480</span><strong>Même écran en 854×480</strong> — 5 cellules visibles conservées, panneau centré, proportions réduites.</figcaption>
+    </figure>
+  </div>
+
+  <h3>Roulette en défilement (phase de freinage, arrêt à l'index 41)</h3>
+  <div class="wgu-paire">
+    <figure class="wgu-figure">
+      <a href="chest-spinning-1920x1080.png" title="Ouvrir en plein format"><img src="chest-spinning-1920x1080.png" width="1920" height="1080" alt="Roulette du coffre en défilement en 1920×1080 : bande décalée sous le curseur central, bouton Passer visible" loading="lazy" decoding="async"></a>
+      <figcaption><span class="wgu-etat">DÉFILEMENT 1080p</span><strong>Bande en freinage (p = 0,57), 1920×1080</strong> — figée pour la capture ; statut « Ouverture du coffre… », bouton « Passer » actif.</figcaption>
+    </figure>
+    <figure class="wgu-figure">
+      <a href="chest-spinning-854x480.png" title="Ouvrir en plein format"><img src="chest-spinning-854x480.png" width="854" height="480" alt="Roulette du coffre en défilement en format compact 854×480" loading="lazy" decoding="async"></a>
+      <figcaption><span class="wgu-etat">DÉFILEMENT 854×480</span><strong>Même phase en 854×480</strong> — bande et curseur proportionnés, « Passer » visible.</figcaption>
+    </figure>
+  </div>
+
+  <h3>Révélation — bouton unique « Continuer » (Lame abyssale ×1, épique, solde 140)</h3>
+  <div class="wgu-paire">
+    <figure class="wgu-figure">
+      <a href="chest-reveal-1920x1080.png" title="Ouvrir en plein format"><img src="chest-reveal-1920x1080.png" width="1920" height="1080" alt="Modale de révélation du coffre en 1920×1080 : Lame abyssale ×1, rareté épique, Wornium restant 140, bouton unique Continuer" loading="lazy" decoding="async"></a>
+      <figcaption><span class="wgu-etat">RÉVÉLATION 1080p</span><strong>Modale de révélation, 1920×1080</strong> — bandeau de rareté épique, visuel, nom, « ×1 », solde « Wornium restant : 140 », <strong>un seul bouton « Continuer »</strong> (focus initial).</figcaption>
+    </figure>
+    <figure class="wgu-figure">
+      <a href="chest-reveal-854x480.png" title="Ouvrir en plein format"><img src="chest-reveal-854x480.png" width="854" height="480" alt="Modale de révélation du coffre en format compact 854×480 avec le bouton unique Continuer" loading="lazy" decoding="async"></a>
+      <figcaption><span class="wgu-etat">RÉVÉLATION 854×480</span><strong>Modale en 854×480</strong> — pleine largeur utile, bouton unique « Continuer » toujours lisible.</figcaption>
+    </figure>
+  </div>
+
+  <div class="wgu-encadre">
+    <p><strong>Ce que montre l'écran</strong> — une scène de coffre complète : sélection de variante, chances par rareté, bande déterministe (jamais <code class="wgu-code">Math.random</code> côté page), curseur central fixe, ralentissement progressif, arrêt exact sur la cellule gagnante, puis révélation sans bouton concurrent.</p>
+    <p><strong>Ce que le POC prouve</strong> — le résultat vient toujours de l'hôte (butin, <code class="wgu-code">stopIndex</code>, solde) via le bridge ; la roulette n'est qu'une mise en scène visuelle (<code class="wgu-code">translate3d</code> piloté par <code class="wgu-code">requestAnimationFrame</code>, une seule écriture par frame) ; <code class="wgu-code">chest.open</code>, <code class="wgu-code">chest.skip</code> et <code class="wgu-code">chest.continue</code> sont émises vers Java ; <code class="wgu-code">prefers-reduced-motion</code> court-circuite le défilement sans changer le résultat ; « Passer », Entrée, Espace ou Échap pendant la roulette sautent à l'arrêt exact.</p>
+    <p><strong>Ce qui reste à prouver en jeu</strong> — fluidité réelle de l'animation dans Ultralight Free (cap 60 FPS, pas de JIT JS), coût de rendu GPU/CPU, et branchement effectif sur le protocole 2 du serveur en Phase 1.</p>
+  </div>
+</section>
+
+<section class="wgu-section" id="limites">
+  <h2>Limites honnêtes du POC et des previews</h2>
+  <div class="wgu-tbl">
+    <table>
+      <caption>Ce que cette page montre — et ce qu'elle ne prouve pas (état au 2026-12-25, Phase 0).</caption>
+      <thead>
+        <tr><th scope="col">Sujet</th><th scope="col">État réel / limite</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Moteur des previews PNG</th>
+          <td><strong>Chrome headless local, pas Ultralight</strong> — le SDK Ultralight 2.0.0-beta.2 n'était pas encore extrait au moment de la capture (runtime absent, pas de harnais <code class="wgu-code">previewOffscreen</code>). Les PNG montrent le HTML/CSS/JS avec un moteur Chromium ; des écarts de police système, d'anticrénelage et de <code class="wgu-code">backdrop-filter</code> sont possibles par rapport au client de jeu.</td>
+        </tr>
+        <tr>
+          <th scope="row">Parité moteur Ultralight</th>
+          <td><strong>À confirmer en jeu à la phase suivante</strong> — rendu GPU OpenGL (ou repli CPU bitmap), input souris/clavier/texte accentué, curseur, redimensionnement, FPS et RAM restent à mesurer dans le client Fabric 26.3 / Java 25. Cette page n'est pas une preuve de parité ; le test en jeu reste la référence finale.</td>
+        </tr>
+        <tr>
+          <th scope="row">Intégration et périmètre</th>
+          <td><strong>POC isolé, non intégré au build 37</strong> — module Gradle séparé <code class="wgu-code">webgui-poc/</code>, <code class="wgu-code">mod/</code> inchangé, aucune règle de jeu ni écriture serveur, données de démonstration fictives. Seuls 2 écrans vitrine existent (hub, coffre) : E2–E7, menu E, dialogue PNJ et marchand ne sont pas portés ; le HUD reste natif.</td>
+        </tr>
+        <tr>
+          <th scope="row">Pages et bridge</th>
+          <td><strong>HTML/CSS/JS strictement locaux</strong> — zéro URL externe, zéro CDN, zéro police distante, zéro <code class="wgu-code">eval</code> / <code class="wgu-code">new Function</code>, zéro gestionnaire inline, zéro <code class="wgu-code">fetch</code>/XHR/WebSocket, zéro stockage persistant ; chargement <code class="wgu-code">file://</code> local. Bridge <code class="wgu-code">window.tideworn</code> <strong>v1.0</strong> (contrat documenté dans le README des pages) ; en preview sans hôte, les pages tournent en démo autonome.</td>
+        </tr>
+        <tr>
+          <th scope="row">Moteur Ultralight Free</th>
+          <td><strong>Cap 60 FPS, pas de JIT JS, pas de lecture média</strong> — conditions du palier Free (chiffre d'affaires/financement &lt; 200 000 $) ; acceptable pour des menus, mais le plafond et l'absence de JIT restent à vérifier sur les animations réelles. Aucune licence Indie/Pro (395 $) n'a été achetée ; aucun achat sans accord de l'utilisateur.</td>
+        </tr>
+        <tr>
+          <th scope="row">Runtime et licences</th>
+          <td><strong>Runtime hors dépôt</strong> — SDK Ultralight et <code class="wgu-code">EULA.txt</code> sont destinés à <code class="wgu-code">%LOCALAPPDATA%\Tideworn\ultralight\2.0.0-beta.2\</code> (jamais commités) ; le POC n'embarque pas le SDK. Wrapper <strong>Ultralight Java Reborn 0.3.0 : LGPLv3</strong> (liaison dynamique, attribution conservée) ; moteur <strong>Ultralight : propriétaire (EULA)</strong> ; shaders du SDK utilisés tels quels uniquement avec Ultralight ; <strong>0 ligne GPL-3.0</strong> (l'addon LiquidBounce n'a servi que d'inspiration d'architecture, sans copie) ; Chromium/MCEF absents.</td>
+        </tr>
+        <tr>
+          <th scope="row">Tailles et responsive</th>
+          <td><strong>Conçu pour 1920×1080 et 854×480</strong> (format compact dédié) — pas de responsive au-delà de 1040 px de large ou 640 px de haut. La preview 4K est un viewport 1920×1080 rendu à l'échelle 2 (3840×2160), pas une mise en page 4K spécifique.</td>
+        </tr>
+        <tr>
+          <th scope="row">Mesures et performances</th>
+          <td><strong>Non mesurées dans cette preview</strong> — FPS écran ouvert, FPS après fermeture, RAM JVM/native, temps d'init et VRAM seront relevés en jeu selon les critères G1–G12 du design (<code class="wgu-code">docs/design/webgui-ultralight.md</code>) ; aucune valeur n'est inventée ici.</td>
+        </tr>
+        <tr>
+          <th scope="row">Décision et suite</th>
+          <td><strong>Aucun portage lancé</strong> — la Phase 1 (tous les menus en HTML/CSS/JS, protocole 2 inchangé, repli natif par écran) est conditionnée à la validation explicite de l'utilisateur et à un verdict go argumenté ; en cas de no-go, repli JavaFX WebView ou polish natif sans casser l'existant.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wgu-section" id="validation">
+  <h2>À valider par l'utilisateur — go / no-go visuel avant portage</h2>
+  <p class="wgu-phrase">Cette galerie est <strong>présentée pour validation</strong> : rien n'est porté dans le mod, aucun build de jeu n'est produit, le build 37 reste la référence en service. La décision attendue porte sur le <strong>rendu visuel</strong> et sur l'acceptation du moteur et de ses contraintes ; la parité Ultralight en jeu sera vérifiée ensuite.</p>
+  <fieldset class="wgu-valid">
+    <legend>Points à arbitrer</legend>
+    <p><strong>1. Rendu du hub <code class="wgu-code">/menu</code></strong> — le niveau visuel (verre bleu nuit, or, accents par page, cartes, transitions) est-il celui attendu pour remplacer l'UI native des menus ?</p>
+    <p><strong>2. Rendu du coffre à butin</strong> — la roulette horizontale (5 cellules, curseur central, ralentissement) et la révélation à bouton unique « Continuer » sont-elles validées comme direction ?</p>
+    <p><strong>3. Lisibilité aux deux tailles</strong> — 1920×1080 et 854×480 (format compact) restent-ils lisibles et équilibrés ?</p>
+    <p><strong>4. Contraintes du palier Free</strong> — cap 60 FPS, pas de JIT JS, pas de lecture média : acceptable pour des menus Tideworn, sans acheter de licence Indie ?</p>
+    <p><strong>5. Suite</strong> — go pour vérifier la parité moteur Ultralight en jeu puis porter les menus en Phase 1 (HUD natif conservé), ou no-go et repli (JavaFX WebView ou polish natif) ?</p>
+  </fieldset>
+  <p class="wgu-doux">Référence existante pour comparer la roulette de coffre : la galerie <a href="../lootboxes/">lootboxes — coffres à butin et démo de tirage</a> (design d'animation d'origine).</p>
+</section>
+
+<section class="wgu-section" id="sources">
+  <h2>Sources, contrat et rapports</h2>
+  <ul class="wgu-liste">
+    <li><strong>Brief et plan</strong> — <code class="wgu-code">docs/briefs/webgui-ultralight.md</code>, <code class="wgu-code">docs/plans/webgui-ultralight.md</code> (P0.5 préviews, critères de réussite §8, hypothèse H7).</li>
+    <li><strong>Design technique</strong> — <code class="wgu-code">docs/design/webgui-ultralight.md</code> (§6 pages vitrine, §7 licences, §10 previews et publication, §9 critères G1–G12).</li>
+    <li><strong>Pages et contrat bridge</strong> — <code class="wgu-code">webgui-poc/src/main/resources/assets/webgui-poc/web/README.md</code> (contrat <code class="wgu-code">window.tideworn</code> 1.0, états hub/coffre, actions, paramètres de capture) ; sources <code class="wgu-code">hub/</code>, <code class="wgu-code">chest/</code>, <code class="wgu-code">shared/</code>.</li>
+    <li><strong>Previews et manifeste</strong> — <code class="wgu-code">docs/rapports/captures/webgui-ultralight/preview/manifest.json</code> (12 PNG, dimensions, octets, SHA-256) ; script <code class="wgu-code">tools/webgui/preview/capture-previews.mjs</code> ; copies publiées à l'identique dans <code class="wgu-code">docs/publication/webgui-ultralight/</code>.</li>
+    <li><strong>Runtime et licence</strong> — <code class="wgu-code">docs/technique/webgui-ultralight.md</code>, script <code class="wgu-code">tools/webgui/fetch-ultralight.ps1</code> (téléchargement vérifié SHA-256, runtime hors dépôt).</li>
+  </ul>
+  <p class="wgu-pied">Tideworn — galerie <code class="wgu-code">webgui-ultralight/</code>, 2026-12-25 · POC Phase 0, non intégré au build 37 · 12 PNG locaux cliquables (carrousel inclus) · aucune URL externe, aucun eval.</p>
+</section>
+
+</div>
+
+</main>
+<nav class="site-voisins" aria-label="Galeries voisines">
+<a class="site-voisin precedent" href="../lootboxes/"><span>← Galerie précédente</span><strong>Coffres à butin et roulette d&#39;ouverture</strong></a>
+</nav>
+<footer class="site-footer">
+<div class="site-footer-in">
+<p><strong>Tideworn — Prototypes</strong> · mise à jour 2026-12-25 · dernier build 37 · 31 fiches (27 galeries + 4 prototypes lot 1 archivés)</p>
+<nav aria-label="Liens de pied de page"><a href="../">Accueil</a> <a href="../#cat-ui">UI / HUD</a> <a href="#top">Haut de page</a></nav>
+<p>Site statique GitHub Pages — zéro dépendance externe, zéro URL externe, zéro eval.</p>
+</div>
+</footer>
+<script src="../site/site.js" defer></script>
+</body>
+</html>
