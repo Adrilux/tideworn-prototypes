@@ -1,0 +1,712 @@
+/* ==========================================================================
+   theme.css — identité « Tideworn · Nuit d'or » (POC WebGUI Ultralight)
+   --------------------------------------------------------------------------
+   100 % local : aucune URL distante, aucune police CDN, aucune image externe.
+   Direction visuelle : bleu nuit profond, aurores lentes, verre dépoli,
+   or #E8C15A et variantes, typographie système (Palatino / Segoe UI).
+   Raretés de butin : hex exacts de LootRarityColors.java (ui-shared).
+   ========================================================================== */
+
+:root {
+  /* --- Surfaces nuit --- */
+  --nuit-0: #040a16;
+  --nuit-1: #071327;
+  --nuit-2: #0b1d3a;
+  --nuit-3: #122b52;
+
+  /* --- Verre --- */
+  --verre-a: rgba(22, 42, 76, 0.66);
+  --verre-b: rgba(10, 24, 46, 0.78);
+  --verre-c: rgba(5, 14, 30, 0.88);
+  --verre-bord: rgba(232, 193, 90, 0.2);
+  --verre-bord-fort: rgba(232, 193, 90, 0.56);
+  --verre-clair: rgba(255, 255, 255, 0.07);
+
+  /* --- Or --- */
+  --or: #e8c15a;
+  --or-clair: #f8e7b0;
+  --or-profond: #b48c36;
+  --or-encre: #1e1605;
+  --or-lueur: rgba(232, 193, 90, 0.42);
+
+  /* --- Accents --- */
+  --glacier: #6fd3ff;
+  --glacier-clair: #9be4ff;
+  --platine: #dce7f3;
+  --neige: #f2f7fc;
+  --texte: #eaf1fa;
+  --texte-attenue: #9fb2c9;
+  --texte-faible: #7188a6;
+  --ok: #5ae6b5;
+  --erreur: #ff6b81;
+
+  /* --- Wornium (monnaie premium, nacrée) --- */
+  --wornium: #d9eef0;
+  --wornium-clair: #f4fbfb;
+  --wornium-lueur: rgba(190, 230, 236, 0.4);
+
+  /* --- Raretés (LootRarityColors.java) --- */
+  --r-common: #b6c2d1;
+  --r-uncommon: #56d68a;
+  --r-rare: #4e9fff;
+  --r-epic: #b07cff;
+  --r-legendary: #ff9a3d;
+
+  /* --- Typographie système --- */
+  --police-titre: "Palatino Linotype", "Book Antiqua", Palatino, "Constantia",
+    Georgia, "Times New Roman", serif;
+  --police-ui: "Segoe UI", "Segoe UI Variable Text", system-ui, -apple-system,
+    "Helvetica Neue", Arial, sans-serif;
+
+  --rayon: clamp(12px, 1vw, 18px);
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+  color: var(--texte);
+  font-family: var(--police-ui);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background-color: var(--nuit-0);
+  background-image:
+    radial-gradient(115% 80% at 10% -14%, #18386b 0%, rgba(24, 56, 107, 0) 56%),
+    radial-gradient(80% 62% at 96% 4%, rgba(232, 193, 90, 0.13) 0%, rgba(232, 193, 90, 0) 58%),
+    radial-gradient(100% 78% at 74% 112%, #0f3052 0%, rgba(15, 48, 82, 0) 62%),
+    linear-gradient(168deg, #060f20 0%, #081830 42%, #050d1c 100%);
+}
+
+/* Aurores lentes (dégradés flous animés) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -16%;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(36% 40% at 20% 26%, rgba(232, 193, 90, 0.17), rgba(232, 193, 90, 0) 70%),
+    radial-gradient(42% 46% at 80% 16%, rgba(111, 211, 255, 0.17), rgba(111, 211, 255, 0) 70%),
+    radial-gradient(44% 50% at 66% 84%, rgba(90, 230, 181, 0.1), rgba(90, 230, 181, 0) 70%),
+    radial-gradient(34% 38% at 10% 86%, rgba(176, 124, 255, 0.1), rgba(176, 124, 255, 0) 72%);
+  filter: blur(20px);
+  animation: tw-aurore 38s ease-in-out infinite alternate;
+}
+
+@keyframes tw-aurore {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, 1.5%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-1%, 2%, 0) scale(1.03);
+  }
+}
+
+/* Grain fin + vignette */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse at 50% 46%, rgba(4, 10, 22, 0) 46%, rgba(3, 8, 18, 0.66) 100%),
+    radial-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1.3px);
+  background-size: auto, 3px 3px;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  display: inline-block;
+  vertical-align: middle;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --------------------------------------------------------------------------
+   Barre supérieure : marque, navigation, bandeau joueur
+   -------------------------------------------------------------------------- */
+
+.topbar {
+  position: relative;
+  z-index: 6;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.8vw, 30px);
+  padding: clamp(10px, 1.5vh, 18px) clamp(16px, 2.3vw, 46px);
+  background: linear-gradient(180deg, rgba(5, 13, 27, 0.82), rgba(6, 15, 31, 0.3) 76%, rgba(6, 15, 31, 0));
+}
+
+.topbar::after {
+  content: "";
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(232, 193, 90, 0.42) 16%,
+    rgba(248, 231, 176, 0.78) 50%,
+    rgba(232, 193, 90, 0.42) 84%,
+    transparent
+  );
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(8px, 0.8vw, 13px);
+  flex: none;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-emblem {
+  width: clamp(32px, 2.9vw, 46px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--or-clair);
+  background: radial-gradient(circle at 34% 28%, #2e5f96, #0d2344 62%, #071528 100%);
+  border: 1px solid rgba(232, 193, 90, 0.68);
+  box-shadow:
+    0 0 0 3px rgba(232, 193, 90, 0.1),
+    0 6px 18px rgba(0, 0, 0, 0.5),
+    inset 0 1px 2px rgba(255, 255, 255, 0.25);
+}
+
+.brand-emblem .icon {
+  width: 62%;
+  height: 62%;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  gap: 3px;
+}
+
+.brand-name {
+  font-family: var(--police-titre);
+  font-weight: 600;
+  font-size: clamp(17px, 1.55vw, 25px);
+  letter-spacing: 0.22em;
+  color: var(--or-clair);
+  text-shadow: 0 2px 14px rgba(232, 193, 90, 0.32);
+}
+
+.brand-sub {
+  font-size: clamp(7.5px, 0.58vw, 10px);
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--texte-attenue);
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0 auto;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(9, 22, 44, 0.58);
+  border: 1px solid rgba(232, 193, 90, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 10px 28px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px) saturate(115%);
+}
+
+.topnav-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: clamp(6px, 0.7vh, 9px) clamp(8px, 0.85vw, 15px);
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--texte-attenue);
+  font: inherit;
+  font-size: clamp(11px, 0.8vw, 13.5px);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.topnav-item .icon {
+  width: 15px;
+  height: 15px;
+  opacity: 0.85;
+}
+
+.topnav-item:hover,
+.topnav-item.est-survol {
+  color: var(--neige);
+  background: rgba(232, 193, 90, 0.09);
+}
+
+.topnav-item.est-actif {
+  color: var(--or-encre);
+  font-weight: 600;
+  background: linear-gradient(180deg, #f9e9b6 0%, #e8c15a 55%, #c79a3e 100%);
+  box-shadow:
+    0 4px 16px rgba(232, 193, 90, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.player-chip {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(6px, 0.6vw, 10px);
+  padding: 5px clamp(8px, 0.8vw, 12px) 5px 5px;
+  border-radius: 999px;
+  background: linear-gradient(150deg, rgba(20, 40, 74, 0.72), rgba(8, 18, 36, 0.84));
+  border: 1px solid rgba(232, 193, 90, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.player-chip .avatar {
+  width: clamp(28px, 2.4vw, 40px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-family: var(--police-titre);
+  font-weight: 700;
+  font-size: clamp(13px, 1.1vw, 18px);
+  color: var(--or-encre);
+  background: radial-gradient(circle at 34% 28%, #f8e7b0, #e8c15a 55%, #a77e2c);
+  box-shadow:
+    0 0 0 2px rgba(7, 19, 38, 0.9),
+    0 0 14px rgba(232, 193, 90, 0.45);
+}
+
+.player-chip .who {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.player-chip .who b {
+  font-size: clamp(12px, 0.92vw, 15px);
+  font-weight: 600;
+  color: var(--neige);
+}
+
+.player-chip .who span {
+  font-size: clamp(8.5px, 0.66vw, 11px);
+  color: var(--texte-attenue);
+}
+
+.pill-coin,
+.pill-wornium {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px clamp(7px, 0.6vw, 10px);
+  border-radius: 999px;
+  font-size: clamp(10.5px, 0.8vw, 13.5px);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pill-coin {
+  color: var(--or-clair);
+  background: rgba(232, 193, 90, 0.1);
+  border: 1px solid rgba(232, 193, 90, 0.28);
+}
+
+.pill-coin .icon {
+  width: 1.15em;
+  height: 1.15em;
+  color: var(--or);
+}
+
+.pill-wornium {
+  color: var(--wornium-clair);
+  background: rgba(190, 230, 236, 0.1);
+  border: 1px solid rgba(190, 230, 236, 0.32);
+  box-shadow: 0 0 14px rgba(190, 230, 236, 0.14);
+}
+
+.pill-wornium .icon {
+  width: 1.15em;
+  height: 1.15em;
+  color: var(--wornium);
+}
+
+/* --------------------------------------------------------------------------
+   Verre, ornements, textes
+   -------------------------------------------------------------------------- */
+
+.glass {
+  position: relative;
+  border-radius: var(--rayon);
+  background: linear-gradient(155deg, var(--verre-a) 0%, var(--verre-b) 52%, var(--verre-c) 100%);
+  border: 1px solid var(--verre-bord);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 var(--verre-clair),
+    0 0 0 1px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(14px) saturate(118%);
+}
+
+.ornate::before,
+.ornate::after {
+  content: "";
+  position: absolute;
+  width: clamp(14px, 1.3vw, 22px);
+  height: clamp(14px, 1.3vw, 22px);
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.ornate::before {
+  top: 7px;
+  left: 7px;
+  border-top: 1.5px solid var(--or);
+  border-left: 1.5px solid var(--or);
+  border-top-left-radius: 8px;
+}
+
+.ornate::after {
+  bottom: 7px;
+  right: 7px;
+  border-bottom: 1.5px solid var(--or);
+  border-right: 1.5px solid var(--or);
+  border-bottom-right-radius: 8px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(9.5px, 0.68vw, 11.5px);
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--or);
+}
+
+.eyebrow::before {
+  content: "";
+  width: clamp(14px, 1.4vw, 24px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--or));
+}
+
+/* Raretés */
+.r-common {
+  --rarete: var(--r-common);
+  --rarete-rgb: 182, 194, 209;
+}
+
+.r-uncommon {
+  --rarete: var(--r-uncommon);
+  --rarete-rgb: 86, 214, 138;
+}
+
+.r-rare {
+  --rarete: var(--r-rare);
+  --rarete-rgb: 78, 159, 255;
+}
+
+.r-epic {
+  --rarete: var(--r-epic);
+  --rarete-rgb: 176, 124, 255;
+}
+
+.r-legendary {
+  --rarete: var(--r-legendary);
+  --rarete-rgb: 255, 154, 61;
+}
+
+/* --------------------------------------------------------------------------
+   Boutons
+   -------------------------------------------------------------------------- */
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: clamp(8px, 1.05vh, 14px) clamp(15px, 1.5vw, 28px);
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  font: inherit;
+  font-size: clamp(12.5px, 0.92vw, 16px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.btn .icon {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.btn-or {
+  color: var(--or-encre);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+  background: linear-gradient(180deg, #f9e9b6 0%, #e8c15a 48%, #c0923a 100%);
+  box-shadow:
+    0 10px 26px rgba(232, 193, 90, 0.32),
+    0 2px 0 rgba(255, 255, 255, 0.35) inset,
+    0 -2px 0 rgba(90, 60, 10, 0.35) inset;
+}
+
+.btn-or::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 45%;
+  height: 100%;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: skewX(-18deg);
+  transition: left 0.55s ease;
+}
+
+.btn-or:hover,
+.btn-or.est-survol {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 14px 34px rgba(232, 193, 90, 0.45),
+    0 2px 0 rgba(255, 255, 255, 0.4) inset,
+    0 -2px 0 rgba(90, 60, 10, 0.35) inset;
+}
+
+.btn-or:hover::after,
+.btn-or.est-survol::after {
+  left: 120%;
+}
+
+.btn-or:active {
+  transform: translateY(1px) scale(0.985);
+  box-shadow: 0 4px 12px rgba(232, 193, 90, 0.25);
+}
+
+.btn-ghost {
+  color: var(--or-clair);
+  background: linear-gradient(180deg, rgba(24, 46, 82, 0.7), rgba(10, 22, 44, 0.8));
+  border: 1px solid rgba(232, 193, 90, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.btn-ghost:hover,
+.btn-ghost.est-survol {
+  transform: translateY(-1px);
+  border-color: rgba(232, 193, 90, 0.75);
+  background: linear-gradient(180deg, rgba(32, 60, 104, 0.8), rgba(12, 26, 52, 0.86));
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.4),
+    0 0 18px rgba(232, 193, 90, 0.14);
+}
+
+.btn-ghost:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.btn[disabled],
+.btn.est-inactif {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: saturate(0.6);
+  transform: none;
+  box-shadow: none;
+}
+
+.btn[disabled]::after {
+  display: none;
+}
+
+.btn-or:focus-visible,
+.btn-ghost:focus-visible,
+.topnav-item:focus-visible,
+.portal:focus-visible,
+.variant:focus-visible,
+.brand:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--glacier-clair);
+  outline-offset: 2px;
+}
+
+kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-family: var(--police-ui);
+  font-size: 0.82em;
+  color: var(--or-clair);
+  background: rgba(232, 193, 90, 0.1);
+  border: 1px solid rgba(232, 193, 90, 0.3);
+}
+
+/* --------------------------------------------------------------------------
+   Toast discret
+   -------------------------------------------------------------------------- */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(14px, 3vh, 32px);
+  z-index: 60;
+  max-width: 80vw;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: clamp(11.5px, 0.85vw, 13.5px);
+  color: var(--neige);
+  background: rgba(8, 18, 36, 0.94);
+  border: 1px solid rgba(232, 193, 90, 0.38);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transform: translate(-50%, 16px);
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.toast.est-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* --------------------------------------------------------------------------
+   Entrées en cascade (état final = styles de base ; l'animation part de 0)
+   -------------------------------------------------------------------------- */
+
+.anim-rise {
+  animation: tw-rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 55ms + 90ms);
+}
+
+@keyframes tw-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mode capture (PNG déterministes) + réduction des animations
+   -------------------------------------------------------------------------- */
+
+html.capture *,
+html.capture *::before,
+html.capture *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
