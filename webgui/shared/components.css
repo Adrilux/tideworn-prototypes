@@ -1951,6 +1951,70 @@ html.animations-reduites .anim-rise {
   }
 }
 
+/* ---------- Très petits écrans (mobile ≤ 560 px) : barre supérieure sans débord ---------- */
+
+@media (max-width: 560px) {
+  .topbar {
+    gap: 6px;
+    padding: 5px 8px;
+    min-width: 0;
+  }
+
+  .brand {
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .brand-name {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+
+  .topnav {
+    padding: 2px;
+  }
+
+  .topnav-item {
+    min-width: 30px;
+    padding: 5px 6px;
+  }
+
+  .player-chip {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    gap: 4px;
+    padding: 2px 6px;
+    overflow: hidden;
+  }
+
+  .player-chip .avatar {
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
+  }
+
+  .player-chip .who {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .player-chip .who b {
+    display: block;
+    max-width: 72px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 11px;
+  }
+
+  /* Pastilles de solde purement informatives (non focusables) */
+  .player-chip .pill-coin,
+  .player-chip .pill-wornium {
+    display: none;
+  }
+}
+
 /* ---------- 4K (3840×2160) et ?scale=2 : respiration doublée, pas d’étirement ---------- */
 
 @media (min-width: 2560px) {
