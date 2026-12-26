@@ -1,0 +1,779 @@
+/* Menu de quête PNJ — accent #3ED6D6 · s’appuie sur shared/theme.css + shared/components.css */
+
+[hidden] {
+  display: none !important;
+}
+
+.qp-app {
+  min-height: 100vh;
+}
+
+.qp-corps[hidden] {
+  display: none !important;
+}
+
+.qp-main {
+  min-height: 0;
+}
+
+/* ---------- En-tête de page ---------- */
+
+.qp-page-head .sous-titre {
+  color: var(--texte-attenue);
+}
+
+/* ---------- En-tête du donneur ---------- */
+
+.qp-donneur {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1.15fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(10px, 1vw, 18px);
+  padding: clamp(12px, 1.05vw, 18px) clamp(14px, 1.25vw, 22px);
+  border-radius: var(--rayon);
+}
+
+.qp-donneur-portrait {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qp-donneur-portrait .medaillon {
+  width: clamp(64px, 4.6vw, 88px);
+  font-size: clamp(20px, 1.7vw, 32px);
+  color: var(--glacier-clair);
+}
+
+.qp-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+.qp-donneur-ident {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.qp-donneur-kicker {
+  margin: 0;
+  font-family: var(--police-ui);
+  font-size: clamp(10px, 0.7vw, 12px);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.qp-donneur-nom {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-weight: 600;
+  font-size: clamp(19px, 1.55vw, 28px);
+  line-height: 1.1;
+  color: var(--neige);
+}
+
+.qp-donneur-role {
+  margin: 0;
+  font-size: clamp(11.5px, 0.82vw, 14px);
+  line-height: 1.35;
+  color: var(--texte-attenue);
+}
+
+.qp-donneur-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin-top: 2px;
+}
+
+.qp-donneur-replique {
+  margin: 0;
+  padding-left: clamp(8px, 0.8vw, 12px);
+  border-left: 2px solid rgba(62, 214, 214, 0.42);
+  font-size: clamp(11.5px, 0.82vw, 14px);
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--texte-attenue);
+}
+
+.qp-donneur-outils {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  min-width: 0;
+}
+
+.qp-donneur-label {
+  font-family: var(--police-ui);
+  font-size: clamp(10px, 0.7vw, 12px);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texte-attenue);
+}
+
+.qp-donneur-select {
+  font: inherit;
+  font-size: clamp(11.5px, 0.82vw, 14px);
+  color: var(--neige);
+  background: rgba(6, 16, 32, 0.82);
+  border: 1px solid rgba(232, 193, 90, 0.32);
+  border-radius: 10px;
+  padding: 5px 8px;
+  min-height: 34px;
+  max-width: 230px;
+  cursor: pointer;
+}
+
+.qp-donneur-select option {
+  color: var(--neige);
+  background: var(--nuit-2);
+}
+
+.qp-donneur-select:focus-visible {
+  outline: 2px solid var(--or-clair);
+  outline-offset: 2px;
+}
+
+.qp-suivi-meta {
+  margin: 0;
+  font-size: clamp(10.5px, 0.74vw, 12.5px);
+  font-variant-numeric: tabular-nums;
+  color: var(--texte-attenue);
+}
+
+/* ---------- Grille liste + détail ---------- */
+
+.qp-grid {
+  grid-template-columns: minmax(280px, 0.72fr) minmax(0, 1.28fr);
+  align-items: start;
+}
+
+.qp-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.qp-panel-body {
+  padding: clamp(10px, 1vw, 16px);
+  min-height: 0;
+  gap: 0;
+}
+
+/* ---------- Onglets verticaux des quêtes du donneur ---------- */
+
+.qp-tabs {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  width: 100%;
+  max-height: calc(100vh - 420px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 4px;
+  gap: 4px;
+  border-radius: calc(var(--rayon) + 2px);
+  background: rgba(4, 12, 26, 0.66);
+  scrollbar-width: thin;
+  scrollbar-color: var(--or-profond) transparent;
+}
+
+.qp-tabs::-webkit-scrollbar {
+  width: 8px;
+}
+
+.qp-tabs::-webkit-scrollbar-thumb {
+  background: var(--or-profond);
+  border-radius: 999px;
+}
+
+.qp-tab {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  border-radius: 10px;
+  padding: 6px 10px;
+  min-height: 34px;
+  gap: 8px;
+  font-size: clamp(11.5px, 0.82vw, 14px);
+  color: var(--texte);
+  flex: none;
+}
+
+.qp-tab-nom {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  line-height: 1.25;
+}
+
+.qp-tab-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: var(--texte-attenue);
+}
+
+.qp-tab-glyph .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.qp-tab.est-actif .qp-tab-glyph,
+.qp-tab[aria-selected="true"] .qp-tab-glyph {
+  color: var(--or-encre);
+}
+
+/* ---------- Carte de la quête sélectionnée ---------- */
+
+.qp-detail {
+  max-height: calc(100vh - 400px);
+  overflow-y: auto;
+  gap: clamp(8px, 0.85vw, 13px);
+  scrollbar-width: thin;
+  scrollbar-color: var(--or-profond) transparent;
+}
+
+.qp-detail::-webkit-scrollbar {
+  width: 8px;
+}
+
+.qp-detail::-webkit-scrollbar-thumb {
+  background: var(--or-profond);
+  border-radius: 999px;
+}
+
+.qp-detail.is-locked {
+  opacity: 1;
+  filter: none;
+  border-color: rgba(113, 136, 166, 0.5);
+}
+
+.qp-detail.est-terminee {
+  opacity: 0.9;
+}
+
+.qp-detail-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.qp-badges {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.qp-badge-cours {
+  color: var(--glacier-clair);
+  background: rgba(62, 214, 214, 0.1);
+  border-color: rgba(62, 214, 214, 0.46);
+}
+
+.qp-section-label {
+  margin: 0;
+  font-family: var(--police-ui);
+  font-size: clamp(10px, 0.7vw, 12px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texte-attenue);
+}
+
+.qp-objectifs,
+.qp-prereq,
+.qp-recompenses {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4px, 0.5vw, 8px);
+  min-width: 0;
+}
+
+.qp-prereq-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.qp-prereq-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: clamp(11.5px, 0.8vw, 13.5px);
+  line-height: 1.3;
+  color: var(--texte);
+}
+
+.qp-prereq-item .icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.qp-prereq-item.est-rempli .icon,
+.qp-prereq-item.est-rempli .qp-prereq-etat {
+  color: var(--ok);
+}
+
+.qp-prereq-item.est-manquant .icon,
+.qp-prereq-item.est-manquant .qp-prereq-etat {
+  color: var(--erreur);
+}
+
+.qp-prereq-nom {
+  min-width: 0;
+}
+
+.qp-prereq-etat {
+  margin-left: auto;
+  font-size: clamp(10px, 0.7vw, 12px);
+  color: var(--texte-attenue);
+  white-space: nowrap;
+}
+
+.qp-recompenses-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.qp-recu-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--police-ui);
+  font-size: clamp(10px, 0.72vw, 12px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ok);
+}
+
+.qp-recu-badge .icon {
+  width: 13px;
+  height: 13px;
+}
+
+.qp-detail .quest-rewards li.est-recu {
+  color: #d8fff2;
+}
+
+.qp-detail .quest-rewards li.est-recu .icon {
+  color: var(--ok);
+}
+
+.qp-encart {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: clamp(6px, 0.6vw, 9px) clamp(10px, 0.9vw, 14px);
+  border-radius: 10px;
+  border: 1px solid rgba(232, 193, 90, 0.24);
+  background: rgba(6, 16, 32, 0.46);
+  font-size: clamp(11.5px, 0.82vw, 14px);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--texte);
+}
+
+.qp-encart .icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.qp-encart.est-succes {
+  border-color: rgba(90, 230, 181, 0.5);
+  background: rgba(90, 230, 181, 0.08);
+  color: #eafff8;
+}
+
+.qp-encart.est-succes .icon {
+  color: var(--ok);
+}
+
+.qp-encart.est-info {
+  border-color: rgba(62, 214, 214, 0.48);
+  background: rgba(62, 214, 214, 0.08);
+  color: var(--neige);
+}
+
+.qp-encart.est-info .icon {
+  color: var(--glacier-clair);
+}
+
+.qp-encart.est-erreur {
+  border-color: rgba(255, 107, 129, 0.56);
+  background: rgba(255, 107, 129, 0.08);
+  color: #fff1f3;
+}
+
+.qp-encart.est-erreur .icon {
+  color: var(--erreur);
+}
+
+.qp-actions {
+  justify-content: flex-end;
+  margin-top: auto;
+  padding-top: clamp(8px, 0.8vw, 12px);
+  border-top: 1px solid rgba(232, 193, 90, 0.16);
+  gap: 8px 10px;
+}
+
+.qp-actions .btn-compact {
+  min-height: 36px;
+}
+
+.qp-vide-detail {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.qp-detail .etat-vide {
+  margin: auto;
+}
+
+/* ---------- Modale d’abandon ---------- */
+
+.qp-modal-quete {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-size: clamp(15px, 1.1vw, 19px);
+  font-weight: 600;
+  color: var(--neige);
+}
+
+/* ---------- Compact (854×480 et petits écrans) ---------- */
+
+@media (max-width: 1040px), (max-height: 640px) {
+  .qp-main {
+    padding-block: 4px 6px;
+    gap: 4px;
+  }
+
+  .qp-corps {
+    gap: 5px;
+  }
+
+  .qp-page-head {
+    padding-block: 0;
+    column-gap: 8px;
+  }
+
+  .qp-page-head > .page-head-icone {
+    width: 30px;
+  }
+
+  .qp-page-head .sur-titre {
+    font-size: 10px;
+  }
+
+  .qp-page-head .titre-ecran {
+    font-size: 18px;
+  }
+
+  .qp-page-head .sous-titre,
+  .qp-page-head .liseret-accent {
+    display: none;
+  }
+
+  .qp-donneur {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 5px 9px;
+  }
+
+  .qp-donneur-portrait .medaillon {
+    width: 38px;
+    font-size: 17px;
+  }
+
+  .qp-donneur-kicker,
+  .qp-donneur-role,
+  .qp-donneur-replique {
+    display: none;
+  }
+
+  .qp-donneur-nom {
+    font-size: 15px;
+  }
+
+  .qp-donneur-badges {
+    margin-top: 0;
+    gap: 2px 4px;
+  }
+
+  .qp-donneur-badges .badge {
+    font-size: 9.5px;
+    padding: 1px 6px;
+  }
+
+  .qp-donneur-outils {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 4px 6px;
+  }
+
+  .qp-donneur-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .qp-donneur-select {
+    font-size: 11px;
+    min-height: 28px;
+    padding: 2px 6px;
+    max-width: 128px;
+  }
+
+  .qp-suivi-meta {
+    font-size: 9.5px;
+  }
+
+  .qp-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+  }
+
+  .qp-panel.panel.glass.ornate {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .qp-panel.ornate::before,
+  .qp-panel.ornate::after {
+    display: none;
+  }
+
+  .qp-panel .panel-head {
+    display: none;
+  }
+
+  .qp-panel-body {
+    padding: 0;
+  }
+
+  .qp-tabs {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    width: 100%;
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 3px;
+    gap: 3px;
+    border-radius: 999px;
+    scrollbar-width: none;
+  }
+
+  .qp-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .qp-tab {
+    width: auto;
+    flex: none;
+    border-radius: 999px;
+    padding: 3px 9px;
+    min-height: 28px;
+    font-size: 10.5px;
+    gap: 5px;
+  }
+
+  .qp-tab-nom {
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
+
+  .qp-tab-glyph .icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .qp-detail {
+    max-height: calc(100vh - 192px);
+    padding: 7px 9px;
+    gap: 4px;
+    border-radius: 12px;
+  }
+
+  .qp-detail .quest-title {
+    font-size: 15px;
+    line-height: 1.14;
+  }
+
+  .qp-detail .quest-type {
+    font-size: 9px;
+    padding: 2px 7px;
+  }
+
+  .qp-detail .badge {
+    font-size: 9.5px;
+    padding: 1px 6px;
+  }
+
+  .qp-detail .quest-badge-suivie {
+    font-size: 9.5px;
+    padding: 1px 6px;
+  }
+
+  .qp-detail .quest-giver {
+    font-size: 10px;
+  }
+
+  .qp-detail .quest-desc {
+    font-size: 10.5px;
+    line-height: 1.32;
+  }
+
+  .qp-section-label {
+    font-size: 8.5px;
+    letter-spacing: 0.1em;
+  }
+
+  .qp-objectifs,
+  .qp-prereq,
+  .qp-recompenses {
+    gap: 2px;
+  }
+
+  .qp-detail .objective {
+    gap: 2px;
+  }
+
+  .qp-detail .objective-label {
+    font-size: 10.5px;
+  }
+
+  .qp-detail .objective-count {
+    font-size: 10px;
+  }
+
+  .qp-detail .objective-track {
+    height: 6px;
+  }
+
+  .qp-prereq {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2px 8px;
+  }
+
+  .qp-prereq-liste {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 10px;
+  }
+
+  .qp-prereq-item {
+    font-size: 10px;
+    gap: 4px;
+  }
+
+  .qp-prereq-item .icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .qp-prereq-etat {
+    margin-left: 2px;
+    font-size: 9.5px;
+  }
+
+  .qp-detail .quest-rewards {
+    font-size: 10.5px;
+    gap: 2px 12px;
+  }
+
+  .qp-detail .quest-rewards .icon {
+    width: 13px;
+    height: 13px;
+  }
+
+  .qp-recu-badge {
+    font-size: 9px;
+  }
+
+  .qp-encart {
+    padding: 4px 8px;
+    font-size: 10.5px;
+    border-radius: 8px;
+    gap: 6px;
+  }
+
+  .qp-encart .icon {
+    width: 13px;
+    height: 13px;
+  }
+
+  .qp-actions {
+    padding-top: 5px;
+    gap: 5px 6px;
+  }
+
+  .qp-actions .btn {
+    padding: 4px 10px;
+    font-size: 11px;
+    min-height: 30px;
+    flex: 1 1 auto;
+  }
+
+  .qp-actions .btn .icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .qp-modal-quete {
+    font-size: 15px;
+  }
+}
+
+/* ---------- Mouvement réduit (préférence système ou bascule E7) ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .qp-app *,
+  .qp-app *::before,
+  .qp-app *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+html.animations-reduites .qp-app *,
+html.animations-reduites .qp-app *::before,
+html.animations-reduites .qp-app *::after {
+  animation: none !important;
+  transition: none !important;
+}
