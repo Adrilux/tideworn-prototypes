@@ -502,7 +502,11 @@
   function applyStatePresentation() {
     if (STATE === 'indisponible') return;
     if (STATE === 'modifie') showToast('info', 'Modifié — réglages non appliqués.');
-    else if (STATE === 'defauts') showToast('succes', 'Paramètres par défaut rétablis.');
+    else if (STATE === 'defauts') {
+      /* L'état contractuel montre la modale de confirmation « Rétablir les réglages par défaut ? ». */
+      openModal(byId('e7-defauts'));
+      showToast('succes', 'Paramètres par défaut rétablis.');
+    }
   }
 
   function init() {
