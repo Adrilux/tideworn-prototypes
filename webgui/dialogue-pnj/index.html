@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tideworn — Dialogue PNJ</title>
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <link rel="stylesheet" href="dialogue.css">
+  <script src="../shared/icons.js"></script>
+  <script src="../shared/data.js"></script>
+  <script src="../shared/bridge.js"></script>
+  <script src="dialogue.js" defer></script>
+</head>
+<body data-page="dialogue-pnj" style="--accent:#6FD3FF">
+
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <div class="app dp-app">
+
+    <header class="topbar">
+      <a class="brand" href="../e1-menu/" data-screen="MAIN" aria-label="Tideworn — Menu">
+        <span class="brand-emblem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wave"/></svg></span>
+        <span class="brand-text">
+          <span class="brand-name">TIDEWORN</span>
+          <span class="brand-sub">Port des Marées</span>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="Navigation principale">
+        <a class="topnav-item" href="../e1-menu/" data-screen="MAIN"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><span class="nav-label">Menu</span></a>
+        <a class="topnav-item" href="../e2-personnage/" data-screen="CHARACTER"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-perso"/></svg><span class="nav-label">Personnage</span></a>
+        <a class="topnav-item" href="../e3-competences/" data-screen="SKILLS"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-comp"/></svg><span class="nav-label">Compétences</span></a>
+        <a class="topnav-item" href="../e4-argent/" data-screen="ECONOMY"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-argent"/></svg><span class="nav-label">Argent</span></a>
+        <a class="topnav-item" href="../e5-quetes/" data-screen="QUESTS"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-quete"/></svg><span class="nav-label">Quêtes</span></a>
+        <a class="topnav-item" href="../e6-equipement/" data-screen="GEAR"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-equip"/></svg><span class="nav-label">Équipement</span></a>
+        <a class="topnav-item" href="../e7-reglages/" data-screen="OPTIONS"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-reglages"/></svg><span class="nav-label">Réglages</span></a>
+        <a class="topnav-item" href="../e8-coffres/" data-screen="LOOTBOXES"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffre"/></svg><span class="nav-label">Coffres</span></a>
+        <a class="topnav-item" href="../inventaire/" data-screen="INVENTORY"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inventaire"/></svg><span class="nav-label">Inventaire</span></a>
+      </nav>
+      <div class="player-chip" aria-label="Profil du joueur">
+        <span class="avatar" id="chip-initial" aria-hidden="true">P</span>
+        <span class="who"><b id="chip-name">Player528</b><span id="chip-level">Niveau 24</span></span>
+        <span class="pill-coin" title="Pièces"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coin"/></svg><b id="chip-coins">12 850</b></span>
+        <span class="pill-wornium" title="Wornium"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wornium"/></svg><b id="chip-wornium">180</b></span>
+      </div>
+    </header>
+
+    <main id="contenu" class="contenu dp-main" tabindex="-1">
+
+      <div id="dp-corps" class="dp-corps">
+
+        <header class="page-head dp-head">
+          <span class="page-head-icone"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pnj"/></svg></span>
+          <p class="sur-titre">Dialogues &amp; PNJ · Dialogue PNJ</p>
+          <h1 class="titre-ecran" id="dp-titre">Dialogue PNJ</h1>
+          <p class="sous-titre" id="dp-sous-titre">Dialogue paginé d’un PNJ du port et actions contextuelles.</p>
+          <span class="liseret-accent"></span>
+        </header>
+
+        <section class="dialogue-card glass ornate dp-card anim-rise" id="dp-card" aria-labelledby="dp-nom" style="--i:0">
+          <header class="dp-entete">
+            <div class="dp-portrait-cadre" id="dp-portrait"></div>
+            <div class="dp-identite">
+              <h2 class="dp-nom" id="dp-nom">Eudes de la Coudraie</h2>
+              <p class="dp-role" id="dp-role">Aubergiste des Quatre-Vents</p>
+              <div class="dp-meta">
+                <span class="badge badge-faction dp-faction" id="dp-faction"><span class="dp-faction-embleme" id="dp-faction-embleme"></span><span id="dp-faction-nom">Ordre de la Vigie</span></span>
+                <span class="badge dp-badge" id="dp-badge" hidden><span class="dp-badge-icone" id="dp-badge-icone"></span><span class="dp-badge-nom" id="dp-badge-nom">Marchand</span></span>
+              </div>
+            </div>
+          </header>
+
+          <div class="dp-separateur" aria-hidden="true"></div>
+
+          <div class="dp-corps-texte" id="dp-corps-texte" aria-live="polite">
+            <p class="phrase dp-phrase" id="dp-phrase">« Bienvenue aux Quatre-Vents, voyageur. »</p>
+          </div>
+
+          <div class="dp-pager">
+            <span class="dp-hint" id="dp-hint">Entrée / Espace : continuer · Échap : fermer</span>
+            <div class="dp-pagination">
+              <button class="dp-chev dp-chev-prec" id="dp-prec" type="button" aria-label="Page précédente">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+              </button>
+              <span class="dots" id="dp-dots" aria-hidden="true"></span>
+              <span class="dp-page" id="dp-page" role="status" aria-live="polite">Page 1/3</span>
+              <button class="dp-chev" id="dp-suiv" type="button" aria-label="Page suivante">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <footer class="dp-pied">
+            <button class="btn btn-or dp-btn-primaire" id="dp-btn-primaire" type="button">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg>
+              <span>Continuer</span>
+            </button>
+            <button class="btn btn-ghost dp-btn-menu" id="dp-btn-menu" type="button" hidden>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-marchand"/></svg>
+              <span>Marchand</span>
+            </button>
+            <button class="btn btn-ghost dp-btn-fermer" id="dp-btn-fermer" type="button">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>
+              <span>Fermer</span>
+            </button>
+          </footer>
+        </section>
+
+      </div>
+
+      <section class="etat-indisponible glass ornate dp-indisponible" id="etat-indisponible" hidden aria-labelledby="indispo-titre">
+        <span class="etat-indisponible-icone"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg></span>
+        <p class="etat-indisponible-texte" id="indispo-titre">Menu indisponible pour l’instant.</p>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Emblèmes de faction locaux (symboles SVG constants ; n’écrase pas le sprite partagé) -->
+  <svg class="dp-sprite" aria-hidden="true" focusable="false">
+    <symbol id="dp-flocon" viewBox="0 0 24 24">
+      <path d="M12 3v18M4.5 6.8l15 10.4M19.5 6.8L4.5 17.2M9.5 4.6L12 6.8l2.5-2.2M9.5 19.4L12 17.2l2.5 2.2"/>
+    </symbol>
+    <symbol id="dp-feuille" viewBox="0 0 24 24">
+      <path d="M5 19c5.5-1 11-5.2 13-13-8 1-13 5.8-13 13z"/>
+      <path d="M5 19l7.2-7.2"/>
+    </symbol>
+    <symbol id="dp-epi" viewBox="0 0 24 24">
+      <path d="M12 20V7"/>
+      <path d="M12 11c-3 0-4.2-1.8-4.2-4.2C10.8 6.8 12 8.6 12 11zM12 11c3 0 4.2-1.8 4.2-4.2C13.2 6.8 12 8.6 12 11z"/>
+      <path d="M12 16c-2.6 0-3.8-1.6-3.8-3.8 2.6 0 3.8 1.6 3.8 3.8zM12 16c2.6 0 3.8-1.6 3.8-3.8-2.6 0-3.8 1.6-3.8 3.8z"/>
+    </symbol>
+    <symbol id="dp-pierre" viewBox="0 0 24 24">
+      <path d="M4.5 17.5l3-7.5 4.5-5 5 2.5 2.5 6-2 4.5z"/>
+      <path d="M10 10l2.2 2.4-1.6 2.2 2.4 2"/>
+    </symbol>
+    <symbol id="dp-hache" viewBox="0 0 24 24">
+      <path d="M6 20l9-13"/>
+      <path d="M12.5 5.5c2.4-1.2 5.2-.4 7 1.8-1.2 2.2-3.2 3.4-5.8 3.2l-2-1.6z"/>
+    </symbol>
+    <symbol id="dp-anneau" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="7.5"/>
+      <circle cx="12" cy="12" r="3.5"/>
+    </symbol>
+    <symbol id="dp-main" viewBox="0 0 24 24">
+      <path d="M8 13V7.5a1.4 1.4 0 0 1 2.8 0V11M10.8 11V5.8a1.4 1.4 0 0 1 2.8 0V11M13.6 11V6.8a1.4 1.4 0 0 1 2.8 0V13c0 4-2.2 6.5-5.4 6.5-2.6 0-4.2-1.5-5.4-4.2l-1-2.3a1.3 1.3 0 0 1 2.3-1.2L8 13"/>
+    </symbol>
+  </svg>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
