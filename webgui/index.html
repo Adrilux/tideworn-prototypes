@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tideworn — WebGUI · Tous les menus</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/components.css">
+  <script src="shared/icons.js"></script>
+</head>
+<body data-page="catalogue" style="--accent:#E8C15A">
+
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <div class="app cat-app">
+
+    <header class="cat-head">
+      <div class="cat-head-inner">
+        <span class="brand-emblem" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-wave"/></svg></span>
+        <div class="cat-head-texte">
+          <p class="sur-titre">Tideworn · Port des Marées</p>
+          <h1 class="titre-ecran">WebGUI — Tous les menus</h1>
+          <p class="sous-titre">Démonstration navigateur des menus et dialogues de Tideworn</p>
+        </div>
+        <span class="pill-coin cat-pill" title="Écrans"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><b>13 écrans</b></span>
+        <span class="pill-wornium cat-pill" title="États"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg><b>63 états</b></span>
+      </div>
+      <span class="liseret-accent cat-liseret"></span>
+    </header>
+
+    <main id="contenu" class="catalogue" tabindex="-1">
+
+      <section class="cat-section" aria-labelledby="cat-menus">
+        <h2 class="cat-title" id="cat-menus">Menus &amp; écrans</h2>
+        <div class="fiche-grid">
+
+          <article class="fiche" style="--accent:#6FD3FF; --accent-rgb:111,211,255">
+            <div class="fiche-vignette">
+              <span class="fiche-vignette-repli" aria-hidden="true">
+                <svg class="icon" focusable="false"><use href="#i-menu"/></svg>
+                <span>Aperçu PNG</span>
+              </span>
+              <img src="apercus/e1-menu-nominal-1920x1080.png" alt="Écran E1 Menu, état nominal, capture 1920×1080" width="1280" height="720" loading="lazy">
+              <span class="fiche-badge">Menus &amp; écrans</span>
+            </div>
+            <div class="fiche-corps">
+              <h3 class="fiche-titre">E1 · Menu — Le Seuil</h3>
+              <p class="fiche-ex">Ex · Accueil du port</p>
+              <div class="fiche-liens">
+                <a class="btn btn-or" href="e1-menu/index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg><span>Ouvrir la démo</span></a>
+                <div class="fiche-etats">
+                  <span class="fiche-ex">Voir :</span>
+                  <a class="fiche-lien" href="e1-menu/index.html?state=nominal">nominal</a>
+                  <a class="fiche-lien" href="e1-menu/index.html?state=vide">vide</a>
+                  <a class="fiche-lien" href="e1-menu/index.html?state=offline">offline</a>
+                  <a class="fiche-lien" href="e1-menu/index.html?state=indisponible">indisponible</a>
+                </div>
+              </div>
+              <p class="fiche-desc">Accueil du port : point de départ vers les neuf entrées et les quêtes suivies. Reprend le POC validé (héros « Le Seuil », boutons Reprendre et Quitter, cartes-portails E1 à E8 + Inventaire) et affiche la quête réelle « La Veille faiblit » (12/30). Données : joueur de démonstration Player528 et quêtes réelles du mod. Actions : nav, quest.track, accept, close.</p>
+              <div class="fiche-meta">
+                <span>1920×1080 · 854×480 · 3840×2160</span>
+                <a class="fiche-lien" href="apercus/manifest.json">PNG · manifest.json</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="fiche" style="--accent:#FF7A8A; --accent-rgb:255,122,138">
+            <div class="fiche-vignette">
+              <span class="fiche-vignette-repli" aria-hidden="true">
+                <svg class="icon" focusable="false"><use href="#i-perso"/></svg>
+                <span>Aperçu PNG</span>
+              </span>
+              <img src="apercus/e2-personnage-nominal-1920x1080.png" alt="Écran E2 Personnage, état nominal, capture 1920×1080" width="1280" height="720" loading="lazy">
+              <span class="fiche-badge">Menus &amp; écrans</span>
+            </div>
+            <div class="fiche-corps">
+              <h3 class="fiche-titre">E2 · Fiche de personnage</h3>
+              <p class="fiche-ex">Ex · Player528, niveau 24</p>
+              <div class="fiche-liens">
+                <a class="btn btn-or" href="e2-personnage/index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg><span>Ouvrir la démo</span></a>
+                <div class="fiche-etats">
+                  <span class="fiche-ex">Voir :</span>
+                  <a class="fiche-lien" href="e2-personnage/index.html?state=nominal">nominal</a>
+                  <a class="fiche-lien" href="e2-personnage/index.html?state=amelioration">amélioration</a>
+                  <a class="fiche-lien" href="e2-personnage/index.html?state=verrouille">verrouillé</a>
+                  <a class="fiche-lien" href="e2-personnage/index.html?state=indisponible">indisponible</a>
+                </div>
+              </div>
+              <p class="fiche-desc">Fiche complète de Player528 : identité, titre « Veilleur du Seuil », classe Guerrier des quais (#D89A5E) et jauges Vie 64/72, Endurance 58/90, XP 3 420/5 200. Six attributs avec bonus et équipement porté (7 emplacements, dont un accessoire vide, lien E6). Actions : Améliorer (point d’attribut), Réinitialiser, Voir les compétences (lien E3).</p>
+              <div class="fiche-meta">
+                <span>1920×1080 · 854×480 · 3840×2160</span>
+                <a class="fiche-lien" href="apercus/manifest.json">PNG · manifest.json</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="fiche" style="--accent:#5AE6B5; --accent-rgb:90,230,181">
+            <div class="fiche-vignette">
+              <span class="fiche-vignette-repli" aria-hidden="true">
+                <svg class="icon" focusable="false"><use href="#i-comp"/></svg>
+                <span>Aperçu PNG</span>
+              </span>
+              <img src="apercus/e3-competences-nominal-1920x1080.png" alt="Écran E3 Compétences, état nominal, capture 1920×1080" width="1280" height="720" loading="lazy">
+              <span class="fiche-badge">Menus &amp; écrans</span>
+            </div>
+            <div class="fiche-corps">
+              <h3 class="fiche-titre">E3 · Compétences — Guerrier des quais</h3>
+              <p class="fiche-ex">Ex · Arbre de classe</p>
+              <div class="fiche-liens">
+                <a class="btn btn-or" href="e3-competences/index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg><span>Ouvrir la démo</span></a>
+                <div class="fiche-etats">
+                  <span class="fiche-ex">Voir :</span>
+                  <a class="fiche-lien" href="e3-competences/index.html?state=nominal">nominal</a>
+                  <a class="fiche-lien" href="e3-competences/index.html?state=selection">sélection</a>
+                  <a class="fiche-lien" href="e3-competences/index.html?state=insuffisant">insuffisant</a>
+                  <a class="fiche-lien" href="e3-competences/index.html?state=verrouille">verrouillé</a>
+                  <a class="fiche-lien" href="e3-competences/index.html?state=indisponible">indisponible</a>
+                </div>
+              </div>
+              <p class="fiche-desc">Arbre de la classe Guerrier des quais : six nœuds réels (Cœur de docker, Mur de boucliers, Bras noueux, Charge du bélier, Peau de cuivre, Maître des quais) et quatre pouvoirs (Frappe du quai, Cri du contremaître, Mur de boucliers, Charge du bélier). Onglets par rangée, détail du nœud, prérequis et coût en points. Action : Apprendre (mode démo).</p>
+              <div class="fiche-meta">
+                <span>1920×1080 · 854×480</span>
+                <a class="fiche-lien" href="apercus/manifest.json">PNG · manifest.json</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="fiche" style="--accent:#C9D6E8; --accent-rgb:201,214,232">
+            <div class="fiche-vignette">
+              <span class="fiche-vignette-repli" aria-hidden="true">
+                <svg class="icon" focusable="false"><use href="#i-argent"/></svg>
+                <span>Aperçu PNG</span>
+              </span>
+              <img src="apercus/e4-argent-nominal-1920x1080.png" alt="Écran E4 Argent, état nominal, capture 1920×1080" width="1280" height="720" loading="lazy">
+              <span class="fiche-badge">Menus &amp; écrans</span>
+            </div>
+            <div class="fiche-corps">
+              <h3 class="fiche-titre">E4 · Trésorerie du port</h3>
+              <p class="fiche-ex">Ex · Pièces, Wornium, grades et caisses</p>
+              <div class="fiche-liens">
+                <a class="btn btn-or" href="e4-argent/index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg><span>Ouvrir la démo</span></a>
+                <div class="fiche-etats">
+                  <span class="fiche-ex">Voir :</span>
+                  <a class="fiche-lien" href="e4-argent/index.html?state=nominal">nominal</a>
+                  <a class="fiche-lien" href="e4-argent/index.html?state=confirmation">confirmation</a>
+                  <a class="fiche-lien" href="e4-argent/index.html?state=insuffisant">insuffisant</a>
+                  <a class="fiche-lien" href="e4-argent/index.html?state=succes">succès</a>
+                  <a class="fiche-lien" href="e4-argent/index.html?state=indisponible">indisponible</a>
+                </div>
+              </div>
+              <p class="fiche-desc">Trésorerie du port : soldes 12 850 pièces et 180 Wornium (« monnaie des coffres »), onglets Grades (Matelot du quai, Écuyer des dunes, Maître des quais) et Caisses (Marée basse, Engloutie) réels. Chaque déblocage passe par une modale de confirmation ; historique des trois dernières dépenses (démo). Raccourci vers les coffres E8.</p>
+              <div class="fiche-meta">
+                <span>1920×1080 · 854×480</span>
+                <a class="fiche-lien" href="apercus/manifest.json">PNG · manifest.json</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="fiche" style="--accent:#3ED6D6; --accent-rgb:62,214,214">
+            <div class="fiche-vignette">
+              <span class="fiche-vignette-repli" aria-hidden="true">
+                <svg class="icon" focusable="false"><use href="#i-quete"/></svg>
+                <span>Aperçu PNG</span>
+              </span>
+              <img src="apercus/e5-quetes-nominal-1920x1080.png" alt="Écran E5 Quêtes, état nominal, capture 1920×1080" width="1280" height="720" loading="lazy">
+              <span class="fiche-badge">Menus &amp; écrans</span>
+            </div>
+            <div class="fiche-corps">
+              <h3 class="fiche-titre">E5 · Journal de quêtes</h3>
+              <p class="fiche-ex">Ex · Journal de quêtes</p>
+              <div class="fiche-liens">
+                <a class="btn btn-or" href="e5-quetes/index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg><span>Ouvrir la démo</span></a>
+                <div class="fiche-etats">
+                  <span class="fiche-ex">Voir :</span>
+                  <a class="fiche-lien" href="e5-quetes/index.html?state=nominal">nominal</a>
+                  <a class="fiche-lien" href="e5-quetes/index.html?state=accepted">acceptée</a>
+                  <a class="fiche-lien" href="e5-quetes/index.html?state=active">en cours</a>
+                  <a class="fiche-lien" href="e5-quetes/index.html?state=abandon">abandon</a>
+                  <a class="fiche-lien" href="e5-quetes/index.html?state=terminee">terminée</a>
+                  <a class="fiche-lien" href="e5-quetes/index.html?state=vide">vide</a>
+                  <a class="fiche-lien" href="e5-quetes/index.html?state=indisponible">indisponible</a>
+                </div>
+              </div>
+              <p class="fiche-desc">Journal des 36 quêtes réelles du serveur (extraits et états de démonstration) : filtres Toutes, En cours, À réclamer et Terminées, objectifs x/y, donneur, zone et récompenses. Panneau de détail avec description réelle, prérequis et position. Actions : Accepter, Suivre, Abandonner (modale), Réclamer ; 3 quêtes suivies au maximum.</p>
+              <div class="fiche-meta">
+                <span>1920×1080 · 854×480 · 3840×2160</span>
+                <a class="fiche-lien" href="apercus/manifest.json">PNG · manifest.json</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="fiche" style="--accent:#8FB3FF; --accent-rgb:143,179,255">
+            <div class="fiche-vignette">
+              <span class="fiche-vignette-repli" aria-hidden="true">
+                <svg class="icon" focusable="false"><use href="#i-equip"/></svg>
+                <span>Aperçu PNG</span>
+              </span>
+              <img src="apercus/e6-equipement-nominal-1920x1080.png" alt="Écran E6 Équipement, état nominal, capture 1920×1080" width="1280" height="720" loading="lazy">
+              <span class="fiche-badge">Menus &amp; écrans</span>
+            </div>
+            <div class="fiche-corps">
+              <h3 class="fiche-titre">E6 · Sac &amp; armement</h3>
+              <p class="fiche-ex">Ex · Équipement porté et sac</p>
+              <div class="fiche-liens">
+                <a class="btn btn-or" href="e6-equipement/index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg><span>Ouvrir la démo</span></a>
+                <div class="fiche-etats">
+                  <span class="fiche-ex">Voir :</span>
+                  <a class="fiche-lien" href="e6-equipement/index.html?state=nominal">nominal</a>
+                  <a class="fiche-lien" href="e6-equipement/index.html?state=comparaison">comparaison</a>
+                  <a class="fiche-lien" href="e6-equipement/index.html?state=vide">vide</a>
+                  <a class="fiche-lien" href="e6-equipement/index.html?state=verrouille">verrouillé</a>
+                  <a class="fiche-lien" href="e6-equipement/index.html?state=indisponible">indisponible</a>
+                </div>
+              </div>
+              <p class="fiche-desc">Emplacements portés (casque, plastron, jambières, bottes, arme, arme de spécialité, accessoire) et sac d’objets réels du mod : armes, reliques et pièces d’armure avec rareté, statistiques et attaque spéciale. Comparaison avant/après avec deltas. Actions : Équiper, Retirer, inventory.select.</p>
+              <div class="fiche-meta">
+                <span>1920×1080 · 854×480</span>
+                <a class="fiche-lien" href="apercus/manifest.json">PNG · manifest.json</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="fiche" style="--accent:#A8B6C8; --accent-rgb:168,182,200">
+            <div class="fiche-vignette">
+              <span class="fiche-vignette-repli" aria-hidden="true">
+                <svg class="icon" focusable="false"><use href="#i-reglages"/></svg>
+                <span>Aperçu PNG</span>
+              </span>
+              <img src="apercus/e7-reglages-nominal-1920x1080.png" alt="Écran E7 Réglages, état nominal, capture 1920×1080" width="1280" height="720" loading="lazy">
+              <span class="fiche-badge">Menus &amp; écrans</span>
+            </div>
+            <div class="fiche-corps">
+              <h3 class="fiche-titre">E7 · Réglages</h3>
+              <p class="fiche-ex">Ex · Interface, audio et jeu</p>
+              <div class="fiche-liens">
+                <a class="btn btn-or" href="e7-reglages/index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg><span>Ouvrir la démo</span></a>
+                <div class="fiche-etats">
+                  <span class="fiche-ex">Voir :</span>
+                  <a class="fiche-lien" href="e7-reglages/index.html?state=nominal">nominal</a>
+                  <a class="fiche-lien" href="e7-reglages/index.html?state=modifie">modifié</a>
+                  <a class="fiche-lien" href="e7-reglages/index.html?state=reduites">réduites</a>
+                  <a class="fiche-lien" href="e7-reglages/index.html?state=defauts">défauts</a>
+                  <a class="fiche-lien" href="e7-reglages/index.html?state=indisponible">indisponible</a>
+                </div>
+              </div>
+              <p class="fiche-desc">Préférences client : réduire les animations (html.animations-reduites), échelle de l’interface, masquer les conseils, volumes Musique, Effets et Ambiance, confirmation avant achat et taille du texte. Chaque changement émet settings.set et s’applique immédiatement en démo ; réglages locaux non persistés.</p>
+              <div class="fiche-meta">
+                <span>1920×1080 · 854×480</span>
+                <a class="fiche-lien" href="apercus/manifest.json">PNG · manifest.json</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="fiche" style="--accent:#FF9E6B; --accent-rgb:255,158,107">
+            <div class="fiche-vignette">
+              <span class="fiche-vignette-repli" aria-hidden="true">
+                <svg class="icon" focusable="false"><use href="#i-coffre"/></svg>
+                <span>Aperçu PNG</span>
+              </span>
+              <img src="apercus/e8-coffres-nominal-1920x1080.png" alt="Écran E8 Coffres, état nominal, capture 1920×1080" width="1280" height="720" loading="lazy">
+              <span class="fiche-badge">Menus &amp; écrans</span>
+            </div>
+            <div class="fiche-corps">
+              <h3 class="fiche-titre">E8 · Butin du port — Coffres</h3>
+              <p class="fiche-ex">Ex · Coffres à butin</p>
+              <div class="fiche-liens">
+                <a class="btn btn-or" href="e8-coffres/index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg><span>Ouvrir la démo</span></a>
+                <div class="fiche-etats">
+                  <span class="fiche-ex">Voir :</span>
+                  <a class="fiche-lien" href="e8-coffres/index.html?state=nominal">nominal</a>
+                  <a class="fiche-lien" href="e8-coffres/index.html?state=variante">variante</a>
+                  <a class="fiche-lien" href="e8-coffres/index.html?state=insuffisant">insuffisant</a>
+                  <a class="fiche-lien" href="e8-coffres/index.html?state=indisponible">indisponible</a>
+                </div>
+              </div>
+              <p class="fiche-desc">Choix du coffre à ouvrir : Écume (10 Wornium), Quais (20), Abysses (40) et Marée noire (60) — données réelles des lootboxes, barres de chances normalisées en pourcentage et aperçu des lots. Badge verrouillé si le solde Wornium est insuffisant. Action : Ouvrir (lien vers la roulette coffres/).</p>
+              <div class="fiche-meta">
+                <span>1920×1080 · 854×480 · 3840×2160</span>
+                <a class="fiche-lien" href="apercus/manifest.json">PNG · manifest.json</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="fiche" style="--accent:#9BE4FF; --accent-rgb:155,228,255">
+            <div class="fiche-vignette">
+              <span class="fiche-vignette-repli" aria-hidden="true">
+                <svg class="icon" focusable="false"><use href="#i-inventaire"/></svg>
+                <span>Aperçu PNG</span>
+              </span>
+              <img src="apercus/inventaire-nominal-1920x1080.png" alt="Écran E Inventaire, état nominal, capture 1920×1080" width="1280" height="720" loading="lazy">
+              <span class="fiche-badge">Menus &amp; écrans</span>
+            </div>
+            <div class="fiche-corps">
+              <h3 class="fiche-titre">Écran E · Inventaire</h3>
+              <p class="fiche-ex">Ex · Sac façon Minecraft</p>
+              <div class="fiche-liens">
+                <a class="btn btn-or" href="inventaire/index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg><span>Ouvrir la démo</span></a>
+                <div class="fiche-etats">
+                  <span class="fiche-ex">Voir :</span>
+                  <a class="fiche-lien" href="inventaire/index.html?state=nominal">nominal</a>
+                  <a class="fiche-lien" href="inventaire/index.html?state=selection">sélection</a>
+                  <a class="fiche-lien" href="inventaire/index.html?state=vide">vide</a>
+                  <a class="fiche-lien" href="inventaire/index.html?state=plein">plein</a>
+                  <a class="fiche-lien" href="inventaire/index.html?state=indisponible">indisponible</a>
+                </div>
+              </div>
+              <p class="fiche-desc">Sac complet de 45 emplacements et barre rapide, façon Minecraft habillée à la charte : filtres Tous, Armes, Armures, Objets et Quêtes, recherche locale, compteur d’emplacements. Fiche de l’objet sélectionné avec rareté, statistiques et lore réel ; lien vers l’équipement E6. Action : inventory.select.</p>
+              <div class="fiche-meta">
+                <span>1920×1080 · 854×480</span>
+                <a class="fiche-lien" href="apercus/manifest.json">PNG · manifest.json</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="cat-section" aria-labelledby="cat-dialogues">
+        <h2 class="cat-title" id="cat-dialogues">Dialogues &amp; PNJ</h2>
+        <div class="fiche-grid">
+
+          <article class="fiche" style="--accent:#6FD3FF; --accent-rgb:111,211,255">
+            <div class="fiche-vignette">
+              <span class="fiche-vignette-repli" aria-hidden="true">
+                <svg class="icon" focusable="false"><use href="#i-pnj"/></svg>
+                <span>Aperçu PNG</span>
+              </span>
+              <img src="apercus/dialogue-pnj-nominal-1920x1080.png" alt="Écran Dialogue PNJ, état nominal, capture 1920×1080" width="1280" height="720" loading="lazy">
+              <span class="fiche-badge">Dialogues &amp; PNJ</span>
+            </div>
+            <div class="fiche-corps">
+              <h3 class="fiche-titre">Dialogue · PNJ</h3>
+              <p class="fiche-ex">Ex · Eudes de la Coudraie (pnj-01)</p>
+              <div class="fiche-liens">
+                <a class="btn btn-or" href="dialogue-pnj/index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg><span>Ouvrir la démo</span></a>
+                <div class="fiche-etats">
+                  <span class="fiche-ex">Voir :</span>
+                  <a class="fiche-lien" href="dialogue-pnj/index.html?state=nominal">nominal</a>
+                  <a class="fiche-lien" href="dialogue-pnj/index.html?state=derniere">dernière</a>
+                  <a class="fiche-lien" href="dialogue-pnj/index.html?state=sans-faction">sans-faction</a>
+                  <a class="fiche-lien" href="dialogue-pnj/index.html?state=indisponible">indisponible</a>
+                </div>
+              </div>
+              <p class="fiche-desc">Dialogue paginé d’un PNJ réel parmi 52 : portrait ou médaillon de faction, nom, rôle, faction toujours écrite, pagination et actions contextuelles Fermer, Continuer, Marchand (pnj-01, 02, 20, 28) ou Quêtes (15 donneurs). Actions : dialogue.next, dialogue.close, dialogue.open.merchant, dialogue.open.quests.</p>
+              <div class="fiche-meta">
+                <span>1920×1080 · 854×480</span>
+                <a class="fiche-lien" href="apercus/manifest.json">PNG · manifest.json</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="fiche" style="--accent:#E8C15A; --accent-rgb:232,193,90">
+            <div class="fiche-vignette">
+              <span class="fiche-vignette-repli" aria-hidden="true">
+                <svg class="icon" focusable="false"><use href="#i-marchand"/></svg>
+                <span>Aperçu PNG</span>
+              </span>
+              <img src="apercus/marchand-nominal-1920x1080.png" alt="Écran Menu marchand, état nominal, capture 1920×1080" width="1280" height="720" loading="lazy">
+              <span class="fiche-badge">Dialogues &amp; PNJ</span>
+            </div>
+            <div class="fiche-corps">
+              <h3 class="fiche-titre">Marchand · Menu de vente</h3>
+              <p class="fiche-ex">Ex · Auberge des Quatre-Vents</p>
+              <div class="fiche-liens">
+                <a class="btn btn-or" href="marchand/index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg><span>Ouvrir la démo</span></a>
+                <div class="fiche-etats">
+                  <span class="fiche-ex">Voir :</span>
+                  <a class="fiche-lien" href="marchand/index.html?state=nominal">nominal</a>
+                  <a class="fiche-lien" href="marchand/index.html?state=quantite">quantité</a>
+                  <a class="fiche-lien" href="marchand/index.html?state=confirmation">confirmation</a>
+                  <a class="fiche-lien" href="marchand/index.html?state=insuffisant">insuffisant</a>
+                  <a class="fiche-lien" href="marchand/index.html?state=succes">succès</a>
+                  <a class="fiche-lien" href="marchand/index.html?state=indisponible">indisponible</a>
+                </div>
+              </div>
+              <p class="fiche-desc">Menu de vente d’un marchand réel (cinq menus SHOP du serveur, dont la Boutique du Marché du quai) : articles, descriptions, prix en pièces, lot, stock, sélecteur de quantité et total recalculé. Modale de confirmation avant achat et toasts de retour. Action : shop.buy {menuId, entryId, quantity}.</p>
+              <div class="fiche-meta">
+                <span>1920×1080 · 854×480</span>
+                <a class="fiche-lien" href="apercus/manifest.json">PNG · manifest.json</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="fiche" style="--accent:#3ED6D6; --accent-rgb:62,214,214">
+            <div class="fiche-vignette">
+              <span class="fiche-vignette-repli" aria-hidden="true">
+                <svg class="icon" focusable="false"><use href="#i-quete-pnj"/></svg>
+                <span>Aperçu PNG</span>
+              </span>
+              <img src="apercus/quete-pnj-disponible-1920x1080.png" alt="Écran Menu de quête PNJ, état disponible, capture 1920×1080" width="1280" height="720" loading="lazy">
+              <span class="fiche-badge">Dialogues &amp; PNJ</span>
+            </div>
+            <div class="fiche-corps">
+              <h3 class="fiche-titre">Quête PNJ · Menu de quête</h3>
+              <p class="fiche-ex">Ex · Donneur de quêtes</p>
+              <div class="fiche-liens">
+                <a class="btn btn-or" href="quete-pnj/index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg><span>Ouvrir la démo</span></a>
+                <div class="fiche-etats">
+                  <span class="fiche-ex">Voir :</span>
+                  <a class="fiche-lien" href="quete-pnj/index.html?state=disponible">disponible</a>
+                  <a class="fiche-lien" href="quete-pnj/index.html?state=acceptee">acceptée</a>
+                  <a class="fiche-lien" href="quete-pnj/index.html?state=en-cours">en-cours</a>
+                  <a class="fiche-lien" href="quete-pnj/index.html?state=terminee">terminée</a>
+                </div>
+              </div>
+              <p class="fiche-desc">Menu de quête d’un donneur (15 donneurs réels) : quête proposée, acceptée, en cours ou terminée, avec objectifs x/y, récompenses et prérequis. Actions : quest.accept, quest.track, quest.abandon (modale), quest.claim.</p>
+              <div class="fiche-meta">
+                <span>1920×1080 · 854×480</span>
+                <a class="fiche-lien" href="apercus/manifest.json">PNG · manifest.json</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="cat-section" aria-labelledby="cat-coffres">
+        <h2 class="cat-title" id="cat-coffres">Coffres</h2>
+        <div class="fiche-grid">
+
+          <article class="fiche" style="--accent:#FF9E6B; --accent-rgb:255,158,107">
+            <div class="fiche-vignette">
+              <span class="fiche-vignette-repli" aria-hidden="true">
+                <svg class="icon" focusable="false"><use href="#i-roulette"/></svg>
+                <span>Aperçu PNG</span>
+              </span>
+              <img src="apercus/coffres-pret-1920x1080.png" alt="Écran Roulette et révélation des coffres, état prêt, capture 1920×1080" width="1280" height="720" loading="lazy">
+              <span class="fiche-badge">Coffres</span>
+            </div>
+            <div class="fiche-corps">
+              <h3 class="fiche-titre">Coffres · Roulette + révélation</h3>
+              <p class="fiche-ex">Ex · Roulette des marées</p>
+              <div class="fiche-liens">
+                <a class="btn btn-or" href="coffres/index.html?variant=quais&amp;state=pret"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg><span>Ouvrir la démo</span></a>
+                <div class="fiche-etats">
+                  <span class="fiche-ex">Voir :</span>
+                  <a class="fiche-lien" href="coffres/index.html?variant=quais&amp;state=pret">prêt</a>
+                  <a class="fiche-lien" href="coffres/index.html?variant=quais&amp;state=spinning">spinning</a>
+                  <a class="fiche-lien" href="coffres/index.html?variant=quais&amp;state=reveal">reveal</a>
+                  <a class="fiche-lien" href="coffres/index.html?variant=quais&amp;state=erreur">erreur</a>
+                  <a class="fiche-lien" href="coffres/index.html?variant=quais&amp;state=indisponible">indisponible</a>
+                </div>
+                <div class="fiche-etats">
+                  <span class="fiche-ex">Révélation :</span>
+                  <a class="fiche-lien" href="coffres/index.html?variant=ecume&amp;state=reveal">écume</a>
+                  <a class="fiche-lien" href="coffres/index.html?variant=quais&amp;state=reveal">quais</a>
+                  <a class="fiche-lien" href="coffres/index.html?variant=abysses&amp;state=reveal">abysses</a>
+                  <a class="fiche-lien" href="coffres/index.html?variant=noire&amp;state=reveal">noire</a>
+                </div>
+              </div>
+              <p class="fiche-desc">Roulette d’ouverture d’un coffre à butin (base POC validée : 5 cellules visibles, aiguille centrale, 2,72 s) puis modale de révélation des lots avec raretés, quantités et Wornium. Tirage serveur avec hôte ; en démo, tirage déterministe FNV-1a respectant les poids réels des lots. Actions : chest.open, chest.skip, chest.continue. Variante par défaut : quais.</p>
+              <div class="fiche-meta">
+                <span>1920×1080 · 854×480 · 4 variantes reveal</span>
+                <a class="fiche-lien" href="apercus/manifest.json">PNG · manifest.json</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="cat-section" aria-labelledby="cat-limites">
+        <h2 class="cat-title" id="cat-limites">Ce que cette démo est — et n’est pas</h2>
+        <div class="panel glass ornate cat-panel">
+          <div class="panel-body">
+            <p class="cat-texte">Cette démo tourne dans votre navigateur et reproduit fidèlement la charte, la structure et les états des menus Tideworn à partir des données du serveur et du mod. Un navigateur n’est ni Ultralight ni Minecraft : les polices, le rendu du flou, les animations et les temps de chargement diffèrent du client en jeu, et aucun monde Minecraft n’est affiché derrière les panneaux. La démo est autonome : les achats, quêtes, réglages et ouvertures de coffres ne sont <strong>pas enregistrés</strong> et disparaissent au rechargement ; sans hôte, le tirage des coffres est une simulation déterministe (les poids réels des lots sont respectés, mais le serveur n’est pas consulté). Sur l’offre gratuite d’hébergement, la page est limitée à 60 images par seconde, sans JIT ni lecture de médias intégrée ; les captures officielles sont fournies en PNG. Ultralight est distribué sous licence LGPLv3 ; les polices utilisées sont des polices système (Palatino Linotype, Segoe UI), aucune ressource externe n’est chargée. Les chiffres du joueur de démonstration (<code>Player528</code>) sont fictifs ; les noms, quêtes, PNJ, marchands, objets et coffres proviennent des fichiers de contenu du projet.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cat-section" aria-labelledby="cat-validation">
+        <h2 class="cat-title" id="cat-validation">Validation</h2>
+        <div class="panel glass ornate cat-panel">
+          <div class="panel-body">
+            <p class="cat-texte">Validation — Les 13 écrans et 63 états clés ont été rendus dans le navigateur à 1920×1080 et en format compact 854×480, avec captures 4K pour les écrans E1, E2, E5 et E8 ; chaque capture est produite avec <code>?capture=1</code> par Chrome/Edge headless local (Chromium) et listée dans <code>apercus/manifest.json</code> (126 PNG plein format/compact, 4 PNG 4K, 3 PNG de révélation pour les variantes supplémentaires, soit 133 PNG). Le navigateur n’est ni Ultralight ni Minecraft : polices, flou, animations et temps de chargement diffèrent du client en jeu. Le contrôle porte sur le rendu, la navigation, les états, les textes et le contrat <code>window.tideworn</code> v1.1 (compatible v1.0) ; il ne remplace pas un test en jeu avec un hôte Java/Ultralight réel, qui reste hors du périmètre de ce site.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="cat-foot">
+      <span class="foot-brand">Tideworn · <span class="foot-gold">WebGUI — Tous les menus</span> · 13 écrans · 63 états · 133 captures PNG</span>
+      <span class="foot-sep">·</span>
+      <span>Démonstration autonome — aucun serveur requis</span>
+    </footer>
+  </div>
+</body>
+</html>
