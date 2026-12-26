@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tideworn — E1 Menu · Le Seuil</title>
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <link rel="stylesheet" href="e1.css">
+  <script src="../shared/icons.js"></script>
+  <script src="../shared/data.js"></script>
+  <script src="../shared/bridge.js"></script>
+  <script src="e1.js" defer></script>
+</head>
+<body data-page="e1-menu" style="--accent:#6FD3FF">
+
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <div class="app e1-app">
+
+    <header class="topbar">
+      <a class="brand" href="../e1-menu/" data-screen="MAIN" aria-label="Tideworn — Menu">
+        <span class="brand-emblem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wave"/></svg></span>
+        <span class="brand-text">
+          <span class="brand-name">TIDEWORN</span>
+          <span class="brand-sub">Port des Marées</span>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="Navigation principale">
+        <a class="topnav-item est-actif" href="../e1-menu/" data-screen="MAIN" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><span class="nav-label">Menu</span></a>
+        <a class="topnav-item" href="../e2-personnage/" data-screen="CHARACTER"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-perso"/></svg><span class="nav-label">Personnage</span></a>
+        <a class="topnav-item" href="../e3-competences/" data-screen="SKILLS"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-comp"/></svg><span class="nav-label">Compétences</span></a>
+        <a class="topnav-item" href="../e4-argent/" data-screen="ECONOMY"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-argent"/></svg><span class="nav-label">Argent</span></a>
+        <a class="topnav-item" href="../e5-quetes/" data-screen="QUESTS"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-quete"/></svg><span class="nav-label">Quêtes</span></a>
+        <a class="topnav-item" href="../e6-equipement/" data-screen="GEAR"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-equip"/></svg><span class="nav-label">Équipement</span></a>
+        <a class="topnav-item" href="../e7-reglages/" data-screen="OPTIONS"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-reglages"/></svg><span class="nav-label">Réglages</span></a>
+        <a class="topnav-item" href="../e8-coffres/" data-screen="LOOTBOXES"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffre"/></svg><span class="nav-label">Coffres</span></a>
+        <a class="topnav-item" href="../inventaire/" data-screen="INVENTORY"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inventaire"/></svg><span class="nav-label">Inventaire</span></a>
+      </nav>
+      <div class="player-chip" aria-label="Profil du joueur">
+        <span class="avatar" id="chip-initial" aria-hidden="true">P</span>
+        <span class="who"><b id="chip-name">Player528</b><span id="chip-level">Niveau 24</span></span>
+        <span class="pill-coin" title="Pièces"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coin"/></svg><b id="chip-coins">12 850</b></span>
+        <span class="pill-wornium" title="Wornium"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wornium"/></svg><b id="chip-wornium">180</b></span>
+      </div>
+    </header>
+
+    <main id="contenu" class="contenu e1-main" tabindex="-1">
+
+      <p class="banner-offline glass" id="banner-offline" role="status" hidden>
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>
+        <span id="banner-offline-texte">Hors ligne — données de démonstration.</span>
+      </p>
+
+      <div class="e1-corps" id="e1-corps">
+
+        <section class="e1-hero" aria-label="Accueil">
+          <div class="e1-hero-intro anim-rise" style="--i:0">
+            <p class="sur-titre" id="e1-sur-titre">Tideworn · Port des Marées</p>
+            <h1 class="titre-ecran" id="e1-titre">Le Seuil</h1>
+            <p class="sous-titre" id="e1-sous-titre">Le port s’éveille sous les lanternes ; vos quêtes suivies et tous les écrans du port vous attendent.</p>
+            <div class="row-inline e1-hero-actions">
+              <button class="btn btn-or" id="btn-reprendre" type="button">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-compass"/></svg>
+                <span>Reprendre</span>
+              </button>
+              <button class="btn btn-ghost" id="btn-quitter" type="button">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>
+                <span>Quitter</span>
+              </button>
+              <a class="btn btn-ghost" id="lien-competences" href="../e3-competences/">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-comp"/></svg>
+                <span id="lien-competences-txt">Voir les compétences</span>
+              </a>
+            </div>
+            <p class="e1-session glass" id="e1-session">
+              <span class="e1-session-titre" id="player-titre">Veilleur du Seuil</span>
+              <span class="gauge gauge-xp gauge-mini" role="progressbar" id="e1-xp-gauge" aria-label="Expérience" aria-valuemin="0" aria-valuemax="5200" aria-valuenow="3420">
+                <span class="gauge-top"><span class="gauge-label">Expérience</span><span class="gauge-value" id="player-xp-text">3 420 / 5 200 XP</span></span>
+                <span class="gauge-track"><span class="gauge-fill" id="player-xp-fill" style="--v:0.658"></span></span>
+              </span>
+            </p>
+          </div>
+
+          <aside class="e1-quetes anim-rise" style="--i:1" aria-labelledby="e1-quetes-titre">
+            <div class="e1-quetes-tete">
+              <h2 class="panel-title" id="e1-quetes-titre">Quête suivie</h2>
+              <span class="panel-meta" id="e1-quetes-compteur">Quêtes suivies : 3 / 3</span>
+            </div>
+            <div id="e1-quetes-corps" aria-live="polite"></div>
+          </aside>
+        </section>
+
+        <section class="e1-portails" aria-labelledby="portails-titre">
+          <div class="e1-portails-tete">
+            <h2 class="panel-title" id="portails-titre">Entrées du menu</h2>
+            <span class="panel-meta">9 entrées · E1 à E8 + Écran E</span>
+          </div>
+          <div class="card-grid e1-grille">
+
+            <a class="card portal-card anim-rise" href="../e1-menu/" data-screen="MAIN" style="--accent:#6FD3FF; --accent-rgb:111,211,255; --i:2">
+              <span class="card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg></span>
+              <span class="card-corps">
+                <span class="card-kicker">E1</span>
+                <span class="card-title">Menu</span>
+                <span class="card-desc">Vue d’ensemble du port et raccourcis.</span>
+              </span>
+              <svg class="icon card-chevron" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+            </a>
+
+            <a class="card portal-card anim-rise" href="../e2-personnage/" data-screen="CHARACTER" style="--accent:#FF7A8A; --accent-rgb:255,122,138; --i:3">
+              <span class="card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-perso"/></svg></span>
+              <span class="card-corps">
+                <span class="card-kicker">E2</span>
+                <span class="card-title">Personnage</span>
+                <span class="card-desc">Identité, jauges, attributs et équipement porté.</span>
+              </span>
+              <svg class="icon card-chevron" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+            </a>
+
+            <a class="card portal-card anim-rise" href="../e3-competences/" data-screen="SKILLS" style="--accent:#5AE6B5; --accent-rgb:90,230,181; --i:4">
+              <span class="card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-comp"/></svg></span>
+              <span class="card-corps">
+                <span class="card-kicker">E3</span>
+                <span class="card-title">Compétences</span>
+                <span class="card-desc">Arbre de classe, nœuds et apprentissage des pouvoirs.</span>
+              </span>
+              <svg class="icon card-chevron" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+            </a>
+
+            <a class="card portal-card anim-rise" href="../e4-argent/" data-screen="ECONOMY" style="--accent:#C9D6E8; --accent-rgb:201,214,232; --i:5">
+              <span class="card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-argent"/></svg></span>
+              <span class="card-corps">
+                <span class="card-kicker">E4</span>
+                <span class="card-title">Argent</span>
+                <span class="card-desc">Pièces, Wornium, grades et caisses du port.</span>
+              </span>
+              <svg class="icon card-chevron" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+            </a>
+
+            <a class="card portal-card anim-rise" href="../e5-quetes/" data-screen="QUESTS" style="--accent:#3ED6D6; --accent-rgb:62,214,214; --i:6">
+              <span class="card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-quete"/></svg></span>
+              <span class="card-corps">
+                <span class="card-kicker">E5</span>
+                <span class="card-title">Quêtes</span>
+                <span class="card-desc">Journal, suivi et acceptation des quêtes.</span>
+              </span>
+              <svg class="icon card-chevron" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+            </a>
+
+            <a class="card portal-card anim-rise" href="../e6-equipement/" data-screen="GEAR" style="--accent:#8FB3FF; --accent-rgb:143,179,255; --i:7">
+              <span class="card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-equip"/></svg></span>
+              <span class="card-corps">
+                <span class="card-kicker">E6</span>
+                <span class="card-title">Équipement</span>
+                <span class="card-desc">Armes, armures et reliques portées.</span>
+              </span>
+              <svg class="icon card-chevron" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+            </a>
+
+            <a class="card portal-card anim-rise" href="../e7-reglages/" data-screen="OPTIONS" style="--accent:#A8B6C8; --accent-rgb:168,182,200; --i:8">
+              <span class="card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-reglages"/></svg></span>
+              <span class="card-corps">
+                <span class="card-kicker">E7</span>
+                <span class="card-title">Réglages</span>
+                <span class="card-desc">Affichage, audio et accessibilité.</span>
+              </span>
+              <svg class="icon card-chevron" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+            </a>
+
+            <a class="card portal-card anim-rise" href="../e8-coffres/" data-screen="LOOTBOXES" style="--accent:#FF9E6B; --accent-rgb:255,158,107; --i:9">
+              <span class="card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffre"/></svg></span>
+              <span class="card-corps">
+                <span class="card-kicker">E8</span>
+                <span class="card-title">Coffres</span>
+                <span class="card-desc">Coffres à butin et roulette des marées.</span>
+              </span>
+              <svg class="icon card-chevron" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+            </a>
+
+            <a class="card portal-card anim-rise" href="../inventaire/" data-screen="INVENTORY" style="--accent:#9BE4FF; --accent-rgb:155,228,255; --i:10">
+              <span class="card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inventaire"/></svg></span>
+              <span class="card-corps">
+                <span class="card-kicker">Écran E</span>
+                <span class="card-title">Inventaire · Écran E</span>
+                <span class="card-desc">Sac complet façon Minecraft, filtres et recherche.</span>
+              </span>
+              <svg class="icon card-chevron" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+            </a>
+
+          </div>
+        </section>
+
+      </div>
+
+      <section class="etat-indisponible glass ornate" id="etat-indisponible" hidden aria-labelledby="indispo-titre">
+        <span class="etat-indisponible-icone"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg></span>
+        <p class="etat-indisponible-texte" id="indispo-titre">Menu indisponible pour l’instant.</p>
+        <a class="btn btn-or" href="../e1-menu/">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg>
+          <span>Retour au menu</span>
+        </a>
+      </section>
+
+    </main>
+
+    <footer class="hub-foot e1-foot">
+      <span class="foot-brand">Tideworn · <span class="foot-gold">WebGUI</span> · 9 entrées</span>
+      <span class="foot-keys"><kbd>Échap</kbd> Fermer <span class="foot-sep">·</span> <kbd>Entrée</kbd> Sélectionner</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
