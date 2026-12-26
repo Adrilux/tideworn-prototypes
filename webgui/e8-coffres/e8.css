@@ -953,78 +953,159 @@
   }
 }
 
+/* ?scale=2 (3840×2160 = layout logique 1920×1080 ×2) : même budget vertical que 1920 pour tenir sans débordement. */
+
+html.scale-2 .e8-app {
+  height: 100vh;
+  overflow: hidden;
+}
+
+html.scale-2 .e8-main {
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: clamp(7px, 0.9vh, 11px);
+}
+
+html.scale-2 .e8-corps {
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: clamp(7px, 0.9vh, 11px);
+}
+
+html.scale-2 .e8-main .page-head,
+html.scale-2 .e8-barre-wornium,
+html.scale-2 .e8-section {
+  flex: none;
+}
+
+html.scale-2 .e8-section {
+  gap: clamp(5px, 0.7vh, 8px);
+}
+
+html.scale-2 .e8-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+html.scale-2 .e8-detail,
+html.scale-2 .e8-journal {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+html.scale-2 .e8-detail .panel-head,
+html.scale-2 .e8-detail .panel-foot,
+html.scale-2 .e8-journal .panel-head {
+  flex: none;
+}
+
+html.scale-2 .e8-detail .panel-body,
+html.scale-2 .e8-journal .panel-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
 html.scale-2 .card.e8-variante {
-  gap: 7px;
-  padding: 15px 16px;
+  gap: clamp(4px, 0.5vh, 6px);
+  padding: 12px 16px;
 }
 
 html.scale-2 .e8-variante .card-icon {
-  width: 44px;
+  width: 40px;
 }
 
 html.scale-2 .e8-variante .card-title {
-  font-size: 22px;
+  font-size: 20px;
 }
 
 html.scale-2 .e8-variante .card-desc {
-  font-size: 14px;
+  font-size: 13px;
+  line-height: 1.28;
 }
 
 html.scale-2 .e8-prev li {
-  font-size: 13.5px;
-  line-height: 1.55;
+  font-size: 12.6px;
+  line-height: 1.45;
 }
 
 html.scale-2 .e8-var-prix {
-  font-size: 14px;
+  font-size: 13.5px;
 }
 
 html.scale-2 .e8-var-pied .btn {
-  min-height: 36px;
-  padding: 6px 14px;
-  font-size: 14px;
+  min-height: 32px;
+  padding: 5px 14px;
+  font-size: 13px;
+}
+
+html.scale-2 .e8-var-lock {
+  padding: 7px 12px;
+  font-size: 12.5px;
 }
 
 html.scale-2 .e8-detail .panel-head,
 html.scale-2 .e8-journal .panel-head {
-  padding: 12px 18px;
+  padding: 7px 18px;
 }
 
 html.scale-2 .e8-detail .panel-body {
-  padding: 14px 18px;
-  gap: 12px;
+  padding: 9px 18px;
+  gap: clamp(7px, 0.9vh, 10px);
+}
+
+html.scale-2 .e8-detail-emblem {
+  width: clamp(38px, 2.7vw, 48px);
 }
 
 html.scale-2 .e8-detail-nom {
-  font-size: 27px;
+  font-size: 26px;
 }
 
 html.scale-2 .e8-detail-desc {
-  font-size: 14.5px;
+  font-size: 14px;
 }
 
 html.scale-2 .e8-chances-titre,
 html.scale-2 .e8-legende-item {
-  font-size: 13.5px;
+  font-size: 13px;
 }
 
 html.scale-2 .e8-chance-bar {
-  height: 13px;
+  height: 12px;
+}
+
+html.scale-2 .e8-loot thead th {
+  padding: 5px 11px;
+  font-size: 11.5px;
 }
 
 html.scale-2 .e8-loot tbody td {
-  padding: 8px 11px;
-  font-size: 14.5px;
+  padding: 4px 11px;
+  font-size: 13.5px;
+}
+
+html.scale-2 .e8-detail-pied {
+  padding: 7px 18px;
 }
 
 html.scale-2 .e8-detail-solde,
 html.scale-2 .e8-btn-ouvrir {
-  font-size: 14.5px;
+  font-size: 13.5px;
+}
+
+html.scale-2 .e8-journal .panel-body {
+  padding: 9px 18px;
 }
 
 html.scale-2 .e8-journal-row {
-  min-height: 42px;
-  padding: 8px 12px;
+  min-height: 36px;
+  padding: 6px 12px;
 }
 
 /* ---------- Mouvement réduit : aucun déplacement ni transition ---------- */
