@@ -363,10 +363,19 @@ html.e7-contraste .e7-pv-row {
     gap: 5px;
   }
 
+  .e7-tabs {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    border-radius: 16px;
+    gap: 4px;
+  }
+
   .e7-tabs .tab {
+    flex: 0 0 auto;
     padding: 3px 9px;
     min-height: 28px;
     gap: 4px;
+    white-space: nowrap;
   }
 
   .e7-row {
