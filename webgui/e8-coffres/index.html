@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tideworn — E8 Coffres · Butin du port</title>
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <link rel="stylesheet" href="e8.css">
+  <script src="../shared/icons.js"></script>
+  <script src="../shared/data.js"></script>
+  <script src="../shared/bridge.js"></script>
+  <script src="e8.js" defer></script>
+</head>
+<body data-page="e8-coffres" style="--accent:#FF9E6B">
+
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <div class="app e8-app">
+
+    <header class="topbar">
+      <a class="brand" href="../e1-menu/" data-screen="MAIN" aria-label="Tideworn — Menu">
+        <span class="brand-emblem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wave"/></svg></span>
+        <span class="brand-text">
+          <span class="brand-name">TIDEWORN</span>
+          <span class="brand-sub">Port des Marées</span>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="Navigation principale">
+        <a class="topnav-item" href="../e1-menu/" data-screen="MAIN"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><span class="nav-label">Menu</span></a>
+        <a class="topnav-item" href="../e2-personnage/" data-screen="CHARACTER"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-perso"/></svg><span class="nav-label">Personnage</span></a>
+        <a class="topnav-item" href="../e3-competences/" data-screen="SKILLS"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-comp"/></svg><span class="nav-label">Compétences</span></a>
+        <a class="topnav-item" href="../e4-argent/" data-screen="ECONOMY"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-argent"/></svg><span class="nav-label">Argent</span></a>
+        <a class="topnav-item" href="../e5-quetes/" data-screen="QUESTS"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-quete"/></svg><span class="nav-label">Quêtes</span></a>
+        <a class="topnav-item" href="../e6-equipement/" data-screen="GEAR"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-equip"/></svg><span class="nav-label">Équipement</span></a>
+        <a class="topnav-item" href="../e7-reglages/" data-screen="OPTIONS"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-reglages"/></svg><span class="nav-label">Réglages</span></a>
+        <a class="topnav-item est-actif" href="../e8-coffres/" data-screen="LOOTBOXES" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffre"/></svg><span class="nav-label">Coffres</span></a>
+        <a class="topnav-item" href="../inventaire/" data-screen="INVENTORY"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inventaire"/></svg><span class="nav-label">Inventaire</span></a>
+      </nav>
+      <div class="player-chip" aria-label="Profil du joueur">
+        <span class="avatar" id="chip-initial" aria-hidden="true">P</span>
+        <span class="who"><b id="chip-name">Player528</b><span id="chip-level">Niveau 24</span></span>
+        <span class="pill-coin" title="Pièces"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coin"/></svg><b id="chip-coins">12 850</b></span>
+        <span class="pill-wornium" title="Wornium"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wornium"/></svg><b id="chip-wornium">180</b></span>
+      </div>
+    </header>
+
+    <main id="contenu" class="contenu e8-main" tabindex="-1">
+
+      <div id="e8-corps" class="e8-corps">
+
+        <header class="page-head">
+          <span class="page-head-icone"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffre"/></svg></span>
+          <p class="sur-titre" id="e8-sur-titre">Butin du port · E8</p>
+          <h1 class="titre-ecran" id="e8-titre">Coffres à butin</h1>
+          <p class="sous-titre" id="e8-sous-titre">Quatre coffres scellés à ouvrir avec du Wornium&nbsp;: butin, chances et raretés.</p>
+          <span class="liseret-accent"></span>
+        </header>
+
+        <section class="e8-barre-wornium" aria-label="Solde en Wornium">
+          <span class="pill-wornium e8-pill-wornium" title="Wornium">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wornium"/></svg>
+            <b id="e8-solde-wornium">180</b>
+            <span class="e8-pill-unite" id="e8-solde-unite">Wornium</span>
+          </span>
+          <span class="e8-aide tooltip-anchor">
+            <button type="button" class="e8-aide-lien" id="e8-aide-wornium" aria-describedby="e8-tip-wornium" aria-expanded="false">Comment obtenir du Wornium&nbsp;?</button>
+            <span class="tooltip" role="tooltip" id="e8-tip-wornium">En démonstration, le solde de Wornium est fixé à 180. En jeu, ce sont les lots «&nbsp;Wornium bonus&nbsp;» des coffres des abysses (+5) et de la marée noire (+10) qui en rendent.</span>
+          </span>
+        </section>
+
+        <section class="e8-section" aria-labelledby="e8-variantes-titre">
+          <div class="e8-section-head">
+            <h2 class="e8-section-titre" id="e8-variantes-titre">Variantes de coffres</h2>
+            <p class="e8-section-aide" id="e8-variantes-aide">Choisissez une variante pour afficher son contenu complet. Flèches pour parcourir, Entrée pour sélectionner.</p>
+          </div>
+          <div class="card-grid e8-variantes" id="e8-variantes" role="group" aria-labelledby="e8-variantes-titre"></div>
+          <div class="etat-vide e8-vide" id="e8-variantes-vide" hidden></div>
+        </section>
+
+        <div class="page-grid e8-grid">
+
+          <section class="panel glass ornate e8-detail" id="e8-detail" aria-labelledby="e8-detail-titre">
+            <div class="panel-head">
+              <h2 class="panel-title" id="e8-detail-titre">Contenu du coffre</h2>
+              <span class="panel-meta" id="e8-detail-meta"></span>
+            </div>
+            <div class="panel-body">
+              <div class="e8-detail-tete">
+                <span class="e8-detail-emblem" id="e8-detail-emblem" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffre"/></svg></span>
+                <div class="e8-detail-titre-groupe">
+                  <h3 class="e8-detail-nom" id="e8-detail-nom">Coffre d’écume</h3>
+                  <p class="e8-detail-desc" id="e8-detail-desc"></p>
+                </div>
+                <div class="e8-detail-cote">
+                  <span class="badge r-common" id="e8-detail-rarete">Commun</span>
+                  <span class="pill-wornium e8-var-prix" title="Wornium">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wornium"/></svg>
+                    <b id="e8-detail-prix">10</b>
+                    <span class="e8-pill-unite" id="e8-detail-prix-unite">Wornium</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="e8-chances">
+                <div class="e8-chances-tete">
+                  <p class="e8-chances-titre" id="e8-chances-titre">Chances par rareté</p>
+                  <span class="e8-chances-note" id="e8-chances-note">poids réels normalisés</span>
+                </div>
+                <div class="chance-bar e8-chance-bar" id="e8-chance-bar" role="img" aria-label="Chances par rareté"></div>
+                <ul class="e8-legende" id="e8-chance-legende" aria-label="Légende des chances"></ul>
+              </div>
+
+              <div class="scroll e8-table-scroll">
+                <table class="table-mmo e8-loot" id="e8-loot-table">
+                  <caption class="sr-only" id="e8-loot-caption">Contenu complet du coffre</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" id="e8-th-item">Objet</th>
+                      <th scope="col" id="e8-th-rarete">Rareté</th>
+                      <th scope="col" class="cell-num" id="e8-th-chance">Chance</th>
+                      <th scope="col" id="e8-th-desc">Description</th>
+                    </tr>
+                  </thead>
+                  <tbody id="e8-loot-body"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="panel-foot e8-detail-pied">
+              <div class="e8-detail-pied-infos">
+                <span class="e8-detail-solde" id="e8-detail-solde">Solde&nbsp;: 180 Wornium</span>
+                <span class="e8-detail-note" id="e8-detail-note">Tirage réalisé par le serveur</span>
+                <span class="badge is-locked e8-lock-badge" id="e8-detail-lock" hidden>
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>
+                  <span id="e8-detail-lock-txt">Wornium insuffisant</span>
+                </span>
+              </div>
+              <a class="btn btn-or btn-compact e8-btn-ouvrir" id="e8-ouvrir" href="../coffres/index.html?variant=ecume">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffre"/></svg>
+                <span id="e8-ouvrir-txt">Ouvrir</span>
+              </a>
+            </div>
+          </section>
+
+          <section class="panel glass ornate e8-journal" id="e8-journal" aria-labelledby="e8-journal-titre">
+            <div class="panel-head">
+              <h2 class="panel-title" id="e8-journal-titre">Journal des ouvertures</h2>
+              <span class="panel-meta" id="e8-journal-meta">0 ouverture</span>
+            </div>
+            <div class="panel-body">
+              <div class="list e8-journal-liste" id="e8-journal-liste"></div>
+              <div class="etat-vide e8-journal-vide" id="e8-journal-vide" hidden></div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+      <section class="etat-indisponible glass ornate" id="etat-indisponible" hidden aria-labelledby="indispo-titre">
+        <span class="etat-indisponible-icone"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg></span>
+        <p class="etat-indisponible-texte" id="indispo-titre">Menu indisponible pour l’instant.</p>
+        <a class="btn btn-or" href="../e1-menu/">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg>
+          <span id="e8-indispo-retour">Retour au menu</span>
+        </a>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
