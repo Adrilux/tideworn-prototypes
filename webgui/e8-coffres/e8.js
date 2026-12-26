@@ -68,6 +68,14 @@
     if (node) node.textContent = text == null ? '' : String(text);
   }
 
+  /* Note de tirage honnête : tirage serveur avec hôte, simulation locale en démo. */
+  var NOTE_DEMO = 'Tirage déterministe de démonstration';
+  function noteTirage() {
+    return tw && typeof tw.hasHost === 'function' && tw.hasHost()
+      ? t('tideworn.lootbox.simulated_note')
+      : NOTE_DEMO;
+  }
+
   function raretesValides(r) {
     return RARETES.indexOf(r) !== -1 ? r : 'common';
   }
@@ -462,7 +470,7 @@
     if (soldeEl) {
       soldeEl.textContent = t('tideworn.book.character.balance') + '\u00A0: ' + fmt(solde) + '\u00A0' + t('ui.common.wornium');
     }
-    setText('e8-detail-note', t('tideworn.lootbox.simulated_note'));
+    setText('e8-detail-note', noteTirage());
 
     var lock = byId('e8-detail-lock');
     setText('e8-detail-lock-txt', t('tideworn.lootbox.insufficient'));
@@ -585,7 +593,7 @@
     setText('e8-variantes-titre', t('tideworn.lootbox.variants.title'));
     setText('e8-variantes-aide', t('tideworn.lootbox.variants.hint'));
     setText('e8-detail-titre', t('tideworn.lootbox.detail.title'));
-    setText('e8-detail-note', t('tideworn.lootbox.simulated_note'));
+    setText('e8-detail-note', noteTirage());
     setText('e8-loot-caption', t('tideworn.lootbox.table.caption'));
     setText('e8-th-item', t('tideworn.lootbox.table.item'));
     setText('e8-th-rarete', t('tideworn.lootbox.table.rarity'));
