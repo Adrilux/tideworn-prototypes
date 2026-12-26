@@ -1,0 +1,435 @@
+/* E1 — Menu (Le Seuil) · accent #6FD3FF · base POC hub adaptée */
+
+.e1-app {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.e1-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1vh, 14px);
+}
+
+.banner-offline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 158, 107, 0.5);
+  color: #ffeadf;
+  background: rgba(80, 36, 14, 0.62);
+  font-size: clamp(11.5px, 0.82vw, 14px);
+  font-weight: 600;
+}
+
+.banner-offline .icon {
+  width: 18px;
+  height: 18px;
+  color: #ffb88c;
+}
+
+.banner-offline[hidden] {
+  display: none;
+}
+
+.e1-corps {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(10px, 1.2vh, 16px);
+}
+
+.e1-corps[hidden] {
+  display: none;
+}
+
+/* ---------- Héro ---------- */
+
+.e1-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: clamp(12px, 1.3vw, 22px);
+  align-items: stretch;
+}
+
+.e1-hero-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(6px, 0.7vh, 10px);
+  min-width: 0;
+}
+
+.e1-hero-intro .titre-ecran {
+  font-size: clamp(30px, 3vw, 58px);
+  letter-spacing: 0.02em;
+  color: var(--neige);
+  text-shadow: 0 3px 24px rgba(111, 211, 255, 0.18);
+}
+
+.e1-hero-actions {
+  margin-top: clamp(2px, 0.4vh, 6px);
+}
+
+.e1-session {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1vw, 16px);
+  margin: 2px 0 0;
+  padding: 8px 14px;
+  border-radius: var(--rayon);
+  border: 1px solid var(--verre-bord);
+}
+
+.e1-session-titre {
+  flex: none;
+  font-family: var(--police-titre);
+  font-size: clamp(12.5px, 0.9vw, 15.5px);
+  color: var(--or-clair);
+  letter-spacing: 0.04em;
+}
+
+.e1-session .gauge {
+  flex: 1;
+  min-width: 0;
+}
+
+.e1-session .gauge-top {
+  margin-bottom: 1px;
+}
+
+/* ---------- Colonne quête suivie ---------- */
+
+.e1-quetes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.e1-quetes-tete {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.e1-quetes-corps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+.e1-quetes .quest-card {
+  padding: clamp(10px, 0.9vw, 16px);
+  gap: 6px;
+}
+
+.e1-quetes .quest-title {
+  font-size: clamp(16px, 1.15vw, 22px);
+}
+
+.e1-quetes .quest-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.e1-quetes .quest-title a:hover,
+.e1-quetes .quest-title a:focus-visible {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.e1-quetes .quest-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.e1-suivies {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.e1-suivies .list-row {
+  padding: 5px 10px;
+  min-height: 36px;
+}
+
+.e1-suivies .row-titre {
+  font-size: clamp(11.5px, 0.8vw, 14px);
+}
+
+.e1-suivies .btn {
+  padding: 3px 10px;
+  font-size: clamp(10.5px, 0.72vw, 12.5px);
+  min-height: 28px;
+}
+
+.e1-quetes .etat-vide {
+  padding: 16px 14px;
+}
+
+/* ---------- Portails ---------- */
+
+.e1-portails {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+.e1-portails-tete {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.e1-grille {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 0.8vw, 14px);
+}
+
+.e1-grille .card.portal-card {
+  min-height: clamp(74px, 8.5vh, 104px);
+  padding: clamp(9px, 0.8vw, 14px) clamp(10px, 0.9vw, 16px);
+}
+
+.e1-grille .card.portal-card:last-child {
+  grid-column: span 2;
+}
+
+.e1-grille .card-kicker {
+  letter-spacing: 0.14em;
+}
+
+.e1-grille .card-title {
+  font-size: clamp(14.5px, 1vw, 19px);
+}
+
+.e1-grille .card-desc {
+  font-size: clamp(10.5px, 0.72vw, 13px);
+}
+
+/* ---------- Pied ---------- */
+
+.hub-foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding: clamp(6px, 0.8vh, 12px) clamp(16px, 2.3vw, 46px);
+  font-size: clamp(10.5px, 0.72vw, 12.5px);
+  color: var(--texte-attenue);
+}
+
+.foot-gold {
+  color: var(--or-clair);
+}
+
+.foot-sep {
+  margin-inline: 4px;
+  opacity: 0.6;
+}
+
+/* ---------- États indisponible / hors ligne ---------- */
+
+.etat-indisponible[hidden] {
+  display: none;
+}
+
+.e1-main.is-offline .card.portal-card {
+  cursor: not-allowed;
+}
+
+/* ---------- Compact 854×480 ---------- */
+
+@media (max-width: 1040px), (max-height: 640px) {
+  .e1-app {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .e1-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .e1-hero-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "titre actions"
+      "sous session";
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 4px;
+  }
+
+  .e1-hero-intro .sur-titre {
+    display: none;
+  }
+
+  .e1-hero-intro .titre-ecran {
+    grid-area: titre;
+    font-size: 22px;
+  }
+
+  .e1-hero-actions {
+    grid-area: actions;
+    margin: 0;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .e1-hero-actions #lien-competences {
+    display: none;
+  }
+
+  .e1-hero-intro .sous-titre {
+    grid-area: sous;
+    font-size: 11px;
+    line-height: 1.3;
+    max-width: none;
+  }
+
+  .e1-session {
+    grid-area: session;
+    padding: 4px 8px;
+    gap: 8px;
+  }
+
+  .e1-session-titre {
+    display: none;
+  }
+
+  .e1-quetes .quest-desc,
+  .e1-quetes .e1-suivies {
+    display: none;
+  }
+
+  .e1-quetes {
+    max-height: 168px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+  }
+
+  .e1-quetes-corps {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .e1-quetes .quest-card {
+    min-width: 78vw;
+    flex: none;
+  }
+
+  .e1-grille {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .e1-grille .card.portal-card {
+    min-height: 56px;
+    padding: 6px 8px;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .e1-grille .card.portal-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .e1-grille .card-chevron {
+    display: none;
+  }
+
+  .e1-grille .card-title {
+    font-size: 12.5px;
+  }
+
+  .e1-corps {
+    grid-template-rows: auto auto;
+  }
+
+  .e1-portails {
+    overflow: visible;
+  }
+
+  .hub-foot {
+    padding: 6px 10px;
+  }
+
+  .e1-foot .foot-keys {
+    display: none;
+  }
+}
+
+/* ---------- 4K / ?scale=2 ---------- */
+
+@media (min-width: 2560px) {
+  .e1-hero-intro .titre-ecran {
+    font-size: 68px;
+  }
+
+  .e1-grille {
+    gap: 18px;
+  }
+
+  .e1-grille .card.portal-card {
+    min-height: 128px;
+    padding: 18px 22px;
+  }
+
+  .e1-grille .card-title {
+    font-size: 23px;
+  }
+
+  .e1-grille .card-desc {
+    font-size: 15.5px;
+  }
+
+  .e1-quetes .quest-title {
+    font-size: 27px;
+  }
+}
+
+html.scale-2 .e1-hero-intro .titre-ecran {
+  font-size: 68px;
+}
+
+html.scale-2 .e1-grille {
+  gap: 18px;
+}
+
+html.scale-2 .e1-grille .card.portal-card {
+  min-height: 128px;
+  padding: 18px 22px;
+}
+
+html.scale-2 .e1-grille .card-title {
+  font-size: 23px;
+}
+
+html.scale-2 .e1-grille .card-desc {
+  font-size: 15.5px;
+}
+
+html.scale-2 .e1-quetes .quest-title {
+  font-size: 27px;
+}
