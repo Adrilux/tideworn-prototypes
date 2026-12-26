@@ -192,8 +192,11 @@
       tx += Math.min(x, y);
       ty += y;
     }
-    var ratio = ty > 0 ? Math.max(0, Math.min(1, tx / ty)) : (isReady(q) || (q && q.etat === 'terminee') ? 1 : 0);
-    if (q && q.etat === 'terminee') ratio = 1;
+    var ratio = ty > 0 ? Math.max(0, Math.min(1, tx / ty)) : (isReady(q) ? 1 : 0);
+    if (q && q.etat === 'terminee') {
+      /* Quête terminée : l'objectif est accompli même si la donnée de démo ne porte pas x = y. */
+      return { x: ty, y: ty, ratio: 1 };
+    }
     return { x: tx, y: ty, ratio: ratio };
   }
   function etatLabel(q) {
@@ -338,9 +341,10 @@
     }
     return b;
   }
-  function buildObjective(o, full) {
+  function buildObjective(o, full, terminee) {
     var x = Number(o && o.x) || 0;
     var y = Number(o && o.y) || 0;
+    if (terminee && y > 0) x = y;
     var done = y > 0 && x >= y;
     var denom = y > 0 ? y : 1;
     var ratio = Math.max(0, Math.min(1, x / denom));
@@ -475,7 +479,7 @@
 
     var objs = el('div', 'quest-objective');
     var ol = q.objectifs || [];
-    for (var i = 0; i < ol.length; i++) objs.appendChild(buildObjective(ol[i], false));
+    for (var i = 0; i < ol.length; i++) objs.appendChild(buildObjective(ol[i], false, q.etat === 'terminee'));
     if (!ol.length) objs.appendChild(el('span', 'row-desc', '—'));
     card.appendChild(objs);
 
@@ -590,7 +594,7 @@
     secObj.appendChild(hObj);
     var objsWrap = el('div', 'e5-objectifs');
     var ol = q.objectifs || [];
-    for (var i = 0; i < ol.length; i++) objsWrap.appendChild(buildObjective(ol[i], true));
+    for (var i = 0; i < ol.length; i++) objsWrap.appendChild(buildObjective(ol[i], true, q.etat === 'terminee'));
     if (!ol.length) objsWrap.appendChild(el('p', 'e5-prereq-vide', '—'));
     secObj.appendChild(objsWrap);
     body.appendChild(secObj);
