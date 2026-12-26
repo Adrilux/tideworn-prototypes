@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tideworn — E7 Réglages · Préférences</title>
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <link rel="stylesheet" href="e7.css">
+  <script src="../shared/icons.js"></script>
+  <script src="../shared/data.js"></script>
+  <script src="../shared/bridge.js"></script>
+  <script src="e7.js" defer></script>
+</head>
+<body data-page="e7-reglages" style="--accent:#A8B6C8">
+
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <div class="app e7-app">
+
+    <header class="topbar">
+      <a class="brand" href="../e1-menu/" data-screen="MAIN" aria-label="Tideworn — Menu">
+        <span class="brand-emblem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wave"/></svg></span>
+        <span class="brand-text">
+          <span class="brand-name">TIDEWORN</span>
+          <span class="brand-sub">Port des Marées</span>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="Navigation principale">
+        <a class="topnav-item" href="../e1-menu/" data-screen="MAIN"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><span class="nav-label">Menu</span></a>
+        <a class="topnav-item" href="../e2-personnage/" data-screen="CHARACTER"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-perso"/></svg><span class="nav-label">Personnage</span></a>
+        <a class="topnav-item" href="../e3-competences/" data-screen="SKILLS"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-comp"/></svg><span class="nav-label">Compétences</span></a>
+        <a class="topnav-item" href="../e4-argent/" data-screen="ECONOMY"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-argent"/></svg><span class="nav-label">Argent</span></a>
+        <a class="topnav-item" href="../e5-quetes/" data-screen="QUESTS"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-quete"/></svg><span class="nav-label">Quêtes</span></a>
+        <a class="topnav-item" href="../e6-equipement/" data-screen="GEAR"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-equip"/></svg><span class="nav-label">Équipement</span></a>
+        <a class="topnav-item est-actif" href="../e7-reglages/" data-screen="OPTIONS" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-reglages"/></svg><span class="nav-label">Réglages</span></a>
+        <a class="topnav-item" href="../e8-coffres/" data-screen="LOOTBOXES"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffre"/></svg><span class="nav-label">Coffres</span></a>
+        <a class="topnav-item" href="../inventaire/" data-screen="INVENTORY"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inventaire"/></svg><span class="nav-label">Inventaire</span></a>
+      </nav>
+      <div class="player-chip" aria-label="Profil du joueur">
+        <span class="avatar" id="chip-initial" aria-hidden="true">P</span>
+        <span class="who"><b id="chip-name">Player528</b><span id="chip-level">Niveau 24</span></span>
+        <span class="pill-coin" title="Pièces"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coin"/></svg><b id="chip-coins">12 850</b></span>
+        <span class="pill-wornium" title="Wornium"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wornium"/></svg><b id="chip-wornium">180</b></span>
+      </div>
+    </header>
+
+    <main id="contenu" class="contenu e7-main" tabindex="-1">
+
+      <div id="e7-corps" class="stack e7-corps">
+
+        <header class="page-head">
+          <span class="page-head-icone"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-reglages"/></svg></span>
+          <p class="sur-titre">Réglages · E7</p>
+          <h1 class="titre-ecran" id="e7-titre">Réglages</h1>
+          <p class="sous-titre" id="e7-sous-titre">Préférences client : audio, graphismes, contrôles, interface et accessibilité.</p>
+          <span class="liseret-accent"></span>
+        </header>
+
+        <div class="page-grid e7-grid">
+
+          <section class="panel glass ornate e7-panel" aria-labelledby="e7-panel-titre">
+            <div class="panel-head e7-panel-head">
+              <div class="e7-panel-head-top">
+                <h2 class="panel-title" id="e7-panel-titre">Préférences</h2>
+                <div class="e7-head-etats">
+                  <span class="badge e7-badge-anim" id="e7-badge-anim" hidden>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
+                    <span>Animations réduites</span>
+                  </span>
+                  <span class="badge e7-badge-modifie" id="e7-badge-modifie" hidden>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>
+                    <span>Modifié — non appliqué</span>
+                  </span>
+                </div>
+              </div>
+              <div class="tabs e7-tabs" id="e7-tabs" role="tablist" aria-label="Catégories de réglages">
+                <button class="tab est-actif" id="e7-tab-audio" type="button" role="tab" aria-selected="true" aria-controls="e7-panel-audio" data-tab="audio" tabindex="0">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sliders"/></svg>
+                  <span>Audio</span>
+                </button>
+                <button class="tab" id="e7-tab-graphismes" type="button" role="tab" aria-selected="false" aria-controls="e7-panel-graphismes" data-tab="graphismes" tabindex="-1">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
+                  <span>Graphismes</span>
+                </button>
+                <button class="tab" id="e7-tab-controles" type="button" role="tab" aria-selected="false" aria-controls="e7-panel-controles" data-tab="controles" tabindex="-1">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-comp"/></svg>
+                  <span>Contrôles</span>
+                </button>
+                <button class="tab" id="e7-tab-hud" type="button" role="tab" aria-selected="false" aria-controls="e7-panel-hud" data-tab="hud" tabindex="-1">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-scroll"/></svg>
+                  <span>HUD</span>
+                </button>
+                <button class="tab" id="e7-tab-langue" type="button" role="tab" aria-selected="false" aria-controls="e7-panel-langue" data-tab="langue" tabindex="-1">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pnj"/></svg>
+                  <span>Langue</span>
+                </button>
+                <button class="tab" id="e7-tab-accessibilite" type="button" role="tab" aria-selected="false" aria-controls="e7-panel-accessibilite" data-tab="accessibilite" tabindex="-1">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-user"/></svg>
+                  <span>Accessibilité</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="panel-body e7-panel-body">
+
+              <!-- Audio -->
+              <div class="tab-panel e7-tab-panel" id="e7-panel-audio" role="tabpanel" aria-labelledby="e7-tab-audio">
+                <div class="e7-row" data-key="volumeMaitre">
+                  <div class="e7-row-head">
+                    <label class="e7-row-label" for="e7-volumeMaitre">Maître</label>
+                    <output class="slider-val e7-out" id="e7-out-volumeMaitre" for="e7-volumeMaitre">100&nbsp;%</output>
+                  </div>
+                  <input class="slider e7-slider" type="range" id="e7-volumeMaitre" min="0" max="100" step="1" value="100" data-setting="volumeMaitre" data-kind="range" data-unit="%">
+                </div>
+                <div class="e7-row" data-key="volumeMusique">
+                  <div class="e7-row-head">
+                    <label class="e7-row-label" for="e7-volumeMusique">Musique</label>
+                    <output class="slider-val e7-out" id="e7-out-volumeMusique" for="e7-volumeMusique">70&nbsp;%</output>
+                  </div>
+                  <input class="slider e7-slider" type="range" id="e7-volumeMusique" min="0" max="100" step="1" value="70" data-setting="volumeMusique" data-kind="range" data-unit="%">
+                </div>
+                <div class="e7-row" data-key="volumeEffets">
+                  <div class="e7-row-head">
+                    <label class="e7-row-label" for="e7-volumeEffets">Effets sonores</label>
+                    <output class="slider-val e7-out" id="e7-out-volumeEffets" for="e7-volumeEffets">80&nbsp;%</output>
+                  </div>
+                  <input class="slider e7-slider" type="range" id="e7-volumeEffets" min="0" max="100" step="1" value="80" data-setting="volumeEffets" data-kind="range" data-unit="%">
+                </div>
+                <div class="e7-row" data-key="volumeAmbiance">
+                  <div class="e7-row-head">
+                    <label class="e7-row-label" for="e7-volumeAmbiance">Ambiance</label>
+                    <output class="slider-val e7-out" id="e7-out-volumeAmbiance" for="e7-volumeAmbiance">60&nbsp;%</output>
+                  </div>
+                  <input class="slider e7-slider" type="range" id="e7-volumeAmbiance" min="0" max="100" step="1" value="60" data-setting="volumeAmbiance" data-kind="range" data-unit="%">
+                </div>
+                <div class="e7-row e7-row-inline" data-key="mute">
+                  <div class="e7-row-texte">
+                    <label class="e7-row-label" for="e7-mute">Couper le son</label>
+                    <span class="e7-row-desc">Met tous les volumes en sourdine jusqu’à la prochaine activation.</span>
+                  </div>
+                  <label class="toggle e7-toggle">
+                    <input type="checkbox" role="switch" id="e7-mute" data-setting="mute" data-kind="switch" aria-checked="false">
+                    <span class="toggle-piste" aria-hidden="true"></span>
+                    <span class="toggle-etat" id="e7-etat-mute">Désactivé</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Graphismes -->
+              <div class="tab-panel e7-tab-panel" id="e7-panel-graphismes" role="tabpanel" aria-labelledby="e7-tab-graphismes" hidden>
+                <div class="e7-row e7-row-inline" data-key="qualiteGraphismes">
+                  <div class="e7-row-texte">
+                    <label class="e7-row-label" for="e7-qualiteGraphismes">Qualité graphique</label>
+                    <span class="e7-row-desc">Niveau de détail des ombres, de l’eau et des effets.</span>
+                  </div>
+                  <span class="e7-select-wrap">
+                    <select class="e7-select" id="e7-qualiteGraphismes" data-setting="qualiteGraphismes" data-kind="select">
+                      <option value="faible">Faible</option>
+                      <option value="moyen">Moyen</option>
+                      <option value="eleve" selected>Élevé</option>
+                    </select>
+                    <span class="e7-select-caret" aria-hidden="true">▾</span>
+                  </span>
+                </div>
+                <div class="e7-row" data-key="distanceRendu">
+                  <div class="e7-row-head">
+                    <label class="e7-row-label" for="e7-distanceRendu">Distance de rendu</label>
+                    <output class="slider-val e7-out" id="e7-out-distanceRendu" for="e7-distanceRendu">8&nbsp;chunks</output>
+                  </div>
+                  <input class="slider e7-slider" type="range" id="e7-distanceRendu" min="4" max="16" step="1" value="8" data-setting="distanceRendu" data-kind="range" data-unit="chunks">
+                </div>
+                <div class="e7-row e7-row-inline" data-key="limiteurFps">
+                  <div class="e7-row-texte">
+                    <label class="e7-row-label" for="e7-limiteurFps">Limiter à 60 images/s</label>
+                    <span class="e7-row-desc">Plafonne la fréquence d’affichage à 60 FPS pour économiser la batterie.</span>
+                  </div>
+                  <label class="toggle e7-toggle">
+                    <input type="checkbox" role="switch" id="e7-limiteurFps" data-setting="limiteurFps" data-kind="switch" aria-checked="true" checked>
+                    <span class="toggle-piste" aria-hidden="true"></span>
+                    <span class="toggle-etat" id="e7-etat-limiteurFps">Activé</span>
+                  </label>
+                </div>
+                <div class="e7-row" data-key="particules">
+                  <div class="e7-row-head">
+                    <label class="e7-row-label" for="e7-particules">Particules</label>
+                    <output class="slider-val e7-out" id="e7-out-particules" for="e7-particules">100&nbsp;%</output>
+                  </div>
+                  <input class="slider e7-slider" type="range" id="e7-particules" min="0" max="100" step="5" value="100" data-setting="particules" data-kind="range" data-unit="%">
+                </div>
+              </div>
+
+              <!-- Contrôles -->
+              <div class="tab-panel e7-tab-panel" id="e7-panel-controles" role="tabpanel" aria-labelledby="e7-tab-controles" hidden>
+                <div class="e7-row" data-key="sensibilite">
+                  <div class="e7-row-head">
+                    <label class="e7-row-label" for="e7-sensibilite">Sensibilité de la souris</label>
+                    <output class="slider-val e7-out" id="e7-out-sensibilite" for="e7-sensibilite">100&nbsp;%</output>
+                  </div>
+                  <input class="slider e7-slider" type="range" id="e7-sensibilite" min="10" max="200" step="5" value="100" data-setting="sensibilite" data-kind="range" data-unit="%">
+                </div>
+                <div class="e7-row e7-row-inline" data-key="confirmationAchat">
+                  <div class="e7-row-texte">
+                    <label class="e7-row-label" for="e7-confirmationAchat">Confirmation avant achat</label>
+                    <span class="e7-row-desc">Demander confirmation avant chaque achat chez un marchand.</span>
+                  </div>
+                  <label class="toggle e7-toggle">
+                    <input type="checkbox" role="switch" id="e7-confirmationAchat" data-setting="confirmationAchat" data-kind="switch" aria-checked="true" checked>
+                    <span class="toggle-piste" aria-hidden="true"></span>
+                    <span class="toggle-etat" id="e7-etat-confirmationAchat">Activé</span>
+                  </label>
+                </div>
+                <p class="e7-group-titre">Touches non remappables</p>
+                <ul class="e7-keys" aria-label="Touches d’interface non remappables">
+                  <li class="e7-key"><kbd>Échap</kbd><span>Fermer une modale ou un dialogue</span></li>
+                  <li class="e7-key"><kbd>Entrée</kbd><span>Valider l’action sélectionnée</span></li>
+                  <li class="e7-key"><kbd>Espace</kbd><span>Activer le contrôle ciblé</span></li>
+                  <li class="e7-key"><kbd>Tab</kbd><span>Parcourir les contrôles</span></li>
+                  <li class="e7-key"><kbd>← / →</kbd><span>Changer d’onglet</span></li>
+                  <li class="e7-key"><kbd>↑ / ↓</kbd><span>Ajuster une valeur</span></li>
+                </ul>
+                <p class="e7-note">Ces touches d’interface sont fixes ; les commandes de déplacement se règlent dans le jeu.</p>
+              </div>
+
+              <!-- HUD -->
+              <div class="tab-panel e7-tab-panel" id="e7-panel-hud" role="tabpanel" aria-labelledby="e7-tab-hud" hidden>
+                <div class="e7-row e7-row-inline" data-key="afficherHud">
+                  <div class="e7-row-texte">
+                    <label class="e7-row-label" for="e7-afficherHud">Afficher le HUD</label>
+                    <span class="e7-row-desc">Affiche les jauges de vie, d’endurance et d’expérience.</span>
+                  </div>
+                  <label class="toggle e7-toggle">
+                    <input type="checkbox" role="switch" id="e7-afficherHud" data-setting="afficherHud" data-kind="switch" aria-checked="true" checked>
+                    <span class="toggle-piste" aria-hidden="true"></span>
+                    <span class="toggle-etat" id="e7-etat-afficherHud">Activé</span>
+                  </label>
+                </div>
+                <div class="e7-row e7-row-inline" data-key="suiviQuetesEcran">
+                  <div class="e7-row-texte">
+                    <label class="e7-row-label" for="e7-suiviQuetesEcran">Suivi de quêtes à l’écran</label>
+                    <span class="e7-row-desc">Affiche jusqu’à trois quêtes suivies en permanence.</span>
+                  </div>
+                  <label class="toggle e7-toggle">
+                    <input type="checkbox" role="switch" id="e7-suiviQuetesEcran" data-setting="suiviQuetesEcran" data-kind="switch" aria-checked="true" checked>
+                    <span class="toggle-piste" aria-hidden="true"></span>
+                    <span class="toggle-etat" id="e7-etat-suiviQuetesEcran">Activé</span>
+                  </label>
+                </div>
+                <div class="e7-row e7-row-inline" data-key="notifications">
+                  <div class="e7-row-texte">
+                    <label class="e7-row-label" for="e7-notifications">Notifications</label>
+                    <span class="e7-row-desc">Affiche les messages et les toasts à l’écran.</span>
+                  </div>
+                  <label class="toggle e7-toggle">
+                    <input type="checkbox" role="switch" id="e7-notifications" data-setting="notifications" data-kind="switch" aria-checked="true" checked>
+                    <span class="toggle-piste" aria-hidden="true"></span>
+                    <span class="toggle-etat" id="e7-etat-notifications">Activé</span>
+                  </label>
+                </div>
+                <div class="e7-row e7-row-inline" data-key="masquerConseils">
+                  <div class="e7-row-texte">
+                    <label class="e7-row-label" for="e7-masquerConseils">Masquer les conseils</label>
+                    <span class="e7-row-desc">Masque les astuces affichées en jeu.</span>
+                  </div>
+                  <label class="toggle e7-toggle">
+                    <input type="checkbox" role="switch" id="e7-masquerConseils" data-setting="masquerConseils" data-kind="switch" aria-checked="false">
+                    <span class="toggle-piste" aria-hidden="true"></span>
+                    <span class="toggle-etat" id="e7-etat-masquerConseils">Désactivé</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Langue -->
+              <div class="tab-panel e7-tab-panel" id="e7-panel-langue" role="tabpanel" aria-labelledby="e7-tab-langue" hidden>
+                <div class="e7-row e7-row-inline" data-key="langue">
+                  <div class="e7-row-texte">
+                    <label class="e7-row-label" for="e7-langue">Langue de l’interface</label>
+                    <span class="e7-row-desc">Textes des menus, des quêtes et des dialogues.</span>
+                  </div>
+                  <span class="e7-select-wrap">
+                    <select class="e7-select" id="e7-langue" data-setting="langue" data-kind="select">
+                      <option value="fr" selected>Français</option>
+                    </select>
+                    <span class="e7-select-caret" aria-hidden="true">▾</span>
+                  </span>
+                </div>
+                <p class="e7-note">Le français est la seule langue disponible dans cette démonstration ; les textes du mod restent résolus depuis les fichiers de langue français.</p>
+              </div>
+
+              <!-- Accessibilité -->
+              <div class="tab-panel e7-tab-panel" id="e7-panel-accessibilite" role="tabpanel" aria-labelledby="e7-tab-accessibilite" hidden>
+                <div class="e7-row e7-row-inline" data-key="animationsReduites">
+                  <div class="e7-row-texte">
+                    <label class="e7-row-label" for="e7-animationsReduites">Réduire les animations</label>
+                    <span class="e7-row-desc">Coupe les animations et les transitions de l’interface.</span>
+                  </div>
+                  <label class="toggle e7-toggle">
+                    <input type="checkbox" role="switch" id="e7-animationsReduites" data-setting="animationsReduites" data-kind="switch" aria-checked="false">
+                    <span class="toggle-piste" aria-hidden="true"></span>
+                    <span class="toggle-etat" id="e7-etat-animationsReduites">Désactivé</span>
+                  </label>
+                </div>
+                <div class="e7-row" data-key="tailleTexte">
+                  <div class="e7-row-head">
+                    <label class="e7-row-label" for="e7-tailleTexte">Taille du texte</label>
+                    <output class="slider-val e7-out" id="e7-out-tailleTexte" for="e7-tailleTexte">100&nbsp;%</output>
+                  </div>
+                  <input class="slider e7-slider" type="range" id="e7-tailleTexte" min="90" max="120" step="5" value="100" data-setting="tailleTexte" data-kind="range" data-unit="%">
+                </div>
+                <div class="e7-row" data-key="echelleInterface">
+                  <div class="e7-row-head">
+                    <label class="e7-row-label" for="e7-echelleInterface">Échelle de l’interface</label>
+                    <output class="slider-val e7-out" id="e7-out-echelleInterface" for="e7-echelleInterface">100&nbsp;%</output>
+                  </div>
+                  <input class="slider e7-slider" type="range" id="e7-echelleInterface" min="75" max="125" step="5" value="100" data-setting="echelleInterface" data-kind="range" data-unit="%">
+                </div>
+                <div class="e7-row e7-row-inline" data-key="contrasteEleve">
+                  <div class="e7-row-texte">
+                    <label class="e7-row-label" for="e7-contrasteEleve">Contraste élevé</label>
+                    <span class="e7-row-desc">Renforce les contrastes et les bordures des panneaux.</span>
+                  </div>
+                  <label class="toggle e7-toggle">
+                    <input type="checkbox" role="switch" id="e7-contrasteEleve" data-setting="contrasteEleve" data-kind="switch" aria-checked="false">
+                    <span class="toggle-piste" aria-hidden="true"></span>
+                    <span class="toggle-etat" id="e7-etat-contrasteEleve">Désactivé</span>
+                  </label>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="panel-foot e7-foot">
+              <p class="e7-note" id="e7-note-pied">Les réglages sont locaux et non persistés en démo.</p>
+              <div class="e7-actions">
+                <button class="btn btn-ghost btn-compact" id="e7-defauts" type="button">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+                  <span>Rétablir les défauts</span>
+                </button>
+                <button class="btn btn-or btn-compact" id="e7-appliquer" type="button">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
+                  <span>Appliquer</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <aside class="stack e7-side">
+
+            <section class="panel glass ornate e7-preview" aria-labelledby="e7-preview-titre">
+              <div class="panel-head">
+                <h2 class="panel-title" id="e7-preview-titre">Récapitulatif</h2>
+                <span class="panel-meta" id="e7-preview-meta">Valeurs actuelles</span>
+              </div>
+              <div class="panel-body">
+                <div class="list e7-preview-list" id="e7-preview-list"></div>
+              </div>
+            </section>
+
+            <section class="panel glass ornate e7-aide" aria-labelledby="e7-aide-titre">
+              <div class="panel-head">
+                <h2 class="panel-title" id="e7-aide-titre">Cohérence du port</h2>
+                <span class="panel-meta">E7 · marchand</span>
+              </div>
+              <div class="panel-body">
+                <p class="row-desc">La bascule «&nbsp;Confirmation avant achat&nbsp;» s’applique aussi au menu marchand : chaque achat demande alors une confirmation.</p>
+                <div class="row-inline">
+                  <a class="btn btn-ghost btn-compact" id="e7-lien-marchand" href="../marchand/">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-marchand"/></svg>
+                    <span>Ouvrir le menu marchand</span>
+                  </a>
+                </div>
+              </div>
+            </section>
+
+          </aside>
+
+        </div>
+      </div>
+
+      <section class="etat-indisponible glass ornate" id="etat-indisponible" hidden aria-labelledby="indispo-titre">
+        <span class="etat-indisponible-icone"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg></span>
+        <p class="etat-indisponible-texte" id="indispo-titre">Menu indisponible pour l’instant.</p>
+        <a class="btn btn-or" href="../e1-menu/">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg>
+          <span>Retour au menu</span>
+        </a>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="modal" id="modal-defauts" role="dialog" aria-modal="true" aria-labelledby="modal-titre" hidden>
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card glass ornate">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Fermer">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>
+      </button>
+      <h2 class="modal-title" id="modal-titre">Rétablir les réglages par défaut&nbsp;?</h2>
+      <div class="modal-body">
+        <p id="modal-desc">Tous les réglages de cette page reviendront aux valeurs par défaut : volumes 100/70/80/60, qualité élevée, limite 60 images/s, confirmation avant achat activée et animations normales.</p>
+        <p class="row-desc">Les réglages sont locaux et non persistés en démo.</p>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="modal-annuler" type="button">Annuler</button>
+        <button class="btn btn-or" id="modal-confirmer" type="button">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
+          <span>Rétablir</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
