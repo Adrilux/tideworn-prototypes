@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tideworn — E4 Argent · Trésorerie du port</title>
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <link rel="stylesheet" href="e4.css">
+  <script src="../shared/icons.js"></script>
+  <script src="../shared/data.js"></script>
+  <script src="../shared/bridge.js"></script>
+  <script src="e4.js" defer></script>
+</head>
+<body data-page="e4-argent" style="--accent:#C9D6E8">
+
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <div class="app e4-app">
+
+    <header class="topbar">
+      <a class="brand" href="../e1-menu/" data-screen="MAIN" aria-label="Tideworn — Menu">
+        <span class="brand-emblem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wave"/></svg></span>
+        <span class="brand-text">
+          <span class="brand-name">TIDEWORN</span>
+          <span class="brand-sub">Port des Marées</span>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="Navigation principale">
+        <a class="topnav-item" href="../e1-menu/" data-screen="MAIN"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><span class="nav-label">Menu</span></a>
+        <a class="topnav-item" href="../e2-personnage/" data-screen="CHARACTER"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-perso"/></svg><span class="nav-label">Personnage</span></a>
+        <a class="topnav-item" href="../e3-competences/" data-screen="SKILLS"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-comp"/></svg><span class="nav-label">Compétences</span></a>
+        <a class="topnav-item est-actif" href="../e4-argent/" data-screen="ECONOMY" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-argent"/></svg><span class="nav-label">Argent</span></a>
+        <a class="topnav-item" href="../e5-quetes/" data-screen="QUESTS"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-quete"/></svg><span class="nav-label">Quêtes</span></a>
+        <a class="topnav-item" href="../e6-equipement/" data-screen="GEAR"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-equip"/></svg><span class="nav-label">Équipement</span></a>
+        <a class="topnav-item" href="../e7-reglages/" data-screen="OPTIONS"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-reglages"/></svg><span class="nav-label">Réglages</span></a>
+        <a class="topnav-item" href="../e8-coffres/" data-screen="LOOTBOXES"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffre"/></svg><span class="nav-label">Coffres</span></a>
+        <a class="topnav-item" href="../inventaire/" data-screen="INVENTORY"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inventaire"/></svg><span class="nav-label">Inventaire</span></a>
+      </nav>
+      <div class="player-chip" aria-label="Profil du joueur">
+        <span class="avatar" id="chip-initial" aria-hidden="true">P</span>
+        <span class="who"><b id="chip-name">Player528</b><span id="chip-level">Niveau 24</span></span>
+        <span class="pill-coin" title="Pièces"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coin"/></svg><b id="chip-coins">12 850</b></span>
+        <span class="pill-wornium" title="Wornium"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wornium"/></svg><b id="chip-wornium">180</b></span>
+      </div>
+    </header>
+
+    <main id="contenu" class="contenu e4-main" tabindex="-1">
+
+      <div id="e4-corps" class="stack e4-corps">
+
+        <header class="page-head">
+          <span class="page-head-icone"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-argent"/></svg></span>
+          <p class="sur-titre">Trésorerie du port · E4</p>
+          <h1 class="titre-ecran" id="e4-titre">Argent</h1>
+          <p class="sous-titre" id="e4-sous-titre">Pièces, Wornium, grades et caisses du port des Marées.</p>
+          <span class="liseret-accent"></span>
+        </header>
+
+        <section class="e4-soldes" aria-label="Soldes">
+          <div class="e4-solde glass ornate e4-solde-pieces">
+            <span class="e4-solde-icone" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-coin"/></svg></span>
+            <div class="e4-solde-texte">
+              <p class="e4-solde-label" id="e4-solde-pieces-label">Solde en pièces</p>
+              <p class="e4-solde-valeur">
+                <span class="pill-coin e4-pill" title="Pièces"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coin"/></svg><b id="e4-solde-pieces">12 850</b></span>
+              </p>
+              <p class="e4-solde-note" id="e4-solde-pieces-note">pièces</p>
+            </div>
+          </div>
+          <div class="e4-solde glass ornate e4-solde-wornium">
+            <span class="e4-solde-icone" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-wornium"/></svg></span>
+            <div class="e4-solde-texte">
+              <p class="e4-solde-label" id="e4-solde-wornium-label">Solde en Wornium</p>
+              <p class="e4-solde-valeur">
+                <span class="pill-wornium e4-pill" title="Wornium"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wornium"/></svg><b id="e4-solde-wornium">180</b></span>
+              </p>
+              <p class="e4-solde-note" id="e4-solde-wornium-note">monnaie des coffres</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="page-grid e4-grid">
+
+          <section class="panel glass ornate e4-tresorerie" aria-labelledby="e4-tresorerie-titre">
+            <div class="panel-head">
+              <h2 class="panel-title" id="e4-tresorerie-titre">Trésorerie</h2>
+              <div class="tabs e4-tabs" id="e4-tabs" role="tablist" aria-label="Catégories de la trésorerie">
+                <button class="tab est-actif" id="e4-tab-grades" type="button" role="tab" aria-selected="true" aria-controls="e4-panel-grades" data-onglet="grades">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg>
+                  <span id="e4-tab-grades-txt">Grades</span>
+                </button>
+                <button class="tab" id="e4-tab-caisses" type="button" role="tab" aria-selected="false" aria-controls="e4-panel-caisses" data-onglet="caisses">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffre"/></svg>
+                  <span id="e4-tab-caisses-txt">Caisses</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="panel-body">
+              <div class="e4-message" id="e4-message" role="status" aria-live="polite" hidden></div>
+
+              <div class="tab-panel" id="e4-panel-grades" role="tabpanel" aria-labelledby="e4-tab-grades">
+                <div class="scroll e4-table-scroll">
+                  <table class="table-mmo e4-grades" id="e4-grades-table">
+                    <caption class="sr-only">Grades du port</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Palier</th>
+                        <th scope="col">Avantages</th>
+                        <th scope="col" class="cell-num">Prix</th>
+                        <th scope="col">État</th>
+                        <th scope="col" class="cell-actions">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="e4-grades-body"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="tab-panel" id="e4-panel-caisses" role="tabpanel" aria-labelledby="e4-tab-caisses" hidden>
+                <p class="e4-note" id="e4-caisses-note">Les caisses s’ouvrent avec des pièces puis se révèlent à la roulette.</p>
+                <div class="list e4-caisses-liste" id="e4-caisses-liste"></div>
+                <div class="row-inline est-droite">
+                  <a class="btn btn-or btn-compact" id="e4-lien-coffres-caisses" href="../e8-coffres/">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffre"/></svg>
+                    <span>Voir les coffres</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="stack">
+
+            <section class="panel glass ornate e4-raccourci" aria-labelledby="e4-raccourci-titre">
+              <div class="panel-head">
+                <h2 class="panel-title" id="e4-raccourci-titre">Coffres à butin</h2>
+                <span class="panel-meta">E8</span>
+              </div>
+              <div class="panel-body">
+                <p class="row-desc" id="e4-raccourci-texte">Envie de butin ? Ouvrez un coffre avec votre Wornium.</p>
+                <div class="row-inline e4-raccourci-actions">
+                  <a class="btn btn-or btn-compact" id="e4-lien-coffres" href="../e8-coffres/">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffre"/></svg>
+                    <span>Ouvrir un coffre</span>
+                  </a>
+                  <span class="pill-wornium" title="Wornium"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wornium"/></svg><b id="e4-raccourci-wornium">180</b></span>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel glass ornate e4-historique" aria-labelledby="e4-historique-titre">
+              <div class="panel-head">
+                <h2 class="panel-title" id="e4-historique-titre">Historique d’achats</h2>
+                <span class="panel-meta" id="e4-historique-meta">3 dernières lignes</span>
+              </div>
+              <div class="panel-body">
+                <div class="list e4-historique-liste" id="e4-historique-liste"></div>
+              </div>
+            </section>
+
+          </div>
+
+        </div>
+      </div>
+
+      <section class="etat-indisponible glass ornate" id="etat-indisponible" hidden aria-labelledby="indispo-titre">
+        <span class="etat-indisponible-icone"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg></span>
+        <p class="etat-indisponible-texte" id="indispo-titre">Menu indisponible pour l’instant.</p>
+        <a class="btn btn-or" href="../e1-menu/">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg>
+          <span>Retour au menu</span>
+        </a>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="modal" id="modal-confirm" role="dialog" aria-modal="true" aria-labelledby="modal-titre" hidden>
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card glass ornate">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Fermer">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>
+      </button>
+      <h2 class="modal-title" id="modal-titre">Débloquer ce grade ?</h2>
+      <div class="modal-body">
+        <p class="e4-modal-grade" id="modal-grade">Écuyer des dunes</p>
+        <p class="row-desc" id="modal-desc"></p>
+        <p class="e4-modal-prix">
+          <span id="modal-prix-label">Prix</span>
+          <span class="pill-coin" title="Pièces"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coin"/></svg><b id="modal-prix">500</b></span>
+        </p>
+        <p class="e4-modal-texte" id="modal-texte">Cette dépense débitera 500 pièces de votre solde de démonstration.</p>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="modal-annuler" type="button">Annuler</button>
+        <button class="btn btn-or" id="modal-confirmer" type="button">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
+          <span>Confirmer</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
