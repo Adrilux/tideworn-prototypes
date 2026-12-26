@@ -1,0 +1,1056 @@
+/* E8 — Coffres · accent #FF9E6B · variantes #5AD9D0 / #E8C15A / #7BA7FF / #FF7A90 */
+
+.e8-app {
+  min-height: 100vh;
+}
+
+.e8-app [hidden] {
+  display: none !important;
+}
+
+.e8-app .topbar {
+  padding-block: clamp(6px, 1vh, 11px);
+}
+
+.e8-main {
+  padding-block: clamp(5px, 0.8vh, 11px) clamp(6px, 1.2vh, 16px);
+  gap: clamp(8px, 1vh, 13px);
+}
+
+.e8-corps {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.05vh, 13px);
+  min-width: 0;
+}
+
+.e8-main .page-head {
+  padding-block: 0;
+}
+
+.e8-main .liseret-accent {
+  margin-top: 5px;
+}
+
+/* ---------- Barre de solde Wornium ---------- */
+
+.e8-barre-wornium {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(6px, 0.8vw, 14px);
+}
+
+.e8-pill-wornium {
+  gap: 6px;
+  padding: 4px clamp(9px, 0.8vw, 13px);
+  font-size: clamp(12.5px, 0.95vw, 16px);
+}
+
+.e8-pill-unite {
+  font-size: 0.78em;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--wornium);
+}
+
+.e8-aide {
+  position: relative;
+}
+
+.e8-aide-lien {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 3px 6px;
+  background: transparent;
+  font: inherit;
+  font-size: clamp(11.5px, 0.82vw, 14px);
+  color: var(--or-clair);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.e8-aide-lien:hover,
+.e8-aide-lien:focus-visible,
+.e8-aide.is-hover .e8-aide-lien {
+  color: #ffffff;
+  border-color: rgba(232, 193, 90, 0.34);
+  background: rgba(232, 193, 90, 0.08);
+}
+
+.e8-aide .tooltip {
+  max-width: min(340px, 60vw);
+  text-align: left;
+}
+
+/* ---------- Variantes ---------- */
+
+.e8-section {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 0.8vh, 10px);
+  min-width: 0;
+}
+
+.e8-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+}
+
+.e8-section-titre {
+  font-family: var(--police-titre);
+  font-weight: 600;
+  font-size: clamp(16px, 1.12vw, 22px);
+  letter-spacing: 0.02em;
+  color: var(--or-clair);
+}
+
+.e8-section-aide {
+  font-size: clamp(10.5px, 0.76vw, 13px);
+  line-height: 1.3;
+  color: var(--texte-attenue);
+}
+
+.e8-variantes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(9px, 0.9vw, 15px);
+  align-items: stretch;
+}
+
+.card.e8-variante {
+  --variant-hue: var(--accent);
+  position: relative;
+  gap: clamp(4px, 0.5vh, 7px);
+  padding: clamp(9px, 0.85vw, 14px);
+  border-left: 3px solid var(--variant-hue);
+  border-radius: var(--rayon);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.card.e8-variante > * {
+  position: relative;
+  z-index: 1;
+}
+
+.card.e8-variante::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(120% 90% at 0% 50%, rgba(var(--accent-rgb, 255, 158, 107), 0.15), transparent 62%);
+  opacity: 0;
+  transition: opacity 0.16s ease;
+  pointer-events: none;
+}
+
+.card.e8-variante:hover,
+.card.e8-variante.is-hover,
+.card.e8-variante:focus-visible,
+.card.e8-variante.is-focus {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--variant-hue) 60%, transparent);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.42), 0 0 18px color-mix(in srgb, var(--variant-hue) 18%, transparent);
+}
+
+.card.e8-variante:hover::after,
+.card.e8-variante.is-hover::after,
+.card.e8-variante:focus-visible::after,
+.card.e8-variante.is-focus::after {
+  opacity: 1;
+}
+
+.card.e8-variante.is-active {
+  border-color: var(--variant-hue);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--variant-hue) 55%, transparent),
+    0 10px 24px rgba(0, 0, 0, 0.42),
+    0 0 20px color-mix(in srgb, var(--variant-hue) 16%, transparent);
+}
+
+.card.e8-variante.is-active::after {
+  opacity: 0.85;
+}
+
+.e8-var-tete {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(7px, 0.7vw, 11px);
+}
+
+.e8-variante .card-icon {
+  width: clamp(32px, 2.4vw, 40px);
+  flex: none;
+  color: var(--variant-hue);
+  border-color: color-mix(in srgb, var(--variant-hue) 52%, transparent);
+  background: color-mix(in srgb, var(--variant-hue) 12%, rgba(8, 22, 44, 0.86));
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+.e8-var-titres {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.e8-variante .card-title {
+  font-size: clamp(14.5px, 1.02vw, 19px);
+}
+
+.e8-var-titres .badge {
+  align-self: flex-start;
+}
+
+.e8-variante .card-desc {
+  font-size: clamp(11px, 0.76vw, 12.8px);
+  line-height: 1.3;
+  color: var(--texte-attenue);
+}
+
+.e8-prev {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.e8-prev li {
+  display: grid;
+  grid-template-columns: 7px minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: 5px;
+  font-size: clamp(10.8px, 0.74vw, 12.4px);
+  line-height: 1.5;
+}
+
+.e8-lot-dot {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--rarete, var(--texte-attenue));
+  box-shadow: 0 0 6px color-mix(in srgb, var(--rarete, #b6c2d1) 55%, transparent);
+}
+
+.e8-lot-nom {
+  color: var(--neige);
+  overflow-wrap: anywhere;
+}
+
+.e8-lot-rare {
+  font-size: 0.82em;
+  font-weight: 600;
+  color: var(--rarete, var(--texte-attenue));
+  opacity: 0.88;
+  white-space: nowrap;
+}
+
+.e8-lot-chance {
+  min-width: 3.1em;
+  text-align: right;
+  color: var(--texte);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- Barre de chances empilée ---------- */
+
+.chance-bar {
+  display: flex;
+  width: 100%;
+  height: clamp(8px, 0.6vw, 11px);
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(6, 16, 32, 0.74);
+  border: 1px solid rgba(232, 193, 90, 0.22);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+
+.chance-bar > .chance-seg {
+  flex: 1 1 0%;
+  min-width: 3px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--rarete, var(--or)) 78%, #ffffff), var(--rarete, var(--or)));
+  box-shadow: inset -1px 0 0 rgba(4, 10, 22, 0.5);
+}
+
+.chance-bar > .chance-seg:last-child {
+  box-shadow: none;
+}
+
+.e8-chance-mini {
+  height: clamp(6px, 0.45vw, 8px);
+  margin-top: 1px;
+}
+
+/* ---------- Pied des cartes ---------- */
+
+.e8-var-pied {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  margin-top: auto;
+  padding-top: 3px;
+}
+
+.e8-var-prix {
+  align-self: center;
+  font-size: clamp(11px, 0.8vw, 13.5px);
+}
+
+.e8-var-pied .btn,
+.e8-var-lock {
+  width: 100%;
+  justify-content: center;
+}
+
+.e8-var-pied .btn {
+  min-height: 32px;
+  padding: 5px 12px;
+  font-size: clamp(11.5px, 0.82vw, 13.5px);
+}
+
+.e8-var-lock {
+  align-self: stretch;
+  padding: 7px 10px;
+  border-radius: 10px;
+  text-align: center;
+  white-space: normal;
+}
+
+/* ---------- Grille basse : détail + journal ---------- */
+
+.e8-grid {
+  grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
+  gap: clamp(10px, 1vw, 16px);
+  align-items: stretch;
+}
+
+.e8-detail,
+.e8-journal {
+  --variant-hue: var(--accent);
+}
+
+.e8-detail .panel-head,
+.e8-journal .panel-head {
+  padding: clamp(7px, 0.75vh, 11px) clamp(10px, 1vw, 16px);
+}
+
+.e8-detail .panel-body {
+  padding: clamp(9px, 1vh, 14px) clamp(10px, 1vw, 16px);
+  gap: clamp(7px, 0.9vh, 11px);
+}
+
+.e8-detail-tete {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(8px, 0.8vw, 12px);
+}
+
+.e8-detail-emblem {
+  width: clamp(38px, 2.7vw, 48px);
+  aspect-ratio: 1;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--variant-hue);
+  border: 1px solid color-mix(in srgb, var(--variant-hue) 55%, transparent);
+  background: radial-gradient(circle at 34% 28%, color-mix(in srgb, var(--variant-hue) 26%, #0a1a30), rgba(8, 22, 44, 0.92) 68%);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.14);
+}
+
+.e8-detail-emblem .icon {
+  width: 56%;
+  height: 56%;
+}
+
+.e8-detail-titre-groupe {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.e8-detail-nom {
+  font-family: var(--police-titre);
+  font-weight: 600;
+  font-size: clamp(18px, 1.3vw, 25px);
+  line-height: 1.12;
+  color: var(--neige);
+}
+
+.e8-detail-desc {
+  font-size: clamp(11.5px, 0.78vw, 13.5px);
+  line-height: 1.32;
+  color: var(--texte-attenue);
+}
+
+.e8-detail-cote {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex: none;
+}
+
+.e8-detail-cote .pill-wornium {
+  font-size: clamp(11px, 0.8vw, 13.5px);
+}
+
+.e8-chances {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.e8-chances-tete {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.e8-chances-titre {
+  font-size: clamp(10.5px, 0.74vw, 12.5px);
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--or-clair);
+}
+
+.e8-chances-note {
+  font-size: clamp(9.5px, 0.68vw, 11.5px);
+  color: var(--texte-attenue);
+}
+
+.e8-chance-bar {
+  height: clamp(9px, 0.62vw, 12px);
+}
+
+.e8-legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+}
+
+.e8-legende-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: clamp(10.5px, 0.74vw, 12.5px);
+  color: var(--texte);
+  white-space: nowrap;
+}
+
+.e8-legende-nom {
+  color: var(--rarete, var(--texte));
+  font-weight: 600;
+}
+
+.e8-legende-item b {
+  font-weight: 600;
+  color: var(--neige);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Tableau des lots ---------- */
+
+.e8-table-scroll {
+  overflow: visible;
+}
+
+.e8-loot {
+  width: 100%;
+}
+
+.e8-loot thead th {
+  padding: 5px 9px;
+  font-size: clamp(9.5px, 0.68vw, 11.5px);
+}
+
+.e8-loot tbody td {
+  padding: 5px 9px;
+  vertical-align: middle;
+  font-size: clamp(11px, 0.78vw, 13.2px);
+}
+
+.e8-loot tbody td .badge {
+  padding: 1px 7px;
+  font-size: clamp(9.8px, 0.68vw, 11.5px);
+}
+
+.e8-loot-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+
+.e8-loot-nom {
+  font-weight: 600;
+  color: var(--neige);
+}
+
+.e8-loot-qte {
+  font-size: 0.85em;
+  color: var(--texte-attenue);
+}
+
+.e8-loot-bonus {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.86em;
+  color: var(--or-clair);
+}
+
+.e8-loot-bonus .icon {
+  width: 1em;
+  height: 1em;
+}
+
+.e8-loot-desc {
+  display: block;
+  font-size: 0.94em;
+  line-height: 1.28;
+  color: var(--texte-attenue);
+}
+
+/* ---------- Pied du panneau détail ---------- */
+
+.e8-detail-pied {
+  padding: clamp(7px, 0.7vh, 10px) clamp(10px, 1vw, 16px);
+  gap: 6px 12px;
+}
+
+.e8-detail-pied-infos {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.e8-detail-solde {
+  font-size: clamp(11px, 0.78vw, 13px);
+  font-weight: 600;
+  color: var(--neige);
+  font-variant-numeric: tabular-nums;
+}
+
+.e8-detail-note {
+  font-size: clamp(9.5px, 0.68vw, 11.5px);
+  font-style: italic;
+  color: var(--texte-attenue);
+}
+
+.e8-lock-badge {
+  white-space: normal;
+}
+
+.e8-btn-ouvrir {
+  min-width: clamp(120px, 9vw, 150px);
+  padding: 6px 16px;
+  min-height: 34px;
+  font-size: clamp(12px, 0.86vw, 14px);
+}
+
+/* ---------- Journal des ouvertures ---------- */
+
+.e8-journal .panel-body {
+  padding: clamp(9px, 1vh, 14px) clamp(10px, 1vw, 16px);
+  gap: 8px;
+}
+
+.e8-journal-liste {
+  gap: 5px;
+}
+
+.e8-journal-row {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  min-height: 36px;
+  padding: 6px 9px;
+}
+
+.e8-journal-row .row-icon {
+  width: clamp(26px, 2vw, 34px);
+  color: var(--wornium);
+  border-color: rgba(190, 230, 236, 0.3);
+  background: rgba(190, 230, 236, 0.08);
+}
+
+.e8-journal-date {
+  font-size: 0.78em;
+  color: var(--texte-attenue);
+}
+
+.e8-journal-bonus {
+  font-size: 0.86em;
+  color: var(--or-clair);
+}
+
+.e8-journal-montant {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: clamp(11px, 0.78vw, 13px);
+  font-weight: 600;
+  color: var(--texte-attenue);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.e8-journal-montant .icon {
+  width: 1.1em;
+  height: 1.1em;
+  color: var(--wornium);
+}
+
+.e8-journal-montant.est-debit {
+  color: var(--or-clair);
+}
+
+.e8-journal-unite {
+  font-size: 0.76em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--wornium);
+}
+
+.e8-journal-vide {
+  padding: clamp(14px, 1.8vh, 24px) 12px;
+}
+
+.e8-journal-vide .etat-vide-icone {
+  width: clamp(34px, 2.6vw, 44px);
+}
+
+.e8-vide {
+  padding: 16px;
+}
+
+/* ---------- Compact (854×480 et petits écrans) ---------- */
+
+@media (max-width: 1040px), (max-height: 640px) {
+  .e8-app .topbar {
+    padding-block: 5px;
+  }
+
+  .e8-main {
+    padding-block: 4px 10px;
+    gap: 8px;
+  }
+
+  .e8-corps {
+    gap: 8px;
+  }
+
+  .e8-main .page-head {
+    padding-block: 0;
+  }
+
+  .e8-main .sous-titre {
+    font-size: 11px;
+  }
+
+  .e8-main .liseret-accent {
+    margin-top: 4px;
+  }
+
+  .e8-barre-wornium {
+    gap: 6px 10px;
+  }
+
+  .e8-pill-wornium {
+    padding: 3px 8px;
+    font-size: 12px;
+  }
+
+  .e8-aide-lien {
+    padding: 2px 4px;
+    font-size: 11px;
+  }
+
+  .e8-section {
+    gap: 6px;
+  }
+
+  .e8-section-head {
+    gap: 2px 10px;
+  }
+
+  .e8-section-titre {
+    font-size: 15px;
+  }
+
+  .e8-section-aide {
+    font-size: 10.5px;
+  }
+
+  .e8-variantes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .card.e8-variante {
+    gap: 4px;
+    padding: 8px 9px;
+  }
+
+  .e8-variante .card-icon {
+    width: 28px;
+  }
+
+  .e8-variante .card-title {
+    font-size: 14px;
+  }
+
+  .e8-variante .card-desc {
+    display: block;
+    font-size: 10.5px;
+    line-height: 1.25;
+  }
+
+  .e8-prev li {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .e8-lot-rare {
+    font-size: 0.78em;
+  }
+
+  .e8-var-prix {
+    font-size: 10.5px;
+  }
+
+  .e8-var-pied .btn {
+    min-height: 30px;
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+
+  .e8-var-lock {
+    padding: 6px 8px;
+    font-size: 10.5px;
+  }
+
+  .e8-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .e8-detail .panel-head,
+  .e8-journal .panel-head {
+    padding: 7px 10px;
+  }
+
+  .e8-detail .panel-body,
+  .e8-journal .panel-body {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .e8-detail-tete {
+    flex-wrap: wrap;
+    gap: 6px 8px;
+  }
+
+  .e8-detail-emblem {
+    width: 34px;
+  }
+
+  .e8-detail-nom {
+    font-size: 17px;
+  }
+
+  .e8-detail-cote {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .e8-chances-note {
+    display: none;
+  }
+
+  .e8-chance-bar {
+    height: 10px;
+  }
+
+  .e8-legende {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px 10px;
+  }
+
+  .e8-legende-item {
+    font-size: 10.5px;
+  }
+
+  .e8-table-scroll {
+    overflow: visible;
+  }
+
+  .e8-loot tbody td {
+    padding: 4px 2px;
+    align-items: flex-start;
+    font-size: 11.5px;
+  }
+
+  .e8-loot tbody td::before {
+    flex: none;
+    padding-top: 1px;
+  }
+
+  .e8-loot tbody td > * {
+    min-width: 0;
+    text-align: right;
+  }
+
+  .e8-loot-item {
+    justify-content: flex-end;
+  }
+
+  .e8-loot-desc {
+    text-align: right;
+  }
+
+  .e8-loot tbody td .badge {
+    font-size: 10px;
+  }
+
+  .e8-detail-pied {
+    padding: 7px 10px;
+  }
+
+  .e8-btn-ouvrir {
+    min-height: 32px;
+    padding: 5px 12px;
+    font-size: 12px;
+  }
+
+  .e8-journal-row {
+    min-height: 32px;
+    padding: 5px 8px;
+  }
+
+  .e8-journal-vide {
+    padding: 12px 8px;
+  }
+}
+
+/* ---------- 4K (3840×2160) et ?scale=2 : respiration doublée, pas d’étirement ---------- */
+
+@media (min-width: 2560px) {
+  .card.e8-variante {
+    gap: 7px;
+    padding: 15px 16px;
+  }
+
+  .e8-variante .card-icon {
+    width: 44px;
+  }
+
+  .e8-variante .card-title {
+    font-size: 22px;
+  }
+
+  .e8-variante .card-desc {
+    font-size: 14px;
+  }
+
+  .e8-prev li {
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+
+  .e8-lot-rare {
+    font-size: 0.84em;
+  }
+
+  .e8-var-prix {
+    font-size: 14px;
+  }
+
+  .e8-var-pied .btn {
+    min-height: 36px;
+    padding: 6px 14px;
+    font-size: 14px;
+  }
+
+  .e8-var-lock {
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+
+  .e8-detail .panel-head,
+  .e8-journal .panel-head {
+    padding: 12px 18px;
+  }
+
+  .e8-detail .panel-body {
+    padding: 14px 18px;
+    gap: 12px;
+  }
+
+  .e8-detail-emblem {
+    width: 52px;
+  }
+
+  .e8-detail-nom {
+    font-size: 27px;
+  }
+
+  .e8-detail-desc {
+    font-size: 14.5px;
+  }
+
+  .e8-chances-titre,
+  .e8-legende-item {
+    font-size: 13.5px;
+  }
+
+  .e8-chance-bar {
+    height: 13px;
+  }
+
+  .e8-loot thead th {
+    padding: 7px 11px;
+    font-size: 12.5px;
+  }
+
+  .e8-loot tbody td {
+    padding: 8px 11px;
+    font-size: 14.5px;
+  }
+
+  .e8-detail-pied {
+    padding: 10px 18px;
+  }
+
+  .e8-detail-solde,
+  .e8-btn-ouvrir {
+    font-size: 14.5px;
+  }
+
+  .e8-journal .panel-body {
+    padding: 14px 18px;
+  }
+
+  .e8-journal-row {
+    min-height: 42px;
+    padding: 8px 12px;
+  }
+}
+
+html.scale-2 .card.e8-variante {
+  gap: 7px;
+  padding: 15px 16px;
+}
+
+html.scale-2 .e8-variante .card-icon {
+  width: 44px;
+}
+
+html.scale-2 .e8-variante .card-title {
+  font-size: 22px;
+}
+
+html.scale-2 .e8-variante .card-desc {
+  font-size: 14px;
+}
+
+html.scale-2 .e8-prev li {
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+html.scale-2 .e8-var-prix {
+  font-size: 14px;
+}
+
+html.scale-2 .e8-var-pied .btn {
+  min-height: 36px;
+  padding: 6px 14px;
+  font-size: 14px;
+}
+
+html.scale-2 .e8-detail .panel-head,
+html.scale-2 .e8-journal .panel-head {
+  padding: 12px 18px;
+}
+
+html.scale-2 .e8-detail .panel-body {
+  padding: 14px 18px;
+  gap: 12px;
+}
+
+html.scale-2 .e8-detail-nom {
+  font-size: 27px;
+}
+
+html.scale-2 .e8-detail-desc {
+  font-size: 14.5px;
+}
+
+html.scale-2 .e8-chances-titre,
+html.scale-2 .e8-legende-item {
+  font-size: 13.5px;
+}
+
+html.scale-2 .e8-chance-bar {
+  height: 13px;
+}
+
+html.scale-2 .e8-loot tbody td {
+  padding: 8px 11px;
+  font-size: 14.5px;
+}
+
+html.scale-2 .e8-detail-solde,
+html.scale-2 .e8-btn-ouvrir {
+  font-size: 14.5px;
+}
+
+html.scale-2 .e8-journal-row {
+  min-height: 42px;
+  padding: 8px 12px;
+}
+
+/* ---------- Mouvement réduit : aucun déplacement ni transition ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .card.e8-variante:hover,
+  .card.e8-variante.is-hover,
+  .card.e8-variante:focus-visible,
+  .card.e8-variante.is-focus {
+    transform: none;
+  }
+
+  .card.e8-variante,
+  .card.e8-variante::after {
+    transition: none;
+  }
+}
+
+html.animations-reduites .card.e8-variante:hover,
+html.animations-reduites .card.e8-variante.is-hover,
+html.animations-reduites .card.e8-variante:focus-visible,
+html.animations-reduites .card.e8-variante.is-focus {
+  transform: none;
+}
+
+html.animations-reduites .card.e8-variante,
+html.animations-reduites .card.e8-variante::after {
+  transition: none;
+}
