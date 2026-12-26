@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tideworn — E6 Équipement · Sac &amp; armement</title>
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <link rel="stylesheet" href="e6.css">
+  <script src="../shared/icons.js"></script>
+  <script src="../shared/data.js"></script>
+  <script src="../shared/bridge.js"></script>
+  <script src="e6.js" defer></script>
+</head>
+<body data-page="e6-equipement" style="--accent:#8FB3FF">
+
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <svg class="e6-sprite" aria-hidden="true" focusable="false">
+    <symbol id="e6-casque" viewBox="0 0 24 24">
+      <path d="M5 14a7 7 0 0 1 14 0v4h-4v-3H9v3H5z"/>
+      <path d="M9.5 10.5h5"/>
+    </symbol>
+    <symbol id="e6-plastron" viewBox="0 0 24 24">
+      <path d="M8 4l4 2 4-2 4 3-2 4v9H6v-9L4 7z"/>
+      <path d="M12 6v12"/>
+    </symbol>
+    <symbol id="e6-jambieres" viewBox="0 0 24 24">
+      <path d="M7 4h10l-1 16h-3.4l-.6-7-.6 7H8z"/>
+      <path d="M8 8h8"/>
+    </symbol>
+    <symbol id="e6-bottes" viewBox="0 0 24 24">
+      <path d="M8 4h7v8l4 3v4H8z"/>
+      <path d="M8 15h11"/>
+      <path d="M8 8h7"/>
+    </symbol>
+    <symbol id="e6-arme" viewBox="0 0 24 24">
+      <path d="M14 5h5v5"/>
+      <path d="M19 5L9 15"/>
+      <path d="M7 13l4 4"/>
+      <path d="M9 15l-4 4"/>
+    </symbol>
+    <symbol id="e6-arme-specialite" viewBox="0 0 24 24">
+      <path d="M14 6h4v4"/>
+      <path d="M18 6l-7 7"/>
+      <path d="M8 13l3 3"/>
+      <path d="M9.5 14.5L5 19"/>
+    </symbol>
+    <symbol id="e6-acces" viewBox="0 0 24 24">
+      <path d="M12 9a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z"/>
+      <path d="M10 4h4l1.5 3.5L12 10 8.5 7.5z"/>
+    </symbol>
+  </svg>
+
+  <div class="app e6-app">
+
+    <header class="topbar">
+      <a class="brand" href="../e1-menu/" data-screen="MAIN" aria-label="Tideworn — Menu">
+        <span class="brand-emblem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wave"/></svg></span>
+        <span class="brand-text">
+          <span class="brand-name">TIDEWORN</span>
+          <span class="brand-sub">Port des Marées</span>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="Navigation principale">
+        <a class="topnav-item" href="../e1-menu/" data-screen="MAIN"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><span class="nav-label">Menu</span></a>
+        <a class="topnav-item" href="../e2-personnage/" data-screen="CHARACTER"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-perso"/></svg><span class="nav-label">Personnage</span></a>
+        <a class="topnav-item" href="../e3-competences/" data-screen="SKILLS"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-comp"/></svg><span class="nav-label">Compétences</span></a>
+        <a class="topnav-item" href="../e4-argent/" data-screen="ECONOMY"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-argent"/></svg><span class="nav-label">Argent</span></a>
+        <a class="topnav-item" href="../e5-quetes/" data-screen="QUESTS"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-quete"/></svg><span class="nav-label">Quêtes</span></a>
+        <a class="topnav-item est-actif" href="../e6-equipement/" data-screen="GEAR" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-equip"/></svg><span class="nav-label">Équipement</span></a>
+        <a class="topnav-item" href="../e7-reglages/" data-screen="OPTIONS"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-reglages"/></svg><span class="nav-label">Réglages</span></a>
+        <a class="topnav-item" href="../e8-coffres/" data-screen="LOOTBOXES"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffre"/></svg><span class="nav-label">Coffres</span></a>
+        <a class="topnav-item" href="../inventaire/" data-screen="INVENTORY"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inventaire"/></svg><span class="nav-label">Inventaire</span></a>
+      </nav>
+      <div class="player-chip" aria-label="Profil du joueur">
+        <span class="avatar" id="chip-initial" aria-hidden="true">P</span>
+        <span class="who"><b id="chip-name">Player528</b><span id="chip-level">Niveau 24</span></span>
+        <span class="pill-coin" title="Pièces"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coin"/></svg><b id="chip-coins">12 850</b></span>
+        <span class="pill-wornium" title="Wornium"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wornium"/></svg><b id="chip-wornium">180</b></span>
+      </div>
+    </header>
+
+    <main id="contenu" class="contenu e6-main" tabindex="-1">
+
+      <div id="e6-corps" class="stack e6-corps">
+
+        <header class="page-head">
+          <span class="page-head-icone"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-equip"/></svg></span>
+          <p class="sur-titre">Sac &amp; armement · E6</p>
+          <h1 class="titre-ecran" id="e6-titre">Équipement</h1>
+          <p class="sous-titre" id="e6-sous-titre">Emplacements portés, sac et comparaison avant d’équiper.</p>
+          <span class="liseret-accent"></span>
+        </header>
+
+        <div class="e6-layout">
+
+          <section class="panel glass ornate e6-emplacements" aria-labelledby="e6-emplacements-titre">
+            <div class="panel-head">
+              <h2 class="panel-title" id="e6-emplacements-titre">Emplacements portés</h2>
+              <span class="panel-meta" id="e6-emplacements-meta">6 / 7 équipés</span>
+            </div>
+            <div class="panel-body e6-emplacements-body">
+              <div class="e6-slots" id="e6-slots" role="group" aria-label="Emplacements portés"></div>
+            </div>
+          </section>
+
+          <section class="panel glass ornate e6-sac" aria-labelledby="e6-sac-titre">
+            <div class="panel-head">
+              <h2 class="panel-title" id="e6-sac-titre">Sac</h2>
+              <span class="panel-meta" id="e6-sac-meta">24 objets</span>
+            </div>
+            <div class="panel-body e6-sac-body">
+              <div class="scroll e6-sac-scroll" id="e6-sac-scroll">
+                <div class="e6-sac-grid" id="e6-sac-grid" role="group" aria-label="Contenu du sac"></div>
+              </div>
+              <div class="etat-vide e6-sac-vide" id="e6-sac-vide" hidden>
+                <span class="etat-vide-icone"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inventaire"/></svg></span>
+                <p class="etat-vide-titre">Sac vide</p>
+                <p class="etat-vide-texte" id="e6-sac-vide-texte">Aucun objet dans le sac.</p>
+              </div>
+            </div>
+          </section>
+
+          <aside class="e6-detail-col" aria-label="Détail et comparaison">
+            <div class="e6-compare-panel glass ornate" id="e6-compare" role="tooltip" hidden></div>
+            <section class="panel glass ornate e6-fiche" id="e6-fiche" aria-labelledby="e6-fiche-titre">
+              <div class="panel-head">
+                <h2 class="panel-title" id="e6-fiche-titre">Fiche objet</h2>
+                <span class="panel-meta" id="e6-fiche-meta">Sélection</span>
+              </div>
+              <div class="panel-body e6-fiche-body" id="e6-fiche-body"></div>
+            </section>
+          </aside>
+
+        </div>
+      </div>
+
+      <section class="etat-indisponible glass ornate" id="etat-indisponible" hidden aria-labelledby="indispo-titre">
+        <span class="etat-indisponible-icone"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg></span>
+        <p class="etat-indisponible-texte" id="indispo-titre">Menu indisponible pour l’instant.</p>
+        <a class="btn btn-or" href="../e1-menu/">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg>
+          <span>Retour au menu</span>
+        </a>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
