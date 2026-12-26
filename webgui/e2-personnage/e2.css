@@ -246,6 +246,17 @@ button.e2-attr:focus-visible,
   margin-top: 2px;
 }
 
+/* ---------- Liens-boutons ---------- */
+
+/* Un <a class="btn"> ne doit pas garder le bleu souligné natif du navigateur. */
+.e2-main a.btn {
+  text-decoration: none;
+}
+
+.e2-main a.btn-ghost {
+  color: var(--or-clair);
+}
+
 .e2-actions .btn-or.est-mis-en-avant {
   box-shadow: 0 0 0 1px rgba(232, 193, 90, 0.35), 0 10px 24px rgba(0, 0, 0, 0.42), 0 0 22px rgba(232, 193, 90, 0.24);
 }
