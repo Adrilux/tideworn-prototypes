@@ -1,0 +1,501 @@
+/* E7 — Réglages · accent #A8B6C8 · préférences client (audio, graphismes, contrôles, HUD, langue, accessibilité) */
+
+.e7-app {
+  min-height: 100vh;
+  font-size: calc(16px * var(--e7-taille, 1));
+}
+
+.e7-app [hidden] {
+  display: none !important;
+}
+
+.e7-corps[hidden] {
+  display: none;
+}
+
+.e7-grid {
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: start;
+}
+
+/* ---------- Panneau principal + onglets ---------- */
+
+.e7-panel {
+  min-width: 0;
+}
+
+.e7-panel-head {
+  flex-direction: column;
+  align-items: stretch;
+  gap: clamp(8px, 0.7vw, 12px);
+}
+
+.e7-panel-head-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  width: 100%;
+}
+
+.e7-head-etats {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.e7-badge-anim {
+  color: var(--ok);
+  background: rgba(90, 230, 181, 0.1);
+  border-color: rgba(90, 230, 181, 0.42);
+}
+
+.e7-badge-modifie {
+  color: var(--or-clair);
+  background: rgba(232, 193, 90, 0.14);
+  border-color: rgba(232, 193, 90, 0.46);
+}
+
+.e7-tabs {
+  max-width: 100%;
+}
+
+.e7-tabs .tab .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.e7-panel-body {
+  min-height: clamp(250px, 31vh, 340px);
+}
+
+.e7-tab-panel {
+  gap: clamp(7px, 0.75vw, 12px);
+  min-width: 0;
+}
+
+/* ---------- Lignes de réglage ---------- */
+
+.e7-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: clamp(7px, 0.62vw, 10px) clamp(9px, 0.8vw, 13px);
+  border-radius: 10px;
+  border: 1px solid rgba(232, 193, 90, 0.14);
+  background: rgba(6, 16, 32, 0.36);
+  min-width: 0;
+}
+
+.e7-row-inline {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.e7-row-texte {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.e7-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.e7-row-label {
+  font-size: 0.92em;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--neige);
+}
+
+.e7-row-desc {
+  font-size: 0.78em;
+  line-height: 1.35;
+  color: var(--texte-attenue);
+}
+
+.e7-slider {
+  width: 100%;
+  min-width: 0;
+}
+
+.e7-out {
+  min-width: 62px;
+  white-space: nowrap;
+}
+
+.e7-toggle {
+  flex: none;
+}
+
+.e7-toggle .toggle-etat {
+  min-width: 62px;
+  text-align: right;
+}
+
+.e7-group-titre {
+  margin: 2px 0 0;
+  font-family: var(--police-ui);
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--texte-attenue);
+}
+
+.e7-keys {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.e7-key {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(232, 193, 90, 0.12);
+  background: rgba(6, 16, 32, 0.34);
+  font-size: 0.78em;
+  line-height: 1.3;
+  color: var(--texte-attenue);
+  min-width: 0;
+}
+
+.e7-key kbd {
+  flex: none;
+  min-width: 58px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.e7-note {
+  margin: 0;
+  font-size: 0.78em;
+  line-height: 1.38;
+  color: var(--texte-attenue);
+}
+
+/* ---------- Sélecteur (aucun style partagé pour select) ---------- */
+
+.e7-select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+
+.e7-select {
+  appearance: none;
+  -webkit-appearance: none;
+  min-width: 132px;
+  padding: 6px 30px 6px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(232, 193, 90, 0.36);
+  background: rgba(6, 16, 32, 0.82);
+  color: var(--neige);
+  font: inherit;
+  font-size: 0.86em;
+  cursor: pointer;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.e7-select:hover,
+.e7-select.is-hover {
+  border-color: rgba(232, 193, 90, 0.68);
+}
+
+.e7-select:focus-visible {
+  outline: 2px solid var(--or-clair);
+  outline-offset: 2px;
+}
+
+.e7-select option {
+  background: #0b1d3a;
+  color: var(--texte);
+}
+
+.e7-select-caret {
+  position: absolute;
+  right: 11px;
+  pointer-events: none;
+  font-size: 11px;
+  color: var(--or-clair);
+}
+
+/* ---------- Pied ---------- */
+
+.e7-foot {
+  align-items: center;
+}
+
+.e7-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+.e7-actions .btn {
+  min-width: 130px;
+}
+
+/* ---------- Colonne droite : récapitulatif ---------- */
+
+.e7-side {
+  min-width: 0;
+}
+
+.e7-preview-list {
+  gap: 4px;
+}
+
+.e7-pv-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  min-height: 30px;
+  padding: 4px 10px;
+  gap: 8px;
+}
+
+.e7-pv-label {
+  font-size: 0.8em;
+  color: var(--texte-attenue);
+}
+
+.e7-pv-val {
+  font-size: 0.82em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--or-clair);
+  white-space: nowrap;
+}
+
+.e7-pv-val.est-actif {
+  color: var(--ok);
+}
+
+.e7-pv-val.est-inactif {
+  color: var(--texte-attenue);
+}
+
+.e7-aide .row-desc {
+  font-size: clamp(11px, 0.78vw, 13.5px);
+  line-height: 1.4;
+  color: var(--texte-attenue);
+}
+
+/* ---------- Contraste élevé (bascule E7) ---------- */
+
+html.e7-contraste .e7-row {
+  border-color: rgba(248, 231, 176, 0.52);
+  background: rgba(4, 12, 26, 0.66);
+}
+
+html.e7-contraste .e7-row-desc,
+html.e7-contraste .e7-note,
+html.e7-contraste .e7-pv-label {
+  color: var(--neige);
+}
+
+html.e7-contraste .e7-pv-row {
+  border-color: rgba(248, 231, 176, 0.4);
+}
+
+/* ---------- Modale ---------- */
+
+.e7-modal-texte {
+  margin: 0;
+  font-size: clamp(12px, 0.86vw, 15px);
+  line-height: 1.45;
+  color: var(--texte);
+}
+
+#modal-confirmer {
+  min-width: 130px;
+}
+
+/* ---------- Compact 854×480 ---------- */
+
+@media (max-width: 1040px), (max-height: 640px) {
+  .e7-app {
+    font-size: calc(14px * var(--e7-taille, 1));
+  }
+
+  .e7-main {
+    gap: 6px;
+    padding-block: 4px 8px;
+  }
+
+  .e7-corps {
+    gap: 6px;
+  }
+
+  .e7-panel-head {
+    padding: 6px 8px;
+    gap: 5px;
+  }
+
+  .e7-panel-head-top {
+    gap: 4px 8px;
+  }
+
+  .e7-panel-body {
+    min-height: 0;
+    padding: 6px 8px;
+    gap: 6px;
+  }
+
+  .e7-tab-panel {
+    gap: 5px;
+  }
+
+  .e7-tabs .tab {
+    padding: 3px 9px;
+    min-height: 28px;
+    gap: 4px;
+  }
+
+  .e7-row {
+    padding: 4px 7px;
+    gap: 2px;
+    border-radius: 8px;
+  }
+
+  .e7-row-inline {
+    gap: 8px;
+  }
+
+  .e7-row-desc {
+    display: none;
+  }
+
+  .e7-row-label {
+    font-size: 12px;
+  }
+
+  .e7-slider {
+    height: 18px;
+  }
+
+  .e7-out {
+    min-width: 52px;
+    font-size: 11px;
+  }
+
+  .e7-toggle {
+    gap: 6px;
+    font-size: 11px;
+  }
+
+  .e7-toggle .toggle-piste {
+    width: 36px;
+    height: 20px;
+  }
+
+  .e7-toggle .toggle-piste::after {
+    width: 14px;
+    height: 14px;
+  }
+
+  .e7-toggle input:checked + .toggle-piste::after {
+    transform: translateX(16px);
+  }
+
+  .e7-toggle .toggle-etat {
+    min-width: 52px;
+    font-size: 10px;
+  }
+
+  .e7-group-titre {
+    font-size: 9.5px;
+    margin: 0;
+  }
+
+  .e7-keys {
+    gap: 4px 6px;
+  }
+
+  .e7-key {
+    padding: 3px 6px;
+    font-size: 10.5px;
+    gap: 5px;
+  }
+
+  .e7-key kbd {
+    min-width: 48px;
+    font-size: 10px;
+  }
+
+  .e7-note {
+    font-size: 10px;
+  }
+
+  .e7-select {
+    min-width: 108px;
+    padding: 4px 26px 4px 8px;
+    font-size: 11px;
+  }
+
+  .e7-foot {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+
+  .e7-actions .btn {
+    min-width: 0;
+  }
+
+  .e7-preview-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .e7-pv-row {
+    min-height: 26px;
+    padding: 3px 6px;
+    gap: 4px;
+  }
+
+  .e7-pv-label {
+    font-size: 10.5px;
+  }
+
+  .e7-pv-val {
+    font-size: 10.5px;
+  }
+
+  .e7-aide .row-desc {
+    font-size: 10.5px;
+  }
+
+  .modal-card {
+    width: min(94vw, 440px);
+  }
+}
+
+/* ---------- 4K (plafonné, pas d’étirement) ---------- */
+
+@media (min-width: 2560px) {
+  .e7-panel-body {
+    min-height: 420px;
+  }
+
+  .e7-pv-row {
+    min-height: 42px;
+  }
+}
