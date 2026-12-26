@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tideworn — Menu marchand</title>
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <link rel="stylesheet" href="marchand.css">
+  <script src="../shared/icons.js"></script>
+  <script src="../shared/data.js"></script>
+  <script src="../shared/bridge.js"></script>
+  <script src="marchand.js" defer></script>
+</head>
+<body data-page="marchand" style="--accent:#E8C15A">
+
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <div class="app marchand-app">
+
+    <header class="topbar">
+      <a class="brand" href="../e1-menu/" data-screen="MAIN" aria-label="Tideworn — Menu">
+        <span class="brand-emblem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wave"/></svg></span>
+        <span class="brand-text">
+          <span class="brand-name">TIDEWORN</span>
+          <span class="brand-sub">Port des Marées</span>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="Navigation principale">
+        <a class="topnav-item" href="../e1-menu/" data-screen="MAIN"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><span class="nav-label">Menu</span></a>
+        <a class="topnav-item" href="../e2-personnage/" data-screen="CHARACTER"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-perso"/></svg><span class="nav-label">Personnage</span></a>
+        <a class="topnav-item" href="../e3-competences/" data-screen="SKILLS"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-comp"/></svg><span class="nav-label">Compétences</span></a>
+        <a class="topnav-item" href="../e4-argent/" data-screen="ECONOMY"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-argent"/></svg><span class="nav-label">Argent</span></a>
+        <a class="topnav-item" href="../e5-quetes/" data-screen="QUESTS"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-quete"/></svg><span class="nav-label">Quêtes</span></a>
+        <a class="topnav-item" href="../e6-equipement/" data-screen="GEAR"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-equip"/></svg><span class="nav-label">Équipement</span></a>
+        <a class="topnav-item" href="../e7-reglages/" data-screen="OPTIONS"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-reglages"/></svg><span class="nav-label">Réglages</span></a>
+        <a class="topnav-item" href="../e8-coffres/" data-screen="LOOTBOXES"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffre"/></svg><span class="nav-label">Coffres</span></a>
+        <a class="topnav-item" href="../inventaire/" data-screen="INVENTORY"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inventaire"/></svg><span class="nav-label">Inventaire</span></a>
+      </nav>
+      <div class="player-chip" aria-label="Profil du joueur">
+        <span class="avatar" id="chip-initial" aria-hidden="true">P</span>
+        <span class="who"><b id="chip-name">Player528</b><span id="chip-level">Niveau 24</span></span>
+        <span class="pill-coin" title="Pièces"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coin"/></svg><b id="chip-coins">12 850</b></span>
+        <span class="pill-wornium" title="Wornium"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wornium"/></svg><b id="chip-wornium">180</b></span>
+      </div>
+    </header>
+
+    <main id="contenu" class="contenu marchand-main" tabindex="-1">
+
+      <div id="m-corps" class="stack marchand-corps">
+
+        <header class="page-head marchand-entete">
+          <span class="page-head-icone"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-marchand"/></svg></span>
+          <p class="sur-titre" id="m-sur-titre">Marchand · Marchand du quai</p>
+          <h1 class="titre-ecran" id="m-nom">Marchand du quai</h1>
+          <p class="sous-titre marchand-sous-titre">
+            <span class="marchand-menu-titre" id="m-menu-titre">Boutique</span>
+            <span class="marchand-menu-sep" id="m-menu-note">· Paiement en pièces</span>
+          </p>
+          <div class="marchand-solde">
+            <span class="marchand-solde-label" id="m-solde-label">Solde</span>
+            <span class="pill-coin marchand-pill-solde" title="Pièces">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coin"/></svg>
+              <b id="m-solde">12 850</b>
+              <span class="marchand-pill-unite" id="m-solde-unite">pièces</span>
+            </span>
+          </div>
+          <span class="liseret-accent"></span>
+        </header>
+
+        <section class="panel glass ornate marchand-panel" aria-labelledby="m-panel-titre">
+          <div class="panel-head">
+            <h2 class="panel-title" id="m-panel-titre">Articles en vente</h2>
+            <span class="panel-meta" id="m-panel-meta">4 articles · stock de démonstration</span>
+          </div>
+
+          <div class="panel-body marchand-panel-body">
+            <div class="list marchand-liste" id="m-liste"></div>
+
+            <div class="etat-vide" id="m-vide" hidden>
+              <span class="etat-vide-icone"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-marchand"/></svg></span>
+              <p class="etat-vide-titre">Aucun article en vente pour l’instant.</p>
+              <p class="etat-vide-texte">Le marchand n’a rien à proposer pour le moment.</p>
+            </div>
+          </div>
+
+          <footer class="purchase-summary" id="purchase-summary" aria-label="Récapitulatif d’achat">
+            <div class="purchase-summary-infos">
+              <p class="purchase-summary-total" id="m-total" aria-live="polite">1 × 120 = 120 pièces</p>
+              <p class="purchase-summary-detail" id="m-detail">Lampe à huile · stock : 4</p>
+              <p class="marchand-message" id="m-message" role="status" aria-live="polite" hidden></p>
+            </div>
+            <div class="purchase-summary-actions">
+              <span class="purchase-summary-solde" id="m-solde-achat">Solde : 12 850 pièces</span>
+              <button class="btn btn-or marchand-buy" id="m-buy" type="button" data-action="shop.buy">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coin"/></svg>
+                <span id="m-buy-label">Acheter</span>
+              </button>
+            </div>
+          </footer>
+        </section>
+      </div>
+
+      <section class="etat-indisponible glass ornate" id="etat-indisponible" hidden aria-labelledby="indispo-titre">
+        <span class="etat-indisponible-icone"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg></span>
+        <p class="etat-indisponible-texte" id="indispo-titre">Menu indisponible pour l’instant.</p>
+        <a class="btn btn-or" href="../e1-menu/">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg>
+          <span>Retour au menu</span>
+        </a>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="modal" id="modal-confirm" role="dialog" aria-modal="true" aria-labelledby="modal-titre" hidden>
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card glass ornate">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Fermer">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>
+      </button>
+      <h2 class="modal-title" id="modal-titre">Acheter 2 × Lampe à huile pour 240 pièces ?</h2>
+      <div class="modal-body">
+        <p class="row-desc" id="modal-desc"></p>
+        <p class="marchand-modal-ligne">
+          <span class="marchand-modal-label" id="modal-total-label">Total</span>
+          <span class="pill-coin marchand-modal-pill" title="Pièces">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coin"/></svg>
+            <b id="modal-total">240</b>
+            <span class="marchand-pill-unite" id="modal-total-unite">pièces</span>
+          </span>
+        </p>
+        <p class="marchand-modal-note" id="modal-note">Solde après achat : 12 610 pièces.</p>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="modal-annuler" type="button">Annuler</button>
+        <button class="btn btn-or" id="modal-confirmer" type="button">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
+          <span>Confirmer l’achat</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
