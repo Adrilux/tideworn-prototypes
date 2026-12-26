@@ -323,20 +323,22 @@
     display: none;
   }
 
+  /* Pas de hauteur plafonnée ni d'overflow masqué en compact : la carte
+     « Quête suivie » et ses actions restent entièrement visibles (nominal,
+     vide, offline) sans recouvrement par la section « Entrées du menu ». */
   .e1-quetes {
-    max-height: 168px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scrollbar-width: thin;
+    max-height: none;
+    overflow: visible;
   }
 
   .e1-quetes-corps {
-    flex-direction: row;
+    flex-direction: column;
     align-items: stretch;
+    overflow: visible;
   }
 
   .e1-quetes .quest-card {
-    min-width: 78vw;
+    min-width: 0;
     flex: none;
   }
 
