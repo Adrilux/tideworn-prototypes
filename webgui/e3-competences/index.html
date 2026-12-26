@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tideworn — E3 Compétences · Guerrier des quais</title>
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <link rel="stylesheet" href="e3.css">
+  <script src="../shared/icons.js"></script>
+  <script src="../shared/data.js"></script>
+  <script src="../shared/bridge.js"></script>
+  <script src="e3.js" defer></script>
+</head>
+<body data-page="e3-competences" style="--accent:#5AE6B5">
+
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <div class="app e3-app">
+
+    <header class="topbar">
+      <a class="brand" href="../e1-menu/" data-screen="MAIN" aria-label="Tideworn — Menu">
+        <span class="brand-emblem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wave"/></svg></span>
+        <span class="brand-text">
+          <span class="brand-name">TIDEWORN</span>
+          <span class="brand-sub">Port des Marées</span>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="Navigation principale">
+        <a class="topnav-item" href="../e1-menu/" data-screen="MAIN"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><span class="nav-label">Menu</span></a>
+        <a class="topnav-item" href="../e2-personnage/" data-screen="CHARACTER"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-perso"/></svg><span class="nav-label">Personnage</span></a>
+        <a class="topnav-item est-actif" href="../e3-competences/" data-screen="SKILLS" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-comp"/></svg><span class="nav-label">Compétences</span></a>
+        <a class="topnav-item" href="../e4-argent/" data-screen="ECONOMY"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-argent"/></svg><span class="nav-label">Argent</span></a>
+        <a class="topnav-item" href="../e5-quetes/" data-screen="QUESTS"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-quete"/></svg><span class="nav-label">Quêtes</span></a>
+        <a class="topnav-item" href="../e6-equipement/" data-screen="GEAR"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-equip"/></svg><span class="nav-label">Équipement</span></a>
+        <a class="topnav-item" href="../e7-reglages/" data-screen="OPTIONS"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-reglages"/></svg><span class="nav-label">Réglages</span></a>
+        <a class="topnav-item" href="../e8-coffres/" data-screen="LOOTBOXES"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffre"/></svg><span class="nav-label">Coffres</span></a>
+        <a class="topnav-item" href="../inventaire/" data-screen="INVENTORY"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inventaire"/></svg><span class="nav-label">Inventaire</span></a>
+      </nav>
+      <div class="player-chip" aria-label="Profil du joueur">
+        <span class="avatar" id="chip-initial" aria-hidden="true">P</span>
+        <span class="who"><b id="chip-name">Player528</b><span id="chip-level">Niveau 24</span></span>
+        <span class="pill-coin" title="Pièces"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coin"/></svg><b id="chip-coins">12 850</b></span>
+        <span class="pill-wornium" title="Wornium"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wornium"/></svg><b id="chip-wornium">180</b></span>
+      </div>
+    </header>
+
+    <main id="contenu" class="contenu e3-main" tabindex="-1">
+
+      <div id="e3-corps" class="stack e3-corps">
+
+        <header class="page-head">
+          <span class="page-head-icone"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-comp"/></svg></span>
+          <p class="sur-titre">Compétences · E3</p>
+          <h1 class="titre-ecran" id="e3-titre">Compétences</h1>
+          <p class="sous-titre" id="e3-sous-titre">Arbre de classe, nœuds et pouvoirs du Guerrier des quais.</p>
+          <span class="liseret-accent"></span>
+        </header>
+
+        <section class="e3-classe glass ornate" aria-labelledby="e3-classe-nom">
+          <span class="e3-classe-medaillon" id="e3-classe-medaillon" style="--accent:#D89A5E; --accent-rgb:216,154,94" aria-hidden="true">
+            <svg class="icon" focusable="false"><use href="#i-shield"/></svg>
+          </span>
+          <div class="e3-classe-texte">
+            <p class="sur-titre e3-classe-kicker" id="e3-classe-kicker">Classe actuelle</p>
+            <h2 class="e3-classe-nom" id="e3-classe-nom">Guerrier des quais</h2>
+            <p class="row-desc" id="e3-classe-role">Combattant de mêlée robuste</p>
+          </div>
+          <div class="e3-classe-actions">
+            <span class="e3-points" id="e3-points">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
+              <b id="e3-points-texte">Points disponibles : 3</b>
+            </span>
+            <button class="btn btn-ghost btn-compact" id="btn-reinitialiser" type="button">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>
+              <span>Réinitialiser</span>
+            </button>
+          </div>
+        </section>
+
+        <div class="page-grid page-grid-large e3-grid">
+
+          <section class="panel glass ornate e3-arbre" aria-labelledby="e3-arbre-titre">
+            <div class="panel-head">
+              <h2 class="panel-title" id="e3-arbre-titre">Arbre de classe</h2>
+              <span class="panel-meta" id="e3-arbre-meta">6 nœuds · 2 appris</span>
+            </div>
+            <div class="panel-body">
+              <p class="e3-compact-etat" id="e3-compact-etat" aria-live="polite"></p>
+              <div class="tabs e3-tabs" id="e3-tabs" role="tablist" aria-label="Rangées de l’arbre"></div>
+              <div class="tab-panel e3-tree scroll" id="e3-tree" role="tabpanel" aria-label="Nœuds de la rangée"></div>
+              <p class="e3-legende" id="e3-legende">
+                <span class="e3-legende-item"><i class="e3-pastille est-appris" aria-hidden="true"></i>Appris</span>
+                <span class="e3-legende-item"><i class="e3-pastille" aria-hidden="true"></i>À apprendre</span>
+                <span class="e3-legende-item"><i class="e3-pastille est-verrouille" aria-hidden="true"></i>Verrouillé</span>
+              </p>
+            </div>
+          </section>
+
+          <aside class="panel glass ornate e3-detail" id="e3-detail-panel" aria-labelledby="e3-detail-titre">
+            <div class="panel-head">
+              <h2 class="panel-title" id="e3-detail-titre">Détail du nœud</h2>
+              <span class="panel-meta" id="e3-detail-meta">Rangée 2</span>
+            </div>
+            <div class="panel-body e3-detail-corps" id="e3-detail" aria-live="polite"></div>
+          </aside>
+
+        </div>
+      </div>
+
+      <section class="etat-indisponible glass ornate" id="etat-indisponible" hidden aria-labelledby="indispo-titre">
+        <span class="etat-indisponible-icone"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg></span>
+        <p class="etat-indisponible-texte" id="indispo-titre">Menu indisponible pour l’instant.</p>
+        <a class="btn btn-or" href="../e1-menu/">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg>
+          <span>Retour au menu</span>
+        </a>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
