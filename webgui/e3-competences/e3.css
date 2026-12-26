@@ -1,0 +1,783 @@
+/* E3 — Compétences · accent #5AE6B5 · classe guerrier #D89A5E */
+
+.e3-app {
+  min-height: 100vh;
+}
+
+.e3-corps[hidden] {
+  display: none;
+}
+
+.e3-main #etat-indisponible[hidden] {
+  display: none;
+}
+
+.e3-classe {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(10px, 1vw, 18px);
+  padding: clamp(10px, 1vw, 16px) clamp(12px, 1.2vw, 20px);
+  border-radius: var(--rayon);
+}
+
+.e3-classe-medaillon {
+  width: clamp(44px, 3.6vw, 62px);
+  aspect-ratio: 1;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--accent, #D89A5E);
+  background:
+    radial-gradient(circle at 34% 28%, rgba(216, 154, 94, 0.28), transparent 62%),
+    linear-gradient(160deg, #17335c, #071528);
+  border: 1px solid rgba(232, 193, 90, 0.42);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.18);
+}
+
+.e3-classe-medaillon .icon {
+  width: 54%;
+  height: 54%;
+}
+
+.e3-classe-texte {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+
+.e3-classe-kicker {
+  font-size: clamp(9.5px, 0.66vw, 11.5px);
+}
+
+.e3-classe-nom {
+  font-family: var(--police-titre);
+  font-weight: 600;
+  font-size: clamp(18px, 1.45vw, 27px);
+  line-height: 1.1;
+  color: var(--neige);
+  margin: 0;
+}
+
+.e3-classe-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.e3-points {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(90, 230, 181, 0.5);
+  background: rgba(90, 230, 181, 0.1);
+  color: #d8fff2;
+  font-size: clamp(11.5px, 0.82vw, 14px);
+  white-space: nowrap;
+}
+
+.e3-points .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+}
+
+.e3-points b {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.e3-points.est-vide {
+  border-color: rgba(113, 136, 166, 0.42);
+  background: rgba(6, 16, 32, 0.5);
+  color: var(--texte-attenue);
+}
+
+/* ---------- Arbre ---------- */
+
+.e3-tabs {
+  width: 100%;
+  justify-content: flex-start;
+}
+
+.e3-tabs .tab {
+  padding-inline: 12px;
+}
+
+.badge-pouvoir {
+  color: var(--accent);
+  border-color: rgba(90, 230, 181, 0.4);
+  background: rgba(90, 230, 181, 0.1);
+}
+
+.badge-passif {
+  color: var(--or-clair);
+  border-color: rgba(232, 193, 90, 0.36);
+  background: rgba(232, 193, 90, 0.08);
+}
+
+.e3-compact-etat {
+  display: none;
+}
+
+.e3-tree {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  min-height: 0;
+  max-height: 520px;
+  overflow-y: auto;
+  padding: 2px 4px 4px 2px;
+}
+
+.skill-node {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(8px, 0.9vw, 14px);
+  flex: 0 0 auto;
+  width: 100%;
+  height: auto;
+  min-height: 58px;
+  padding: clamp(8px, 0.8vw, 13px) clamp(10px, 0.9vw, 16px);
+  border-radius: calc(var(--rayon) - 4px);
+  border: 1px solid rgba(232, 193, 90, 0.18);
+  background: rgba(8, 22, 44, 0.5);
+  color: var(--texte);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    border-color 0.14s ease,
+    background 0.14s ease,
+    box-shadow 0.14s ease;
+}
+
+.skill-node::before {
+  content: "";
+  position: absolute;
+  left: 24px;
+  top: -11px;
+  width: 2px;
+  height: 10px;
+  background: rgba(113, 136, 166, 0.34);
+  border-radius: 2px;
+}
+
+.skill-node[data-row="1"]::before {
+  display: none;
+}
+
+.skill-node.est-appris::before,
+.skill-node.est-appris + .skill-node::before {
+  background: linear-gradient(180deg, var(--or), var(--or-clair));
+}
+
+.skill-node:hover,
+.skill-node.is-hover,
+.skill-node:focus-visible,
+.skill-node.is-focus {
+  border-color: var(--verre-bord-fort);
+  background: rgba(22, 42, 76, 0.66);
+  transform: translateY(-1px);
+}
+
+.skill-node.is-active {
+  border-color: var(--accent);
+  background: rgba(22, 42, 76, 0.78);
+  box-shadow: 0 0 0 1px rgba(90, 230, 181, 0.34), 0 10px 24px rgba(0, 0, 0, 0.38);
+}
+
+.skill-node.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 3px 0 0 3px;
+  background: linear-gradient(180deg, var(--accent), rgba(90, 230, 181, 0.35));
+}
+
+.skill-node.is-locked {
+  border-style: dashed;
+  border-color: rgba(113, 136, 166, 0.42);
+  background: rgba(6, 16, 32, 0.42);
+}
+
+.skill-node.is-locked .skill-node-nom,
+.skill-node.is-locked .skill-node-desc {
+  color: var(--texte-attenue);
+}
+
+.skill-node.is-disabled {
+  border-color: rgba(255, 107, 129, 0.42);
+}
+
+.skill-node.est-appris {
+  border-color: rgba(232, 193, 90, 0.46);
+  background: linear-gradient(180deg, rgba(46, 38, 18, 0.5), rgba(10, 24, 46, 0.62));
+}
+
+.skill-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  flex: none;
+  align-self: center;
+}
+
+.skill-rang {
+  font-family: var(--police-ui);
+  font-size: clamp(9.5px, 0.66vw, 11.5px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--texte-attenue);
+  white-space: nowrap;
+}
+
+.skill-glyphe {
+  flex: 0 0 auto;
+  width: clamp(32px, 2.4vw, 40px);
+  height: clamp(32px, 2.4vw, 40px);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--texte-attenue);
+  border: 1px solid rgba(113, 136, 166, 0.42);
+  background: rgba(6, 16, 32, 0.64);
+}
+
+.skill-glyphe .icon {
+  display: block;
+  width: 54%;
+  height: 54%;
+}
+
+.skill-node.est-appris .skill-glyphe {
+  color: var(--or-clair);
+  border-color: rgba(232, 193, 90, 0.6);
+  background: rgba(232, 193, 90, 0.12);
+}
+
+.skill-node.is-active .skill-glyphe {
+  color: var(--accent);
+  border-color: rgba(90, 230, 181, 0.66);
+  background: rgba(90, 230, 181, 0.12);
+}
+
+.skill-node.is-locked .skill-glyphe {
+  color: var(--texte-attenue);
+}
+
+.skill-node-corps {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.skill-node-titre {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+.skill-node-nom {
+  font-family: var(--police-titre);
+  font-weight: 600;
+  font-size: clamp(13.5px, 0.98vw, 17px);
+  line-height: 1.15;
+  color: var(--neige);
+}
+
+.skill-node-desc {
+  font-size: clamp(10.5px, 0.74vw, 13px);
+  line-height: 1.32;
+  color: var(--texte-attenue);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.skill-node-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex: none;
+}
+
+.skill-node-cout {
+  font-size: clamp(10.5px, 0.72vw, 12.5px);
+  font-variant-numeric: tabular-nums;
+  color: var(--or-clair);
+  white-space: nowrap;
+}
+
+.skill-etat {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: clamp(9.5px, 0.66vw, 11.5px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  border: 1px solid rgba(113, 136, 166, 0.42);
+  color: var(--texte-attenue);
+  background: rgba(6, 16, 32, 0.55);
+}
+
+.skill-etat .icon {
+  width: 12px;
+  height: 12px;
+}
+
+.skill-etat.est-appris {
+  color: var(--or-clair);
+  border-color: rgba(232, 193, 90, 0.5);
+  background: rgba(232, 193, 90, 0.12);
+}
+
+.skill-etat.est-pret {
+  color: #d8fff2;
+  border-color: rgba(90, 230, 181, 0.5);
+  background: rgba(90, 230, 181, 0.12);
+}
+
+.skill-etat.est-insuffisant {
+  color: #ffd9df;
+  border-color: rgba(255, 107, 129, 0.5);
+  background: rgba(255, 107, 129, 0.12);
+}
+
+.e3-legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0;
+  font-size: clamp(10px, 0.7vw, 12px);
+  color: var(--texte-attenue);
+}
+
+.e3-legende-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.e3-pastille {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(113, 136, 166, 0.7);
+  border: 1px solid rgba(113, 136, 166, 0.9);
+}
+
+.e3-pastille.est-appris {
+  background: var(--or);
+  border-color: var(--or-clair);
+}
+
+.e3-pastille.est-verrouille {
+  background: transparent;
+  border-style: dashed;
+}
+
+/* ---------- Détail ---------- */
+
+.e3-detail {
+  align-self: start;
+}
+
+.e3-detail-corps {
+  gap: clamp(9px, 0.85vw, 14px);
+}
+
+.e3-detail-entete {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.e3-detail-glyphe {
+  width: clamp(44px, 3.4vw, 58px);
+  aspect-ratio: 1;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--or-clair);
+  border: 1px solid rgba(232, 193, 90, 0.46);
+  background: radial-gradient(circle at 34% 28%, rgba(232, 193, 90, 0.24), rgba(8, 22, 44, 0.9) 66%);
+}
+
+.e3-detail-glyphe[data-kind="pouvoir"] {
+  color: var(--accent);
+  border-color: rgba(90, 230, 181, 0.5);
+  background: radial-gradient(circle at 34% 28%, rgba(90, 230, 181, 0.24), rgba(8, 22, 44, 0.9) 66%);
+}
+
+.e3-detail-glyphe .icon {
+  width: 54%;
+  height: 54%;
+}
+
+.e3-detail-titres {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.e3-detail-nom {
+  font-family: var(--police-titre);
+  font-weight: 600;
+  font-size: clamp(17px, 1.35vw, 24px);
+  line-height: 1.12;
+  color: var(--neige);
+  margin: 0;
+}
+
+.e3-detail-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.e3-detail-desc {
+  margin: 0;
+  font-size: clamp(12px, 0.86vw, 15px);
+  line-height: 1.45;
+  color: var(--texte);
+}
+
+.e3-detail-bloc {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.e3-detail-sous-titre {
+  font-family: var(--police-ui);
+  font-size: clamp(10px, 0.7vw, 12px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texte-attenue);
+  margin: 0;
+}
+
+.e3-effets {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  font-size: clamp(11.5px, 0.82vw, 14px);
+  color: var(--texte);
+}
+
+.e3-effets li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.e3-effets .icon {
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
+  color: var(--or-clair);
+}
+
+.e3-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(94px, 1fr));
+  gap: 6px;
+}
+
+.e3-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(90, 230, 181, 0.26);
+  background: rgba(6, 16, 32, 0.5);
+}
+
+.e3-stat-label {
+  font-size: clamp(9.5px, 0.66vw, 11px);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--texte-attenue);
+}
+
+.e3-stat-valeur {
+  font-size: clamp(13px, 0.95vw, 16.5px);
+  font-variant-numeric: tabular-nums;
+  color: var(--neige);
+  font-weight: 600;
+}
+
+.e3-prereq {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.e3-prereq-liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.e3-prereq-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: clamp(10.5px, 0.72vw, 12.5px);
+  border: 1px solid rgba(113, 136, 166, 0.42);
+  color: var(--texte-attenue);
+  background: rgba(6, 16, 32, 0.5);
+}
+
+.e3-prereq-item.est-appris {
+  color: var(--or-clair);
+  border-color: rgba(232, 193, 90, 0.46);
+  background: rgba(232, 193, 90, 0.1);
+}
+
+.e3-prereq-item .icon {
+  width: 12px;
+  height: 12px;
+}
+
+.e3-detail-cout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(232, 193, 90, 0.24);
+  background: rgba(232, 193, 90, 0.06);
+  font-size: clamp(11.5px, 0.82vw, 14px);
+  color: var(--texte);
+  font-variant-numeric: tabular-nums;
+}
+
+.e3-detail-cout b {
+  color: var(--or-clair);
+}
+
+.e3-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: clamp(11.5px, 0.82vw, 14px);
+  line-height: 1.38;
+}
+
+.e3-message .icon {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  margin-top: 1px;
+}
+
+.e3-message.est-verrouille {
+  border: 1px dashed rgba(113, 136, 166, 0.5);
+  background: rgba(6, 16, 32, 0.5);
+  color: var(--texte-attenue);
+}
+
+.e3-message.est-verrouille b {
+  color: var(--texte);
+}
+
+.e3-message.est-insuffisant {
+  border: 1px solid rgba(255, 107, 129, 0.44);
+  background: rgba(255, 107, 129, 0.08);
+  color: #ffd9df;
+}
+
+.e3-message.est-appris {
+  border: 1px solid rgba(232, 193, 90, 0.44);
+  background: rgba(232, 193, 90, 0.08);
+  color: var(--or-clair);
+}
+
+.e3-detail-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.e3-detail-actions .btn-or {
+  min-width: 150px;
+  justify-content: center;
+}
+
+.e3-detail-corps.est-locked .e3-detail-glyphe {
+  opacity: 0.6;
+}
+
+/* ---------- Compact 854×480 ---------- */
+
+@media (max-width: 1040px), (max-height: 640px) {
+  .e3-classe {
+    padding: 6px 10px;
+    gap: 8px;
+  }
+
+  .e3-classe-medaillon {
+    width: 34px;
+  }
+
+  .e3-classe-nom {
+    font-size: 16px;
+  }
+
+  .e3-classe-role,
+  .e3-classe-kicker {
+    display: none;
+  }
+
+  .e3-points {
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+
+  .e3-compact-etat {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 8px;
+    margin: 0;
+    padding: 5px 8px;
+    border-radius: 10px;
+    border: 1px solid rgba(90, 230, 181, 0.28);
+    background: rgba(6, 16, 32, 0.62);
+    font-size: 11.5px;
+    line-height: 1.3;
+  }
+
+  .e3-compact-etat .skill-etat {
+    font-size: 10px;
+  }
+
+  .e3-compact-nom {
+    font-weight: 700;
+    color: var(--neige);
+  }
+
+  .e3-compact-info {
+    color: var(--texte-attenue);
+  }
+
+  .e3-tree {
+    flex-direction: row;
+    align-items: stretch;
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 6px;
+  }
+
+  .skill-node {
+    flex: 0 0 auto;
+    min-width: 64vw;
+    max-width: 280px;
+    min-height: 48px;
+    grid-template-columns: auto minmax(0, 1fr);
+    order: 0;
+  }
+
+  /* Le nœud sélectionné passe en tête de la bande horizontale : visible sans défilement. */
+  .skill-node.is-active {
+    order: -1;
+  }
+
+  .skill-node.is-locked.is-active {
+    box-shadow: 0 0 0 1px rgba(113, 136, 166, 0.34), 0 10px 24px rgba(0, 0, 0, 0.38);
+  }
+
+  .skill-glyphe {
+    width: 30px;
+    height: 30px;
+  }
+
+  .skill-node::before {
+    display: none;
+  }
+
+  .skill-node-meta {
+    grid-column: 2;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .skill-node-desc {
+    display: block;
+    overflow: visible;
+    -webkit-line-clamp: unset;
+  }
+
+  .e3-tabs .tab {
+    padding: 4px 9px;
+    font-size: 11px;
+  }
+
+  .e3-legende {
+    display: none;
+  }
+
+  .e3-detail-actions .btn-or {
+    width: 100%;
+  }
+}
+
+/* ---------- 4K / ?scale=2 (E3 non requis en 4K, resp. simple) ---------- */
+
+@media (min-width: 2560px) {
+  .e3-tree {
+    max-height: 640px;
+  }
+
+  .skill-node {
+    min-height: 72px;
+  }
+}
+
+html.scale-2 .skill-node {
+  min-height: 72px;
+}
