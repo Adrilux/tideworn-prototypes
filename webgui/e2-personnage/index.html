@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tideworn — E2 Personnage · Fiche de Player528</title>
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <link rel="stylesheet" href="e2.css">
+  <script src="../shared/icons.js"></script>
+  <script src="../shared/data.js"></script>
+  <script src="../shared/bridge.js"></script>
+  <script src="e2.js" defer></script>
+</head>
+<body data-page="e2-personnage" style="--accent:#FF7A8A">
+
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <div class="app e2-app">
+
+    <header class="topbar">
+      <a class="brand" href="../e1-menu/" data-screen="MAIN" aria-label="Tideworn — Menu">
+        <span class="brand-emblem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wave"/></svg></span>
+        <span class="brand-text">
+          <span class="brand-name">TIDEWORN</span>
+          <span class="brand-sub">Port des Marées</span>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="Navigation principale">
+        <a class="topnav-item" href="../e1-menu/" data-screen="MAIN"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><span class="nav-label">Menu</span></a>
+        <a class="topnav-item est-actif" href="../e2-personnage/" data-screen="CHARACTER" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-perso"/></svg><span class="nav-label">Personnage</span></a>
+        <a class="topnav-item" href="../e3-competences/" data-screen="SKILLS"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-comp"/></svg><span class="nav-label">Compétences</span></a>
+        <a class="topnav-item" href="../e4-argent/" data-screen="ECONOMY"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-argent"/></svg><span class="nav-label">Argent</span></a>
+        <a class="topnav-item" href="../e5-quetes/" data-screen="QUESTS"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-quete"/></svg><span class="nav-label">Quêtes</span></a>
+        <a class="topnav-item" href="../e6-equipement/" data-screen="GEAR"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-equip"/></svg><span class="nav-label">Équipement</span></a>
+        <a class="topnav-item" href="../e7-reglages/" data-screen="OPTIONS"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-reglages"/></svg><span class="nav-label">Réglages</span></a>
+        <a class="topnav-item" href="../e8-coffres/" data-screen="LOOTBOXES"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffre"/></svg><span class="nav-label">Coffres</span></a>
+        <a class="topnav-item" href="../inventaire/" data-screen="INVENTORY"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inventaire"/></svg><span class="nav-label">Inventaire</span></a>
+      </nav>
+      <div class="player-chip" aria-label="Profil du joueur">
+        <span class="avatar" id="chip-initial" aria-hidden="true">P</span>
+        <span class="who"><b id="chip-name">Player528</b><span id="chip-level">Niveau 24</span></span>
+        <span class="pill-coin" title="Pièces"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coin"/></svg><b id="chip-coins">12 850</b></span>
+        <span class="pill-wornium" title="Wornium"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wornium"/></svg><b id="chip-wornium">180</b></span>
+      </div>
+    </header>
+
+    <main id="contenu" class="contenu e2-main" tabindex="-1">
+
+      <div id="e2-corps" class="stack e2-corps">
+
+        <header class="page-head">
+          <span class="page-head-icone"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-perso"/></svg></span>
+          <p class="sur-titre">Fiche de personnage · E2</p>
+          <h1 class="titre-ecran" id="e2-titre">Player528</h1>
+          <p class="sous-titre" id="e2-sous-titre">Veilleur du Seuil · Guerrier des quais</p>
+          <span class="liseret-accent"></span>
+        </header>
+
+        <div class="page-grid e2-grid">
+
+          <div class="stack">
+
+            <section class="panel glass ornate e2-identite" aria-labelledby="e2-identite-titre">
+              <div class="panel-head">
+                <h2 class="panel-title" id="e2-identite-titre">Identité</h2>
+                <span class="panel-meta" id="e2-niveau-meta">Niveau 24</span>
+              </div>
+              <div class="panel-body e2-identite-corps">
+                <span class="medaillon e2-medaillon" id="e2-medaillon" style="--accent:#D89A5E; --accent-rgb:216,154,94" aria-hidden="true">P</span>
+                <div class="e2-identite-texte">
+                  <p class="e2-nom" id="e2-nom">Player528</p>
+                  <p class="e2-titre-joueur" id="e2-titre-joueur">Veilleur du Seuil</p>
+                  <p class="row-inline e2-badges">
+                    <span class="badge e2-classe-badge" id="e2-classe-badge" style="color:#D89A5E; border-color:rgba(216,154,94,.55)">Guerrier des quais</span>
+                    <span class="badge" id="e2-role-badge">Combattant de mêlée robuste</span>
+                  </p>
+                </div>
+                <div class="e2-palier is-locked" id="e2-palier-verrouille" hidden>
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>
+                  <span class="e2-palier-texte" id="e2-palier-texte">Niveau 30 requis</span>
+                </div>
+              </div>
+
+              <div class="panel-body e2-jauges" aria-label="Jauges">
+                <div class="gauge gauge-vie" id="g2-vie" role="progressbar" aria-label="Vie" aria-valuemin="0" aria-valuemax="72" aria-valuenow="64">
+                  <span class="gauge-top"><span class="gauge-label">Vie</span><span class="gauge-value" id="g2-vie-val">64 / 72</span></span>
+                  <span class="gauge-track"><span class="gauge-fill" id="g2-vie-fill" style="--v:0.889"></span></span>
+                </div>
+                <div class="gauge gauge-endurance" id="g2-endu" role="progressbar" aria-label="Endurance" aria-valuemin="0" aria-valuemax="90" aria-valuenow="58">
+                  <span class="gauge-top"><span class="gauge-label">Endurance</span><span class="gauge-value" id="g2-endu-val">58 / 90</span></span>
+                  <span class="gauge-track"><span class="gauge-fill" id="g2-endu-fill" style="--v:0.644"></span></span>
+                </div>
+                <div class="gauge gauge-xp" id="g2-xp" role="progressbar" aria-label="Expérience" aria-valuemin="0" aria-valuemax="5200" aria-valuenow="3420">
+                  <span class="gauge-top"><span class="gauge-label">Expérience</span><span class="gauge-value" id="g2-xp-val">3 420 / 5 200 XP</span></span>
+                  <span class="gauge-track"><span class="gauge-fill" id="g2-xp-fill" style="--v:0.658"></span></span>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel glass ornate e2-attributs" aria-labelledby="e2-attributs-titre">
+              <div class="panel-head">
+                <h2 class="panel-title" id="e2-attributs-titre">Attributs</h2>
+                <span class="panel-meta" id="e2-points-meta">Points d’attribut disponibles : 0</span>
+              </div>
+              <div class="panel-body">
+                <div class="e2-attributs-grille" id="e2-attributs-grille" role="group" aria-label="Attributs"></div>
+                <p class="e2-cout" id="e2-cout">Coût : 1 point d’attribut</p>
+                <div class="row-inline e2-actions">
+                  <button class="btn btn-or" id="btn-ameliorer" type="button">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>
+                    <span>Améliorer</span>
+                  </button>
+                  <button class="btn btn-ghost" id="btn-reset" type="button">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>
+                    <span>Réinitialiser</span>
+                  </button>
+                  <a class="btn btn-ghost" id="lien-competences" href="../e3-competences/">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-comp"/></svg>
+                    <span>Voir les compétences</span>
+                  </a>
+                </div>
+              </div>
+            </section>
+
+          </div>
+
+          <div class="stack">
+
+            <section class="panel glass ornate" aria-labelledby="e2-classe-titre">
+              <div class="panel-head">
+                <h2 class="panel-title" id="e2-classe-titre">Classe</h2>
+                <span class="panel-meta" id="e2-classe-meta">Classe active</span>
+              </div>
+              <div class="panel-body">
+                <p class="e2-classe-nom" id="e2-classe-nom">Guerrier des quais</p>
+                <p class="row-desc" id="e2-classe-desc"></p>
+                <div class="row-inline">
+                  <span class="badge" id="e2-classe-role">Combattant de mêlée robuste</span>
+                  <a class="btn btn-compact" href="../e3-competences/">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-comp"/></svg>
+                    <span>Voir les compétences</span>
+                  </a>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel glass ornate e2-equip" aria-labelledby="e2-equip-titre">
+              <div class="panel-head">
+                <h2 class="panel-title" id="e2-equip-titre">Équipement porté</h2>
+                <span class="panel-meta" id="e2-equip-meta">6 / 7 emplacements</span>
+              </div>
+              <div class="panel-body">
+                <div class="list scroll e2-equip-liste" id="e2-equip-liste"></div>
+                <a class="btn btn-ghost btn-compact" id="lien-equipement" href="../e6-equipement/">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-equip"/></svg>
+                  <span>Voir l’équipement</span>
+                </a>
+              </div>
+            </section>
+
+          </div>
+
+        </div>
+      </div>
+
+      <section class="etat-indisponible glass ornate" id="etat-indisponible" hidden aria-labelledby="indispo-titre">
+        <span class="etat-indisponible-icone"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg></span>
+        <p class="etat-indisponible-texte" id="indispo-titre">Menu indisponible pour l’instant.</p>
+        <a class="btn btn-or" href="../e1-menu/">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg>
+          <span>Retour au menu</span>
+        </a>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
