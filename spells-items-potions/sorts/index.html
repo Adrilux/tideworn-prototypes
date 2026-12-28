@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<meta name="description" content="Tideworn — sorts et effets 3D : boule de feu, météore, rocher, onde de choc. Vidéos, captures et fiches de calculs (dégâts, mana, recharge, portée, zone).">
+<meta name="description" content="Tideworn — sorts et effets 3D : boule de feu, météore, rocher, onde de choc, éclair en chaîne, cristal arcanique. Vidéos, captures, correction jour/nuit, calculs de sorts et prototypes.">
 <title>Sorts et effets 3D — Tideworn</title>
 <style>
 :root {
@@ -168,8 +168,8 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
 
   <header>
     <h1>Sorts et effets 3D</h1>
-    <p class="meta">Publication du 28/12/2026 · État du mod : build 42 (référence <code>3620dabe</code>, branche <code>flux/jeu-journal</code>)</p>
-    <p class="intro">Cette page présente les <strong>4 effets 3D existants</strong> du mod (boule de feu, météore, rocher, onde de choc) : vidéos, captures et fiches de calculs. Ce ne sont pas de nouveaux sorts : ce sont les effets 3D du POC, rattachés aux attaques et pouvoirs déjà en place.</p>
+    <p class="meta">Publication du 28/12/2026 · État du mod : build 43 (référence <code>11dc18e6</code>, branche <code>flux/jeu-journal</code>)</p>
+    <p class="intro">Cette page présente les <strong>6 effets 3D</strong> du mod : les <strong>4 effets existants</strong> (boule de feu, météore, rocher, onde de choc) avec vidéos, captures et fiches, et les <strong>2 nouveaux sorts</strong> du lot A (éclair en chaîne <code>effet_eclair</code>, cristal arcanique <code>effet_cristal</code>) avec aperçus générés. Elle documente aussi la <strong>correction jour/nuit</strong> des effets réalistes, le <strong>module de calculs de sorts</strong> (6 classes pures, 46 tests) et la comparaison des prototypes P1/P2/P3.</p>
   </header>
 
   <section class="encadre" aria-label="À lire avant">
@@ -178,7 +178,8 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
       <li><strong>POC GeckoLib</strong> (<code>effets-3d-pouvoirs</code>) : 4 effets (rocher, boule de feu, onde de choc, météore) en cubes GeckoLib. Le design cubique a été rejeté (O1) ; le rocher et l'onde de choc sont restés en GeckoLib.</li>
       <li><strong>POC réaliste</strong> (<code>effets-3d-realistes</code>) : la boule de feu et le météore sont rendus par un renderer custom (maillages, langues de flamme, braises, anneau d'impact).</li>
     </ul>
-    <p><strong>Défauts signalés dans le brief / le rapport POC :</strong> E1 (majeur) saturation additive blanc-jaune en plein jour pour la boule de feu et le météore réalistes ; E3 (mineur) traînée du météore en teintes chaudes au lieu du violet/cristal ; E4 variante azur/focalisateur non sélectionnable en jeu. Le code du build 42 contient des correctifs de phase A (<code>facteurAdditif</code>, <code>DATA_VARIANTE</code> lue par <code>Effet3dRealisteRenderer</code>, textures neutres, pipeline jour <code>effet_alpha</code>) ; leur validation en jeu (it3) est à confirmer. POC GeckoLib : O1 design cubique rejeté, O2 particules de départ plein écran en 1ʳᵉ personne, O3 explosion quasi noire face à un mur, O4 rocher sombre ; rochers sans raycast sol (calés sur <code>zone.centre.y</code>) ; variantes = teintes de particules seulement.</p>
+    <p><strong>État après correction (build 43).</strong> Les défauts signalés dans le brief et le rapport POC ont été traités par le lot A « Sorts » : <strong>E1</strong> (saturation additive blanc-jaune en plein jour pour la boule de feu et le météore réalistes) et <strong>E3</strong> (traînée du météore en teintes chaudes) sont <strong>corrigés dans le code</strong> par le rendu jour/nuit (couche alpha le jour, additive C1 la nuit, repli émissif 0.90) et des textures neutres ; <strong>E4</strong> (variante azur/focalisateur non sélectionnable) est <strong>corrigé dans le code</strong> (<code>DATA_VARIANTE</code> lue par <code>Effet3dRealisteRenderer</code>). Ces corrections sont validées par les tests et les prototypes (6/6 contrats) mais <strong>restent à confirmer en jeu</strong> : aucun test en jeu n'a été exécuté pour ce lot (mode Hidden strict). POC GeckoLib : O1 design cubique rejeté, O2 particules de départ plein écran en 1ʳᵉ personne, O3 explosion quasi noire face à un mur, O4 rocher sombre ; rochers sans raycast sol (calés sur <code>zone.centre.y</code>) ; variantes = teintes de particules seulement.</p>
+    <p><strong>Nouveaux sorts (lot A).</strong> <code>effet_eclair</code> (pouvoir <code>chaine_eclairs</code>) et <code>effet_cristal</code> (pouvoir <code>eclat_arcanique</code>) sont des hooks VFX uniquement : aucune valeur de jeu des 13 attaques et 16 pouvoirs n'a été modifiée. Aucune capture en jeu n'existe pour ces deux sorts : les images des sections 5 et 6 sont des <strong>aperçus générés</strong> (rendu logiciel à partir des modules de design), clairement étiquetés « aperçu généré — pas de capture en jeu ».</p>
     <p>Les valeurs chiffrées sont celles du code et des documents existants (sources citées en fin de page, en texte). Aucune valeur n'est inventée ; quand une donnée n'existe pas, il est écrit « non chiffré à ce stade ».</p>
   </section>
 
@@ -188,6 +189,11 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
       <li><a href="#meteore">Météore</a></li>
       <li><a href="#rocher">Rocher</a></li>
       <li><a href="#onde-de-choc">Onde de choc</a></li>
+      <li><a href="#eclair">Éclair en chaîne</a></li>
+      <li><a href="#cristal">Cristal arcanique</a></li>
+      <li><a href="#jour-nuit">Jour/nuit</a></li>
+      <li><a href="#calculs">Calculs de sorts</a></li>
+      <li><a href="#prototypes">Prototypes P1/P2/P3</a></li>
       <li><a href="#attaques">13 attaques</a></li>
       <li><a href="#pouvoirs">16 pouvoirs</a></li>
       <li><a href="#sources">Sources</a></li>
@@ -271,13 +277,13 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
       <dt>Variantes</dt>
       <dd><code>trident</code> (défaut, bord <code>#E03612</code>, cœur <code>#F5A623</code>) · <code>focalisateur</code> (bord <code>#0A5AA8</code>, cœur <code>#1680D0</code>). La variante <code>arcaniste</code> de la boule de feu n'existe pas dans le catalogue actuel (seules <code>trident</code> et <code>focalisateur</code> sont définies) : elle est prévue en phase C, non disponible en build 42.</dd>
       <dt>Rendu</dt>
-      <dd>Pipeline additif C1 actif (<code>tideworn:pipeline/effet_additif</code>), repli A <code>entityTranslucentEmissive</code>.</dd>
+      <dd>Jour : couche alpha (<code>RenderTypes.entityTranslucentEmissive</code>, <code>BlendFunction.TRANSLUCENT</code>) ; nuit : pipeline additif C1 (<code>tideworn:pipeline/effet_additif</code>, <code>BlendFunction.ADDITIVE</code>) ; repli émissif A avec <code>alphaRepli = 0.90</code>. Choix piloté par <code>estNuit</code> (<code>level.getSkyDarken() &gt;= 8</code>).</dd>
     </dl>
 
-    <h3>Défauts signalés (brief / rapport POC)</h3>
+    <h3>État après correction (build 43)</h3>
     <ul class="defauts">
-      <li><strong>E1 (majeur)</strong> : en plein jour, l'additif sature les flammes en blanc-jaune (bords et cœur peu lisibles) ; rendu net et coloré de nuit. Correctif phase A dans le code (<code>facteurAdditif</code>, pipeline jour <code>effet_alpha</code>), à confirmer en jeu.</li>
-      <li><strong>E4</strong> : la variante azur/focalisateur n'était pas sélectionnable en jeu (seule la variante par défaut l'était). Correctif phase A dans le code (<code>DATA_VARIANTE</code> lue par <code>Effet3dRealisteRenderer</code>), à confirmer en jeu.</li>
+      <li><strong>E1 (majeur)</strong> — <strong>corrigé dans le code</strong> : en plein jour, l'additif saturait les flammes en blanc-jaune. Le rendu jour/nuit choisit désormais la couche alpha le jour (<code>alphaJour = min(0.88, base × 1.55)</code>, <code>teinteJour = rgb × 0.90</code>) et l'additif C1 la nuit (<code>alphaNuit = base × facteurAdditif(skyDarken) × multiplicateur</code> : vol 0.20, impact 0.28). Prototype P1 : E1 jour warm 89.08, B−R −135.71 ; nuit warm 82.70, B−R −89.85. <strong>À confirmer en jeu.</strong></li>
+      <li><strong>E4</strong> — <strong>corrigé dans le code</strong> : la variante azur/focalisateur n'était pas sélectionnable en jeu ; <code>DATA_VARIANTE</code> est lue par <code>Effet3dRealisteRenderer</code>. <strong>À confirmer en jeu.</strong></li>
     </ul>
 
     <h3>POC GeckoLib (version antérieure)</h3>
@@ -377,10 +383,10 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
       <dd><code>arcaniste</code> (bord <code>#5B3FE0</code>, cœur <code>#7E66FF</code>).</dd>
     </dl>
 
-    <h3>Défauts signalés (brief / rapport POC)</h3>
+    <h3>État après correction (build 43)</h3>
     <ul class="defauts">
-      <li><strong>E1 (majeur)</strong> : saturation additive blanc-jaune en plein jour. Correctif phase A dans le code (<code>facteurAdditif</code>, pipeline jour <code>effet_alpha</code>), à confirmer en jeu.</li>
-      <li><strong>E3 (mineur)</strong> : traînée du météore en teintes chaudes orange/blanc au lieu du violet/cristal attendu. Correctif phase A dans le code (textures neutres), à confirmer en jeu.</li>
+      <li><strong>E1 (majeur)</strong> — <strong>corrigé dans le code</strong> : saturation additive blanc-jaune en plein jour. Rendu jour/nuit : couche alpha le jour, additive C1 la nuit (multiplicateur de nuit météore 1.00) ; la roche reste en <code>RenderTypes.entityTranslucent</code> (lightmap), jamais modulée. Prototype P1 : E1 jour warm 89.08, B−R −135.71 ; nuit warm 82.70, B−R −89.85. <strong>À confirmer en jeu.</strong></li>
+      <li><strong>E3 (mineur)</strong> — <strong>corrigé dans le code</strong> : traînée du météore en teintes chaudes orange/blanc au lieu du violet/cristal attendu ; textures neutres. Prototype P1 : E3 jour cool 91.10, B−R +87.34 ; nuit meanRGB 155.84, lit 629. <strong>À confirmer en jeu.</strong></li>
     </ul>
 
     <h3>POC GeckoLib (version antérieure)</h3>
@@ -528,9 +534,239 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     </ul>
   </section>
 
+  <!-- ===================== ÉCLAIR EN CHAÎNE ===================== -->
+  <section id="eclair" class="effet">
+    <h2>5. Éclair en chaîne (nouveau, <code>effet_eclair</code>)</h2>
+    <p class="note"><strong>Aperçu généré — pas de capture en jeu.</strong> Aucune capture en jeu n'existe pour ce sort (lot A, mode Hidden strict) : les deux images ci-dessous sont des aperçus générés par rendu logiciel déterministe à partir des modules de design <code>eclair.mjs</code> et <code>maillages.mjs</code> (palette <code>foudre</code>, stade <code>frappe</code>, 3 maillons). Elles illustrent la géométrie et le rendu jour/nuit attendus, pas le rendu réel du client Minecraft.</p>
+
+    <h3>Aperçus générés (jour / nuit)</h3>
+    <div class="captures">
+      <figure>
+        <img src="captures/apercu-genere-eclair-jour.png" alt="Aperçu généré — pas de capture en jeu : éclair en chaîne (effet_eclair) en plein jour, trois arcs bleus en rubans au-dessus du sol" width="1280" height="720" loading="lazy">
+        <figcaption>Aperçu généré — pas de capture en jeu — éclair en chaîne, plein jour (rendu logiciel 1280×720).<span class="fichier">captures/apercu-genere-eclair-jour.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/apercu-genere-eclair-nuit.png" alt="Aperçu généré — pas de capture en jeu : éclair en chaîne (effet_eclair) de nuit, trois arcs bleus lumineux sur fond sombre" width="1280" height="720" loading="lazy">
+        <figcaption>Aperçu généré — pas de capture en jeu — éclair en chaîne, nuit (rendu logiciel 1280×720).<span class="fichier">captures/apercu-genere-eclair-nuit.png</span></figcaption>
+      </figure>
+    </div>
+
+    <h3>Fiche effets et calculs</h3>
+    <dl class="fiche">
+      <dt>Déclencheur</dt>
+      <dd>Pouvoir <code>chaine_eclairs</code> (« Chaîne d'éclairs », classe Mage des marées, slot 3) — effet 3D <code>effet_eclair</code>. Hook VFX uniquement : aucune valeur de jeu modifiée (mana 24, recharge 18 s, occupation 16 ticks, portée 14 blocs, dégâts 6,0 PV, 3 cibles max).</dd>
+      <dt>Variantes</dt>
+      <dd><code>foudre</code> (défaut : bord <code>#1E86D8</code>, bord clair <code>#5CC8FF</code>, cœur <code>#9AD8FF</code>, cœur chaud <code>#CFEFFF</code>, blanc <code>#FFFFFF</code>, volume <code>#4FB6F0</code>, lueur <code>#7AD8FF</code>, éclat <code>#E8F8FF</code>) · <code>or</code> (bord <code>#8CA8C8</code>, bord clair <code>#F0BC48</code>, cœur <code>#FFE488</code>, cœur chaud <code>#FFF2C4</code>, blanc <code>#FFFBE8</code>, volume <code>#F0BC48</code>, lueur <code>#FFE488</code>, éclat <code>#FFF4CC</code>).</dd>
+      <dt>Stade</dt>
+      <dd><code>frappe</code> 11 ticks (fondu 1/3), durée de vie 20 ticks.</dd>
+      <dt>Maillage</dt>
+      <dd><code>eclair_arcs</code> : 3 arcs en rubans, 8 segments × 2 faces = 16 quads par arc, soit <strong>48 quads</strong> (longueur 4,0 bloc, largeur du ruban 0,16, amplitude 0,55, fréquence 1,0, graine 2111, épaisseur du cœur 0,45 ; décalage latéral déterministe <code>hash2(graine, arc, sommet)</code>).</dd>
+      <dt>Plans</dt>
+      <dd>2 flashs (<code>flash_eclair_0</code> 1,9×1,9 α 0,20 <code>coeurChaud</code> ; <code>flash_eclair_1</code> 1,5×1,5 α 0,17 <code>lueur</code>) + 1 halo (<code>halo_frappe</code> 2,4×2,4 α 0,16 <code>lueur</code>) + 10 étincelles (graine 4517) = <strong>16 quads</strong>.</dd>
+      <dt>Quads</dt>
+      <dd><strong>64 quads</strong> par instance (48 + 16), sous le plafond de 250 quads.</dd>
+      <dt>Texture</dt>
+      <dd><code>eclair.png</code> 256×256 (18 954 o).</dd>
+      <dt>Entité</dt>
+      <dd>Hitbox 1,2×1,2, animation <code>frappe</code> 0,55 s, durée de vie 20 ticks ; particules <code>rune_spark</code> / <code>shock_ring</code> ; sons <code>conduit.activate</code> / <code>trident.thunder</code>.</dd>
+      <dt>Hook</dt>
+      <dd><code>Effet3dService.spawnEclair</code> : au plus 3 entités (<code>MAX_MAILLONS_ECLAIR</code>), une par maillon lanceur → T1, T1 → T2, T2 → T3, placées au milieu du maillon et orientées vers la cible (<code>yawVers = atan2(-dx, dz)</code>, rotation <code>rotateDegrees(Axis.YP, -yRot)</code> autour des seuls arcs).</dd>
+      <dt>Retune jour/nuit</dt>
+      <dd><code>alphaJour 0.85</code>, <code>alphaNuit 0.72</code>, <code>alphaRepli 0.90</code>, <code>facteurPlans 0.25</code>, <code>HALO_NUIT 0.02</code>, multiplicateur de nuit 0.40.</dd>
+      <dt>Rendu</dt>
+      <dd>Jour : couche alpha ; nuit : additive C1 ; repli émissif A (<code>alphaRepli 0.90</code>).</dd>
+    </dl>
+  </section>
+
+  <!-- ===================== CRISTAL ARCANIQUE ===================== -->
+  <section id="cristal" class="effet">
+    <h2>6. Cristal arcanique (nouveau, <code>effet_cristal</code>)</h2>
+    <p class="note"><strong>Aperçu généré — pas de capture en jeu.</strong> Aucune capture en jeu n'existe pour ce sort (lot A, mode Hidden strict) : les deux images ci-dessous sont des aperçus générés par rendu logiciel déterministe à partir des modules de design <code>cristal.mjs</code> et <code>maillages.mjs</code> (palette <code>arcaniste</code>, stade <code>eruption</code>). Elles illustrent la géométrie et le rendu jour/nuit attendus, pas le rendu réel du client Minecraft.</p>
+
+    <h3>Aperçus générés (jour / nuit)</h3>
+    <div class="captures">
+      <figure>
+        <img src="captures/apercu-genere-cristal-jour.png" alt="Aperçu généré — pas de capture en jeu : cristal arcanique (effet_cristal) en plein jour, cinq cristaux violets et anneau au sol" width="1280" height="720" loading="lazy">
+        <figcaption>Aperçu généré — pas de capture en jeu — cristal arcanique, plein jour (rendu logiciel 1280×720).<span class="fichier">captures/apercu-genere-cristal-jour.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/apercu-genere-cristal-nuit.png" alt="Aperçu généré — pas de capture en jeu : cristal arcanique (effet_cristal) de nuit, cinq cristaux violets lumineux et anneau au sol" width="1280" height="720" loading="lazy">
+        <figcaption>Aperçu généré — pas de capture en jeu — cristal arcanique, nuit (rendu logiciel 1280×720).<span class="fichier">captures/apercu-genere-cristal-nuit.png</span></figcaption>
+      </figure>
+    </div>
+
+    <h3>Fiche effets et calculs</h3>
+    <dl class="fiche">
+      <dt>Déclencheur</dt>
+      <dd>Pouvoir <code>eclat_arcanique</code> (« Éclat arcanique », classe Arcaniste, slot 2) — effet 3D <code>effet_cristal</code>. Hook VFX uniquement : aucune valeur de jeu modifiée (mana 20, recharge 10 s, occupation 20 ticks, portée 16 blocs, rayon 3,5 blocs, durée 60 ticks, impact 10 ticks, dégâts 2,5 PV, 5 cibles max).</dd>
+      <dt>Variantes</dt>
+      <dd><code>arcaniste</code> (défaut : bord <code>#5B3FE0</code>, bord clair <code>#7E66FF</code>, cœur <code>#9A8CFF</code>, cœur chaud <code>#C8B8FF</code>, blanc <code>#F0ECFF</code>, volume <code>#7E66FF</code>, lueur <code>#B8A8FF</code>, éclat <code>#E8E0FF</code>) · <code>azur</code> (bord <code>#1E86D8</code>, bord clair <code>#5CC8FF</code>, cœur <code>#9AD8FF</code>, cœur chaud <code>#CFEFFF</code>, blanc <code>#F0F8FF</code>, volume <code>#5CC8FF</code>, lueur <code>#9AD8FF</code>, éclat <code>#F0BC48</code>).</dd>
+      <dt>Stades</dt>
+      <dd><code>eruption</code> 18 ticks (fondu 2/4) puis <code>impulsion</code> 8 ticks (fondu 1/3), durée de vie 24 ticks.</dd>
+      <dt>Maillage</dt>
+      <dd><code>cristal_eruption</code> : 5 cristaux hexagonaux (bipyramide 6 faces × 2 = 12 quads chacun) = 60 quads + anneau au sol 16 quads = <strong>76 quads</strong> (rayon 0,42, hauteur 1,35, rayon anneau 1,25, épaisseur 0,18, hauteur anneau 0,05, graine 2237, pulsation 0,06 / période 8 ticks).</dd>
+      <dt>Plans</dt>
+      <dd>1 halo (<code>halo_eruption</code> 2,2×2,2 à y = 0,55 α 0,20 <code>lueur</code> ; <code>halo_impulsion</code> 2,6×2,6 α 0,20 <code>coeurChaud</code>, échelle 0,85 → 1,15) + 8 éclats (graines 4621 / 4723) = <strong>10 quads</strong>.</dd>
+      <dt>Quads</dt>
+      <dd><strong>86 quads</strong> par instance (76 + 10), sous le plafond de 250 quads.</dd>
+      <dt>Texture</dt>
+      <dd><code>cristal.png</code> 256×256 (13 466 o).</dd>
+      <dt>Entité</dt>
+      <dd>Hitbox 2,5×1,4, animations <code>eruption</code> 0,9 s + <code>impulsion</code> 0,4 s, durée de vie 24 ticks ; particules <code>arcane_shard</code> / <code>rune_spark</code> / <code>shock_ring</code> ; sons <code>evoker.cast_spell</code> / <code>amethyst_block.chime</code> / <code>amethyst_block.resonate</code>.</dd>
+      <dt>Hook</dt>
+      <dd><code>Effet3dService.spawnCristal</code> : 1 entité stade 0 (<code>eruption</code>) à <code>aim.point()</code>, puis <code>planifierCristal</code> planifie 3 entités stade 1 (<code>impulsion</code>) aux ticks 10 / 30 / 50 via un ordonnanceur VFX interne.</dd>
+      <dt>Retune jour/nuit</dt>
+      <dd><code>alphaJour 0.85</code>, <code>alphaNuit 0.70</code>, <code>alphaRepli 0.90</code>, <code>facteurPlans 0.25</code>, <code>HALO_NUIT 0.02</code>, multiplicateur de nuit 1.00.</dd>
+      <dt>Rendu</dt>
+      <dd>Jour : couche alpha ; nuit : additive C1 ; repli émissif A (<code>alphaRepli 0.90</code>).</dd>
+    </dl>
+  </section>
+
+  <!-- ===================== JOUR / NUIT ===================== -->
+  <section id="jour-nuit">
+    <h2>7. Correction jour/nuit des effets réalistes (R1–R3)</h2>
+    <p class="note">Sources : <code>docs/rapports/spells-items-potions-sorts.md</code> (§3), <code>Effet3dRealisteCatalogue.java</code>, <code>Effet3dRealisteRenderer.java</code>. Le code de la branche était déjà en it4 (<code>skyDarken</code> lu depuis <code>level.getSkyDarken()</code> et <code>facteurAdditif</code>), avec une couche additive C1 unique jour et nuit ; la cause racine décrite par le brief (état it3) était périmée. Les cibles numériques E1/E3/E4 du brief ont été reprises telles quelles comme contrat.</p>
+
+    <h3>Solution retenue (P1)</h3>
+    <ul class="defauts">
+      <li><strong>estNuit</strong> : <code>level.getSkyDarken() &gt;= 8</code> (<code>SKY_NUIT_MIN = 8</code>, 0 midi … 11 minuit), source unique dans <code>Effet3dRealisteRenderState</code> ; <code>estJour</code> = <code>skyDarken &lt;= 2</code> (<code>SKY_JOUR_MAX = 2</code>).</li>
+      <li><strong>Couche</strong> : <code>couchePour(estNuit, additifActif)</code> → jour : alpha normale (<code>RenderTypes.entityTranslucentEmissive</code>, <code>BlendFunction.TRANSLUCENT</code>) ; nuit : additive C1 (<code>tideworn:pipeline/effet_additif</code>, <code>BlendFunction.ADDITIVE</code>) ; repli si le pipeline additif est indisponible : émissif A avec <code>alphaRepli = 0.90</code>.</li>
+      <li><strong>Roche du météore</strong> : reste en <code>RenderTypes.entityTranslucent</code> (lightmap), jamais modulée par la couche additive.</li>
+    </ul>
+
+    <h3>Paramètres de retune</h3>
+    <div class="tableau">
+      <table>
+        <thead>
+          <tr><th>Paramètre</th><th>Formule / valeur</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>alphaJour</code></td><td><code>min(0.88, alphaBase × 1.55)</code></td></tr>
+          <tr><td><code>teinteJour</code></td><td><code>rgb × 0.90</code> (canal par canal)</td></tr>
+          <tr><td><code>luminositeJour</code></td><td><code>0.90</code></td></tr>
+          <tr><td><code>facteurAdditif(s)</code></td><td><code>1 − 0.80 · clamp((8 − s)/8, 0, 1)</code> → 0.20 (s=0), 0.40 (2), 0.60 (4), 0.90 (7), 1.00 (≥ 8)</td></tr>
+          <tr><td><code>alphaNuit</code></td><td><code>alphaBase × facteurAdditif(skyDarken) × alphaMultiplicateurNuit(effet, stade)</code></td></tr>
+          <tr><td>Multiplicateurs de nuit</td><td>boule de feu vol <strong>0.20</strong>, impact <strong>0.28</strong>, météore <strong>1.00</strong>, azur (focalisateur) <strong>0.20</strong>, éclair <strong>0.40</strong>, cristal <strong>1.00</strong></td></tr>
+          <tr><td>Nouveaux sorts</td><td><code>alphaJour 0.85</code>, <code>alphaNuit 0.72</code> (éclair) / <code>0.70</code> (cristal), <code>alphaRepli 0.90</code>, <code>facteurPlans 0.25</code>, <code>HALO_NUIT 0.02</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Cibles du brief et valeurs mesurées par les prototypes</h3>
+    <p class="note">Source : <code>docs/design/effets-3d/prototypes/COMPARAISON.md</code> et <code>mesures.json</code> des prototypes. Les seuils de simulation diffèrent légèrement entre P1/P2/P3 : les valeurs se comparent par prototype, pas pixel à pixel.</p>
+    <div class="tableau">
+      <table>
+        <thead>
+          <tr><th>Effet / période</th><th>Cible du brief</th><th>P1 (renderer custom)</th><th>P2 (GeckoLib + particules)</th><th>P3 (hybride)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>E1 jour</strong></td><td><code>clip240 ≤ 15</code>, <code>warm ≥ 60</code>, <code>B−R ≤ −30</code></td><td>clip 0 ; warm 89.08 ; B−R −135.71</td><td>clip 0 ; warm 100 ; B−R −78.98</td><td>clip 0.00 ; warm 97.74 ; B−R −124.89</td></tr>
+          <tr><td><strong>E1 nuit</strong></td><td><code>clip240 ≤ 20</code>, <code>warm ≥ 65</code>, <code>B−R ≤ −60</code></td><td>clip 12.67 ; warm 82.70 ; B−R −89.85</td><td>clip 0 ; warm 100 ; B−R −108.13</td><td>clip 1.26 ; warm 91.83 ; B−R −88.13</td></tr>
+          <tr><td><strong>E3 jour</strong></td><td><code>cool ≥ 30</code>, <code>B−R ≥ +15</code>, <code>clip240 ≤ 20</code></td><td>cool 91.10 ; B−R +87.34 ; clip 0</td><td>cool 60.39 ; B−R +35.99 ; clip 0</td><td>cool 75.08 ; B−R +25.29 ; clip 4.68</td></tr>
+          <tr><td><strong>E3 nuit</strong></td><td><code>meanRGB ≥ 150</code> ou <code>lit ≥ 1000</code></td><td>meanRGB 155.84 ; lit 629 ; clip 58.98</td><td>meanRGB 155.71 ; lit 746 ; clip 40.23</td><td>meanRGB 136.89 ; lit 1211 ; clip 4.95</td></tr>
+          <tr><td><strong>E4 jour</strong></td><td><code>cool ≥ 50</code>, <code>warm ≤ 10</code></td><td>cool 100 ; warm 0</td><td>cool 97.04 ; warm 0.42</td><td>cool 79.47 ; warm 5.80</td></tr>
+          <tr><td><strong>E4 nuit</strong></td><td><code>cool ≥ 40</code></td><td>cool 100 ; clip 7.43</td><td>cool 100 ; clip 8.93</td><td>cool 100 ; clip 10.77</td></tr>
+          <tr><td><strong>Verdict contrats</strong></td><td>—</td><td><strong>6/6 OK</strong></td><td><strong>6/6 OK</strong></td><td><strong>6/6 OK</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Limites des simulations 64×64 : composition 2D, fonds types (ciel / sable / nuit), seuils légèrement différents entre P1/P2/P3 (valeurs non comparables pixel à pixel) ; elles servent à comparer et calibrer, pas à remplacer un test en jeu (caméra, lightmap, fog, tone mapping, vraie résolution).</p>
+  </section>
+
+  <!-- ===================== CALCULS DE SORTS ===================== -->
+  <section id="calculs">
+    <h2>8. Module de calculs de sorts (6 classes pures, 46 tests)</h2>
+    <p class="note">Sources : <code>docs/design/effets-3d/spec-calculs-sorts.md</code> (§3), <code>docs/rapports/spells-items-potions-sorts.md</code> (§4), <code>mod/src/main/java/dev/tideworn/items/attaque/</code>. Six classes pures, aucun import Minecraft, aucun état statique mutable ; 46 tests JUnit dédiés (<code>TrajectoireProjectileTest</code> 11, <code>ImpactGeometriqueTest</code> 9, <code>DegatsSortTest</code> 9, <code>CoutSortTest</code> 6, <code>CiblageSortTest</code> 11).</p>
+
+    <h3>Classes</h3>
+    <div class="tableau">
+      <table>
+        <thead>
+          <tr><th>Classe</th><th>Rôle</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>Vecteur3</code></td><td>record <code>(x, y, z)</code> : <code>add</code>, <code>subtract</code>, <code>scale</code>, <code>dot</code>, <code>lengthSquared</code>, <code>length</code>, <code>normalize</code> (ZERO si &lt; 1e-12), <code>distance</code></td></tr>
+          <tr><td><code>TrajectoireProjectile</code></td><td><code>simuler(depart, direction, vitesse, portee, gravite, trainee, maxTicks)</code> → <code>List&lt;Echantillon&gt;</code> immuable ; <code>PAS_COLLISION = 0.25</code></td></tr>
+          <tr><td><code>ImpactGeometrique</code></td><td><code>impactSegmentSphere</code>, <code>impactSegmentAABB</code> (slabs), <code>dansSphere</code> ; record <code>Impact(t, point, distance)</code></td></tr>
+          <tr><td><code>DegatsSort</code></td><td><code>facteurAttenuation</code>, <code>degatsAvecAttenuation</code> (plafond <code>AttaqueSecurite.DEGATS_MAX = 20.0</code>)</td></tr>
+          <tr><td><code>CoutSort</code></td><td><code>occupationMs</code>, <code>occupationSecondes</code>, <code>rechargeTicks</code>, <code>debitMana</code>, <code>rechargeEffective</code>, <code>occupationValide</code></td></tr>
+          <tr><td><code>CiblageSort</code></td><td><code>ciblesDansCone</code>, <code>ciblesDansSphere</code>, <code>chaine</code> ; record <code>Cible(id, centre, rayon)</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Formules</h3>
+    <ul class="defauts">
+      <li><strong>Trajectoire</strong> (Euler semi-implicite, Δt = 1 tick) : <code>v_{t+1} = (v_t + g·ŷ)·(1 − traînée)</code>, <code>p_{t+1} = p_t + v_{t+1}</code>. Sous-pas de collision <code>n = max(1, ceil(|v_{t+1}| / 0.25))</code>, pas <code>|v_{t+1}| / n</code>, borné par la portée restante. Arrêt : portée atteinte (<code>≥ portée − 1e-6</code>), <code>tick ≥ maxTicks</code>, ou <code>|v| &lt; 1e-9</code>. Existant : <code>g = 0</code>, <code>traînée = 0</code> → ligne droite.</li>
+      <li><strong>Portée</strong> : distance cumulée <code>Σ |Δp|</code> sur les sous-pas.</li>
+      <li><strong>Impact segment / sphère</strong> : point d'entrée de la sphère le long du segment (équation quadratique, <code>t</code> dans <code>[0, 1]</code>, <code>t = 0</code> si <code>p0</code> est déjà dans la sphère) ; segment dégénéré → test ponctuel.</li>
+      <li><strong>Impact segment / AABB</strong> : méthode des slabs sur <code>[min, max]</code>, <code>t* = clamp(tmin, 0, 1)</code>.</li>
+      <li><strong>Dégâts</strong> : <code>facteur(d) = 1 − chute · clamp((d − porteeMin)/(porteeMax − porteeMin), 0, 1)</code> ; <code>degats(d) = min(20.0, degatsBase × facteur(d))</code>. <code>chute ∈ [0, 1]</code>, opt-in : les 13 attaques existantes gardent <code>chute = 0</code> (dégâts plats).</li>
+      <li><strong>Mana / recharge / occupation</strong> : <code>occupationMs = ticks × 50</code>, <code>occupationSecondes = ceil(ms / 1000)</code>, <code>rechargeTicks = secondes × 20</code>, <code>debitMana = mana / rechargeSecondes</code>, <code>rechargeEffective = max(4.0, base × (1 − cooldownPct) − reductionPlate)</code>, <code>occupationValide = ticks ≥ 1 &amp;&amp; ticks &lt; rechargeSecondes × 20</code>.</li>
+      <li><strong>Ciblage</strong> : cône (<code>distance ≤ portée</code>, <code>cosθ ≥ cos(angleDeg/2)</code>, tri distance, troncature) ; sphère (distance centre ↔ boîte de la cible ≤ rayon, tri distance, troncature) ; chaîne (première cible la plus proche sur le rayon, projection dans <code>[0, portée]</code>, écart perpendiculaire ≤ <code>rayonCible</code>, puis rebonds <code>min(bounceCount, maxTargets − 1)</code> vers la cible la plus proche dans <code>rayonRebond</code>, sans doublon).</li>
+    </ul>
+
+    <h3>Exemples chiffrés</h3>
+    <div class="tableau">
+      <table>
+        <thead>
+          <tr><th>Cas</th><th>Résultat</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>trident_du_roi_noye</code> (départ <code>(0,1.62,0)</code>, dir <code>(0,0,1)</code>, v 1.0, portée 24)</td><td>24 ticks, 24 blocs, <code>(0, 1.62, 24)</code></td></tr>
+          <tr><td><code>focalisateur_du_phare</code> (v 1.3, portée 28)</td><td>22 ticks (21.54), 28 blocs, <code>(0, 1.62, 28)</code></td></tr>
+          <tr><td>Météore (chute verticale, <code>g = −0.06</code>, portée 12)</td><td>impact sol à <code>t = 20</code></td></tr>
+          <tr><td>Éclat arcanique (lobe, v 1.2, <code>g = −0.06</code>, traînée 0.02, portée 16)</td><td>impact sol à <code>t = 14</code>, distance ≈ 14.33 blocs</td></tr>
+          <tr><td>Segment / sphère (rayon 1.0 à 5 blocs)</td><td><code>t = 0.40</code></td></tr>
+          <tr><td>Segment / AABB (cible <code>0.6×1.8×0.6</code> gonflée 0.3)</td><td><code>t = 0.94</code>, point <code>(9.4, 1.62, 0)</code>, distance 9.4</td></tr>
+          <tr><td>Dégâts base 8, chute 0.40, <code>[0, 14]</code></td><td>8.00 (0) → 7.54 (2) → 7.09 (4) → 6.63 (6) → 6.17 (8) → 5.71 (10) → 5.26 (12) → 4.80 (14)</td></tr>
+          <tr><td><code>trident_du_roi_noye</code> coût</td><td>35 mana / 20 s / 24 t → 1200 ms, 2 s, débit 1.750 mana/s</td></tr>
+          <tr><td>Recharge effective (20 s, −20 %, −2 s)</td><td>14.0 s</td></tr>
+          <tr><td>Cône (portée 8, 90°, max 4)</td><td><code>C1@5</code>, <code>C3@5</code>, <code>C2@6.325</code></td></tr>
+          <tr><td>Sphère (centre <code>(0,0,10)</code>, rayon 3.5, max 5)</td><td><code>P1@0</code>, <code>P2@1.803</code>, <code>P3@2.236</code></td></tr>
+          <tr><td>Chaîne <code>chaine_eclairs</code> (portée 14, rebond 5, max 3)</td><td><code>T1 → T2 → T3</code> (rebonds 3.61 et 3.61), 18 PV</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Écarts documentés</h3>
+    <ul class="defauts">
+      <li><code>impactSegmentSphere</code> retourne le <strong>point d'entrée</strong> de la sphère (et non le point le plus proche) ; <code>Impact.distance</code> est la distance parcourue depuis <code>p0</code> jusqu'au point d'impact.</li>
+      <li><code>ciblesDansSphere</code> utilise un <strong>cube de demi-taille <code>Cible.rayon</code></strong> centré sur la cible (distance point ↔ boîte), et non une sphère exacte ; <code>rayon ≤ 0</code> → cible ponctuelle.</li>
+      <li>Éclat arcanique : impact sol à <code>t = 14</code> avec un départ <code>y = 1.5</code> (variante P3 testée en plus du départ <code>y = 1.62</code> de la spec), distance ≈ 14.33 blocs dans les deux cas.</li>
+    </ul>
+  </section>
+
+  <!-- ===================== PROTOTYPES ===================== -->
+  <section id="prototypes">
+    <h2>9. Prototypes P1/P2/P3 et choix</h2>
+    <p class="note">Trois prototypes documentaires et calculatoires (aucun code du mod modifié), livrés en parallèle : <code>docs/design/effets-3d/prototypes/p1|p2|p3/{PROTOTYPE.md,calculs.mjs,mesures.json}</code>. Décision dans <code>docs/design/effets-3d/prototypes/COMPARAISON.md</code>.</p>
+    <div class="tableau">
+      <table>
+        <thead>
+          <tr><th>Critère</th><th>P1 — renderer custom additif/alpha</th><th>P2 — GeckoLib + particules</th><th>P3 — hybride procédural + billboard</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Méthode</strong></td><td>Renderer custom existant (<code>Effet3dRealisteRenderer</code>), maillages lisses + plans + braises ; choix de couche sur <code>estNuit</code></td><td>Entités GeckoLib (<code>Effet3dEntity</code>), modèles <code>.geo.json</code> + animations + atlas</td><td>Renderer custom existant, maillages procéduraux tessellés au démarrage + plans billboard</td></tr>
+          <tr><td><strong>Métriques E1/E3/E4 jour/nuit</strong></td><td><strong>6/6 OK</strong> (E1 jour warm 89.08 / B−R −135.71 ; E3 nuit meanRGB 155.84 ; E4 cool 100)</td><td><strong>6/6 OK</strong> (E1 jour warm 100 / B−R −78.98 ; E3 nuit meanRGB 155.71 ; E4 cool 100)</td><td><strong>6/6 OK</strong> (E1 jour warm 97.74 / B−R −124.89 ; E3 nuit lit 1211 ; E4 cool 100)</td></tr>
+          <tr><td><strong>Quads <code>effet_eclair</code> / <code>effet_cristal</code></strong></td><td>144 / 126</td><td>168 / 204</td><td><strong>64 / 86</strong></td></tr>
+          <tr><td><strong>Coût</strong></td><td>≈ existant (200–248 quads) ; réutilise <code>CouchesEffet</code></td><td>168–204 quads/instance, ≤ 3 instances/lancement ; GeckoLib cubique</td><td>64/86 quads ; zéro allocation par frame ; 2 textures 256×256</td></tr>
+          <tr><td><strong>Testabilité</strong></td><td>Fonctions pures (<code>estNuit</code>, <code>estJour</code>, <code>facteurAdditif</code>, <code>couchePour</code>, <code>alphaJour</code>, <code>alphaNuit</code>) + JUnit ; <code>calculs.mjs</code> déterministe</td><td>Idem + tests ressources GeckoLib</td><td>Idem + tests quads/palettes ; <code>calculs.mjs</code> déterministe</td></tr>
+          <tr><td><strong>Risque de régression</strong></td><td>Moyen (modifier le renderer des 4 effets existants)</td><td>Moyen-élevé (nouveaux types d'entité, GeckoLib cubique déjà rejeté, <code>onde_de_choc</code> 252 quads)</td><td>Moyen (nouvelle couche alpha de jour, repli additif C1)</td></tr>
+          <tr><td><strong>Effort estimé</strong></td><td><strong>3–3,5 j</strong></td><td>4–5,5 j</td><td>4–5,5 j</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="defauts">
+      <li><strong>(a) Correction jour/nuit des effets existants → P1</strong> : diff minimal, 6/6 contrats avec les marges les plus équilibrées, source unique <code>level.getSkyDarken() &gt;= 8</code>, repli <code>alphaRepli = 0.90</code> (jamais d'écran noir ni d'effet absent), roche inchangée en <code>entityTranslucent</code>.</li>
+      <li><strong>(b) Nouveaux sorts <code>effet_eclair</code> + <code>effet_cristal</code> → P3 hybride dans le renderer custom</strong> : quads les plus bas (64/86, marge 65–74 % sous le plafond 250), zéro allocation par frame, 2 textures seulement, même renderer / pipeline additif C1 / couche alpha de jour / repli que (a), aucun nouveau type d'entité ni payload réseau.</li>
+      <li><strong>P2 écarté</strong> : GeckoLib cubique déjà rejeté pour les effets existants (POC), 2 modèles + 2 animations + 2 atlas à maintenir, alerte <code>effet_onde_de_choc</code> à 252 quads (&gt; 250). <strong>P1 écarté pour les nouveaux sorts</strong> : 144/126 quads sans gain contractuel.</li>
+    </ul>
+  </section>
+
   <!-- ===================== 13 ATTAQUES ===================== -->
   <section id="attaques">
-    <h2>5. Les 13 attaques (valeurs réelles)</h2>
+    <h2>10. Les 13 attaques (valeurs réelles)</h2>
     <p class="note">Valeurs lues dans <code>AttaqueCatalogue.java</code> et <code>AttaqueEngine.java</code>. « Occupation » = durée pendant laquelle le lanceur est occupé (ticks) ; « Délai » = délai avant application (ticks) ; « Ralent. » = pourcentage / durée en ticks. Les 13 attaques couvrent les 10 armes et 3 items animés.</p>
     <div class="tableau">
       <table>
@@ -573,7 +809,7 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
 
   <!-- ===================== 16 POUVOIRS ===================== -->
   <section id="pouvoirs">
-    <h2>6. Les 16 pouvoirs de classe (valeurs réelles)</h2>
+    <h2>11. Les 16 pouvoirs de classe (valeurs réelles)</h2>
     <p class="note">Valeurs lues dans <code>classes.json</code> (4 classes × 4 pouvoirs). Plafonds <code>PowerRules</code> : impulsion de zone ≤ 4 PV, soin ≤ 5 PV, recul ≤ 1,0, ralentissement ≤ 30 %, cibles ≤ 8, portée ≤ 24, rayon ≤ 12, recharge plancher 4 s.</p>
     <div class="tableau">
       <table>
@@ -620,25 +856,32 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
 
   <!-- ===================== SOURCES ===================== -->
   <section id="sources">
-    <h2>7. Sources des valeurs</h2>
+    <h2>12. Sources des valeurs</h2>
     <ul class="defauts">
       <li><code>mod/src/main/java/dev/tideworn/items/attaque/AttaqueCatalogue.java</code> — 13 attaques (mana, recharge, occupation, rayon, portée, angle, dégâts, soin, recul, ralentissement, durée, cibles, support, délai).</li>
       <li><code>mod/src/main/java/dev/tideworn/items/attaque/AttaqueEngine.java</code> — constantes de calcul (rayons, vitesses, sous-pas, éclat, zone, ruée, bénédiction).</li>
+      <li><code>mod/src/main/java/dev/tideworn/items/attaque/{Vecteur3,TrajectoireProjectile,ImpactGeometrique,DegatsSort,CoutSort,CiblageSort}.java</code> — module de calculs (6 classes pures, 46 tests).</li>
       <li><code>mod/src/main/resources/data/tideworn/classes/classes.json</code> — 16 pouvoirs (4 classes × 4).</li>
       <li><code>mod/src/main/java/dev/tideworn/classes/power/PowerRules.java</code> — plafonds de validation.</li>
-      <li><code>mod/src/main/java/dev/tideworn/effets/Effet3dCatalogue.java</code>, <code>Effet3dLayout.java</code>, <code>Effet3dService.java</code> — déclencheurs, durées, hitbox, rochers.</li>
-      <li><code>mod/src/main/java/dev/tideworn/effets/realistes/Effet3dRealisteCatalogue.java</code> — stades, variantes, maillages, quads.</li>
+      <li><code>mod/src/main/java/dev/tideworn/effets/Effet3dCatalogue.java</code>, <code>Effet3dLayout.java</code>, <code>Effet3dService.java</code> — déclencheurs, durées, hitbox, rochers, hooks <code>spawnEclair</code> / <code>spawnCristal</code>.</li>
+      <li><code>mod/src/main/java/dev/tideworn/effets/realistes/Effet3dRealisteCatalogue.java</code>, <code>MaillagesSorts.java</code> — stades, variantes, maillages, quads, retune jour/nuit.</li>
+      <li><code>mod/src/client/java/dev/tideworn/client/render/effets/realistes/Effet3dRealisteRenderer.java</code> — choix de couche, retune, rotation des arcs par <code>yRot</code>.</li>
+      <li><code>docs/design/effets-3d/spec-calculs-sorts.md</code> — formules exactes des calculs de sorts.</li>
+      <li><code>docs/design/effets-3d/prototypes/COMPARAISON.md</code> — comparaison P1/P2/P3 et décision.</li>
+      <li><code>docs/rapports/spells-items-potions-sorts.md</code> — rendu jour/nuit (§3), calculs (§4), nouveaux sorts (§5), prototypes (§6), limites (§9).</li>
+      <li><code>docs/design/effets-3d-realistes/{eclair,cristal,maillages}.mjs</code> — modules de design utilisés pour les aperçus générés.</li>
+      <li><code>mod/src/main/resources/assets/tideworn/textures/entity/effets/realistes/{eclair,cristal}.png</code> — textures 256×256 des nouveaux sorts.</li>
       <li><code>docs/technique/effets-3d-pouvoirs.md</code>, <code>docs/technique/effets-3d-realistes.md</code> — paramètres des effets.</li>
       <li><code>docs/rapports/effets-3d-pouvoirs.md</code>, <code>docs/rapports/effets-3d-realistes.md</code> — limites O1–O4, défauts E1/E3/E4.</li>
       <li><code>docs/plans/effets-3d-generalises.md</code> — journal phase A (E1/E3/E4, itérations).</li>
-      <li><code>mod/src/main/resources/assets/tideworn/lang/fr_fr.json</code> — noms et descriptions des attaques et pouvoirs.</li>
+      <li><code>mod/src/main/resources/assets/tideworn/lang/fr_fr.json</code> — noms et descriptions des attaques, pouvoirs et effets.</li>
     </ul>
-    <p class="note">Le rapport de test en jeu <code>docs/rapports/effets-3d-generalises-phase-a-test-en-jeu.md</code> n'est pas présent dans ce dépôt de travail ; les défauts jour/nuit sont donc sourcés depuis le brief et le plan <code>effets-3d-generalises</code>.</p>
+    <p class="note">Le rapport de test en jeu <code>docs/rapports/effets-3d-generalises-phase-a-test-en-jeu.md</code> n'est pas présent dans ce dépôt de travail ; les cibles jour/nuit sont sourcées depuis le brief, le plan <code>effets-3d-generalises</code> et <code>COMPARAISON.md</code>. Aucun test en jeu n'a été exécuté pour le lot A (mode Hidden strict) : les corrections jour/nuit et les nouveaux sorts restent à confirmer en jeu.</p>
   </section>
 
   <footer>
     <p><a href="../">← Retour aux prototypes</a> · <a href="../armes-armures/">Armes et armures →</a> · <a href="../potions/">Potions custom →</a></p>
-    <p>Tideworn — galerie statique (v2, 28/12/2026). Aucun script, aucune ressource externe.</p>
+    <p>Tideworn — galerie statique (v2, 28/12/2026, build 43). Aucun script, aucune ressource externe.</p>
   </footer>
 </div>
 </body>
