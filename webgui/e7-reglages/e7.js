@@ -36,6 +36,7 @@
     tailleTexte: 100,
     contrasteEleve: false,
     qualiteGraphismes: 'eleve',
+    qualiteWebgui: '0.85',
     distanceRendu: 8,
     limiteurFps: true,
     particules: 100,
@@ -60,13 +61,17 @@
 
   var ENUMS = {
     qualiteGraphismes: ['faible', 'moyen', 'eleve'],
+    qualiteWebgui: ['0.667', '0.85', '1.0'],
     langue: ['fr']
   };
 
   var TABS = ['audio', 'graphismes', 'controles', 'hud', 'langue', 'accessibilite'];
 
   var QUALITE_LABELS = { faible: 'Faible', moyen: 'Moyen', eleve: 'Élevé' };
+  var WEBGUI_LABELS = { '0.667': 'Économique (0,667×)', '0.85': 'Équilibré (0,85×)', '1.0': 'Net (1,0×)' };
   var LANGUE_LABELS = { fr: 'Français' };
+  /* Champ lecture seule renduWebgui (hors DEFAULTS : jamais émis par settings.set). */
+  var RENDU_LABELS = { gl: 'GPU (OpenGL)', cpu: 'CPU (bitmap)' };
 
   var PREVIEW = [
     { key: 'animationsReduites', label: 'Animations réduites', fmt: 'onoff' },
@@ -77,6 +82,7 @@
     { key: 'volumeEffets', label: 'Effets sonores', fmt: 'percent' },
     { key: 'volumeAmbiance', label: 'Ambiance', fmt: 'percent' },
     { key: 'qualiteGraphismes', label: 'Qualité graphique', fmt: 'quality' },
+    { key: 'qualiteWebgui', label: 'Qualité d’affichage WebGUI', fmt: 'webgui' },
     { key: 'confirmationAchat', label: 'Confirmation avant achat', fmt: 'onoff' },
     { key: 'langue', label: 'Langue', fmt: 'langue' }
   ];
@@ -85,6 +91,7 @@
     player: null,
     draft: {},
     applied: {},
+    renduWebgui: 'cpu',
     tab: 'audio',
     state: STATE,
     lastFocus: null
@@ -149,8 +156,34 @@
   }
 
   /* ---------- Normalisation des réglages reçus ---------- */
+  /* Le réglage qualiteWebgui arrive en nombre côté hôte (0.667 / 0.85 / 1.0) et la page le
+   * manipule en chaîne canonique pour les options du select ; on rapproche la valeur du niveau
+   * le plus proche sans jamais l'arrondir. */
+  function coerceQualiteWebgui(val) {
+    if (val == null) return DEFAULTS.qualiteWebgui;
+    var raw = String(val).replace(',', '.');
+    if (raw === '') return DEFAULTS.qualiteWebgui;
+    var n = Number(raw);
+    if (!isFinite(n)) return DEFAULTS.qualiteWebgui;
+    var levels = ENUMS.qualiteWebgui;
+    var best = levels[0];
+    var bestDist = Math.abs(n - Number(best));
+    for (var i = 1; i < levels.length; i++) {
+      var d = Math.abs(n - Number(levels[i]));
+      if (d < bestDist) { best = levels[i]; bestDist = d; }
+    }
+    return best;
+  }
+
+  /* L'hôte attend un nombre pour les clés numériques : la page convertit la chaîne du select. */
+  function wireValue(key, val) {
+    if (key === 'qualiteWebgui') return Number(val);
+    return val;
+  }
+
   function coerce(key, val) {
     var def = DEFAULTS[key];
+    if (key === 'qualiteWebgui') return coerceQualiteWebgui(val);
     if (typeof def === 'boolean') {
       if (typeof val === 'boolean') return val;
       if (val === 'true' || val === 1 || val === '1') return true;
@@ -283,6 +316,7 @@
     if (item.fmt === 'onoff') return { text: val ? 'Activé' : 'Désactivé', etat: val ? 'est-actif' : 'est-inactif' };
     if (item.fmt === 'percent') return { text: String(Math.round(Number(val) || 0)) + '\u00a0%', etat: '' };
     if (item.fmt === 'quality') return { text: QUALITE_LABELS[val] || String(val), etat: '' };
+    if (item.fmt === 'webgui') return { text: WEBGUI_LABELS[val] || String(val), etat: '' };
     if (item.fmt === 'langue') return { text: LANGUE_LABELS[val] || String(val), etat: '' };
     return { text: String(val), etat: '' };
   }
@@ -313,8 +347,14 @@
     root.style.setProperty('--e7-echelle', String((Number(model.applied.echelleInterface) || 100) / 100));
   }
 
+  function renderRendu() {
+    var node = byId('e7-renduWebgui');
+    if (node) node.textContent = RENDU_LABELS[model.renduWebgui] || RENDU_LABELS.cpu;
+  }
+
   function renderAll() {
     renderChip(model.player);
+    renderRendu();
     var indispo = model.state === 'indisponible';
     var corps = byId('e7-corps');
     var etat = byId('etat-indisponible');
@@ -373,7 +413,7 @@
     for (var i = 0; i < keys.length; i++) {
       var k = keys[i];
       if (oldApplied[k] !== defaults[k]) {
-        tw.emitAction('settings.set', { key: k, value: defaults[k] });
+        tw.emitAction('settings.set', { key: k, value: wireValue(k, defaults[k]) });
       }
     }
     renderAll();
@@ -391,7 +431,7 @@
     }
     model.applied = clone(model.draft);
     for (var j = 0; j < changed.length; j++) {
-      tw.emitAction('settings.set', { key: changed[j], value: model.draft[changed[j]] });
+      tw.emitAction('settings.set', { key: changed[j], value: wireValue(changed[j], model.draft[changed[j]]) });
     }
     renderAll();
     showToast('succes', t('ui.feedback.reglages_enregistres'));
@@ -528,6 +568,10 @@
           return;
         }
         if (st.settings && typeof st.settings === 'object') {
+          if (st.settings.renduWebgui != null) {
+            var rendu = String(st.settings.renduWebgui);
+            model.renduWebgui = (rendu === 'gl' || rendu === 'cpu') ? rendu : 'cpu';
+          }
           var norm = normalizeSettings(st.settings);
           model.draft = norm;
           model.applied = clone(norm);
