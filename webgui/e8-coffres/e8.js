@@ -677,13 +677,13 @@
       tw.request('chest.open', { variantId: id }, { timeoutMs: tw.PENDING_TIMEOUT || 10000 }).then(function (ack) {
         release();
         if (ack && ack.ok) {
-          try { win.location.assign(href); } catch (e) { win.location.href = href; }
+          tw.emitAction('nav', { screen: 'ROULETTE' });
         }
       }, function () { release(); });
     } else {
       tw.emitAction('chest.open', { variantId: id });
       release();
-      try { win.location.assign(href); } catch (e) { win.location.href = href; }
+      tw.emitAction('nav', { screen: 'ROULETTE' });
     }
   }
 
