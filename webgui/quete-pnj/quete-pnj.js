@@ -432,6 +432,8 @@
 
   function navigateDonor(id) {
     if (!id || id === model.pnjId) return;
+    /* Avec hôte, le serveur n'expose pas de filtre par donneur : pas de navigation file://. */
+    if (tw.hasHost && tw.hasHost()) return;
     var raw = win.location.search || '';
     if (raw.charAt(0) === '?') raw = raw.slice(1);
     var out = [];
