@@ -423,12 +423,11 @@
     var icBtn = icon(n.appris ? 'check' : 'spark');
     btn.appendChild(icBtn);
     btn.appendChild(el('span', null, n.appris ? t('ui.e3.appris') : t('ui.action.apprendre')));
-    var enabled = !n.appris && !locked && !insuffisant && !tw.hasHost();
+    var enabled = !n.appris && !locked && !insuffisant;
     if (!enabled) {
       btn.disabled = true;
       btn.classList.add('is-disabled');
       btn.setAttribute('aria-disabled', 'true');
-      if (tw.hasHost() && !n.appris && !locked && !insuffisant) btn.setAttribute('title', t('ui.erreur.hote_seulement'));
     }
     btn.addEventListener('click', function () { demanderApprentissage(n.id); });
     actions.appendChild(btn);
@@ -460,7 +459,6 @@
   function demanderApprentissage(nodeId) {
     var n = nodeById(nodeId);
     if (!n || n.appris) return;
-    if (tw.hasHost()) { showToast('info', t('ui.erreur.hote_seulement')); return; }
     var manquants = prereqManquants(n);
     if (manquants.length) {
       showToast('erreur', t('ui.erreur.apprenez_d_abord').replace('%s', manquants.join(', ')));
@@ -470,7 +468,8 @@
       showToast('erreur', t('ui.erreur.points_insuffisants'));
       return;
     }
-    tw.emitAction('skill.learn', { classeId: model.classe ? model.classe.id : null, nodeId: nodeId });
+    var sid = n.skillId || ((model.classe && model.classe.id) ? (model.classe.id + ':' + nodeId) : nodeId);
+    tw.emitAction('skill.unlock', { skillId: sid, classeId: model.classe ? model.classe.id : null, nodeId: nodeId });
   }
 
   function reinitialiser() {
