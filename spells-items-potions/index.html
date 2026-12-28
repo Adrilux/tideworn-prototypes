@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<meta name="description" content="Galerie Tideworn : sorts et effets 3D, armes et armures custom, potions (v2). État du mod build 42, référence 3620dabe.">
+<title>Tideworn — Sorts, armes/armures et potions custom</title>
+<style>
+:root {
+  --fond: #070d0b;
+  --carte: #0b1210;
+  --carte2: #121c18;
+  --carte-bord: #27362f;
+  --or: #c9a24a;
+  --or-clair: #e8ce80;
+  --texte: #eaf2f7;
+  --texte-doux: #c3d0ca;
+  --bordure: #2a3a34;
+  --ok: #7fd6a4;
+  --alerte: #e8a06a;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.page { max-width: 1120px; margin: 0 auto; padding: 14px 14px 40px; }
+a { color: var(--or-clair); }
+a:hover, a:focus { color: #ffffff; }
+.retour { font-size: 0.95rem; margin: 0 0 10px; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 0.3rem 0 0.5rem; color: var(--or-clair); }
+h2 {
+  font-size: 1.2rem;
+  margin: 2rem 0 0.8rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--bordure);
+  color: var(--or-clair);
+}
+h3 { font-size: 1rem; margin: 0 0 4px; color: var(--or-clair); }
+.intro { margin: 0 0 0.8rem; color: var(--texte-doux); }
+.encadre {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 0 0 12px;
+  font-size: 0.92rem;
+  color: var(--texte-doux);
+}
+.encadre p { margin: 0.25rem 0; }
+.encadre strong { color: var(--texte); }
+code, .mono {
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+}
+code {
+  background: #0f1a16;
+  border: 1px solid var(--bordure);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+.meta { font-size: 0.86rem; color: var(--texte-doux); margin: 0 0 4px; }
+.badge {
+  display: inline-block;
+  margin: 6px 0 0;
+  padding: 3px 10px;
+  border: 1px solid var(--or);
+  border-radius: 999px;
+  color: var(--or-clair);
+  font-size: 0.82rem;
+}
+.cartes { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 760px) {
+  .cartes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.carte {
+  display: flex;
+  flex-direction: column;
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--texte);
+}
+a.carte:hover, a.carte:focus { border-color: var(--or); color: #ffffff; }
+.carte img {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #050a09;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.carte-corps { padding: 12px 14px 14px; }
+.carte-corps h3 { font-size: 1.05rem; margin: 0 0 4px; }
+.carte-corps p { margin: 0; font-size: 0.9rem; color: var(--texte-doux); }
+.carte-avenir { border-style: dashed; }
+.carte-avenir .carte-corps h3 { color: var(--texte-doux); }
+.carte-avenir .carte-corps p { color: var(--texte-doux); }
+footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
+</style>
+</head>
+<body>
+<div class="page">
+  <p class="retour"><a href="../">← Retour aux prototypes</a></p>
+
+  <header>
+    <h1>Tideworn — Sorts, armes/armures et potions custom</h1>
+    <p class="meta">Publication du 28/12/2026 · État du mod : build 42 (référence <code>3620dabe</code>, branche <code>flux/jeu-journal</code>)</p>
+    <p class="badge">v1 — publication initiale, v2 à venir avec les nouveaux sorts, items et potions</p>
+  </header>
+
+  <section class="encadre" aria-label="Résumé du chantier">
+    <p><strong>Résumé du chantier.</strong> Cette galerie rassemble les résultats du chantier « sorts, items et potions custom » de Tideworn : les effets 3D des sorts et attaques, les armes et armures custom, et — en v2 — les potions custom.</p>
+    <p>Elle est publiée en deux temps : la <strong>v1</strong> montre l'état existant du mod (build 42) ; la <strong>v2</strong> ajoutera les nouveaux sorts, items et potions.</p>
+  </section>
+
+  <h2>Familles</h2>
+  <div class="cartes">
+    <a class="carte" href="sorts/">
+      <img src="sorts/captures/poster-boule-de-feu.png" alt="Boule de feu réaliste (effet 3D) : sphère de flammes en vol" width="1280" height="720" loading="lazy">
+      <div class="carte-corps">
+        <h3>Sorts et effets 3D</h3>
+        <p>4 effets 3D existants (boule de feu, météore, rocher, onde de choc) : vidéos, captures et fiches de calculs (dégâts, mana, recharge, portée, zone).</p>
+      </div>
+    </a>
+    <a class="carte" href="armes-armures/">
+      <img src="armes-armures/captures/poster-baton-maree-noire.png" alt="Bâton de la marée noire (arme 3D HD) : anneau d'or et perle noire" width="1280" height="720" loading="lazy">
+      <div class="carte-corps">
+        <h3>Armes et armures</h3>
+        <p>10 armes « Port englouti », 12 pièces d'armure (3 sets) et 3 armes 3D HD : stats, rareté, lore et captures.</p>
+      </div>
+    </a>
+    <div class="carte carte-avenir">
+      <div class="carte-corps">
+        <h3>Potions custom — à venir (v2)</h3>
+        <p>Les potions custom seront publiées dans la v2, avec leurs visuels, effets, durées et équilibrage. Aucune page n'est encore disponible.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>Mention honnête</h2>
+  <section class="encadre" aria-label="Mention honnête">
+    <p>Les contenus publiés ici sont ceux qui existent déjà dans le mod (build 42) : le POC d'effets 3D (4 effets), 13 attaques et 16 pouvoirs de classe, 10 armes, 12 pièces d'armure et 3 armes 3D HD.</p>
+    <p>Les nouveaux sorts, items et potions annoncés dans le brief ne sont pas encore implémentés : ils seront ajoutés en v2.</p>
+    <p>Les défauts connus (rendu jour/nuit des effets réalistes, variante azur non sélectionnable en jeu, etc.) sont signalés dans les pages concernées.</p>
+  </section>
+
+  <footer>
+    <p>Tideworn — galerie statique (v1, 28/12/2026). Aucun script, aucune ressource externe.</p>
+  </footer>
+</div>
+</body>
+</html>
