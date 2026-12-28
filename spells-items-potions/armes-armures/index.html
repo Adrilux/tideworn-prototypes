@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<meta name="description" content="Tideworn — armes et armures custom : 10 armes Port englouti, 12 pièces d'armure (3 sets) et 3 armes 3D HD. Stats, rareté, lore, captures.">
+<meta name="description" content="Tideworn — armes et armures custom : 10 armes Port englouti, 12 pièces d'armure (3 sets), 3 armes 3D HD et 8 items Fanal (4 armes, set fanal Épique). Stats, rareté, lore, particularités, captures.">
 <title>Armes et armures — Tideworn</title>
 <style>
 :root {
@@ -173,6 +173,10 @@ td.num, th.num { text-align: right; white-space: nowrap; }
 .atlas img { display: block; width: 100%; height: auto; background: #0a0f0d; image-rendering: pixelated; }
 .atlas figcaption { padding: 8px 11px; font-size: 0.82rem; border-top: 1px solid var(--carte-bord); }
 .atlas .fichier { display: block; margin-top: 3px; font-size: 0.74rem; color: var(--texte-doux); }
+.planche { margin: 0 0 14px; background: var(--carte); border: 1px solid var(--carte-bord); border-radius: 10px; overflow: hidden; }
+.planche img { display: block; width: 100%; height: auto; background: #0a0f0d; image-rendering: pixelated; }
+.planche figcaption { padding: 8px 11px; font-size: 0.86rem; border-top: 1px solid var(--carte-bord); overflow-wrap: anywhere; }
+.planche .fichier { display: block; margin-top: 3px; font-size: 0.76rem; color: var(--texte-doux); }
 .note { font-size: 0.86rem; color: var(--texte-doux); margin: 0 0 12px; }
 .defauts { margin: 0 0 14px; padding-left: 1.2rem; font-size: 0.9rem; color: var(--texte-doux); }
 .defauts li { margin: 0.2rem 0; }
@@ -186,8 +190,8 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
 
   <header>
     <h1>Armes et armures</h1>
-    <p class="meta">Publication du 28/12/2026 · État du mod : build 42 (référence <code>3620dabe</code>, branche <code>flux/jeu-journal</code>)</p>
-    <p class="intro">Cette page présente les <strong>10 armes « Port englouti »</strong>, les <strong>12 pièces d'armure</strong> (3 sets) et les <strong>3 armes 3D HD</strong> du mod : stats, rareté, lore, particularités et captures.</p>
+    <p class="meta">Publication du 28/12/2026 · État du mod : build 43 (référence <code>11dc18e6</code>, branche <code>flux/jeu-journal</code>)</p>
+    <p class="intro">Cette page présente les <strong>10 armes « Port englouti »</strong>, les <strong>12 pièces d'armure</strong> (3 sets), les <strong>3 armes 3D HD</strong> et les <strong>8 items Fanal</strong> du lot B (4 armes et le set <code>fanal</code> « La Veille du fanal », rareté Épique) : stats, rareté, lore, particularités chiffrées et visuels.</p>
   </header>
 
   <section class="encadre" aria-label="À lire avant">
@@ -196,13 +200,15 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
       <li><strong>10 armes</strong> (2 par rareté) : Commun → Légendaire, avec dégâts, vitesse, DPS indicatif, durabilité, portée et particularités.</li>
       <li><strong>12 pièces d'armure</strong> en 3 sets (Écume, Abysses, Roi noyé), 4 slots vanilla, attributs vanilla uniquement, aucun bonus de set, aucune recette, aucun sort.</li>
       <li><strong>3 armes 3D HD</strong> (bâton de la marée noire, couteau de quai, orbe des marées) : POC GeckoLib HD non étendu aux 13 armes (pivot utilisateur).</li>
+      <li><strong>8 items Fanal</strong> (lot B, build 43) : 4 armes (<code>tison_du_fanal</code>, <code>hache_du_fanal</code>, <code>lance_du_fanal</code>, <code>masse_du_grand_fanal</code>) et 4 pièces du set <code>fanal</code> (<code>casque_fanal</code>, <code>plastron_fanal</code>, <code>jambieres_fanal</code>, <code>bottes_fanal</code>), rareté Épique, particularités passives réelles (Braise vive, Éclat, Clarté, Jugement, Veille / Braise de set).</li>
     </ul>
-    <p><strong>Mention honnête :</strong> il n'existe pas encore de captures en jeu des 12 pièces d'armure — seules les tables de design sont disponibles (la capture <code>01-hud-initial.png</code> est une capture du HUD, pas des pièces d'armure). Les visuels d'armure seront ajoutés en v2.</p>
+    <p><strong>Mention honnête :</strong> il n'existe pas de captures en jeu des 12 pièces d'armure existantes ni des 8 items Fanal (aucun client Minecraft lancé pour ces lots, mode Hidden strict). Les visuels publiés sont les <strong>visuels réels du mod</strong> : textures 128×128 agrandies ×4 (planche Fanal), rendus 3D HD 512×512 (<code>textures/item/3d/*.png</code>) et calques portés 64×32 agrandis ×8. Le rendu GeckoLib en jeu, les tooltips et le déclenchement des particularités restent à confirmer en jeu. Aucune recette de fabrication n'existe pour ces items (onglets créatifs <code>tideworn:armes</code> / <code>tideworn:armures</code>).</p>
   </section>
 
   <nav aria-label="Sommaire">
     <ul class="sommaire">
       <li><a href="#armes">10 armes</a></li>
+      <li><a href="#fanal">8 items Fanal</a></li>
       <li><a href="#armures">12 pièces d'armure</a></li>
       <li><a href="#armes-3d-hd">3 armes 3D HD</a></li>
       <li><a href="#captures-armes">Captures des armes</a></li>
@@ -312,9 +318,228 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     </div>
   </section>
 
+  <!-- ===================== 8 ITEMS FANAL ===================== -->
+  <section id="fanal">
+    <h2>2. Les 8 items Fanal (set <code>fanal</code>, Épique)</h2>
+    <p class="note">Lot B « Armes et armures stylées » (prototype A « Les Forges du Fanal », build 43). Sources : <code>docs/rapports/spells-items-potions-items.md</code> (§3–§5), <code>ArmeCatalogue.java</code>, <code>ArmureCatalogue.java</code>, <code>ParticulariteFanal.java</code>, <code>FanalParticularites.java</code>, <code>fr_fr.json</code>. Aucun nouveau type d'arme, aucune nouvelle rareté, aucun nouveau palier : les 4 armes réutilisent <code>DAGUE</code>, <code>HACHE</code>, <code>LANCE</code>, <code>MASSE</code> et les raretés existantes. Aucune recette, aucun sort, aucun payload réseau.</p>
+
+    <h3>Planche des 8 items (textures réelles 128×128, ×4)</h3>
+    <figure class="planche">
+      <img src="captures/fanal-planche-8-items.png" alt="Planche des 8 items Fanal : 4 armes (tison, hache, lance, masse) en haut et 4 pièces d'armure (casque, plastron, jambières, bottes) en bas, textures 128×128 agrandies ×4" width="2128" height="1072" loading="lazy">
+      <figcaption>Planche des 8 items Fanal — textures réelles 128×128 agrandies ×4 (NearestNeighbor), grille 4×2 : 4 armes (haut) et 4 pièces d'armure (bas).<span class="fichier">captures/fanal-planche-8-items.png</span></figcaption>
+    </figure>
+
+    <h3>Les 4 armes Fanal</h3>
+    <div class="tableau">
+      <table>
+        <thead>
+          <tr>
+            <th class="num">#</th>
+            <th>Id</th>
+            <th>Nom</th>
+            <th>Type</th>
+            <th>Rareté</th>
+            <th class="num">Dégâts</th>
+            <th class="num">Vitesse (atk/s)</th>
+            <th class="num">Durabilité</th>
+            <th class="num">Portée (blocs)</th>
+            <th class="num">DPS</th>
+            <th class="num">DPS effectif</th>
+            <th>Particularité</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">1</td><td><code>tison_du_fanal</code></td><td>Tison du fanal</td><td>Dague</td><td class="rare r-peu-commun">Peu commun</td><td class="num">3,8</td><td class="num">2,4</td><td class="num">340</td><td class="num">3,0</td><td class="num">9,1</td><td class="num">9,6 (+0,5)</td><td>Braise vive</td></tr>
+          <tr><td class="num">2</td><td><code>hache_du_fanal</code></td><td>Hache du fanal</td><td>Hache</td><td class="rare r-rare">Rare</td><td class="num">10,0</td><td class="num">1,0</td><td class="num">600</td><td class="num">3,0</td><td class="num">10,0</td><td class="num">10,0 (10,3+ en groupe)</td><td>Éclat du fanal</td></tr>
+          <tr><td class="num">3</td><td><code>lance_du_fanal</code></td><td>Lance du fanal</td><td>Lance</td><td class="rare r-epique">Épique</td><td class="num">9,0</td><td class="num">1,2</td><td class="num">1 500</td><td class="num">3,5</td><td class="num">10,8</td><td class="num">11,2 (+0,4)</td><td>Clarté du fanal</td></tr>
+          <tr><td class="num">4</td><td><code>masse_du_grand_fanal</code></td><td>Masse du grand fanal</td><td>Masse</td><td class="rare r-legendaire">Légendaire</td><td class="num">13,5</td><td class="num">0,6</td><td class="num">2 200</td><td class="num">3,0</td><td class="num">8,1</td><td class="num">9,0 (+0,9)</td><td>Jugement du fanal</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">DPS effectif (une cible, particularité prête à chaque fois) : tison 2 dégâts de feu toutes les 4 s → +0,5 ; hache 2,0 dégâts toutes les 6 s par ennemi supplémentaire → +0,33 ; lance +2,0 dégâts de feu toutes les 5 s → +0,4 ; masse 4,0 dégâts de feu + 3,0 dégâts de brûlure toutes les 8 s → +0,875, arrondi à +0,9. Le DPS effectif des armes existantes ne compte pas leur attaque spéciale (capacité active clic droit, mana, recharge). <code>masse_du_grand_fanal</code> est <code>LEGENDAIRE</code> → <code>Rarity.EPIC</code> + nom doré <code>#FFAA00</code> non italique. Plafond de dégâts par coup porté de 12,0 à 13,5 pour la masse légendaire (palier légendaire uniquement).</p>
+
+    <h3>Modificateurs <code>ADD_VALUE</code> en main principale</h3>
+    <div class="tableau">
+      <table>
+        <thead>
+          <tr><th>Id</th><th class="num"><code>attack_damage</code></th><th class="num"><code>attack_speed</code></th><th class="num"><code>entity_interaction_range</code></th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>tison_du_fanal</code></td><td class="num">+2,8</td><td class="num">−1,6</td><td class="num">aucun</td></tr>
+          <tr><td><code>hache_du_fanal</code></td><td class="num">+9,0</td><td class="num">−3,0</td><td class="num">aucun</td></tr>
+          <tr><td><code>lance_du_fanal</code></td><td class="num">+8,0</td><td class="num">−2,8</td><td class="num">+0,5</td></tr>
+          <tr><td><code>masse_du_grand_fanal</code></td><td class="num">+12,5</td><td class="num">−3,4</td><td class="num">aucun</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Les 4 armes sont des <code>ArmeFanalItem extends ItemAnimeItem</code> (rendu GeckoLib, tooltip de particularité 5 lignes), enregistrées dans l'onglet <code>tideworn:armes</code>.</p>
+
+    <h3>Le set <code>fanal</code> — « La Veille du fanal »</h3>
+    <div class="tableau">
+      <table>
+        <thead>
+          <tr>
+            <th>Id</th>
+            <th>Nom</th>
+            <th>Emplacement</th>
+            <th>Rareté</th>
+            <th class="num">Armure</th>
+            <th class="num">Robustesse</th>
+            <th class="num">Recul</th>
+            <th class="num">PV</th>
+            <th class="num">Durabilité</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>casque_fanal</code></td><td>Casque du fanal</td><td>Casque</td><td class="rare r-epique">Épique</td><td class="num">3</td><td class="num">2</td><td class="num">0,05</td><td class="num">+1</td><td class="num">420</td></tr>
+          <tr><td><code>plastron_fanal</code></td><td>Plastron du fanal</td><td>Plastron</td><td class="rare r-epique">Épique</td><td class="num">8</td><td class="num">3</td><td class="num">0,10</td><td class="num">+2</td><td class="num">600</td></tr>
+          <tr><td><code>jambieres_fanal</code></td><td>Jambières du fanal</td><td>Jambières</td><td class="rare r-epique">Épique</td><td class="num">6</td><td class="num">3</td><td class="num">0,10</td><td class="num">+2</td><td class="num">560</td></tr>
+          <tr><td><code>bottes_fanal</code></td><td>Bottes du fanal</td><td>Bottes</td><td class="rare r-epique">Épique</td><td class="num">3</td><td class="num">2</td><td class="num">0,05</td><td class="num">+1</td><td class="num">480</td></tr>
+          <tr><td><strong>Totaux</strong></td><td>—</td><td>—</td><td>—</td><td class="num"><strong>20</strong></td><td class="num"><strong>10</strong></td><td class="num"><strong>0,30</strong></td><td class="num"><strong>+6</strong></td><td class="num"><strong>2 060</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><code>ArmureSet.FANAL("fanal")</code> → asset <code>Equippable</code> <code>tideworn:fanal</code> (<code>equipment/fanal.json</code>, textures portées 64×32 <code>humanoid/fanal.png</code> et <code>humanoid_leggings/fanal.png</code>). Modificateurs <code>ADD_VALUE</code> par pièce sur le groupe du slot : <code>ARMOR</code> toujours, <code>ARMOR_TOUGHNESS</code>, <code>KNOCKBACK_RESISTANCE</code>, <code>MAX_HEALTH</code> seulement si &gt; 0. Les 4 pièces sont enregistrées dans l'onglet <code>tideworn:armures</code>.</p>
+
+    <h3>Totaux de set et EHP</h3>
+    <p class="note">Formule EHP (vanilla Java 26.3) : pour des dégâts entrants <code>d</code>, <code>f = 2 + robustesse / 4</code>, <code>réduction = min(20, max(armure / 5, armure − d / f)) / 25</code>, <code>EHP = (20 + PV bonus) / (1 − réduction)</code>. Points de référence : <code>d = 10</code> (coup moyen) et <code>d = 20</code> (coup lourd).</p>
+    <div class="tableau">
+      <table>
+        <thead>
+          <tr>
+            <th>Set</th>
+            <th>Rareté</th>
+            <th class="num">Armure</th>
+            <th class="num">Robustesse</th>
+            <th class="num">Recul</th>
+            <th class="num">PV</th>
+            <th class="num">Durabilité</th>
+            <th class="num">EHP @10</th>
+            <th class="num">EHP @20</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Écume</td><td>Commun–Peu commun</td><td class="num">13</td><td class="num">1</td><td class="num">0</td><td class="num">+0</td><td class="num">880</td><td class="num">30,4</td><td class="num">23,9</td></tr>
+          <tr><td>Abysses</td><td>Rare–Épique</td><td class="num">20</td><td class="num">8</td><td class="num">0,20</td><td class="num">+4</td><td class="num">1 760</td><td class="num">80,0</td><td class="num">60,0</td></tr>
+          <tr><td><strong>Fanal</strong></td><td><strong>Épique</strong></td><td class="num"><strong>20</strong></td><td class="num"><strong>10</strong></td><td class="num"><strong>0,30</strong></td><td class="num"><strong>+6</strong></td><td class="num"><strong>2 060</strong></td><td class="num"><strong>90,0</strong></td><td class="num"><strong>68,8</strong></td></tr>
+          <tr><td>Roi noyé</td><td>Légendaire</td><td class="num">24</td><td class="num">13</td><td class="num">0,45</td><td class="num">+8</td><td class="num">2 310</td><td class="num">140,0</td><td class="num">140,0</td></tr>
+          <tr><td><em>Fer (vanilla)</em></td><td>—</td><td class="num">15</td><td class="num">0</td><td class="num">0</td><td class="num">+0</td><td class="num">825</td><td class="num">33,3</td><td class="num">25,0</td></tr>
+          <tr><td><em>Diamant (vanilla)</em></td><td>—</td><td class="num">20</td><td class="num">8</td><td class="num">0</td><td class="num">+0</td><td class="num">1 815</td><td class="num">66,7</td><td class="num">50,0</td></tr>
+          <tr><td><em>Netherite (vanilla)</em></td><td>—</td><td class="num">20</td><td class="num">12</td><td class="num">0,40</td><td class="num">+0</td><td class="num">2 035</td><td class="num">71,4</td><td class="num">55,6</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Lecture : Fanal vs Abysses — même armure (20, plafond vanilla), +2 robustesse, +0,10 recul, +2 PV, +300 durabilité (+17,0 %) ; EHP 90,0 vs 80,0 à 10 dégâts (+12,5 %), 68,8 vs 60,0 à 20 dégâts (+14,7 %). Fanal vs netherite — +0 armure, −2 robustesse, −0,10 recul, +6 PV, +25 durabilité ; EHP 90,0 vs 71,4 à 10 dégâts (+26,1 %), 68,8 vs 55,6 à 20 dégâts (+23,7 %). Fanal vs Roi noyé — −4 armure, −3 robustesse, −0,15 recul, −2 PV, −250 durabilité (−10,8 %) ; EHP 90,0 vs 140,0 à 10 dégâts (−35,7 %), 68,8 vs 140,0 à 20 dégâts (−50,9 %). Progression interne : Écume (13/1/0/+0/880) &lt; Abysses (20/8/0,20/+4/1 760) &lt; Fanal (20/10/0,30/+6/2 060) &lt; Roi noyé (24/13/0,45/+8/2 310).</p>
+
+    <h3>Particularités chiffrées</h3>
+    <div class="tableau">
+      <table>
+        <thead>
+          <tr>
+            <th>Porteur</th>
+            <th>Particularité</th>
+            <th>Déclencheur</th>
+            <th>Effet</th>
+            <th class="num">Recharge</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>tison_du_fanal</code></td><td>Braise vive</td><td>Coup au but, cible pas déjà en feu</td><td>Cible enflammée 2 s (2 dégâts de feu)</td><td class="num">4 s (80 ticks)</td></tr>
+          <tr><td><code>hache_du_fanal</code></td><td>Éclat du fanal</td><td>Coup au but</td><td>Cible : Luminescence 5 s ; autres ennemis dans 3,0 blocs : 2,0 dégâts + Luminescence 5 s</td><td class="num">6 s (120 ticks)</td></tr>
+          <tr><td><code>lance_du_fanal</code></td><td>Clarté du fanal</td><td>Coup au but à ≥ 3,0 blocs</td><td>+2,0 dégâts de feu (une fois) + Luminescence 5 s</td><td class="num">5 s (100 ticks)</td></tr>
+          <tr><td><code>masse_du_grand_fanal</code></td><td>Jugement du fanal</td><td>Coup au but</td><td>Nova 4,0 blocs : 4,0 dégâts de feu + brûlure 3 s ; porteur : Vision nocturne 10 s</td><td class="num">8 s (160 ticks)</td></tr>
+          <tr><td>Set <code>fanal</code> (4 pièces)</td><td>La Veille du fanal</td><td>Set complet, fin de tick serveur</td><td><strong>Veille</strong> : Vision nocturne 60 ticks toutes les 20 ticks ; <strong>Braise</strong> : si le joueur brûle, Résistance au feu 8 s (160 ticks)</td><td class="num">Braise : 20 s (400 ticks)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Règles communes : recharge par joueur, armée au déclenchement ; un coup hors condition ou pendant la recharge ne déclenche rien et ne consomme pas la recharge ; aucun effet n'écrase un effet existant de durée restante ≥ durée appliquée ou d'amplificateur supérieur ; aucune brûlure plus longue n'est raccourcie ; purge des recharges à la déconnexion réelle. Hooks : <code>AttackEntityCallback.EVENT</code> (4 particularités d'armes, retour toujours <code>PASS</code>), <code>ServerTickEvents.END_SERVER_TICK</code> (Veille + Braise), <code>ServerPlayConnectionEvents.DISCONNECT</code> (purge). Aucun mixin, aucun payload réseau, aucun <code>UseItemCallback</code>.</p>
+
+    <h3>Lore des 8 items</h3>
+    <div class="cartes-objets">
+      <article class="objet">
+        <h4>Tison du fanal <span class="rare r-peu-commun">· Peu commun · Dague</span></h4>
+        <p class="lore"><span>Dague de cuivre forgée dans la braise du fanal, chaude même sous la pluie.</span><span>Sa garde en forme de lanterne veille sur une étincelle que le vent n'éteint pas.</span></p>
+        <p class="stats"><span>Dégâts 3,8</span><span>Vitesse 2,4</span><span>DPS 9,1</span><span>Durabilité 340</span><span>Portée 3,0</span></p>
+        <p class="part">Particularité : Braise vive — chaque coup enflamme la cible 2 s ; ne se déclenche qu'une fois toutes les 4 s.</p>
+      </article>
+      <article class="objet">
+        <h4>Hache du fanal <span class="rare r-rare">· Rare · Hache</span></h4>
+        <p class="lore"><span>Hache de cuivre dont la joue porte une lentille de verre chauffée au fanal.</span><span>Chaque coup fait jaillir un éclat de lumière qui débusque les ombres alentour.</span></p>
+        <p class="stats"><span>Dégâts 10,0</span><span>Vitesse 1,0</span><span>DPS 10,0</span><span>Durabilité 600</span><span>Portée 3,0</span></p>
+        <p class="part">Particularité : Éclat du fanal — un éclat de lumière marque la cible 5 s et blesse les autres ennemis dans 3 blocs (2,0 dégâts + Luminescence 5 s) ; recharge 6 s.</p>
+      </article>
+      <article class="objet">
+        <h4>Lance du fanal <span class="rare r-epique">· Épique · Lance</span></h4>
+        <p class="lore"><span>Lance de cuivre à lanterne suspendue, taillée pour frapper de loin dans la brume.</span><span>Sa clarté ne s'allume qu'au bout de l'allonge, là où le regard des autres se perd.</span></p>
+        <p class="stats"><span>Dégâts 9,0</span><span>Vitesse 1,2</span><span>DPS 10,8</span><span>Durabilité 1 500</span><span>Portée 3,5</span></p>
+        <p class="part">Particularité : Clarté du fanal — à 3 blocs ou plus, le coup inflige 2 dégâts de feu et marque la cible 5 s ; recharge 5 s.</p>
+      </article>
+      <article class="objet">
+        <h4>Masse du grand fanal <span class="rare r-legendaire">· Légendaire · Masse</span></h4>
+        <p class="lore"><span>Masse-flambeau du maître des forges, assez lourde pour fendre les portes du port.</span><span>Quand elle s'abat, la lumière du grand fanal juge tout ce qui se tient autour.</span></p>
+        <p class="stats"><span>Dégâts 13,5</span><span>Vitesse 0,6</span><span>DPS 8,1</span><span>Durabilité 2 200</span><span>Portée 3,0</span></p>
+        <p class="part">Particularité : Jugement du fanal — une nova de lumière brûle les ennemis dans 4 blocs (4,0 dégâts de feu + brûlure 3 s) et vous accorde Vision nocturne 10 s ; recharge 8 s.</p>
+      </article>
+      <article class="objet">
+        <h4>Casque du fanal <span class="rare r-epique">· Épique · Casque</span></h4>
+        <p class="lore"><span>Heaume de cuivre coiffé d'une lanterne de verre qui veille sur les nuits sans lune.</span><span>Sa flamme ne s'éteint jamais tant que le fanal reste allumé.</span></p>
+        <p class="stats"><span>Armure 3</span><span>Robustesse 2</span><span>Recul 0,05</span><span>PV +1</span><span>Durabilité 420</span></p>
+      </article>
+      <article class="objet">
+        <h4>Plastron du fanal <span class="rare r-epique">· Épique · Plastron</span></h4>
+        <p class="lore"><span>Cuirasse de cuivre sertie d'une lentille de verre où brûle la flamme du fanal.</span><span>Les gardiens du phare jurent qu'elle réchauffe même les nuits de tempête.</span></p>
+        <p class="stats"><span>Armure 8</span><span>Robustesse 3</span><span>Recul 0,10</span><span>PV +2</span><span>Durabilité 600</span></p>
+      </article>
+      <article class="objet">
+        <h4>Jambières du fanal <span class="rare r-epique">· Épique · Jambières</span></h4>
+        <p class="lore"><span>Grèves de cuivre à genouillères de laiton, polies par le sel et la fumée du fanal.</span><span>Elles avancent dans la brume comme la lumière avance sur les vagues.</span></p>
+        <p class="stats"><span>Armure 6</span><span>Robustesse 3</span><span>Recul 0,10</span><span>PV +2</span><span>Durabilité 560</span></p>
+      </article>
+      <article class="objet">
+        <h4>Bottes du fanal <span class="rare r-epique">· Épique · Bottes</span></h4>
+        <p class="lore"><span>Bottes de cuivre à coques de laiton, faites pour fouler les quais sans glisser.</span><span>Un petit fanal veille à chaque cheville et guide les pas dans la nuit.</span></p>
+        <p class="stats"><span>Armure 3</span><span>Robustesse 2</span><span>Recul 0,05</span><span>PV +1</span><span>Durabilité 480</span></p>
+      </article>
+    </div>
+
+    <h3>Rendus 3D HD des 4 armes Fanal (atlas 512×512)</h3>
+    <p class="note">Atlas réels du mod (<code>textures/item/3d/*.png</code>, 512×512 RGBA, grille 4×4 de tuiles 128×128), copiés tels quels. Géométrie Bedrock 1.12.0 : 12 os, 26/28/30/38 cubes, UV multiples de 4 ; animations Bedrock 1.8.0 (<code>idle</code> en boucle, <code>cast</code>, <code>attack</code>, <code>catmullrom</code>).</p>
+    <div class="atlas">
+      <figure>
+        <img src="captures/fanal-atlas-3d-tison-du-fanal.png" alt="Atlas 512×512 du tison du fanal (rendu 3D HD)" width="512" height="512" loading="lazy">
+        <figcaption>Atlas 512×512 — tison du fanal.<span class="fichier">captures/fanal-atlas-3d-tison-du-fanal.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/fanal-atlas-3d-hache-du-fanal.png" alt="Atlas 512×512 de la hache du fanal (rendu 3D HD)" width="512" height="512" loading="lazy">
+        <figcaption>Atlas 512×512 — hache du fanal.<span class="fichier">captures/fanal-atlas-3d-hache-du-fanal.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/fanal-atlas-3d-lance-du-fanal.png" alt="Atlas 512×512 de la lance du fanal (rendu 3D HD)" width="512" height="512" loading="lazy">
+        <figcaption>Atlas 512×512 — lance du fanal.<span class="fichier">captures/fanal-atlas-3d-lance-du-fanal.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/fanal-atlas-3d-masse-du-grand-fanal.png" alt="Atlas 512×512 de la masse du grand fanal (rendu 3D HD)" width="512" height="512" loading="lazy">
+        <figcaption>Atlas 512×512 — masse du grand fanal.<span class="fichier">captures/fanal-atlas-3d-masse-du-grand-fanal.png</span></figcaption>
+      </figure>
+    </div>
+
+    <h3>Calques portés du set <code>fanal</code> (64×32, ×8)</h3>
+    <div class="captures">
+      <figure>
+        <img src="captures/fanal-calque-humanoid.png" alt="Calque porté humanoid du set fanal : texture 64×32 agrandie ×8 (casque, plastron, bottes)" width="512" height="256" loading="lazy">
+        <figcaption>Calque porté <code>humanoid/fanal.png</code> — 64×32 agrandi ×8 (NearestNeighbor).<span class="fichier">captures/fanal-calque-humanoid.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/fanal-calque-humanoid-leggings.png" alt="Calque porté humanoid_leggings du set fanal : texture 64×32 agrandie ×8 (jambières)" width="512" height="256" loading="lazy">
+        <figcaption>Calque porté <code>humanoid_leggings/fanal.png</code> — 64×32 agrandi ×8 (NearestNeighbor).<span class="fichier">captures/fanal-calque-humanoid-leggings.png</span></figcaption>
+      </figure>
+    </div>
+    <p class="note"><strong>Mention honnête :</strong> aucune capture en jeu des 8 items Fanal n'est disponible (aucun client Minecraft lancé pour le lot B, mode Hidden strict). Le rendu GeckoLib des 4 armes, les tooltips, les icônes dans les onglets créatifs et le déclenchement effectif des particularités restent à confirmer en jeu. Aucune recette de fabrication n'a été ajoutée.</p>
+  </section>
+
   <!-- ===================== 12 ARMURES ===================== -->
   <section id="armures">
-    <h2>2. Les 12 pièces d'armure (3 sets)</h2>
+    <h2>3. Les 12 pièces d'armure (3 sets)</h2>
     <p class="note">Valeurs lues dans <code>docs/design/armures-custom.md</code> (§2, §3, §4). Attributs <code>ADD_VALUE</code> ajoutés aux bases joueur (armure 0, robustesse 0, recul 0, PV 20). Aucun bonus de set, aucune recette, aucun sort. <strong>Pas encore de captures en jeu des 12 pièces</strong> : seules les tables de design existent.</p>
 
     <h3>Tableau des 12 pièces</h3>
@@ -464,7 +689,7 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
 
   <!-- ===================== 3 ARMES 3D HD ===================== -->
   <section id="armes-3d-hd">
-    <h2>3. Les 3 armes 3D HD</h2>
+    <h2>4. Les 3 armes 3D HD</h2>
     <p class="note">POC GeckoLib HD (3 items seulement, non étendu aux 13 armes — pivot utilisateur). Détails lus dans <code>docs/technique/armes-3d-hd.md</code>.</p>
 
     <div class="videos">
@@ -572,7 +797,7 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
 
   <!-- ===================== CAPTURES DES ARMES ===================== -->
   <section id="captures-armes">
-    <h2>4. Captures des 10 armes (textures HD)</h2>
+    <h2>5. Captures des 10 armes (textures HD)</h2>
     <p class="note">Captures en jeu des 10 armes 2D HD (inventaire, écrans E6/E2, tooltips, zooms). Source : <code>docs/rapports/captures/armes-textures-hd/</code>.</p>
     <div class="captures">
       <figure>
@@ -620,21 +845,26 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
 
   <!-- ===================== SOURCES ===================== -->
   <section id="sources">
-    <h2>5. Sources des valeurs</h2>
+    <h2>6. Sources des valeurs</h2>
     <ul class="defauts">
       <li><code>docs/design/armes-custom-mmorpg.md</code> — 10 armes (§1.2 tableau, §1.3 raretés, §4.2 noms et lore).</li>
       <li><code>docs/design/armures-custom.md</code> — 12 pièces d'armure (§2 tableau, §3 fiches et lore, §4 attributs, totaux et comparaison vanilla).</li>
       <li><code>docs/technique/armes-3d-hd.md</code> — 3 armes 3D HD (géométrie, atlas, animations, GLB, vidéos).</li>
+      <li><code>docs/rapports/spells-items-potions-items.md</code> — 8 items Fanal (§3 inventaire, §4 équilibrage, §5 particularités et hooks, §11 limites).</li>
+      <li><code>mod/src/main/java/dev/tideworn/items/ArmeCatalogue.java</code>, <code>ArmureCatalogue.java</code> — 14 armes et 16 pièces d'armure (dont les 8 items Fanal).</li>
+      <li><code>mod/src/main/java/dev/tideworn/items/{FanalParticularites,ParticulariteFanal,RechargesParticularites,ArmeFanalItem}.java</code> — particularités Braise vive, Éclat, Clarté, Jugement, Veille / Braise de set et recharges.</li>
+      <li><code>mod/src/main/resources/assets/tideworn/textures/item/*fanal*.png</code>, <code>textures/item/3d/*fanal*.png</code>, <code>textures/entity/equipment/humanoid{,_leggings}/fanal.png</code> — visuels réels des 8 items Fanal.</li>
       <li><code>mod/src/main/resources/assets/tideworn/lang/fr_fr.json</code> — noms et lore des items.</li>
       <li><code>docs/rapports/captures/armes-textures-hd/</code> — captures des 10 armes 2D HD.</li>
       <li><code>docs/rapports/captures/armes-3d-hd/</code> — captures en jeu des 3 armes 3D HD.</li>
       <li><code>docs/rapports/armures-custom-test-en-jeu-2026-12-21.md</code> — preuve que <code>01-hud-initial.png</code> est une capture du HUD, pas des pièces d'armure.</li>
     </ul>
+    <p class="note">Aucun test en jeu n'a été exécuté pour le lot B (mode Hidden strict) : les 8 items Fanal sont documentés à partir du code, des tests JUnit (33 tests) et des visuels réels du mod ; leur rendu GeckoLib et leurs particularités restent à confirmer en jeu.</p>
   </section>
 
   <footer>
     <p><a href="../">← Retour aux prototypes</a> · <a href="../sorts/">Sorts et effets 3D →</a> · <a href="../potions/">Potions custom →</a></p>
-    <p>Tideworn — galerie statique (v2, 28/12/2026). Aucun script, aucune ressource externe.</p>
+    <p>Tideworn — galerie statique (v2, 28/12/2026, build 43). Aucun script, aucune ressource externe.</p>
   </footer>
 </div>
 </body>
