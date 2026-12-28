@@ -163,6 +163,27 @@
                     <span class="e7-select-caret" aria-hidden="true">▾</span>
                   </span>
                 </div>
+                <div class="e7-row e7-row-inline" data-key="qualiteWebgui">
+                  <div class="e7-row-texte">
+                    <label class="e7-row-label" for="e7-qualiteWebgui">Qualité d’affichage WebGUI</label>
+                    <span class="e7-row-desc">Résolution logique de l’interface WebGUI : Économique (0,667×) est plus fluide, Net (1,0×) est plus net mais plus coûteux à dessiner.</span>
+                  </div>
+                  <span class="e7-select-wrap">
+                    <select class="e7-select" id="e7-qualiteWebgui" data-setting="qualiteWebgui" data-kind="select">
+                      <option value="0.667">Économique (0,667×)</option>
+                      <option value="0.85" selected>Équilibré (0,85×)</option>
+                      <option value="1.0">Net (1,0×)</option>
+                    </select>
+                    <span class="e7-select-caret" aria-hidden="true">▾</span>
+                  </span>
+                </div>
+                <div class="e7-row e7-row-inline" data-key="renduWebgui">
+                  <div class="e7-row-texte">
+                    <span class="e7-row-label" id="e7-renduWebgui-label">Mode de rendu WebGUI</span>
+                    <span class="e7-row-desc">Mode actif pour cette session, en lecture seule : GPU (OpenGL, accéléré) ou CPU (bitmap).</span>
+                  </div>
+                  <output class="slider-val e7-out" id="e7-renduWebgui" aria-labelledby="e7-renduWebgui-label">CPU (bitmap)</output>
+                </div>
                 <div class="e7-row" data-key="distanceRendu">
                   <div class="e7-row-head">
                     <label class="e7-row-label" for="e7-distanceRendu">Distance de rendu</label>
@@ -397,7 +418,7 @@
       </button>
       <h2 class="modal-title" id="modal-titre">Rétablir les réglages par défaut&nbsp;?</h2>
       <div class="modal-body">
-        <p id="modal-desc">Tous les réglages de cette page reviendront aux valeurs par défaut : volumes 100/70/80/60, qualité élevée, limite 60 images/s, confirmation avant achat activée et animations normales.</p>
+        <p id="modal-desc">Tous les réglages de cette page reviendront aux valeurs par défaut : volumes 100/70/80/60, qualité élevée, qualité WebGUI équilibrée (0,85×), limite 60 images/s, confirmation avant achat activée et animations normales.</p>
         <p class="row-desc">Les réglages sont locaux et non persistés en démo.</p>
       </div>
       <div class="modal-actions">
