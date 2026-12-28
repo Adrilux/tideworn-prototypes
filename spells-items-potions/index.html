@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<meta name="description" content="Galerie Tideworn (v2) : sorts et effets 3D, armes et armures custom, 9 potions custom (textures 32×32, effets, durées, équilibrage chiffré). État du mod build 42, référence 3620dabe.">
+<meta name="description" content="Galerie Tideworn v2 : 6 effets 3D (sorts), 14 armes, 16 pièces d'armure, 3 armes 3D HD, 9 potions custom et stockage des items. État du mod build 43, référence 11dc18e6.">
 <title>Tideworn — Sorts, armes/armures et potions custom</title>
 <style>
 :root {
@@ -55,6 +55,8 @@ h3 { font-size: 1rem; margin: 0 0 4px; color: var(--or-clair); }
 }
 .encadre p { margin: 0.25rem 0; }
 .encadre strong { color: var(--texte); }
+.encadre ul { margin: 0.3rem 0 0.2rem; padding-left: 1.2rem; }
+.encadre li { margin: 0.15rem 0; }
 code, .mono {
   font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
 }
@@ -76,6 +78,16 @@ code {
   color: var(--or-clair);
   font-size: 0.82rem;
 }
+.compteurs { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+.compteurs li {
+  padding: 4px 10px;
+  border: 1px solid var(--bordure);
+  border-radius: 999px;
+  background: var(--carte);
+  font-size: 0.84rem;
+  color: var(--texte-doux);
+}
+.compteurs strong { color: var(--or-clair); }
 .cartes { display: grid; grid-template-columns: 1fr; gap: 16px; }
 @media (min-width: 760px) {
   .cartes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -99,15 +111,29 @@ a.carte:hover, a.carte:focus { border-color: var(--or); color: #ffffff; }
   aspect-ratio: 16 / 9;
   object-fit: cover;
 }
-.carte img.carte-texture {
+.carte img.carte-planche {
+  aspect-ratio: 1 / 1;
   object-fit: contain;
+  background: #0a0f0d;
   image-rendering: pixelated;
-  padding: 24px;
-  box-sizing: border-box;
 }
 .carte-corps { padding: 12px 14px 14px; }
 .carte-corps h3 { font-size: 1.05rem; margin: 0 0 4px; }
 .carte-corps p { margin: 0; font-size: 0.9rem; color: var(--texte-doux); }
+.carte-avenir { border-style: dashed; }
+.carte-avenir .carte-corps h3 { color: var(--texte-doux); }
+.carte-avenir .carte-corps p { color: var(--texte-doux); }
+.tableau {
+  overflow-x: auto;
+  margin: 0 0 14px;
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  background: var(--carte);
+}
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 0.86rem; }
+th, td { padding: 7px 9px; text-align: left; border-bottom: 1px solid var(--bordure); vertical-align: top; }
+th { color: var(--or-clair); font-weight: 600; background: var(--carte2); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
 footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
 </style>
 </head>
@@ -117,13 +143,26 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
 
   <header>
     <h1>Tideworn — Sorts, armes/armures et potions custom</h1>
-    <p class="meta">Publication du 28/12/2026 · État du mod : build 42 (référence <code>3620dabe</code>, branche <code>flux/jeu-journal</code>) · potions custom : lot C, branche <code>projet/spells-items-potions-potions</code> (vérification CONFORME boucle 2, commit <code>c4a3b45c</code>)</p>
-    <p class="badge">v2 — sorts et effets 3D, armes et armures, 9 potions custom (28/12/2026)</p>
+    <p class="meta">Publication du 28/12/2026 · État du mod : build 43 (référence <code>11dc18e6</code>, branche <code>flux/jeu-journal</code>)</p>
+    <p class="badge">v2 — lots A (sorts), B (items Fanal), C (potions) et D (stockage) intégrés</p>
+    <ul class="compteurs" aria-label="Compteurs v2">
+      <li><strong>6</strong> effets 3D</li>
+      <li><strong>14</strong> armes</li>
+      <li><strong>16</strong> pièces d'armure</li>
+      <li><strong>3</strong> armes 3D HD</li>
+      <li><strong>9</strong> potions custom</li>
+    </ul>
   </header>
 
   <section class="encadre" aria-label="Résumé du chantier">
-    <p><strong>Résumé du chantier.</strong> Cette galerie rassemble les résultats du chantier « sorts, items et potions custom » de Tideworn : les effets 3D des sorts et attaques, les armes et armures custom, et les 9 potions custom (noms, raretés, effets, durées, recharges, pile max, cooldown global 3 s, équilibrage chiffré, 9 textures 32×32).</p>
-    <p>Elle est publiée en deux temps : la <strong>v1</strong> montrait l'état existant du mod (build 42 : sorts, armes et armures) ; la <strong>v2</strong> ajoute la page <a href="potions/">Potions custom</a> (lot C, 9 potions, aucune capture en jeu — seules les textures d'items 32×32 sont disponibles).</p>
+    <p><strong>Résumé du chantier v2.</strong> Cette galerie rassemble les résultats du chantier « sorts, items et potions custom » de Tideworn (build 43). La v2 intègre les quatre lots :</p>
+    <ul>
+      <li><strong>Lot A — Sorts</strong> : 2 nouveaux effets 3D (<code>effet_eclair</code> 64 quads, <code>effet_cristal</code> 86 quads) avec aperçus générés, correction jour/nuit des effets réalistes (<code>estNuit</code> = <code>level.getSkyDarken() &gt;= 8</code>, couche alpha le jour / additive C1 la nuit / repli émissif 0.90), module de calculs (6 classes pures, 46 tests) et comparaison des prototypes P1/P2/P3.</li>
+      <li><strong>Lot B — Items Fanal</strong> : 8 items (4 armes <code>tison_du_fanal</code>, <code>hache_du_fanal</code>, <code>lance_du_fanal</code>, <code>masse_du_grand_fanal</code> et le set <code>fanal</code> Épique : casque, plastron, jambières, bottes) avec visuels réels, particularités chiffrées (Braise vive, Éclat, Clarté, Jugement, Veille / Braise de set) et EHP.</li>
+      <li><strong>Lot C — Potions</strong> : 9 potions custom (3 instantanées, 6 temporaires), cooldown global de 3 s, plafond de bouclier 8 PV, soin soutenable total 1,018 PV/s, visuels réels 32×32.</li>
+      <li><strong>Lot D — Stockage</strong> : fiche technique « où sont stockées les informations d'items » (définitions dans le mod, visuels dans le mod, état et inventaire côté serveur).</li>
+    </ul>
+    <p>La <strong>v1</strong> (build 42) reste consultable dans l'historique Git ; la v2 la remplace intégralement.</p>
   </section>
 
   <h2>Familles</h2>
@@ -132,34 +171,55 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
       <img src="sorts/captures/poster-boule-de-feu.png" alt="Boule de feu réaliste (effet 3D) : sphère de flammes en vol" width="1280" height="720" loading="lazy">
       <div class="carte-corps">
         <h3>Sorts et effets 3D</h3>
-        <p>4 effets 3D existants (boule de feu, météore, rocher, onde de choc) : vidéos, captures et fiches de calculs (dégâts, mana, recharge, portée, zone).</p>
+        <p>6 effets 3D : boule de feu, météore, rocher, onde de choc (vidéos, captures, fiches) + éclair en chaîne et cristal arcanique (aperçus générés). Correction jour/nuit, module de calculs (6 classes, 46 tests), prototypes P1/P2/P3.</p>
       </div>
     </a>
     <a class="carte" href="armes-armures/">
       <img src="armes-armures/captures/poster-baton-maree-noire.png" alt="Bâton de la marée noire (arme 3D HD) : anneau d'or et perle noire" width="1280" height="720" loading="lazy">
       <div class="carte-corps">
         <h3>Armes et armures</h3>
-        <p>10 armes « Port englouti », 12 pièces d'armure (3 sets) et 3 armes 3D HD : stats, rareté, lore et captures.</p>
+        <p>10 armes « Port englouti », 12 pièces d'armure (3 sets), 3 armes 3D HD et 8 items Fanal (4 armes, set <code>fanal</code> Épique) : stats, rareté, lore, particularités chiffrées et visuels réels.</p>
       </div>
     </a>
     <a class="carte" href="potions/">
-      <img class="carte-texture" src="potions/textures/potion_de_vie.png" alt="Texture d'item 32×32 de la Potion de vie : fiole à bouchon de liège, liquide rouge vie et emblème cœur" width="32" height="32" loading="lazy">
+      <img class="carte-planche" src="potions/captures/potions-planche-9.png" alt="Planche des 9 potions custom : vie, vie majeure, mana, bouclier, régénération, résistance, vitesse, force, anti-feu" width="832" height="832" loading="lazy">
       <div class="carte-corps">
         <h3>Potions custom</h3>
-        <p>9 potions custom à boire : noms FR, raretés, effets, durées, recharges, pile max, cooldown global 3 s, équilibrage chiffré (variante A) et 9 textures d'items 32×32. Aucune capture en jeu.</p>
+        <p>9 potions à boire : catalogue, visuels réels 32×32, effets, durées, recharges, cooldown global 3 s et équilibrage chiffré (soin soutenable total 1,018 PV/s).</p>
       </div>
     </a>
   </div>
 
+  <h2>Où sont stockés les items ?</h2>
+  <section class="encadre" aria-label="Stockage des items">
+    <p><strong>Réponse en bref</strong> (fiche technique <code>docs/technique/stockage-items.md</code>, lot D, 28/12/2026) : le <strong>jeu</strong> (Minecraft 26.3) fournit le registre d'items, l'inventaire et la persistance du monde ; le <strong>mod</strong> fournit les définitions, les visuels et le protocole ; le <strong>serveur</strong> détient l'état faisant autorité.</p>
+    <div class="tableau">
+      <table>
+        <thead>
+          <tr><th>Information</th><th>Où elle vit</th><th>Détail</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Définition d'item (id, nom, stats, rareté, lore)</td><td><strong>Mod</strong> (Java, compilé dans le jar)</td><td>Catalogues + <code>Registry.register(BuiltInRegistries.ITEM, ...)</code> ; même jar client et serveur</td></tr>
+          <tr><td>Visuel (modèles, textures, animations, sons, traductions)</td><td><strong>Mod</strong> (ressources) + resourcepack séparé</td><td><code>mod/src/main/resources/assets/tideworn/**</code> ; textures GUI dans <code>resourcepack/</code></td></tr>
+          <tr><td>État du joueur (santé, mana, niveau, XP, points, soldes)</td><td><strong>Serveur</strong></td><td>Santé vanilla (<code>ServerPlayer</code>) ; mana/niveau/XP/points/soldes en SQLite + cache session, envoyés par <code>tideworn:player_state</code></td></tr>
+          <tr><td>Inventaire et équipement</td><td><strong>Serveur, format vanilla</strong></td><td><code>player.getInventory()</code> persisté par Minecraft dans le monde (<code>server/world/players/data/&lt;uuid&gt;.dat</code>) ; aucune table SQLite</td></tr>
+          <tr><td>Données custom Tideworn (zones, quêtes, économie, compétences, classes, marché, pets, forge…)</td><td><strong>Serveur</strong> (SQLite)</td><td>3 bases sous <code>&lt;gameDir&gt;/tideworn/</code> : <code>tideworn.db</code> (v5), <code>tideworn-entitlements.db</code> (v3), <code>tideworn-retention.db</code> (v1)</td></tr>
+          <tr><td>Configuration serveur</td><td><strong>Serveur</strong></td><td><code>server/config/*.json</code> + <code>server/server.properties</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Le serveur est seul juge (inventaire vanilla, SQLite, config) ; le client ne détient que des caches mémoire de session alimentés par les payloads S2C ; aucune donnée d'item n'est écrite côté client. La fiche du lot D a été rédigée avant l'intégration des lots A/B/C (elle recense alors 25 items catalogués + 2 hors catalogue et aucune potion) ; depuis le build 43, le mod compte 14 armes, 16 pièces d'armure et 9 potions, stockées selon le même principe (définitions et visuels dans le mod, état et inventaire côté serveur).</p>
+  </section>
+
   <h2>Mention honnête</h2>
   <section class="encadre" aria-label="Mention honnête">
-    <p>Les contenus publiés ici sont ceux qui existent déjà dans le mod (build 42) : le POC d'effets 3D (4 effets), 13 attaques et 16 pouvoirs de classe, 10 armes, 12 pièces d'armure et 3 armes 3D HD. La v2 ajoute les 9 potions custom du lot C (branche <code>projet/spells-items-potions-potions</code>, vérification CONFORME boucle 2).</p>
-    <p><strong>Aucune capture en jeu de potions n'existe</strong> : le lot C a été vérifié en mode Hidden strict (tests JUnit purs et compilation, aucun client Minecraft lancé). La page Potions custom n'affiche que les 9 textures d'items 32×32 réelles, agrandies en CSS ; aucune capture n'a été inventée.</p>
-    <p>Les défauts connus (rendu jour/nuit des effets réalistes, variante azur non sélectionnable en jeu, etc.) sont signalés dans les pages concernées.</p>
+    <p>Les contenus publiés ici sont ceux du mod au build 43 : 6 effets 3D (4 existants + 2 nouveaux sorts), 13 attaques et 16 pouvoirs de classe, 14 armes (10 « Port englouti » + 4 Fanal), 16 pièces d'armure (3 sets + set <code>fanal</code>), 3 armes 3D HD et 9 potions custom.</p>
+    <p><strong>Aucun test en jeu n'a été exécuté pour les lots A, B et C</strong> (mode Hidden strict) : les corrections jour/nuit et les nouveaux sorts sont validés par les tests et les prototypes mais restent à confirmer en jeu ; les 8 items Fanal et les 9 potions sont documentés à partir du code, des tests JUnit et des visuels réels du mod. Les images des nouveaux sorts sont des <strong>aperçus générés</strong> (rendu logiciel), clairement étiquetés « aperçu généré — pas de capture en jeu ».</p>
+    <p>Aucune recette de fabrication ou de brassage n'existe pour les nouveaux items et les potions (onglets créatifs <code>tideworn:armes</code>, <code>tideworn:armures</code>, <code>tideworn:potions</code>).</p>
   </section>
 
   <footer>
-    <p>Tideworn — galerie statique (v2, 28/12/2026). Aucun script, aucune ressource externe.</p>
+    <p>Tideworn — galerie statique (v2, 28/12/2026, build 43). Aucun script, aucune ressource externe.</p>
   </footer>
 </div>
 </body>
