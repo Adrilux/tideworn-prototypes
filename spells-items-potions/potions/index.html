@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<meta name="description" content="Tideworn — 9 potions custom à boire : noms, raretés, effets, durées, recharges, pile max, cooldown global 3 s, équilibrage chiffré (variante A) et 9 textures d'items 32×32.">
+<title>Potions custom — Tideworn</title>
+<style>
+:root {
+  --fond: #070d0b;
+  --carte: #0b1210;
+  --carte2: #121c18;
+  --carte-bord: #27362f;
+  --or: #c9a24a;
+  --or-clair: #e8ce80;
+  --texte: #eaf2f7;
+  --texte-doux: #c3d0ca;
+  --bordure: #2a3a34;
+  --ok: #7fd6a4;
+  --alerte: #e8a06a;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.page { max-width: 1120px; margin: 0 auto; padding: 14px 14px 40px; }
+a { color: var(--or-clair); }
+a:hover, a:focus { color: #ffffff; }
+.retour { font-size: 0.95rem; margin: 0 0 10px; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 0.3rem 0 0.5rem; color: var(--or-clair); }
+h2 {
+  font-size: 1.2rem;
+  margin: 2rem 0 0.8rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--bordure);
+  color: var(--or-clair);
+}
+h3 { font-size: 1rem; margin: 1.2rem 0 6px; color: var(--or-clair); }
+.intro { margin: 0 0 0.8rem; color: var(--texte-doux); }
+.encadre {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 0 0 12px;
+  font-size: 0.92rem;
+  color: var(--texte-doux);
+}
+.encadre p { margin: 0.25rem 0; }
+.encadre strong { color: var(--texte); }
+.encadre ul { margin: 0.3rem 0 0.2rem; padding-left: 1.2rem; }
+.encadre li { margin: 0.15rem 0; }
+code, .mono {
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+}
+code {
+  background: #0f1a16;
+  border: 1px solid var(--bordure);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+.meta { font-size: 0.86rem; color: var(--texte-doux); margin: 0 0 4px; }
+.sommaire { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; padding: 0; list-style: none; }
+.sommaire a {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--bordure);
+  border-radius: 999px;
+  background: var(--carte);
+  text-decoration: none;
+  font-size: 0.86rem;
+}
+.sommaire a:hover, .sommaire a:focus { border-color: var(--or); }
+.tableau {
+  overflow-x: auto;
+  margin: 0 0 14px;
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  background: var(--carte);
+}
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 0.86rem; }
+th, td { padding: 7px 9px; text-align: left; border-bottom: 1px solid var(--bordure); vertical-align: top; }
+th { color: var(--or-clair); font-weight: 600; background: var(--carte2); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+.r-commun { color: #ffffff; }
+.r-peu-commun { color: #ffff55; }
+.r-rare { color: #55ffff; }
+.r-legendaire { color: #ffaa00; }
+.pastille {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid var(--bordure);
+  vertical-align: middle;
+  margin-right: 4px;
+}
+.p-vie { background: #D45B4F; }
+.p-vie-majeure { background: #E8CE80; }
+.p-mana { background: #7FA6BF; }
+.p-bouclier { background: #A9B7AE; }
+.p-regeneration { background: #45A07C; }
+.p-resistance { background: #6F7C77; }
+.p-vitesse { background: #FFE08A; }
+.p-force { background: #E08A72; }
+.p-anti-feu { background: #B87333; }
+.potions { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 0 0 14px; }
+@media (min-width: 760px) {
+  .potions { grid-template-columns: 1fr 1fr; }
+}
+.potion {
+  display: flex;
+  gap: 12px;
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.potion .texture {
+  flex: 0 0 auto;
+  width: 96px;
+  height: 96px;
+  background: #050a09;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.potion .texture img {
+  width: 80px;
+  height: 80px;
+  image-rendering: pixelated;
+  display: block;
+}
+.potion-corps { min-width: 0; }
+.potion h3 { margin: 0 0 2px; font-size: 1rem; }
+.potion .rare { font-size: 0.78rem; margin: 0 0 4px; }
+.potion .lore { margin: 0 0 4px; font-size: 0.84rem; color: var(--texte-doux); font-style: italic; }
+.potion .effet { margin: 0 0 4px; font-size: 0.88rem; color: var(--texte); }
+.potion .stats { margin: 0; font-size: 0.8rem; color: var(--texte-doux); }
+.potion .fichier { display: block; margin-top: 4px; font-size: 0.74rem; color: var(--texte-doux); overflow-wrap: anywhere; }
+.fiche {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin: 0 0 14px;
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  padding: 4px 14px;
+}
+.fiche dt {
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+  margin-top: 10px;
+}
+.fiche dd { margin: 2px 0 8px; }
+@media (min-width: 760px) {
+  .fiche { grid-template-columns: 230px minmax(0, 1fr); column-gap: 14px; }
+  .fiche dt { margin-top: 0; padding: 7px 0; border-top: 1px solid var(--bordure); }
+  .fiche dd { margin: 0; padding: 7px 0; border-top: 1px solid var(--bordure); }
+  .fiche dt:first-of-type, .fiche dd:first-of-type { border-top: 0; }
+}
+.defauts { margin: 0 0 14px; padding-left: 1.2rem; font-size: 0.9rem; color: var(--texte-doux); }
+.defauts li { margin: 0.2rem 0; }
+.defauts strong { color: var(--texte); }
+.note { font-size: 0.86rem; color: var(--texte-doux); margin: 0 0 12px; }
+footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
+</style>
+</head>
+<body>
+<div class="page">
+  <p class="retour"><a href="../">← Retour aux prototypes</a> · <a href="../sorts/">Sorts et effets 3D →</a> · <a href="../armes-armures/">Armes et armures →</a></p>
+
+  <header>
+    <h1>Potions custom</h1>
+    <p class="meta">Publication du 28/12/2026 · Lot C « potions custom » — branche <code>projet/spells-items-potions-potions</code> (vérification CONFORME boucle 2, commit <code>c4a3b45c</code>)</p>
+    <p class="intro">Cette page présente les <strong>9 potions custom à boire</strong> de Tideworn : noms FR, raretés, effets, durées, recharges, pile max, cooldown global de consommation de 3 s, équilibrage chiffré (variante A) et 9 textures d'items 32×32. Toutes les valeurs proviennent des documents réels du lot C (sources citées en fin de page) ; aucune valeur n'est inventée.</p>
+  </header>
+
+  <section class="encadre" aria-label="Mention honnête sur les visuels">
+    <p><strong>Visuels — mention honnête.</strong> Les 9 visuels de cette page sont les <strong>textures d'items 32×32 RGBA</strong> réelles du mod (<code>mod/src/main/resources/assets/tideworn/textures/item/potion_*.png</code>, branche <code>projet/spells-items-potions-potions</code>), agrandies en CSS avec <code>image-rendering: pixelated</code> sans modifier les PNG.</p>
+    <p><strong>Aucune capture en jeu de potions n'existe</strong> : le lot C a été vérifié en mode Hidden strict (aucun client Minecraft lancé), par tests JUnit purs et compilation. Aucune capture n'a été inventée ; il n'y a ni vidéo ni capture d'écran de potions sur cette page.</p>
+  </section>
+
+  <nav aria-label="Sommaire">
+    <ul class="sommaire">
+      <li><a href="#catalogue">Catalogue (9 potions)</a></li>
+      <li><a href="#identite">Identité visuelle</a></li>
+      <li><a href="#equilibrage">Équilibrage chiffré</a></li>
+      <li><a href="#prototypes">Prototypes A/B/C</a></li>
+      <li><a href="#simulations">Simulations</a></li>
+      <li><a href="#cooldowns">Cooldowns et garde-fous</a></li>
+      <li><a href="#limites">Limites</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===================== CATALOGUE ===================== -->
+  <section id="catalogue">
+    <h2>1. Catalogue des 9 potions</h2>
+    <p class="intro">Valeurs retenues : <strong>variante A « Linéaire simple » + cooldown global de consommation de 3 s</strong> (décision du plan du lot C §6). Toutes les potions s'utilisent en clic droit (boire), consomment l'item et imposent une recharge par item et par joueur ; le cooldown global de 3 s s'ajoute, toutes potions confondues.</p>
+
+    <div class="tableau">
+      <table>
+        <thead>
+          <tr>
+            <th class="num">#</th>
+            <th>Id (<code>tideworn:…</code>)</th>
+            <th>Nom FR</th>
+            <th>Rareté</th>
+            <th>Type d'effet</th>
+            <th>Effet retenu</th>
+            <th class="num">Durée</th>
+            <th class="num">Recharge</th>
+            <th class="num">Pile max</th>
+            <th class="num">Débit soutenable</th>
+            <th class="num">Uptime</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">1</td><td><code>potion_de_vie</code></td><td>Potion de vie</td><td class="r-commun">Commun</td><td>Instantané</td><td>Soin <strong>6 PV</strong> (3 cœurs), sans sur-soin</td><td class="num">—</td><td class="num">15 s</td><td class="num">8</td><td class="num">0,400 PV/s</td><td class="num">—</td></tr>
+          <tr><td class="num">2</td><td><code>potion_de_vie_majeure</code></td><td>Potion de vie majeure</td><td class="r-legendaire">Légendaire</td><td>Instantané</td><td>Soin <strong>12 PV</strong> (6 cœurs), sans sur-soin</td><td class="num">—</td><td class="num">45 s</td><td class="num">4</td><td class="num">0,267 PV/s</td><td class="num">—</td></tr>
+          <tr><td class="num">3</td><td><code>potion_de_mana</code></td><td>Potion de mana</td><td class="r-commun">Commun</td><td>Instantané</td><td><strong>+40 mana</strong>, borné à la mana max</td><td class="num">—</td><td class="num">20 s</td><td class="num">8</td><td class="num">2,000 mana/s</td><td class="num">—</td></tr>
+          <tr><td class="num">4</td><td><code>potion_de_bouclier</code></td><td>Potion de bouclier</td><td class="r-peu-commun">Peu commun</td><td>Temporaire</td><td>Absorption <strong>8 PV</strong> (plafond 8 PV)</td><td class="num">30 s</td><td class="num">30 s</td><td class="num">4</td><td class="num">0,267 PV/s</td><td class="num">0,500</td></tr>
+          <tr><td class="num">5</td><td><code>potion_de_regeneration</code></td><td>Potion de régénération</td><td class="r-peu-commun">Peu commun</td><td>Temporaire</td><td>Régénération <strong>I</strong> (ampli 0)</td><td class="num">8 s</td><td class="num">30 s</td><td class="num">4</td><td class="num">0,084 PV/s</td><td class="num">0,211</td></tr>
+          <tr><td class="num">6</td><td><code>potion_de_resistance</code></td><td>Potion de résistance</td><td class="r-rare">Rare</td><td>Temporaire</td><td>Résistance <strong>I</strong> (ampli 0, −20 % dégâts)</td><td class="num">20 s</td><td class="num">40 s</td><td class="num">4</td><td class="num">—</td><td class="num">0,333</td></tr>
+          <tr><td class="num">7</td><td><code>potion_de_vitesse</code></td><td>Potion de vitesse</td><td class="r-commun">Commun</td><td>Temporaire</td><td>Vitesse <strong>I</strong> (ampli 0, +20 %)</td><td class="num">30 s</td><td class="num">30 s</td><td class="num">4</td><td class="num">—</td><td class="num">0,500</td></tr>
+          <tr><td class="num">8</td><td><code>potion_de_force</code></td><td>Potion de force</td><td class="r-rare">Rare</td><td>Temporaire</td><td>Force <strong>I</strong> (ampli 0, +3 dégâts)</td><td class="num">15 s</td><td class="num">40 s</td><td class="num">4</td><td class="num">—</td><td class="num">0,273</td></tr>
+          <tr><td class="num">9</td><td><code>potion_anti_feu</code></td><td>Potion anti-feu</td><td class="r-peu-commun">Peu commun</td><td>Temporaire</td><td>Anti-feu <strong>I</strong> (immunité au feu)</td><td class="num">60 s</td><td class="num">60 s</td><td class="num">4</td><td class="num">—</td><td class="num">0,500</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Cooldown global de consommation : <strong>3 s</strong> par joueur, toutes potions confondues (<code>PotionCatalogue.COOLDOWN_GLOBAL_SECONDES = 3</code>), en plus du cooldown d'item. Cooldown effectif = <code>max(cooldown item, cooldown global)</code> = cooldown item pour les 9 potions (15–60 s ≥ 3 s). Débit soutenable = <code>valeur / cooldownEffectif</code> ; uptime = <code>durée / (durée + cooldownEffectif)</code>. Régénération I = 0,4 PV/s × uptime 0,211 = 0,084 PV/s (débit vanilla utilisé par la simulation).</p>
+
+    <h3>Fiches des 9 potions (textures réelles 32×32)</h3>
+    <div class="potions">
+      <article class="potion">
+        <div class="texture"><img src="textures/potion_de_vie.png" alt="Texture d'item 32×32 de la Potion de vie : fiole à bouchon de liège, liquide rouge vie et emblème cœur" width="32" height="32" loading="lazy"></div>
+        <div class="potion-corps">
+          <h3>Potion de vie</h3>
+          <p class="rare r-commun">Commun · Instantané</p>
+          <p class="lore">« Une fiole d’eau de source où trempe une écume pâle. » « Les dockers en gardent toujours une dans leur poche de toile. »</p>
+          <p class="effet">Rend 6 PV (3 cœurs).</p>
+          <p class="stats">Recharge 15 s · Pile max 8 · Débit 0,400 PV/s · <code>tideworn:potion_de_vie</code></p>
+          <span class="fichier">textures/potion_de_vie.png</span>
+        </div>
+      </article>
+      <article class="potion">
+        <div class="texture"><img src="textures/potion_de_vie_majeure.png" alt="Texture d'item 32×32 de la Potion de vie majeure : fiole à bouchon de liège, liquide or légendaire et emblème cœur couronné" width="32" height="32" loading="lazy"></div>
+        <div class="potion-corps">
+          <h3>Potion de vie majeure</h3>
+          <p class="rare r-legendaire">Légendaire · Instantané</p>
+          <p class="lore">« L’élixir des veillées de tempête, tiré des larmes du phare. » « On raconte qu’il ranime un homme tombé à la mer. »</p>
+          <p class="effet">Rend 12 PV (6 cœurs).</p>
+          <p class="stats">Recharge 45 s · Pile max 4 · Débit 0,267 PV/s · <code>tideworn:potion_de_vie_majeure</code></p>
+          <span class="fichier">textures/potion_de_vie_majeure.png</span>
+        </div>
+      </article>
+      <article class="potion">
+        <div class="texture"><img src="textures/potion_de_mana.png" alt="Texture d'item 32×32 de la Potion de mana : fiole à bouchon de liège, liquide bleu mer et emblème goutte" width="32" height="32" loading="lazy"></div>
+        <div class="potion-corps">
+          <h3>Potion de mana</h3>
+          <p class="rare r-commun">Commun · Instantané</p>
+          <p class="lore">« Une liqueur bleue qui crépite comme la marée montante. » « Les mages des marées la boivent avant de lancer leurs sorts. »</p>
+          <p class="effet">Rend 40 points de mana.</p>
+          <p class="stats">Recharge 20 s · Pile max 8 · Débit 2,000 mana/s · <code>tideworn:potion_de_mana</code></p>
+          <span class="fichier">textures/potion_de_mana.png</span>
+        </div>
+      </article>
+      <article class="potion">
+        <div class="texture"><img src="textures/potion_de_bouclier.png" alt="Texture d'item 32×32 de la Potion de bouclier : fiole à bouchon de liège, liquide brume acier et emblème bouclier" width="32" height="32" loading="lazy"></div>
+        <div class="potion-corps">
+          <h3>Potion de bouclier</h3>
+          <p class="rare r-peu-commun">Peu commun · Temporaire</p>
+          <p class="lore">« Un sirop d’écume figée qui durcit la peau comme une coque. » « Les plongeurs des abysses s’en enduisent avant de descendre. »</p>
+          <p class="effet">Absorption 8 PV pendant 30 s.</p>
+          <p class="stats">Recharge 30 s · Pile max 4 · Débit 0,267 PV/s · Uptime 0,500 · <code>tideworn:potion_de_bouclier</code></p>
+          <span class="fichier">textures/potion_de_bouclier.png</span>
+        </div>
+      </article>
+      <article class="potion">
+        <div class="texture"><img src="textures/potion_de_regeneration.png" alt="Texture d'item 32×32 de la Potion de régénération : fiole à bouchon de liège, liquide vert abyssal et emblème feuille" width="32" height="32" loading="lazy"></div>
+        <div class="potion-corps">
+          <h3>Potion de régénération</h3>
+          <p class="rare r-peu-commun">Peu commun · Temporaire</p>
+          <p class="lore">« Un baume vert où flottent des brins de varech broyés. » « Il referme les plaies lentement, comme la mer efface le sable. »</p>
+          <p class="effet">Régénération I pendant 8 s.</p>
+          <p class="stats">Recharge 30 s · Pile max 4 · Débit 0,084 PV/s · Uptime 0,211 · <code>tideworn:potion_de_regeneration</code></p>
+          <span class="fichier">textures/potion_de_regeneration.png</span>
+        </div>
+      </article>
+      <article class="potion">
+        <div class="texture"><img src="textures/potion_de_resistance.png" alt="Texture d'item 32×32 de la Potion de résistance : fiole à bouchon de liège, liquide fer et emblème plaque" width="32" height="32" loading="lazy"></div>
+        <div class="potion-corps">
+          <h3>Potion de résistance</h3>
+          <p class="rare r-rare">Rare · Temporaire</p>
+          <p class="lore">« Une décoction de fer et de corail, âpre au goût. » « Elle endurcit les os contre les coups des noyés. »</p>
+          <p class="effet">Résistance I pendant 20 s.</p>
+          <p class="stats">Recharge 40 s · Pile max 4 · Uptime 0,333 · <code>tideworn:potion_de_resistance</code></p>
+          <span class="fichier">textures/potion_de_resistance.png</span>
+        </div>
+      </article>
+      <article class="potion">
+        <div class="texture"><img src="textures/potion_de_vitesse.png" alt="Texture d'item 32×32 de la Potion de vitesse : fiole à bouchon de liège, liquide flamme et emblème aile" width="32" height="32" loading="lazy"></div>
+        <div class="potion-corps">
+          <h3>Potion de vitesse</h3>
+          <p class="rare r-commun">Commun · Temporaire</p>
+          <p class="lore">« Une fiole légère, brassée avec l’écume des rapides. » « Les messagers du port la vident avant de courir les quais. »</p>
+          <p class="effet">Vitesse I pendant 30 s.</p>
+          <p class="stats">Recharge 30 s · Pile max 4 · Uptime 0,500 · <code>tideworn:potion_de_vitesse</code></p>
+          <span class="fichier">textures/potion_de_vitesse.png</span>
+        </div>
+      </article>
+      <article class="potion">
+        <div class="texture"><img src="textures/potion_de_force.png" alt="Texture d'item 32×32 de la Potion de force : fiole à bouchon de liège, liquide corail et emblème poing" width="32" height="32" loading="lazy"></div>
+        <div class="potion-corps">
+          <h3>Potion de force</h3>
+          <p class="rare r-rare">Rare · Temporaire</p>
+          <p class="lore">« Un alcool brun où macère la sève des quais. » « Un seul trait suffit à soulever une ancre rouillée. »</p>
+          <p class="effet">Force I pendant 15 s.</p>
+          <p class="stats">Recharge 40 s · Pile max 4 · Uptime 0,273 · <code>tideworn:potion_de_force</code></p>
+          <span class="fichier">textures/potion_de_force.png</span>
+        </div>
+      </article>
+      <article class="potion">
+        <div class="texture"><img src="textures/potion_anti_feu.png" alt="Texture d'item 32×32 de la Potion anti-feu : fiole à bouchon de liège, liquide cuivre et emblème flamme barrée" width="32" height="32" loading="lazy"></div>
+        <div class="potion-corps">
+          <h3>Potion anti-feu</h3>
+          <p class="rare r-peu-commun">Peu commun · Temporaire</p>
+          <p class="lore">« Une eau froide tirée des sources sous-marines. » « Elle protège des flammes comme la vague éteint un brasier. »</p>
+          <p class="effet">Anti-feu pendant 60 s.</p>
+          <p class="stats">Recharge 60 s · Pile max 4 · Uptime 0,500 · <code>tideworn:potion_anti_feu</code></p>
+          <span class="fichier">textures/potion_anti_feu.png</span>
+        </div>
+      </article>
+    </div>
+    <p class="note">Textes FR (noms, lore, ligne d'effet) : bloc C de <code>mod/src/main/resources/assets/tideworn/lang/fr_fr.json</code> (40 clés, lignes 2090–2129). Les 9 textures sont des PNG 32×32 RGBA de 388 à 404 octets, non modifiés.</p>
+  </section>
+
+  <!-- ===================== IDENTITE ===================== -->
+  <section id="identite">
+    <h2>2. Identité visuelle</h2>
+    <p class="intro">Fiole Tideworn commune (flacon de plongeur / fiole de phare) : bouchon de liège, col court, panse ronde, pied plat, contour abysse <code>#0B1210</code> 1 px. Seules la couleur du liquide et l'emblème changent. Format PNG 32×32 RGBA, fond transparent, modèle <code>minecraft:item/generated</code>.</p>
+
+    <h3>Palette par potion</h3>
+    <div class="tableau">
+      <table>
+        <thead>
+          <tr>
+            <th class="num">#</th>
+            <th>Id</th>
+            <th>Couleur signature</th>
+            <th>Base</th>
+            <th>Clair</th>
+            <th>Sombre</th>
+            <th>Éclat</th>
+            <th>Emblème</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">1</td><td><code>potion_de_vie</code></td><td><span class="pastille p-vie"></span>Rouge vie <code>#D45B4F</code></td><td><code>#D45B4F</code></td><td><code>#F2A79E</code></td><td><code>#8A2E28</code></td><td><code>#FFFFFF</code></td><td>Cœur</td></tr>
+          <tr><td class="num">2</td><td><code>potion_de_vie_majeure</code></td><td><span class="pastille p-vie-majeure"></span>Or légendaire <code>#E8CE80</code></td><td><code>#C9A24A</code></td><td><code>#E8CE80</code></td><td><code>#7A4E12</code></td><td><code>#FFF0B0</code></td><td>Cœur + couronne</td></tr>
+          <tr><td class="num">3</td><td><code>potion_de_mana</code></td><td><span class="pastille p-mana"></span>Bleu mer <code>#7FA6BF</code></td><td><code>#7FA6BF</code></td><td><code>#B9D6E6</code></td><td><code>#3E6478</code></td><td><code>#EAF2F7</code></td><td>Goutte / étincelle</td></tr>
+          <tr><td class="num">4</td><td><code>potion_de_bouclier</code></td><td><span class="pastille p-bouclier"></span>Brume / acier <code>#A9B7AE</code></td><td><code>#A9B7AE</code></td><td><code>#EAF2F7</code></td><td><code>#6F7C77</code></td><td><code>#FFFFFF</code></td><td>Bouclier</td></tr>
+          <tr><td class="num">5</td><td><code>potion_de_regeneration</code></td><td><span class="pastille p-regeneration"></span>Vert abyssal <code>#45A07C</code></td><td><code>#45A07C</code></td><td><code>#8FBE8F</code></td><td><code>#1E5A45</code></td><td><code>#C8F0C0</code></td><td>Feuille / varech</td></tr>
+          <tr><td class="num">6</td><td><code>potion_de_resistance</code></td><td><span class="pastille p-resistance"></span>Fer <code>#6F7C77</code></td><td><code>#6F7C77</code></td><td><code>#A9B7AE</code></td><td><code>#3F4A46</code></td><td><code>#EAF2F7</code></td><td>Plaque / enclume</td></tr>
+          <tr><td class="num">7</td><td><code>potion_de_vitesse</code></td><td><span class="pastille p-vitesse"></span>Flamme <code>#FFE08A</code></td><td><code>#FFE08A</code></td><td><code>#FFF4D6</code></td><td><code>#C9A24A</code></td><td><code>#FFFFFF</code></td><td>Aile / chevron</td></tr>
+          <tr><td class="num">8</td><td><code>potion_de_force</code></td><td><span class="pastille p-force"></span>Corail <code>#E08A72</code></td><td><code>#E08A72</code></td><td><code>#F2B39E</code></td><td><code>#A55845</code></td><td><code>#FFF0B0</code></td><td>Poing / marteau</td></tr>
+          <tr><td class="num">9</td><td><code>potion_anti_feu</code></td><td><span class="pastille p-anti-feu"></span>Cuivre <code>#B87333</code></td><td><code>#B87333</code></td><td><code>#D89A5E</code></td><td><code>#7A4E12</code></td><td><code>#FFE08A</code></td><td>Flamme barrée / goutte d'eau</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Raretés (mapping vanilla 26.3)</h3>
+    <div class="tableau">
+      <table>
+        <thead>
+          <tr><th>Rareté</th><th>Mapping vanilla 26.3</th><th>Couleur du nom</th><th>Potions</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="r-commun">Commun</td><td><code>Rarity.COMMON</code></td><td>blanc <code>#FFFFFF</code></td><td><code>potion_de_vie</code>, <code>potion_de_mana</code>, <code>potion_de_vitesse</code></td></tr>
+          <tr><td class="r-peu-commun">Peu commun</td><td><code>Rarity.UNCOMMON</code></td><td>jaune <code>#FFFF55</code></td><td><code>potion_de_bouclier</code>, <code>potion_de_regeneration</code>, <code>potion_anti_feu</code></td></tr>
+          <tr><td class="r-rare">Rare</td><td><code>Rarity.RARE</code></td><td>aqua <code>#55FFFF</code></td><td><code>potion_de_resistance</code>, <code>potion_de_force</code></td></tr>
+          <tr><td class="r-legendaire">Légendaire</td><td><code>Rarity.EPIC</code> + <code>CUSTOM_NAME</code> or <code>#FFAA00</code> non italique</td><td>doré <code>#FFAA00</code></td><td><code>potion_de_vie_majeure</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Rappel 26.3 : <code>Rarity</code> n'expose que <code>COMMON</code>, <code>UNCOMMON</code>, <code>RARE</code>, <code>EPIC</code>. La potion légendaire utilise <code>Rarity.EPIC</code> et un <code>CUSTOM_NAME</code> doré sans italique, comme les armes et armures.</p>
+  </section>
+
+  <!-- ===================== EQUILIBRAGE ===================== -->
+  <section id="equilibrage">
+    <h2>3. Équilibrage chiffré</h2>
+    <p class="intro">Références de cadrage : PV max joueur 20 PV (10 cœurs) ; mana 100 par défaut / 140 max (+40) ; régénération passive de mana 4,0/s (max 6,0/s avec bonus) ; DPS de référence mob standard 4 PV/s, élite 8 PV/s, burst boss 14 PV ; plafond de bouclier 8 PV ; régénération I vanilla 0,4 PV/s.</p>
+
+    <h3>Formules de référence (<code>PotionEquilibrage</code>)</h3>
+    <div class="tableau">
+      <table>
+        <thead>
+          <tr><th>Fonction</th><th>Formule</th><th>Bornes / comportement</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>soinEffectif(pvActuels, pvMax, soinBrut)</code></td><td><code>max(0, min(pvMax, clamp(pvActuels, 0, pvMax) + soinBrut) − clamp(pvActuels, 0, pvMax))</code></td><td>0 si non fini, <code>pvMax ≤ 0</code> ou <code>soinBrut ≤ 0</code> ; pas de sur-soin (PV pleins → 0 ; 18/20 + 6 → 2)</td></tr>
+          <tr><td><code>manaRendue(manaActuelle, manaMax, manaBrute)</code></td><td><code>max(0, min(manaMax, clamp(manaActuelle, 0, manaMax) + manaBrute) − clamp(manaActuelle, 0, manaMax))</code></td><td>0 si non fini, <code>manaMax ≤ 0</code> ou <code>manaBrute ≤ 0</code> ; plafond mana max (90/100 + 40 → 10 ; 100/140 + 40 → 40)</td></tr>
+          <tr><td><code>bouclierEffectif(bouclierActuel, ajout, plafond)</code></td><td><code>min(ajout, max(0, max(0, plafond) − clamp(bouclierActuel, 0, max(0, plafond))))</code></td><td>0 si non fini ou <code>ajout ≤ 0</code> ; plafond négatif traité comme 0 ; plafond 8 PV (8 + 8 → 0 accordé ; 0 + 8 → 8)</td></tr>
+          <tr><td><code>cooldownEffectif(cp, cg)</code></td><td><code>max(0, cp, cg)</code></td><td>jamais négatif ; 15 s item vs 3 s global → 15 s ; 0 vs 3 → 3 s</td></tr>
+          <tr><td><code>uptime(duree, cdEff)</code></td><td><code>duree / (duree + cdEff)</code></td><td>0 si <code>duree ≤ 0</code> ; 1 si <code>duree &gt; 0</code> et <code>cdEff ≤ 0</code> ; sinon dans [0, 1]</td></tr>
+          <tr><td><code>debitSoutenable(valeur, cdEff)</code></td><td><code>valeur / cdEff</code></td><td>0 si non fini, <code>valeur &lt; 0</code> ou <code>cdEff ≤ 0</code></td></tr>
+          <tr><td><code>potionsPourMana(manaMax, manaRendue)</code></td><td><code>ceil(manaMax / manaRendue)</code></td><td>0 si non fini ou ≤ 0 ; 100/40 → 3 ; 140/40 → 4</td></tr>
+          <tr><td><code>potionsNecessaires(duree, dps, pvMax, soinEffectif, cdEff)</code></td><td><code>ceil(max(0, duree × dps − pvMax) / soinEffectif)</code></td><td>0 si non fini, <code>duree ≤ 0</code>, <code>dps ≤ 0</code> ou <code>pvMax ≤ 0</code> ; 0 si <code>soinRequis ≤ 0</code> ; <code>Integer.MAX_VALUE</code> si <code>soinEffectif ≤ 0</code> ; <code>cdEff</code> non utilisé (écart documenté)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><strong>Écart documenté — <code>potionsNecessaires</code> :</strong> formule du prototype A, pas une simulation pas-à-pas avec cooldown (30 s à 4 PV/s = <code>ceil((120 − 20)/6)</code> = 17 ; 30 s à 8 PV/s = <code>ceil((240 − 20)/6)</code> = 37). Le paramètre <code>cooldownEffectifSecondes</code> reste dans la signature (contrat d'API) mais n'entre pas dans la formule ; écart consigné dans le javadoc et le rapport d'équilibrage §4.</p>
+
+    <h3>Critères C1–C20 (bornes à respecter)</h3>
+    <div class="tableau">
+      <table>
+        <thead>
+          <tr><th class="num">#</th><th>Critère</th><th>Borne</th><th>Valeur retenue</th><th>Vérification</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">C1</td><td>Soin soutenable <code>potion_de_vie</code></td><td>≤ 0,6 PV/s</td><td>6 / 15 = <strong>0,400 PV/s</strong></td><td>simulation</td></tr>
+          <tr><td class="num">C2</td><td>Soin soutenable <code>potion_de_vie_majeure</code></td><td>≤ 0,5 PV/s</td><td>12 / 45 = <strong>0,267 PV/s</strong></td><td>simulation</td></tr>
+          <tr><td class="num">C3</td><td>Burst <code>potion_de_vie_majeure</code></td><td>6–12 PV</td><td><strong>12 PV</strong></td><td>définition</td></tr>
+          <tr><td class="num">C4</td><td>Mana soutenable <code>potion_de_mana</code></td><td>≤ 3,0 mana/s (sous 4,0/s passif)</td><td>40 / 20 = <strong>2,000 mana/s</strong></td><td>simulation</td></tr>
+          <tr><td class="num">C5</td><td>Burst <code>potion_de_mana</code></td><td>30–50 mana</td><td><strong>40 mana</strong></td><td>définition</td></tr>
+          <tr><td class="num">C6</td><td>Potions pour 100 mana</td><td>≥ 3</td><td><code>ceil(100/40)</code> = <strong>3</strong></td><td>simulation</td></tr>
+          <tr><td class="num">C7</td><td>Absorption <code>potion_de_bouclier</code></td><td>6–10 PV</td><td><strong>8 PV</strong></td><td>définition</td></tr>
+          <tr><td class="num">C8</td><td>Durée <code>potion_de_bouclier</code></td><td>15–30 s</td><td><strong>30 s</strong></td><td>définition</td></tr>
+          <tr><td class="num">C9</td><td>Bouclier soutenable</td><td>≤ 0,5 PV/s</td><td>8 / 30 = <strong>0,267 PV/s</strong></td><td>simulation</td></tr>
+          <tr><td class="num">C10</td><td>Uptime <code>potion_de_force</code></td><td>≤ 0,5 ; durée ≤ 15 s</td><td>15 / (15+40) = <strong>0,273</strong></td><td>simulation</td></tr>
+          <tr><td class="num">C11</td><td>Uptime <code>potion_de_resistance</code></td><td>≤ 0,5 ; durée ≤ 20 s</td><td>20 / (20+40) = <strong>0,333</strong></td><td>simulation</td></tr>
+          <tr><td class="num">C12</td><td>Uptime <code>potion_de_vitesse</code></td><td>≤ 0,5 ; durée ≤ 30 s</td><td>30 / (30+30) = <strong>0,500</strong></td><td>simulation</td></tr>
+          <tr><td class="num">C13</td><td>Uptime <code>potion_anti_feu</code></td><td>≤ 0,5 ; durée ≤ 60 s</td><td>60 / (60+60) = <strong>0,500</strong></td><td>simulation</td></tr>
+          <tr><td class="num">C14</td><td>Uptime <code>potion_de_regeneration</code></td><td>≤ 0,5 ; durée ≤ 8 s</td><td>8 / (8+30) = <strong>0,211</strong></td><td>simulation</td></tr>
+          <tr><td class="num">C15</td><td>Recharge globale de consommation</td><td>0–6 s</td><td><strong>3 s</strong></td><td>définition</td></tr>
+          <tr><td class="num">C16</td><td>Pile max</td><td>4–8</td><td>8 (vie, mana) / 4 (autres)</td><td>définition</td></tr>
+          <tr><td class="num">C17</td><td>Soin soutenable total (toutes potions)</td><td>&lt; 8 PV/s (DPS élite)</td><td><strong>1,018 PV/s</strong></td><td>simulation</td></tr>
+          <tr><td class="num">C18</td><td>Potion de vie vs attaque de soin</td><td>burst &gt; 4 PV ; soutenable &gt; 0,33 PV/s</td><td>6 PV &gt; 4 PV ; 0,400 &gt; 0,33</td><td>simulation</td></tr>
+          <tr><td class="num">C19</td><td>Aucune potion ne rend invulnérable</td><td>soin total &lt; 8 PV/s ; absorption ≤ 8 PV ; uptime ≤ 0,5</td><td>voir C17, C7, C10–C14</td><td>simulation</td></tr>
+          <tr><td class="num">C20</td><td>Refus sans consommation (PV/mana pleins, recharge)</td><td>0 item consommé</td><td>—</td><td>test</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Métriques de référence de la variante retenue</h3>
+    <div class="tableau">
+      <table>
+        <thead>
+          <tr><th>Métrique</th><th class="num">Valeur retenue</th><th>Borne</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Soin/s <code>potion_de_vie</code></td><td class="num">0,400</td><td>≤ 0,6</td></tr>
+          <tr><td>Soin/s <code>potion_de_vie_majeure</code></td><td class="num">0,267</td><td>≤ 0,5</td></tr>
+          <tr><td>Mana/s <code>potion_de_mana</code></td><td class="num">2,000</td><td>≤ 3,0</td></tr>
+          <tr><td>Potions pour 100 mana</td><td class="num">3</td><td>≥ 3</td></tr>
+          <tr><td>Bouclier (absorption / durée / PV/s)</td><td class="num">8 PV / 30 s / 0,267</td><td>6–10 / 15–30 s / ≤ 0,5</td></tr>
+          <tr><td>Uptime Force</td><td class="num">0,273</td><td>≤ 0,5</td></tr>
+          <tr><td>Uptime Résistance</td><td class="num">0,333</td><td>≤ 0,5</td></tr>
+          <tr><td>Uptime Vitesse</td><td class="num">0,500</td><td>≤ 0,5</td></tr>
+          <tr><td>Uptime Anti-feu</td><td class="num">0,500</td><td>≤ 0,5</td></tr>
+          <tr><td>Uptime Régénération</td><td class="num">0,211</td><td>≤ 0,5</td></tr>
+          <tr><td>Soin soutenable total</td><td class="num">1,018 PV/s</td><td>&lt; 8 PV/s</td></tr>
+          <tr><td>Cooldown global de consommation</td><td class="num">3 s</td><td>0–6 s</td></tr>
+          <tr><td>Pile max</td><td class="num">8 (vie, mana) / 4 (autres)</td><td>4–8</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================== PROTOTYPES ===================== -->
+  <section id="prototypes">
+    <h2>4. Prototypes A/B/C et décision</h2>
+    <p class="intro">Trois prototypes purs (<code>VarianteA</code>, <code>VarianteB</code>, <code>VarianteC</code>, 4 tests chacun = 12 tests verts) ont été simulés et comparés. Décision : <strong>variante A « Linéaire simple » + cooldown global de consommation de 3 s</strong> (emprunté à C).</p>
+
+    <div class="tableau">
+      <table>
+        <thead>
+          <tr><th>Critère mesurable</th><th>Cible</th><th>A — linéaire</th><th>B — % / plafonds</th><th>C — hybride à charges</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Soin/s <code>potion_de_vie</code></td><td>≤ 0,6</td><td><strong>0,400</strong> (6/15)</td><td>0,583 (7/12)</td><td>0,167 (min(5/15, 5×2/60))</td></tr>
+          <tr><td>Soin/s <code>potion_de_vie_majeure</code></td><td>≤ 0,5</td><td><strong>0,267</strong> (12/45)</td><td>0,400 (12/30)</td><td>0,167 (min(10/35, 10×1/60))</td></tr>
+          <tr><td>Mana/s <code>potion_de_mana</code></td><td>≤ 3,0</td><td><strong>2,000</strong> (40/20)</td><td>2,857 (40/14)</td><td>1,333 (min(40/18, 40×2/60))</td></tr>
+          <tr><td>Potions pour 100 mana</td><td>≥ 3</td><td><strong>3</strong></td><td>3</td><td>3</td></tr>
+          <tr><td>Bouclier EHP / durée / PV/s</td><td>6–10 / 15–30 s / ≤ 0,5</td><td><strong>8 / 30 s / 0,267</strong></td><td>8 / 20 s / 0,400</td><td>8 / 25 s / 0,320</td></tr>
+          <tr><td>Uptime max des buffs</td><td>≤ 0,5</td><td><strong>0,500</strong></td><td>0,500</td><td>0,500</td></tr>
+          <tr><td>Soin soutenable total</td><td>&lt; 8 PV/s</td><td><strong>1,018</strong></td><td>1,479</td><td>0,738</td></tr>
+          <tr><td>Potions pour 30 s (DPS 4 / DPS 8)</td><td>—</td><td><strong>17 / 37</strong></td><td>15 / 32</td><td>15 / 32</td></tr>
+          <tr><td>Pile max</td><td>4–8</td><td><strong>8 (vie, mana) / 4</strong></td><td>4</td><td>6</td></tr>
+          <tr><td>Cooldown global de consommation</td><td>0–6 s</td><td><strong>0</strong> (retenu : 3 s emprunté à C)</td><td>6</td><td>3</td></tr>
+          <tr><td>Charges par fenêtre</td><td>—</td><td><strong>non</strong></td><td>non</td><td>oui (2/60 s ; majeure 1/60 s)</td></tr>
+          <tr><td>Complexité d'implémentation</td><td>—</td><td><strong>faible</strong></td><td>moyenne</td><td>élevée (regen mana temporaire + charges)</td></tr>
+          <tr><td>Robustesse aux bonus (mana max 140, PV max modifiés)</td><td>—</td><td><strong>haute</strong> (valeurs fixes)</td><td>moyenne (40 % de 140 = 56 mana &gt; cible 50 ; soin en % des PV max)</td><td>haute (valeurs fixes)</td></tr>
+          <tr><td>Lisibilité joueur</td><td>—</td><td><strong>haute</strong></td><td>moyenne</td><td>moyenne</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Uptimes par prototype</h3>
+    <div class="tableau">
+      <table>
+        <thead>
+          <tr><th>Buff</th><th class="num">A</th><th class="num">B</th><th class="num">C</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Force</td><td class="num">15/55 = 0,273</td><td class="num">12/47 = 0,255</td><td class="num">14/54 = 0,259</td></tr>
+          <tr><td>Résistance</td><td class="num">20/60 = 0,333</td><td class="num">15/50 = 0,300</td><td class="num">18/58 = 0,310</td></tr>
+          <tr><td>Vitesse</td><td class="num">30/60 = 0,500</td><td class="num">25/55 = 0,455</td><td class="num">28/58 = 0,483</td></tr>
+          <tr><td>Anti-feu</td><td class="num">60/120 = 0,500</td><td class="num">45/90 = 0,500</td><td class="num">60/120 = 0,500</td></tr>
+          <tr><td>Régénération</td><td class="num">8/38 = 0,211</td><td class="num">6/31 = 0,194</td><td class="num">8/38 = 0,211</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Justification du choix</h3>
+    <ul class="defauts">
+      <li><strong>A retenue</strong> : respecte toutes les cibles avec des valeurs fixes, indépendantes des maxima du joueur (mana max 140, PV max modifiés), des cooldowns longs (15–60 s) et une pile 8/4 ; lisibilité maximale.</li>
+      <li><strong>B écartée</strong> : le pourcentage de mana max donne 56 mana à 140 (40 % × 140), hors cible burst 30–50 ; le soin en % des PV max dépend des modificateurs de PV max ; cooldowns courts (12–14 s) plus spammy ; cooldown global 6 s.</li>
+      <li><strong>C écartée</strong> : conforme mais coûteuse — charges par fenêtre de 60 s + régénération de mana temporaire (+2/s pendant 5 s) alors que <code>ManaService</code> n'offre aucun bonus de régénération temporaire par joueur → état serveur et complexité supplémentaires pour un gain de soutenabilité (0,738 vs 1,018 PV/s) non nécessaire.</li>
+      <li><strong>Cooldown global de 3 s (emprunté à C)</strong> : empêche l'enchaînement instantané <code>potion_de_vie</code> + <code>potion_de_vie_majeure</code> + <code>potion_de_bouclier</code> (26 EHP en un tick) ; sans effet sur les débits mesurés (tous les cooldowns A ≥ 15 s &gt; 3 s).</li>
+    </ul>
+  </section>
+
+  <!-- ===================== SIMULATIONS ===================== -->
+  <section id="simulations">
+    <h2>5. Simulations et scénarios</h2>
+
+    <h3>Résultats de <code>PotionSimulationTest</code> (8 tests)</h3>
+    <div class="tableau">
+      <table>
+        <thead>
+          <tr><th>Test</th><th>Métrique</th><th class="num">Valeur mesurée</th><th>Cible / assertion</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>soinsSoutenablesRespectentLesBornes</code></td><td>Soin/s <code>potion_de_vie</code></td><td class="num"><strong>0,400</strong> (6/15)</td><td>≤ 0,6 ; &gt; 0,333 (attaque de soin) ; 6 PV &gt; 4 PV</td></tr>
+          <tr><td>idem</td><td>Soin/s <code>potion_de_vie_majeure</code></td><td class="num"><strong>0,267</strong> (12/45)</td><td>≤ 0,5</td></tr>
+          <tr><td><code>manaSoutenableEtPotionsPourCentMana</code></td><td>Mana/s <code>potion_de_mana</code></td><td class="num"><strong>2,000</strong> (40/20)</td><td>≤ 3,0 ; &lt; 4,0 (régénération passive)</td></tr>
+          <tr><td>idem</td><td>Potions pour 100 mana / 140 mana</td><td class="num"><strong>3</strong> / <strong>4</strong></td><td>≥ 3</td></tr>
+          <tr><td><code>bouclierPlafonneEtSoutenable</code></td><td>Bouclier</td><td class="num"><strong>8 PV / 30 s / 0,267 PV/s</strong></td><td>6–10 PV ; 15–30 s ; ≤ 0,5 PV/s ; ≤ plafond 8 PV</td></tr>
+          <tr><td>idem</td><td>Second bouclier sur 8/8 ; bouclier depuis 0</td><td class="num"><strong>0 PV</strong> ; <strong>8 PV</strong></td><td>plafond 8 PV respecté</td></tr>
+          <tr><td><code>uptimesDesBuffsTousInferieursOuEgauxAUnDemi</code></td><td>Force / Résistance / Vitesse / Anti-feu / Régénération</td><td class="num"><strong>0,273 / 0,333 / 0,500 / 0,500 / 0,211</strong></td><td>≤ 0,5 chacun</td></tr>
+          <tr><td><code>soinSoutenableTotalResteSousLeDpsElite</code></td><td>Soin soutenable total (vie + majeure)</td><td class="num"><strong>0,667 PV/s</strong> (0,400 + 0,267)</td><td>&lt; 8 PV/s (DPS élite)</td></tr>
+          <tr><td>idem</td><td>Soin soutenable total complet (vie + majeure + bouclier + 0,4 × uptime régénération)</td><td class="num"><strong>1,018 PV/s</strong> (0,667 + 0,267 + 0,084)</td><td>&lt; 8 PV/s (DPS élite)</td></tr>
+          <tr><td><code>burstBossNonAbsorbeParUneSeulePotionMajeure</code></td><td>Burst boss vs majeure</td><td class="num"><strong>14 PV &gt; 12 PV</strong> ; 20 − 14 = 6 PV ; 6 + 12 = <strong>18 PV &lt; 20 PV</strong></td><td>une seule majeure ne restaure pas tout le burst</td></tr>
+          <tr><td><code>cooldownGlobalNeModifieAucunDebit</code></td><td>Cooldown global vs item</td><td class="num"><strong>3 s &lt; 15 s</strong> ; cooldown effectif = cooldown item pour les 9</td><td>aucun débit modifié</td></tr>
+          <tr><td><code>potionsNecessairesSurTrenteSecondesCoherentesAvecLePrototypeA</code></td><td>Potions 30 s DPS 4 / DPS 8</td><td class="num"><strong>17 / 37</strong></td><td>références prototype A</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Scénario « 3 potions de mana pour reconstituer 100 » (<code>ManaRestoreTest</code>)</h3>
+    <div class="tableau">
+      <table>
+        <thead>
+          <tr><th>Étape</th><th class="num">Mana avant</th><th>Appel</th><th class="num">Mana rendue</th><th class="num">Mana après</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Réserve vidée</td><td class="num">100</td><td><code>ManaService.consume(PLAYER, 100.0)</code></td><td class="num">100 consommée</td><td class="num">0</td></tr>
+          <tr><td>Potion 1</td><td class="num">0</td><td><code>ManaService.restore(PLAYER, 40.0)</code></td><td class="num">40</td><td class="num">40</td></tr>
+          <tr><td>Potion 2</td><td class="num">40</td><td><code>ManaService.restore(PLAYER, 40.0)</code></td><td class="num">40</td><td class="num">80</td></tr>
+          <tr><td>Potion 3</td><td class="num">80</td><td><code>ManaService.restore(PLAYER, 40.0)</code></td><td class="num"><strong>20</strong> (plafond 100)</td><td class="num">100</td></tr>
+          <tr><td>Contrôle</td><td class="num">—</td><td><code>PotionEquilibrage.potionsPourMana(100.0, 40.0)</code></td><td class="num">—</td><td class="num"><strong>3</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Autres cas couverts par <code>ManaRestoreTest</code> (4 tests) : 30 + 40 → 70 ; <code>restore(100)</code> → 30 rendus → 100 ; <code>restore(10)</code> à 100 → 0 sans écriture ; entrées invalides (<code>UUID null</code>, profil inconnu, 0, −5, <code>NaN</code>, <code>+Infinity</code>, <code>ServerPlayer null</code>) → 0 ; bonus +40 → max 140 ; <code>restore(200)</code> → 100 rendus → 140 ; <code>restore(1)</code> → 0.</p>
+
+    <h3>Scénario « enchaînement vie + majeure + bouclier bloqué par le cooldown global 3 s »</h3>
+    <div class="tableau">
+      <table>
+        <thead>
+          <tr><th class="num">Instant</th><th>Action</th><th>Recharge item</th><th>Cooldown global</th><th>Résultat</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">t = 0</td><td>Boire <code>potion_de_vie</code></td><td>15 s (<code>potion_de_vie</code>)</td><td>3 s</td><td>accepté ; action bar « Vous buvez Potion de vie » ; 1 item consommé</td></tr>
+          <tr><td class="num">t = 0</td><td>Tenter <code>potion_de_vie_majeure</code></td><td>—</td><td>3 s actif</td><td><strong>refusé</strong> ; action bar « Recharge : 3 s » ; aucun item consommé</td></tr>
+          <tr><td class="num">t = 0</td><td>Tenter <code>potion_de_bouclier</code></td><td>—</td><td>3 s actif</td><td><strong>refusé</strong> ; action bar « Recharge : 3 s » ; aucun item consommé</td></tr>
+          <tr><td class="num">t = 2,999 s</td><td>Tenter <code>potion_de_vie_majeure</code></td><td>—</td><td>1 s restante (arrondi sup.)</td><td><strong>refusé</strong> ; action bar « Recharge : 1 s »</td></tr>
+          <tr><td class="num">t = 3 s</td><td>Tenter <code>potion_de_vie_majeure</code></td><td>—</td><td>libéré</td><td>accepté ; démarre 45 s item + 3 s global</td></tr>
+          <tr><td class="num">t = 3 s</td><td>Tenter <code>potion_de_bouclier</code></td><td>—</td><td>3 s actif (relancé par la majeure)</td><td><strong>refusé</strong> ; action bar « Recharge : 3 s »</td></tr>
+          <tr><td class="num">t = 3 s</td><td>Tenter <code>potion_de_vie</code></td><td>12 s restantes</td><td>—</td><td><strong>refusé</strong> ; action bar « Recharge : 12 s »</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Ordre serveur dans <code>PotionTidewornItem.use</code> : (1) <code>COOLDOWNS.estBloque(uuid, id)</code> → refus + action bar <code>tideworn.potion.recharge</code> ; (2) <code>PotionApplication.aUnEffet</code> → refus silencieux (<code>FAIL</code>) ; (3) <code>PotionApplication.appliquer</code> ; (4) son <code>SoundEvents.GENERIC_DRINK</code> côté serveur ; (5) <code>COOLDOWNS.demarrer(uuid, id, cooldownItem, 3)</code> ; (6) <code>player.getCooldowns().addCooldown(pile, cooldownItem × 20)</code> ; (7) action bar <code>tideworn.potion.bue</code> ; (8) <code>pile.shrink(1)</code> sauf mode créatif (<code>instabuild</code>).</p>
+  </section>
+
+  <!-- ===================== COOLDOWNS ===================== -->
+  <section id="cooldowns">
+    <h2>6. Cooldowns et garde-fous serveur</h2>
+    <div class="tableau">
+      <table>
+        <thead>
+          <tr><th>Mécanisme</th><th>Implémentation</th><th>Valeurs / comportement</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Cooldown par item</td><td><code>PotionCooldowns</code> : <code>Map&lt;UUID, Map&lt;String, Long&gt;&gt;</code> clé <code>(UUID, id)</code></td><td>15–60 s selon potion ; horloge ms injectable (<code>LongSupplier</code>) ; <code>System::currentTimeMillis</code> en jeu</td></tr>
+          <tr><td>Cooldown global de consommation</td><td><code>PotionCooldowns</code> : <code>Map&lt;UUID, Long&gt;</code> par joueur</td><td><strong>3 s</strong> (<code>PotionCatalogue.COOLDOWN_GLOBAL_SECONDES</code>), toutes potions confondues</td></tr>
+          <tr><td>Blocage</td><td><code>estBloque(uuid, id)</code> = <code>millisecondesRestantes &gt; 0 || millisecondesGlobalesRestantes &gt; 0</code></td><td>un autre id est bloqué pendant le global ; le même id reste bloqué par sa recharge d'item</td></tr>
+          <tr><td>Arrondi / purge</td><td><code>secondesRestantes</code> = <code>ceil(ms / 1000)</code> ; entrées expirées purgées à la lecture</td><td>14 999 ms → 15 s ; 999 ms → 1 s ; 1 ms → 1 s ; 15 000 ms → 0 s</td></tr>
+          <tr><td>Cooldown vanilla</td><td><code>player.getCooldowns().addCooldown(pile, cooldownSecondes × 20)</code></td><td>miroir visuel (barre de recharge sur l'item) ; la garde serveur <code>PotionCooldowns</code> reste la référence anti-contournement</td></tr>
+          <tr><td>Refus sans consommation</td><td><code>estBloque</code> → <code>InteractionResult.FAIL</code> + action bar <code>tideworn.potion.recharge</code> ; <code>!aUnEffet</code> → <code>FAIL</code> silencieux</td><td>aucun item consommé, aucune recharge redémarrée</td></tr>
+          <tr><td>Effet utile (<code>PotionApplication.aUnEffet</code>)</td><td>SOIN : <code>soinEffectif &gt; 0</code> ; MANA : <code>manaRendue &gt; 0</code> ; BOUCLIER : pas d'<code>ABSORPTION</code> ampli ≥ 1 avec durée restante ≥ 600 ticks ; buffs : toujours vrai</td><td>PV pleins / mana pleine / bouclier 8 PV encore actif ≥ 30 s → refus sans gaspillage</td></tr>
+          <tr><td>Serveur autoritaire</td><td><code>PotionTidewornItem.use</code> : <code>level.isClientSide()</code> → <code>InteractionResult.CONSUME</code> sans logique ; tout passe par <code>ServerPlayer</code></td><td>aucune classe cliente référencée dans <code>items/potions/**</code> ; aucune logique client</td></tr>
+          <tr><td>Application des effets</td><td>SOIN <code>player.heal(rendu)</code> ; MANA <code>ManaService.restore(player, valeur)</code> ; BOUCLIER <code>MobEffectInstance(MobEffects.ABSORPTION, dureeSecondes × 20, 1, false, true, true)</code> (8 PV pendant 30 s, expiration vanilla) ; buffs <code>MobEffectInstance(effet, duree×20, niveau−1, false, true, true)</code></td><td>bornes via <code>PotionEquilibrage</code> ; <code>MobEffects.ABSORPTION</code>, <code>REGENERATION</code>, <code>RESISTANCE</code>, <code>SPEED</code>, <code>STRENGTH</code>, <code>FIRE_RESISTANCE</code></td></tr>
+          <tr><td>Son de consommation</td><td><code>level.playSound(null, serveur.blockPosition(), SoundEvents.GENERIC_DRINK.value(), SoundSource.PLAYERS, 1.0F, 1.0F)</code></td><td>joué côté serveur après application, avant les recharges</td></tr>
+          <tr><td>Nettoyage</td><td><code>PotionCooldowns.clear(UUID)</code> câblé sur <code>ServerPlayConnectionEvents.DISCONNECT</code> via <code>PotionTidewornItem.oublierCooldowns(UUID)</code></td><td>pattern <code>ConnectionLifecycle.estDeconnexionReelle</code> / <code>uuidJoueur</code> ; entrées purgées à la déconnexion réelle</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Cumul avec les effets vanilla : rafraîchissement de la durée au maximum de l'existant et de la nouvelle durée, jamais d'empilement d'amplis (pas de niveau II par double potion) ; absorption plafonnée à 8 PV ; cumul libre avec les attaques de soin (soin borné à 20 PV).</p>
+  </section>
+
+  <!-- ===================== LIMITES ===================== -->
+  <section id="limites">
+    <h2>7. Limites connues et hors périmètre</h2>
+    <div class="tableau">
+      <table>
+        <thead>
+          <tr><th>Élément</th><th>Statut</th><th>Détail</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Recettes de craft / brassage</td><td>Hors périmètre</td><td>aucune <code>BrewingRecipe</code> ; potions disponibles via l'onglet créatif <code>tideworn:potions</code></td></tr>
+          <tr><td>Test en jeu</td><td>Hors périmètre du lot</td><td>Hidden strict : aucun client Minecraft lancé ; vérification par tests JUnit purs + compilation <code>compileJava</code> / <code>compileClientJava</code> ; aucune capture en jeu de potions</td></tr>
+          <tr><td>Extension <code>ManaService.restore</code></td><td>Hors périmètre initial, additif</td><td>2 méthodes ajoutées (<code>restore(ServerPlayer, double)</code>, <code>restore(UUID, double)</code>), bornées à [0, maxMana], refus sans écriture si invalide / profil inconnu / mana pleine ; aucune méthode existante modifiée ; tests dédiés <code>ManaRestoreTest</code></td></tr>
+          <tr><td><code>potionsNecessaires</code></td><td>Écart documenté</td><td>formule du prototype A (<code>ceil(max(0, durée×dps−pvMax)/soinEffectif)</code>), pas une simulation pas-à-pas avec cooldown ; paramètre <code>cooldownEffectifSecondes</code> non utilisé</td></tr>
+          <tr><td>Marchands / loot / économie</td><td>Hors périmètre</td><td>aucun ajout aux tables de marchands ou de loot</td></tr>
+          <tr><td>Effets custom, potions jetables, HUD dédié, sons custom, EN</td><td>Hors périmètre</td><td><code>MobEffects</code> vanilla uniquement ; potions à boire uniquement ; retour visuel par cooldown vanilla + action bar + son <code>GENERIC_DRINK</code> ; <code>fr_fr.json</code> uniquement</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Contrôles du lot C</h3>
+    <ul class="defauts">
+      <li><strong>Tests</strong> : 31 tests cœur (4 classes) + 12 tests prototypes (3 × 4) + 4 tests d'intégration (<code>ManaRestoreTest</code>) + 11 <code>ProtocolGuardTest</code> + 11 <code>ManaServiceTest</code> + 7 <code>EquilibrageT6SimulationTest</code> = <strong>76 PASSED / 0 FAILED</strong> (11 classes).</li>
+      <li><strong>Compilation</strong> : <code>compileJava</code> + <code>compileClientJava</code> OK.</li>
+      <li><strong><code>check-lang</code></strong> : OK, 0 violation (2128 clés, 0 doublon, 0 clé absente, frontière main→client 0).</li>
+      <li><strong>Assets</strong> : 9 modèles JSON valides (<code>minecraft:item/generated</code>, <code>layer0 = tideworn:item/&lt;id&gt;</code>) ; 9 PNG 32×32 RGBA (388–404 octets) ; 40 clés FR ajoutées (36 <code>item.tideworn.potion_*</code> + 4 <code>tideworn.*</code>).</li>
+      <li><strong>Vérification</strong> : <code>CONFORME</code> boucle 2 (commit <code>c4a3b45c</code>) — 1 bloquant, 2 majeurs et 6 mineurs de la boucle 1 corrigés et vérifiés ; 1 mineur documentaire résiduel (liste des commits, sans impact).</li>
+    </ul>
+  </section>
+
+  <!-- ===================== SOURCES ===================== -->
+  <section id="sources">
+    <h2>8. Sources des valeurs</h2>
+    <ul class="defauts">
+      <li><code>docs/design/potions-custom.md</code> — fiche de design du lot C : catalogue §2.1, raretés §2.3, identité et palette §3, textes FR §4, limites §5, critères C1–C20 §6, clés de traduction §7.</li>
+      <li><code>docs/rapports/potions-equilibrage.md</code> — rapport d'équilibrage chiffré : références §2, catalogue §3, formules §4, prototypes A/B/C §5, simulations §6, cooldowns §7, limites §8, traçabilité §9.</li>
+      <li><code>docs/rapports/spells-items-potions-potions-verification.md</code> — vérification indépendante du lot C (verdict <code>CONFORME</code> boucle 2, commit <code>c4a3b45c</code>).</li>
+      <li><code>docs/plans/spells-items-potions-potions.md</code> §6 — décision « variante A + cooldown global 3 s ».</li>
+      <li><code>mod/src/main/resources/assets/tideworn/lang/fr_fr.json</code> — bloc C (40 clés, lignes 2090–2129) : noms, lore, lignes d'effet, action bar, tooltip.</li>
+      <li><code>mod/src/main/resources/assets/tideworn/textures/item/potion_*.png</code> — 9 textures d'items 32×32 RGBA (branche <code>projet/spells-items-potions-potions</code>), copiées telles quelles dans <code>textures/</code>.</li>
+      <li><code>mod/src/main/java/dev/tideworn/items/potions/*.java</code> — <code>PotionCatalogue</code>, <code>PotionEquilibrage</code>, <code>PotionCooldowns</code>, <code>PotionApplication</code>, <code>PotionTidewornItem</code>, <code>PotionItems</code> (valeurs et comportements cités, aucun code publié).</li>
+    </ul>
+    <p class="note">Les documents sources sont sur la branche <code>projet/spells-items-potions-potions</code> (lecture seule) ; ils ne sont pas recopiés dans la galerie. Aucune capture en jeu de potions n'existe : les seuls visuels sont les 9 textures d'items 32×32.</p>
+  </section>
+
+  <footer>
+    <p><a href="../">← Retour aux prototypes</a> · <a href="../sorts/">Sorts et effets 3D →</a> · <a href="../armes-armures/">Armes et armures →</a></p>
+    <p>Tideworn — galerie statique (v2, 28/12/2026). Aucun script, aucune ressource externe.</p>
+  </footer>
+</div>
+</body>
+</html>
