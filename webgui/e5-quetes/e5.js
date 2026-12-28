@@ -129,12 +129,15 @@
   }
   function questTitle(q) {
     if (!q) return '';
+    /* Quête secrète masquée : ne jamais révéler le titre via la table i18n de démo. */
+    if (q.masquee || q.masked) return q.nom || t('tideworn.quest.secret.unknown');
     var key = 'tideworn.quest.' + questSlug(q) + '.title';
     if (hasI18n(key)) return t(key);
     return q.nom || questSlug(q);
   }
   function questDesc(q) {
     if (!q) return '';
+    if (q.masquee || q.masked) return q.description || t('tideworn.quest.secret.hint');
     var key = 'tideworn.quest.' + questSlug(q) + '.description';
     if (hasI18n(key)) return t(key);
     return q.description || '';
