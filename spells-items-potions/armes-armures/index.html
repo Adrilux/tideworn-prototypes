@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<meta name="description" content="Tideworn — armes et armures custom : 10 armes Port englouti, 12 pièces d'armure (3 sets) et 3 armes 3D HD. Stats, rareté, lore, captures.">
+<title>Armes et armures — Tideworn</title>
+<style>
+:root {
+  --fond: #070d0b;
+  --carte: #0b1210;
+  --carte2: #121c18;
+  --carte-bord: #27362f;
+  --or: #c9a24a;
+  --or-clair: #e8ce80;
+  --texte: #eaf2f7;
+  --texte-doux: #c3d0ca;
+  --bordure: #2a3a34;
+  --ok: #7fd6a4;
+  --alerte: #e8a06a;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.page { max-width: 1120px; margin: 0 auto; padding: 14px 14px 40px; }
+a { color: var(--or-clair); }
+a:hover, a:focus { color: #ffffff; }
+.retour { font-size: 0.95rem; margin: 0 0 10px; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 0.3rem 0 0.5rem; color: var(--or-clair); }
+h2 {
+  font-size: 1.2rem;
+  margin: 2rem 0 0.8rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--bordure);
+  color: var(--or-clair);
+}
+h3 { font-size: 1rem; margin: 1.2rem 0 6px; color: var(--or-clair); }
+h4 { font-size: 0.95rem; margin: 0 0 2px; color: var(--or-clair); }
+.intro { margin: 0 0 0.8rem; color: var(--texte-doux); }
+.encadre {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 0 0 12px;
+  font-size: 0.92rem;
+  color: var(--texte-doux);
+}
+.encadre p { margin: 0.25rem 0; }
+.encadre strong { color: var(--texte); }
+.encadre ul { margin: 0.3rem 0 0.2rem; padding-left: 1.2rem; }
+.encadre li { margin: 0.15rem 0; }
+code, .mono {
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+}
+code {
+  background: #0f1a16;
+  border: 1px solid var(--bordure);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+.meta { font-size: 0.86rem; color: var(--texte-doux); margin: 0 0 4px; }
+.sommaire { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; padding: 0; list-style: none; }
+.sommaire a {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--bordure);
+  border-radius: 999px;
+  background: var(--carte);
+  text-decoration: none;
+  font-size: 0.86rem;
+}
+.sommaire a:hover, .sommaire a:focus { border-color: var(--or); }
+.tableau {
+  overflow-x: auto;
+  margin: 0 0 14px;
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  background: var(--carte);
+}
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 0.86rem; }
+th, td { padding: 7px 9px; text-align: left; border-bottom: 1px solid var(--bordure); vertical-align: top; }
+th { color: var(--or-clair); font-weight: 600; background: var(--carte2); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+.rare { font-weight: 600; white-space: nowrap; }
+.r-commun { color: #ffffff; }
+.r-peu-commun { color: #ffff55; }
+.r-rare { color: #55ffff; }
+.r-epique { color: #ff55ff; }
+.r-legendaire { color: #ffaa00; }
+.cartes-objets { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 0 0 14px; }
+@media (min-width: 760px) {
+  .cartes-objets { grid-template-columns: 1fr 1fr; }
+}
+.objet {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  padding: 10px 13px;
+  font-size: 0.9rem;
+}
+.objet .lore { margin: 4px 0 6px; color: var(--texte-doux); font-style: italic; }
+.objet .lore span { display: block; }
+.objet .stats { margin: 0; font-size: 0.84rem; color: var(--texte); }
+.objet .stats span { display: inline-block; margin-right: 10px; white-space: nowrap; }
+.objet .part { margin: 4px 0 0; font-size: 0.84rem; color: var(--texte-doux); }
+.video-cadre {
+  margin: 0 0 12px;
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.video-cadre video { display: block; width: 100%; height: auto; background: #050a09; }
+.video-cadre figcaption {
+  padding: 10px 13px;
+  font-size: 0.9rem;
+  border-top: 1px solid var(--carte-bord);
+  overflow-wrap: anywhere;
+}
+.videos { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 0 0 14px; }
+@media (min-width: 920px) {
+  .videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.videos .video-cadre { margin: 0; }
+.captures { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 0 0 14px; }
+@media (min-width: 760px) {
+  .captures { grid-template-columns: 1fr 1fr; }
+}
+.captures figure {
+  margin: 0;
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.captures img { display: block; width: 100%; height: auto; background: #050a09; }
+.captures figcaption {
+  padding: 8px 11px;
+  font-size: 0.86rem;
+  border-top: 1px solid var(--carte-bord);
+  color: var(--texte);
+  overflow-wrap: anywhere;
+}
+.captures .fichier {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.76rem;
+  color: var(--texte-doux);
+}
+.atlas { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 0 0 14px; }
+@media (min-width: 760px) {
+  .atlas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.atlas figure {
+  margin: 0;
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.atlas img { display: block; width: 100%; height: auto; background: #0a0f0d; image-rendering: pixelated; }
+.atlas figcaption { padding: 8px 11px; font-size: 0.82rem; border-top: 1px solid var(--carte-bord); }
+.atlas .fichier { display: block; margin-top: 3px; font-size: 0.74rem; color: var(--texte-doux); }
+.note { font-size: 0.86rem; color: var(--texte-doux); margin: 0 0 12px; }
+.defauts { margin: 0 0 14px; padding-left: 1.2rem; font-size: 0.9rem; color: var(--texte-doux); }
+.defauts li { margin: 0.2rem 0; }
+.defauts strong { color: var(--texte); }
+footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
+</style>
+</head>
+<body>
+<div class="page">
+  <p class="retour"><a href="../">← Retour aux prototypes</a> · <a href="../sorts/">Sorts et effets 3D →</a></p>
+
+  <header>
+    <h1>Armes et armures</h1>
+    <p class="meta">Publication du 28/12/2026 · État du mod : build 42 (référence <code>3620dabe</code>, branche <code>flux/jeu-journal</code>)</p>
+    <p class="intro">Cette page présente les <strong>10 armes « Port englouti »</strong>, les <strong>12 pièces d'armure</strong> (3 sets) et les <strong>3 armes 3D HD</strong> du mod : stats, rareté, lore, particularités et captures.</p>
+  </header>
+
+  <section class="encadre" aria-label="À lire avant">
+    <p><strong>À lire avant.</strong></p>
+    <ul>
+      <li><strong>10 armes</strong> (2 par rareté) : Commun → Légendaire, avec dégâts, vitesse, DPS indicatif, durabilité, portée et particularités.</li>
+      <li><strong>12 pièces d'armure</strong> en 3 sets (Écume, Abysses, Roi noyé), 4 slots vanilla, attributs vanilla uniquement, aucun bonus de set, aucune recette, aucun sort.</li>
+      <li><strong>3 armes 3D HD</strong> (bâton de la marée noire, couteau de quai, orbe des marées) : POC GeckoLib HD non étendu aux 13 armes (pivot utilisateur).</li>
+    </ul>
+    <p><strong>Mention honnête :</strong> il n'existe pas encore de captures en jeu des 12 pièces d'armure — seules les tables de design sont disponibles (la capture <code>01-hud-initial.png</code> est une capture du HUD, pas des pièces d'armure). Les visuels d'armure seront ajoutés en v2.</p>
+  </section>
+
+  <nav aria-label="Sommaire">
+    <ul class="sommaire">
+      <li><a href="#armes">10 armes</a></li>
+      <li><a href="#armures">12 pièces d'armure</a></li>
+      <li><a href="#armes-3d-hd">3 armes 3D HD</a></li>
+      <li><a href="#captures-armes">Captures des armes</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===================== 10 ARMES ===================== -->
+  <section id="armes">
+    <h2>1. Les 10 armes « Port englouti »</h2>
+    <p class="note">Valeurs lues dans <code>docs/design/armes-custom-mmorpg.md</code> (§1.2, §1.3, §4.2). « Dégâts affichés » = valeur totale de l'attribut <code>attack_damage</code> (base joueur 1,0 comprise) ; « Vitesse » = <code>attack_speed</code> en attaques/seconde (base joueur 4,0 comprise) ; « DPS indicatif » = dégâts × vitesse, pour contrôle d'équilibrage uniquement (non affiché en jeu).</p>
+    <div class="tableau">
+      <table>
+        <thead>
+          <tr>
+            <th class="num">#</th>
+            <th>Rareté</th>
+            <th>Id</th>
+            <th>Nom</th>
+            <th>Type</th>
+            <th class="num">Dégâts</th>
+            <th class="num">Vitesse (atk/s)</th>
+            <th class="num">DPS</th>
+            <th class="num">Durabilité</th>
+            <th class="num">Portée (blocs)</th>
+            <th>Particularité</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">1</td><td class="rare r-commun">Commun</td><td><code>couteau_de_quai</code></td><td>Couteau de quai</td><td>Dague</td><td class="num">3,0</td><td class="num">2,4</td><td class="num">7,2</td><td class="num">180</td><td class="num">3,0</td><td>Cadence très rapide, dégâts faibles ; portée standard</td></tr>
+          <tr><td class="num">2</td><td class="rare r-commun">Commun</td><td><code>epee_ecume</code></td><td>Épée d'écume</td><td>Épée</td><td class="num">5,5</td><td class="num">1,6</td><td class="num">8,8</td><td class="num">220</td><td class="num">3,0</td><td>Équilibrée, sans particularité ; portée standard</td></tr>
+          <tr><td class="num">3</td><td class="rare r-peu-commun">Peu commun</td><td><code>hache_des_quais</code></td><td>Hache des quais</td><td>Hache</td><td class="num">9,0</td><td class="num">1,0</td><td class="num">9,0</td><td class="num">380</td><td class="num">3,0</td><td>Coup lourd, cadence lente ; portée standard</td></tr>
+          <tr><td class="num">4</td><td class="rare r-peu-commun">Peu commun</td><td><code>baton_du_veilleur</code></td><td>Bâton du veilleur</td><td>Bâton de magicien</td><td class="num">6,5</td><td class="num">1,4</td><td class="num">9,1</td><td class="num">320</td><td class="num">3,5</td><td>Portée +0,5 ; aucun sort</td></tr>
+          <tr><td class="num">5</td><td class="rare r-rare">Rare</td><td><code>arc_des_brumes</code></td><td>Arc des brumes</td><td>Arc</td><td class="num">3,0 (mêlée)</td><td class="num">1,0</td><td class="num">3,0 (mêlée ; tir hors DPS)</td><td class="num">640</td><td class="num">3,0</td><td>Arc fonctionnel à tir vanilla (flèches requises) ; dégâts de flèche non modifiés ; corps-à-corps faible</td></tr>
+          <tr><td class="num">6</td><td class="rare r-rare">Rare</td><td><code>harpon_des_epaves</code></td><td>Harpon des épaves</td><td>Lance (harpon)</td><td class="num">8,5</td><td class="num">1,2</td><td class="num">10,2</td><td class="num">560</td><td class="num">3,5</td><td>Portée +0,5 ; dégâts moyens, allonge</td></tr>
+          <tr><td class="num">7</td><td class="rare r-epique">Épique</td><td><code>masse_des_abysses</code></td><td>Masse des abysses</td><td>Masse</td><td class="num">12,0</td><td class="num">0,6</td><td class="num">7,2</td><td class="num">1 200</td><td class="num">3,0</td><td>Coup le plus lourd du lot (12,0), cadence la plus lente ; portée standard</td></tr>
+          <tr><td class="num">8</td><td class="rare r-epique">Épique</td><td><code>trident_du_roi_noye</code></td><td>Trident du roi noyé</td><td>Trident (lance)</td><td class="num">9,5</td><td class="num">1,2</td><td class="num">11,4</td><td class="num">1 650</td><td class="num">4,0</td><td>Portée +1,0 ; pas de lancer ni de Riptide</td></tr>
+          <tr><td class="num">9</td><td class="rare r-legendaire">Légendaire</td><td><code>baton_maree_noire</code></td><td>Bâton de la marée noire</td><td>Bâton de magicien</td><td class="num">9,0</td><td class="num">1,4</td><td class="num">12,6</td><td class="num">2 150</td><td class="num">4,0</td><td>Portée +1,0 ; aucun sort</td></tr>
+          <tr><td class="num">10</td><td class="rare r-legendaire">Légendaire</td><td><code>lame_port_englouti</code></td><td>Lame du port englouti</td><td>Épée</td><td class="num">9,0</td><td class="num">1,6</td><td class="num">14,4</td><td class="num">2 400</td><td class="num">3,0</td><td>Meilleur DPS du lot ; portée standard</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Raretés et couleurs de nom/tooltip (héritées de <code>Rarity</code> vanilla) : Commun <code>#FFFFFF</code> · Peu commun <code>#FFFF55</code> · Rare <code>#55FFFF</code> · Épique <code>#FF55FF</code> · Légendaire <code>#FFAA00</code>. Portée standard = 3,0 blocs ; les portées accrues sont des modificateurs <code>ADD_VALUE</code> sur la main principale.</p>
+
+    <h3>Lore et particularités</h3>
+    <div class="cartes-objets">
+      <article class="objet">
+        <h4>Couteau de quai <span class="rare r-commun">· Commun</span></h4>
+        <p class="lore"><span>Outil des dockers devenu arme, affûté sur les cordages du port.</span><span>Sa lame de cuivre garde la couleur des filets abandonnés.</span></p>
+        <p class="stats"><span>Dégâts 3,0</span><span>Vitesse 2,4</span><span>DPS 7,2</span><span>Durabilité 180</span><span>Portée 3,0</span></p>
+        <p class="part">Particularité : cadence très rapide, dégâts faibles ; portée standard.</p>
+      </article>
+      <article class="objet">
+        <h4>Épée d'écume <span class="rare r-commun">· Commun</span></h4>
+        <p class="lore"><span>Une lame simple, trempée dans l'écume des quais.</span><span>Les matelots jurent qu'elle sèche plus vite que le vent.</span></p>
+        <p class="stats"><span>Dégâts 5,5</span><span>Vitesse 1,6</span><span>DPS 8,8</span><span>Durabilité 220</span><span>Portée 3,0</span></p>
+        <p class="part">Particularité : équilibrée, sans particularité ; portée standard.</p>
+      </article>
+      <article class="objet">
+        <h4>Hache des quais <span class="rare r-peu-commun">· Peu commun</span></h4>
+        <p class="lore"><span>Fer des chantiers navals, lié de varech pour mieux tenir le manche.</span><span>Les dockers la sortent quand la brume se referme sur les quais.</span></p>
+        <p class="stats"><span>Dégâts 9,0</span><span>Vitesse 1,0</span><span>DPS 9,0</span><span>Durabilité 380</span><span>Portée 3,0</span></p>
+        <p class="part">Particularité : coup lourd, cadence lente ; portée standard.</p>
+      </article>
+      <article class="objet">
+        <h4>Bâton du veilleur <span class="rare r-peu-commun">· Peu commun</span></h4>
+        <p class="lore"><span>Un bâton de veille orné d'une lanterne qui ne craint ni le vent ni le sel.</span><span>Sa flamme pâle guide les pas perdus jusqu'à la porte du phare.</span></p>
+        <p class="stats"><span>Dégâts 6,5</span><span>Vitesse 1,4</span><span>DPS 9,1</span><span>Durabilité 320</span><span>Portée 3,5</span></p>
+        <p class="part">Particularité : portée +0,5 (3,5 blocs) ; aucun sort.</p>
+      </article>
+      <article class="objet">
+        <h4>Arc des brumes <span class="rare r-rare">· Rare</span></h4>
+        <p class="lore"><span>Bois noueux enveloppé de brume, tendu d'une corde de chanvre blanchi.</span><span>Ses flèches sifflent comme le vent entre les pilotis du port.</span></p>
+        <p class="stats"><span>Dégâts 3,0 (mêlée)</span><span>Vitesse 1,0</span><span>DPS 3,0 (mêlée ; tir hors DPS)</span><span>Durabilité 640</span><span>Portée 3,0</span></p>
+        <p class="part">Particularité : arc fonctionnel à tir vanilla (flèches requises) ; dégâts de flèche non modifiés ; corps-à-corps faible.</p>
+      </article>
+      <article class="objet">
+        <h4>Harpon des épaves <span class="rare r-rare">· Rare</span></h4>
+        <p class="lore"><span>Remonté d'une épave, sa pointe de cuivre clair a gardé le goût du large.</span><span>Chaque barbe ébréchée marque une épave ramenée jusqu'aux quais.</span></p>
+        <p class="stats"><span>Dégâts 8,5</span><span>Vitesse 1,2</span><span>DPS 10,2</span><span>Durabilité 560</span><span>Portée 3,5</span></p>
+        <p class="part">Particularité : portée +0,5 (3,5 blocs) ; dégâts moyens, allonge.</p>
+      </article>
+      <article class="objet">
+        <h4>Masse des abysses <span class="rare r-epique">· Épique</span></h4>
+        <p class="lore"><span>Une boule de fer noyée dont le cœur vert luit comme une marée basse.</span><span>Quand elle retombe, les quais tremblent jusqu'au fond de la rade.</span></p>
+        <p class="stats"><span>Dégâts 12,0</span><span>Vitesse 0,6</span><span>DPS 7,2</span><span>Durabilité 1 200</span><span>Portée 3,0</span></p>
+        <p class="part">Particularité : coup le plus lourd du lot (12,0), cadence la plus lente ; portée standard.</p>
+      </article>
+      <article class="objet">
+        <h4>Trident du roi noyé <span class="rare r-epique">· Épique</span></h4>
+        <p class="lore"><span>Trois pointes d'or et de corail, portées par un roi que la mer n'a jamais rendu.</span><span>Les courants se taisent sur son passage, comme aux portes d'un palais englouti.</span></p>
+        <p class="stats"><span>Dégâts 9,5</span><span>Vitesse 1,2</span><span>DPS 11,4</span><span>Durabilité 1 650</span><span>Portée 4,0</span></p>
+        <p class="part">Particularité : portée +1,0 (4,0 blocs) ; pas de lancer ni de Riptide.</p>
+      </article>
+      <article class="objet">
+        <h4>Bâton de la marée noire <span class="rare r-legendaire">· Légendaire</span></h4>
+        <p class="lore"><span>Un anneau d'or étreint une perle noire où dort la marée d'équinoxe.</span><span>Les nuits sans lune, les vagues viennent lécher le pied de ce bâton.</span></p>
+        <p class="stats"><span>Dégâts 9,0</span><span>Vitesse 1,4</span><span>DPS 12,6</span><span>Durabilité 2 150</span><span>Portée 4,0</span></p>
+        <p class="part">Particularité : portée +1,0 (4,0 blocs) ; aucun sort.</p>
+      </article>
+      <article class="objet">
+        <h4>Lame du port englouti <span class="rare r-legendaire">· Légendaire</span></h4>
+        <p class="lore"><span>Acier bleui dans les eaux noires, garde d'or forgée à la lueur du fanal.</span><span>Les cloches du port sonnent clair quand sa pointe touche la marée.</span></p>
+        <p class="stats"><span>Dégâts 9,0</span><span>Vitesse 1,6</span><span>DPS 14,4</span><span>Durabilité 2 400</span><span>Portée 3,0</span></p>
+        <p class="part">Particularité : meilleur DPS du lot ; portée standard.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== 12 ARMURES ===================== -->
+  <section id="armures">
+    <h2>2. Les 12 pièces d'armure (3 sets)</h2>
+    <p class="note">Valeurs lues dans <code>docs/design/armures-custom.md</code> (§2, §3, §4). Attributs <code>ADD_VALUE</code> ajoutés aux bases joueur (armure 0, robustesse 0, recul 0, PV 20). Aucun bonus de set, aucune recette, aucun sort. <strong>Pas encore de captures en jeu des 12 pièces</strong> : seules les tables de design existent.</p>
+
+    <h3>Tableau des 12 pièces</h3>
+    <div class="tableau">
+      <table>
+        <thead>
+          <tr>
+            <th>Id</th>
+            <th>Nom</th>
+            <th>Slot</th>
+            <th>Rareté</th>
+            <th class="num">ARMOR</th>
+            <th class="num">TOUGHNESS</th>
+            <th class="num">Recul</th>
+            <th class="num">PV</th>
+            <th class="num">Durabilité</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>casque_ecume</code></td><td>Casque d'écume</td><td>tête</td><td class="rare r-commun">Commun</td><td class="num">+2</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">176</td></tr>
+          <tr><td><code>plastron_ecume</code></td><td>Plastron d'écume</td><td>torse</td><td class="rare r-peu-commun">Peu commun</td><td class="num">+5</td><td class="num">+1</td><td class="num">0</td><td class="num">0</td><td class="num">264</td></tr>
+          <tr><td><code>jambieres_ecume</code></td><td>Jambières d'écume</td><td>jambes</td><td class="rare r-peu-commun">Peu commun</td><td class="num">+4</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">242</td></tr>
+          <tr><td><code>bottes_ecume</code></td><td>Bottes d'écume</td><td>pieds</td><td class="rare r-commun">Commun</td><td class="num">+2</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">198</td></tr>
+          <tr><td><code>casque_abysses</code></td><td>Casque des abysses</td><td>tête</td><td class="rare r-rare">Rare</td><td class="num">+3</td><td class="num">+2</td><td class="num">0</td><td class="num">0</td><td class="num">352</td></tr>
+          <tr><td><code>plastron_abysses</code></td><td>Plastron des abysses</td><td>torse</td><td class="rare r-epique">Épique</td><td class="num">+8</td><td class="num">+2</td><td class="num">+0,10</td><td class="num">+2</td><td class="num">512</td></tr>
+          <tr><td><code>jambieres_abysses</code></td><td>Jambières des abysses</td><td>jambes</td><td class="rare r-epique">Épique</td><td class="num">+6</td><td class="num">+2</td><td class="num">+0,05</td><td class="num">+2</td><td class="num">480</td></tr>
+          <tr><td><code>bottes_abysses</code></td><td>Bottes des abysses</td><td>pieds</td><td class="rare r-rare">Rare</td><td class="num">+3</td><td class="num">+2</td><td class="num">+0,05</td><td class="num">0</td><td class="num">416</td></tr>
+          <tr><td><code>casque_roi_noye</code></td><td>Casque du roi noyé</td><td>tête</td><td class="rare r-legendaire">Légendaire</td><td class="num">+4</td><td class="num">+3</td><td class="num">+0,10</td><td class="num">+2</td><td class="num">462</td></tr>
+          <tr><td><code>plastron_roi_noye</code></td><td>Plastron du roi noyé</td><td>torse</td><td class="rare r-legendaire">Légendaire</td><td class="num">+9</td><td class="num">+4</td><td class="num">+0,15</td><td class="num">+2</td><td class="num">672</td></tr>
+          <tr><td><code>jambieres_roi_noye</code></td><td>Jambières du roi noyé</td><td>jambes</td><td class="rare r-legendaire">Légendaire</td><td class="num">+7</td><td class="num">+3</td><td class="num">+0,10</td><td class="num">+2</td><td class="num">630</td></tr>
+          <tr><td><code>bottes_roi_noye</code></td><td>Bottes du roi noyé</td><td>pieds</td><td class="rare r-legendaire">Légendaire</td><td class="num">+4</td><td class="num">+3</td><td class="num">+0,10</td><td class="num">+2</td><td class="num">546</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Rareté « Légendaire » = <code>Rarity.EPIC</code> + <code>CUSTOM_NAME</code> or <code>#FFAA00</code> non italique. Les autres raretés sont héritées de <code>Rarity</code> vanilla (Commun <code>#FFFFFF</code>, Peu commun <code>#FFFF55</code>, Rare <code>#55FFFF</code>, Épique <code>#FF55FF</code>).</p>
+
+    <h3>Totaux par set (set complet équipé)</h3>
+    <div class="tableau">
+      <table>
+        <thead>
+          <tr>
+            <th>Set</th>
+            <th class="num">ARMOR</th>
+            <th class="num">TOUGHNESS</th>
+            <th class="num">Recul</th>
+            <th class="num">PV</th>
+            <th class="num">Durabilité totale</th>
+            <th class="num">PV max joueur</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Écume</td><td class="num">13</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">880</td><td class="num">20</td></tr>
+          <tr><td>Abysses</td><td class="num">20</td><td class="num">8</td><td class="num">0,20</td><td class="num">+4</td><td class="num">1 760</td><td class="num">24</td></tr>
+          <tr><td>Roi noyé</td><td class="num">24</td><td class="num">13</td><td class="num">0,45</td><td class="num">+8</td><td class="num">2 310</td><td class="num">28</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Comparaison aux armures vanilla</h3>
+    <div class="tableau">
+      <table>
+        <thead>
+          <tr>
+            <th>Référence vanilla</th>
+            <th class="num">ARMOR</th>
+            <th class="num">TOUGHNESS</th>
+            <th class="num">Recul</th>
+            <th class="num">PV</th>
+            <th class="num">Durabilité totale</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Cuir</td><td class="num">7</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">275</td></tr>
+          <tr><td>Fer</td><td class="num">15</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">825</td></tr>
+          <tr><td>Diamant</td><td class="num">20</td><td class="num">8</td><td class="num">0</td><td class="num">0</td><td class="num">1 815</td></tr>
+          <tr><td>Netherite</td><td class="num">20</td><td class="num">12</td><td class="num">0,40</td><td class="num">0</td><td class="num">2 035</td></tr>
+          <tr><td>Tueur de tortue (casque seul)</td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">275</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Repères : Écume (13 armure) reste sous le fer (15) mais avec +1 robustesse et 880 de durabilité ; Abysses (20/8) égale le diamant en protection, avec +0,20 recul et +4 PV mais −55 de durabilité ; Roi noyé (24/13/0,45/+8 PV) dépasse la netherite (20/12/0,40) de +4 armure, +1 robustesse, +0,05 recul, +8 PV et +275 de durabilité.</p>
+
+    <h3>Lore des 12 pièces</h3>
+    <div class="cartes-objets">
+      <article class="objet">
+        <h4>Casque d'écume <span class="rare r-commun">· Commun · tête</span></h4>
+        <p class="lore"><span>Un heaume de plaques bleu mer, cerclé de laiton et coiffé d'écume.</span><span>Les dockers le portent quand la brume monte sur les quais.</span></p>
+        <p class="stats"><span>ARMOR +2</span><span>Durabilité 176</span></p>
+      </article>
+      <article class="objet">
+        <h4>Plastron d'écume <span class="rare r-peu-commun">· Peu commun · torse</span></h4>
+        <p class="lore"><span>Cuirasse légère où l'écume des vagues s'est figée sur le métal.</span><span>Elle sent encore le sel des marées basses et le goudron du port.</span></p>
+        <p class="stats"><span>ARMOR +5</span><span>TOUGHNESS +1</span><span>Durabilité 264</span></p>
+      </article>
+      <article class="objet">
+        <h4>Jambières d'écume <span class="rare r-peu-commun">· Peu commun · jambes</span></h4>
+        <p class="lore"><span>Des grèves souples, nouées de cordelette et gravées de vagues.</span><span>On les dit taillées pour courir sur les pontons glissants.</span></p>
+        <p class="stats"><span>ARMOR +4</span><span>Durabilité 242</span></p>
+      </article>
+      <article class="objet">
+        <h4>Bottes d'écume <span class="rare r-commun">· Commun · pieds</span></h4>
+        <p class="lore"><span>Bottes à revers d'écume, renforcées de fer aux talons.</span><span>Chaque pas sur les quais résonne comme un ressac lointain.</span></p>
+        <p class="stats"><span>ARMOR +2</span><span>Durabilité 198</span></p>
+      </article>
+      <article class="objet">
+        <h4>Casque des abysses <span class="rare r-rare">· Rare · tête</span></h4>
+        <p class="lore"><span>Un globe de scaphandre cerclé de laiton, où veille une lueur verte.</span><span>Les bernacles y poussent plus vite que sur les coques d'épave.</span></p>
+        <p class="stats"><span>ARMOR +3</span><span>TOUGHNESS +2</span><span>Durabilité 352</span></p>
+      </article>
+      <article class="objet">
+        <h4>Plastron des abysses <span class="rare r-epique">· Épique · torse</span></h4>
+        <p class="lore"><span>Cuirasse de fer noyé, greffée de corail et d'un cœur vert lumineux.</span><span>Elle bat au rythme des courants qui dorment sous la rade.</span></p>
+        <p class="stats"><span>ARMOR +8</span><span>TOUGHNESS +2</span><span>Recul +0,10</span><span>PV +2</span><span>Durabilité 512</span></p>
+      </article>
+      <article class="objet">
+        <h4>Jambières des abysses <span class="rare r-epique">· Épique · jambes</span></h4>
+        <p class="lore"><span>Grèves massives où des veines vertes courent entre les plaques.</span><span>Les marins jurent qu'elles tiennent debout dans la vase noire.</span></p>
+        <p class="stats"><span>ARMOR +6</span><span>TOUGHNESS +2</span><span>Recul +0,05</span><span>PV +2</span><span>Durabilité 480</span></p>
+      </article>
+      <article class="objet">
+        <h4>Bottes des abysses <span class="rare r-rare">· Rare · pieds</span></h4>
+        <p class="lore"><span>Bottes de plongeur lourd, semelles de fer et coraux aux chevilles.</span><span>Elles laissent derrière elles une trace de lueur abyssale.</span></p>
+        <p class="stats"><span>ARMOR +3</span><span>TOUGHNESS +2</span><span>Recul +0,05</span><span>Durabilité 416</span></p>
+      </article>
+      <article class="objet">
+        <h4>Casque du roi noyé <span class="rare r-legendaire">· Légendaire · tête</span></h4>
+        <p class="lore"><span>Heaume d'or couronné d'écume, forgé pour un roi que la mer garde.</span><span>Ses runes s'allument quand la marée noire monte sur le port.</span></p>
+        <p class="stats"><span>ARMOR +4</span><span>TOUGHNESS +3</span><span>Recul +0,10</span><span>PV +2</span><span>Durabilité 462</span></p>
+      </article>
+      <article class="objet">
+        <h4>Plastron du roi noyé <span class="rare r-legendaire">· Légendaire · torse</span></h4>
+        <p class="lore"><span>Cuirasse d'or et de bleu abyssal, sertie de perles et de corail.</span><span>Les courants se courbent devant elle comme devant un trône.</span></p>
+        <p class="stats"><span>ARMOR +9</span><span>TOUGHNESS +4</span><span>Recul +0,15</span><span>PV +2</span><span>Durabilité 672</span></p>
+      </article>
+      <article class="objet">
+        <h4>Jambières du roi noyé <span class="rare r-legendaire">· Légendaire · jambes</span></h4>
+        <p class="lore"><span>Grèves royales où l'or s'enroule en vagues autour du métal noir.</span><span>Nul trône englouti ne s'est jamais relevé sans elles.</span></p>
+        <p class="stats"><span>ARMOR +7</span><span>TOUGHNESS +3</span><span>Recul +0,10</span><span>PV +2</span><span>Durabilité 630</span></p>
+      </article>
+      <article class="objet">
+        <h4>Bottes du roi noyé <span class="rare r-legendaire">· Légendaire · pieds</span></h4>
+        <p class="lore"><span>Bottes du roi noyé, ornées d'or, de perles et de runes marines.</span><span>Elles foulent les quais comme les dalles d'un palais sous les flots.</span></p>
+        <p class="stats"><span>ARMOR +4</span><span>TOUGHNESS +3</span><span>Recul +0,10</span><span>PV +2</span><span>Durabilité 546</span></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== 3 ARMES 3D HD ===================== -->
+  <section id="armes-3d-hd">
+    <h2>3. Les 3 armes 3D HD</h2>
+    <p class="note">POC GeckoLib HD (3 items seulement, non étendu aux 13 armes — pivot utilisateur). Détails lus dans <code>docs/technique/armes-3d-hd.md</code>.</p>
+
+    <div class="videos">
+      <figure class="video-cadre">
+        <video controls preload="metadata" playsinline poster="captures/poster-baton-maree-noire.png" width="1280" height="720">
+          <source src="videos/baton-maree-noire.mp4" type="video/mp4">
+          Votre navigateur ne prend pas en charge la lecture vidéo.
+        </video>
+        <figcaption>Bâton de la marée noire — idle, cast, idle (vidéo 8,00 s, 1280×720).</figcaption>
+      </figure>
+      <figure class="video-cadre">
+        <video controls preload="metadata" playsinline poster="captures/poster-couteau-de-quai.png" width="1280" height="720">
+          <source src="videos/couteau-de-quai.mp4" type="video/mp4">
+          Votre navigateur ne prend pas en charge la lecture vidéo.
+        </video>
+        <figcaption>Couteau de quai — idle, attack, idle (vidéo 7,00 s, 1280×720).</figcaption>
+      </figure>
+      <figure class="video-cadre">
+        <video controls preload="metadata" playsinline poster="captures/poster-orbe-des-marees.png" width="1280" height="720">
+          <source src="videos/orbe-des-marees.mp4" type="video/mp4">
+          Votre navigateur ne prend pas en charge la lecture vidéo.
+        </video>
+        <figcaption>Orbe des marées — idle, cast, attack, idle (vidéo 8,50 s, 1280×720).</figcaption>
+      </figure>
+    </div>
+
+    <h3>Détails techniques</h3>
+    <div class="tableau">
+      <table>
+        <thead>
+          <tr>
+            <th>Id</th>
+            <th>Géométrie (os / cubes)</th>
+            <th>Atlas</th>
+            <th>Animations (idle / cast / attack)</th>
+            <th class="num">GLB</th>
+            <th>Vidéo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>baton_maree_noire</code></td><td>12 os / 38 cubes</td><td>512×512, 354 258 o</td><td>idle 2,6 s · cast 0,95 s · attack 0,55 s</td><td class="num">424 080 o</td><td>8,00 s, 383 045 o</td></tr>
+          <tr><td><code>couteau_de_quai</code></td><td>12 os / 36 cubes</td><td>512×512, 343 578 o</td><td>idle 2,4 s · cast 0,95 s · attack 0,45 s</td><td class="num">410 148 o</td><td>7,00 s, 283 205 o</td></tr>
+          <tr><td><code>orbe_des_marees</code></td><td>12 os / 46 cubes</td><td>512×512, 345 391 o</td><td>idle 2,8 s · cast 0,9 s · attack 0,6 s</td><td class="num">424 616 o</td><td>8,50 s, 721 908 o</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Atlas : 2 511–2 805 couleurs opaques, alpha strictement 0/255, 3 SHA distincts. Animations : 55–77 keyframes par animation, ≥ 10 os animés, easing <code>catmullrom</code>, <code>idle</code> en boucle (début = fin), <code>cast</code>/<code>attack</code> en lecture unique. Limite : GeckoLib cubique uniquement (pas de mesh sculpté custom).</p>
+
+    <h3>Previews 3D</h3>
+    <div class="captures">
+      <figure>
+        <img src="captures/preview-baton-maree-noire.png" alt="Preview 3D du bâton de la marée noire en idle" width="1280" height="720" loading="lazy">
+        <figcaption>Preview 3D — bâton de la marée noire en idle.<span class="fichier">captures/preview-baton-maree-noire.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/preview-couteau-de-quai.png" alt="Preview 3D du couteau de quai en idle" width="1280" height="720" loading="lazy">
+        <figcaption>Preview 3D — couteau de quai en idle.<span class="fichier">captures/preview-couteau-de-quai.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/preview-orbe-des-marees.png" alt="Preview 3D de l'orbe des marées en idle" width="1280" height="720" loading="lazy">
+        <figcaption>Preview 3D — orbe des marées en idle.<span class="fichier">captures/preview-orbe-des-marees.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/planche-avant-apres.png" alt="Planche avant/après : ancien atlas 128×128 agrandi ×4, nouvel atlas 512×512 et capture de la preview 3D pour chaque item" width="1644" height="1882" loading="lazy">
+        <figcaption>Planche avant/après — ancien atlas 128×128 agrandi ×4, nouvel atlas 512×512 et preview 3D.<span class="fichier">captures/planche-avant-apres.png</span></figcaption>
+      </figure>
+    </div>
+
+    <h3>Atlas 512×512</h3>
+    <div class="atlas">
+      <figure>
+        <img src="captures/atlas-baton-maree-noire.png" alt="Nouvel atlas 512×512 du bâton de la marée noire" width="512" height="512" loading="lazy">
+        <figcaption>Atlas 512×512 — bâton de la marée noire.<span class="fichier">captures/atlas-baton-maree-noire.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/atlas-couteau-de-quai.png" alt="Nouvel atlas 512×512 du couteau de quai" width="512" height="512" loading="lazy">
+        <figcaption>Atlas 512×512 — couteau de quai.<span class="fichier">captures/atlas-couteau-de-quai.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/atlas-orbe-des-marees.png" alt="Nouvel atlas 512×512 de l'orbe des marées" width="512" height="512" loading="lazy">
+        <figcaption>Atlas 512×512 — orbe des marées.<span class="fichier">captures/atlas-orbe-des-marees.png</span></figcaption>
+      </figure>
+    </div>
+
+    <h3>Captures en jeu</h3>
+    <div class="captures">
+      <figure>
+        <img src="captures/ingame-baton-main.png" alt="En jeu : bâton de la marée noire tenu en main à la première personne" width="1280" height="720" loading="lazy">
+        <figcaption>En jeu — bâton de la marée noire en main.<span class="fichier">captures/ingame-baton-main.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/ingame-orbe-main.png" alt="En jeu : orbe des marées tenu en main à la première personne" width="1280" height="720" loading="lazy">
+        <figcaption>En jeu — orbe des marées en main.<span class="fichier">captures/ingame-orbe-main.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/ingame-couteau-attack.png" alt="En jeu : couteau de quai pendant l'animation d'attaque" width="1280" height="720" loading="lazy">
+        <figcaption>En jeu — couteau de quai pendant l'attaque.<span class="fichier">captures/ingame-couteau-attack.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/ingame-baton-cast.png" alt="En jeu : bâton de la marée noire pendant l'animation de cast" width="1280" height="720" loading="lazy">
+        <figcaption>En jeu — bâton de la marée noire pendant le cast.<span class="fichier">captures/ingame-baton-cast.png</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== CAPTURES DES ARMES ===================== -->
+  <section id="captures-armes">
+    <h2>4. Captures des 10 armes (textures HD)</h2>
+    <p class="note">Captures en jeu des 10 armes 2D HD (inventaire, écrans E6/E2, tooltips, zooms). Source : <code>docs/rapports/captures/armes-textures-hd/</code>.</p>
+    <div class="captures">
+      <figure>
+        <img src="captures/armes-inventaire-10.png" alt="Inventaire vanilla : les 10 armes en grille et 9 en barre d'action, tooltip de l'arc des brumes" width="854" height="480" loading="lazy">
+        <figcaption>Inventaire vanilla — 10 armes en grille, tooltip de l'arc des brumes.<span class="fichier">captures/armes-inventaire-10.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/armes-e6-equipement.png" alt="Écran E6 Équipement : équipement porté, main principale et grille des 10 armes" width="854" height="480" loading="lazy">
+        <figcaption>Écran E6 Équipement — équipement porté et grille des 10 armes.<span class="fichier">captures/armes-e6-equipement.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/armes-e2-personnage.png" alt="Écran E2 Personnage : fiche du personnage Player1, niveau 2" width="854" height="480" loading="lazy">
+        <figcaption>Écran E2 Personnage — fiche du personnage.<span class="fichier">captures/armes-e2-personnage.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/armes-tooltip-baton-maree-noire.png" alt="Inventaire vanilla : tooltip du bâton de la marée noire (nom or, lore 2 lignes, +8 / -2.6 / +1)" width="854" height="480" loading="lazy">
+        <figcaption>Tooltip — bâton de la marée noire (nom or, lore 2 lignes).<span class="fichier">captures/armes-tooltip-baton-maree-noire.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/armes-tooltip-masse-abysses.png" alt="Inventaire vanilla : tooltip de la masse des abysses (nom violet, lore 2 lignes, +11 / -3.4)" width="854" height="480" loading="lazy">
+        <figcaption>Tooltip — masse des abysses (nom violet, lore 2 lignes).<span class="fichier">captures/armes-tooltip-masse-abysses.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/armes-ref-textures-10.png" alt="Planche de référence des 10 textures sources 128×128, grille 5×2 agrandie ×4" width="2656" height="1072" loading="lazy">
+        <figcaption>Planche de référence — 10 textures sources 128×128 (grille 5×2, ×4).<span class="fichier">captures/armes-ref-textures-10.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/armes-zoom-hud-slots.png" alt="Zoom ×4 de la barre d'action HUD : 9 armes HD et slot 10 verrouillé" width="1512" height="312" loading="lazy">
+        <figcaption>Zoom ×4 — barre d'action HUD (9 armes HD + slot 10 verrouillé).<span class="fichier">captures/armes-zoom-hud-slots.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/armes-zoom-tooltip-arc.png" alt="Zoom ×4 du tooltip de l'arc des brumes (nom aqua) et des armes autour" width="1584" height="544" loading="lazy">
+        <figcaption>Zoom ×4 — tooltip de l'arc des brumes (nom aqua).<span class="fichier">captures/armes-zoom-tooltip-arc.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/armes-zoom-e6-inventaire.png" alt="Zoom ×4 de la grille E6 : case 1 couteau à case 9 bâton, ligne 2 lame du port englouti" width="1656" height="520" loading="lazy">
+        <figcaption>Zoom ×4 — grille E6 (case 1 couteau → case 9 bâton, ligne 2 lame du port englouti).<span class="fichier">captures/armes-zoom-e6-inventaire.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/armes-zoom-e2-main.png" alt="Zoom ×3 de la ligne E2 : bâton de la marée noire en main principale" width="2400" height="375" loading="lazy">
+        <figcaption>Zoom ×3 — ligne E2 : bâton de la marée noire en main principale.<span class="fichier">captures/armes-zoom-e2-main.png</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== SOURCES ===================== -->
+  <section id="sources">
+    <h2>5. Sources des valeurs</h2>
+    <ul class="defauts">
+      <li><code>docs/design/armes-custom-mmorpg.md</code> — 10 armes (§1.2 tableau, §1.3 raretés, §4.2 noms et lore).</li>
+      <li><code>docs/design/armures-custom.md</code> — 12 pièces d'armure (§2 tableau, §3 fiches et lore, §4 attributs, totaux et comparaison vanilla).</li>
+      <li><code>docs/technique/armes-3d-hd.md</code> — 3 armes 3D HD (géométrie, atlas, animations, GLB, vidéos).</li>
+      <li><code>mod/src/main/resources/assets/tideworn/lang/fr_fr.json</code> — noms et lore des items.</li>
+      <li><code>docs/rapports/captures/armes-textures-hd/</code> — captures des 10 armes 2D HD.</li>
+      <li><code>docs/rapports/captures/armes-3d-hd/</code> — captures en jeu des 3 armes 3D HD.</li>
+      <li><code>docs/rapports/armures-custom-test-en-jeu-2026-12-21.md</code> — preuve que <code>01-hud-initial.png</code> est une capture du HUD, pas des pièces d'armure.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p><a href="../">← Retour aux prototypes</a> · <a href="../sorts/">Sorts et effets 3D →</a></p>
+    <p>Tideworn — galerie statique (v1, 28/12/2026). Aucun script, aucune ressource externe.</p>
+  </footer>
+</div>
+</body>
+</html>
