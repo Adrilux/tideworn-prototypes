@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<meta name="description" content="Galerie Tideworn : sorts et effets 3D, armes et armures custom, potions (v2). État du mod build 42, référence 3620dabe.">
+<meta name="description" content="Galerie Tideworn (v2) : sorts et effets 3D, armes et armures custom, 9 potions custom (textures 32×32, effets, durées, équilibrage chiffré). État du mod build 42, référence 3620dabe.">
 <title>Tideworn — Sorts, armes/armures et potions custom</title>
 <style>
 :root {
@@ -99,12 +99,15 @@ a.carte:hover, a.carte:focus { border-color: var(--or); color: #ffffff; }
   aspect-ratio: 16 / 9;
   object-fit: cover;
 }
+.carte img.carte-texture {
+  object-fit: contain;
+  image-rendering: pixelated;
+  padding: 24px;
+  box-sizing: border-box;
+}
 .carte-corps { padding: 12px 14px 14px; }
 .carte-corps h3 { font-size: 1.05rem; margin: 0 0 4px; }
 .carte-corps p { margin: 0; font-size: 0.9rem; color: var(--texte-doux); }
-.carte-avenir { border-style: dashed; }
-.carte-avenir .carte-corps h3 { color: var(--texte-doux); }
-.carte-avenir .carte-corps p { color: var(--texte-doux); }
 footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
 </style>
 </head>
@@ -114,13 +117,13 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
 
   <header>
     <h1>Tideworn — Sorts, armes/armures et potions custom</h1>
-    <p class="meta">Publication du 28/12/2026 · État du mod : build 42 (référence <code>3620dabe</code>, branche <code>flux/jeu-journal</code>)</p>
-    <p class="badge">v1 — publication initiale, v2 à venir avec les nouveaux sorts, items et potions</p>
+    <p class="meta">Publication du 28/12/2026 · État du mod : build 42 (référence <code>3620dabe</code>, branche <code>flux/jeu-journal</code>) · potions custom : lot C, branche <code>projet/spells-items-potions-potions</code> (vérification CONFORME boucle 2, commit <code>c4a3b45c</code>)</p>
+    <p class="badge">v2 — sorts et effets 3D, armes et armures, 9 potions custom (28/12/2026)</p>
   </header>
 
   <section class="encadre" aria-label="Résumé du chantier">
-    <p><strong>Résumé du chantier.</strong> Cette galerie rassemble les résultats du chantier « sorts, items et potions custom » de Tideworn : les effets 3D des sorts et attaques, les armes et armures custom, et — en v2 — les potions custom.</p>
-    <p>Elle est publiée en deux temps : la <strong>v1</strong> montre l'état existant du mod (build 42) ; la <strong>v2</strong> ajoutera les nouveaux sorts, items et potions.</p>
+    <p><strong>Résumé du chantier.</strong> Cette galerie rassemble les résultats du chantier « sorts, items et potions custom » de Tideworn : les effets 3D des sorts et attaques, les armes et armures custom, et les 9 potions custom (noms, raretés, effets, durées, recharges, pile max, cooldown global 3 s, équilibrage chiffré, 9 textures 32×32).</p>
+    <p>Elle est publiée en deux temps : la <strong>v1</strong> montrait l'état existant du mod (build 42 : sorts, armes et armures) ; la <strong>v2</strong> ajoute la page <a href="potions/">Potions custom</a> (lot C, 9 potions, aucune capture en jeu — seules les textures d'items 32×32 sont disponibles).</p>
   </section>
 
   <h2>Familles</h2>
@@ -139,23 +142,24 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
         <p>10 armes « Port englouti », 12 pièces d'armure (3 sets) et 3 armes 3D HD : stats, rareté, lore et captures.</p>
       </div>
     </a>
-    <div class="carte carte-avenir">
+    <a class="carte" href="potions/">
+      <img class="carte-texture" src="potions/textures/potion_de_vie.png" alt="Texture d'item 32×32 de la Potion de vie : fiole à bouchon de liège, liquide rouge vie et emblème cœur" width="32" height="32" loading="lazy">
       <div class="carte-corps">
-        <h3>Potions custom — à venir (v2)</h3>
-        <p>Les potions custom seront publiées dans la v2, avec leurs visuels, effets, durées et équilibrage. Aucune page n'est encore disponible.</p>
+        <h3>Potions custom</h3>
+        <p>9 potions custom à boire : noms FR, raretés, effets, durées, recharges, pile max, cooldown global 3 s, équilibrage chiffré (variante A) et 9 textures d'items 32×32. Aucune capture en jeu.</p>
       </div>
-    </div>
+    </a>
   </div>
 
   <h2>Mention honnête</h2>
   <section class="encadre" aria-label="Mention honnête">
-    <p>Les contenus publiés ici sont ceux qui existent déjà dans le mod (build 42) : le POC d'effets 3D (4 effets), 13 attaques et 16 pouvoirs de classe, 10 armes, 12 pièces d'armure et 3 armes 3D HD.</p>
-    <p>Les nouveaux sorts, items et potions annoncés dans le brief ne sont pas encore implémentés : ils seront ajoutés en v2.</p>
+    <p>Les contenus publiés ici sont ceux qui existent déjà dans le mod (build 42) : le POC d'effets 3D (4 effets), 13 attaques et 16 pouvoirs de classe, 10 armes, 12 pièces d'armure et 3 armes 3D HD. La v2 ajoute les 9 potions custom du lot C (branche <code>projet/spells-items-potions-potions</code>, vérification CONFORME boucle 2).</p>
+    <p><strong>Aucune capture en jeu de potions n'existe</strong> : le lot C a été vérifié en mode Hidden strict (tests JUnit purs et compilation, aucun client Minecraft lancé). La page Potions custom n'affiche que les 9 textures d'items 32×32 réelles, agrandies en CSS ; aucune capture n'a été inventée.</p>
     <p>Les défauts connus (rendu jour/nuit des effets réalistes, variante azur non sélectionnable en jeu, etc.) sont signalés dans les pages concernées.</p>
   </section>
 
   <footer>
-    <p>Tideworn — galerie statique (v1, 28/12/2026). Aucun script, aucune ressource externe.</p>
+    <p>Tideworn — galerie statique (v2, 28/12/2026). Aucun script, aucune ressource externe.</p>
   </footer>
 </div>
 </body>
