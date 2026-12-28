@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<meta name="description" content="Tideworn — sorts et effets 3D : boule de feu, météore, rocher, onde de choc. Vidéos, captures et fiches de calculs (dégâts, mana, recharge, portée, zone).">
+<title>Sorts et effets 3D — Tideworn</title>
+<style>
+:root {
+  --fond: #070d0b;
+  --carte: #0b1210;
+  --carte2: #121c18;
+  --carte-bord: #27362f;
+  --or: #c9a24a;
+  --or-clair: #e8ce80;
+  --texte: #eaf2f7;
+  --texte-doux: #c3d0ca;
+  --bordure: #2a3a34;
+  --ok: #7fd6a4;
+  --alerte: #e8a06a;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.page { max-width: 1120px; margin: 0 auto; padding: 14px 14px 40px; }
+a { color: var(--or-clair); }
+a:hover, a:focus { color: #ffffff; }
+.retour { font-size: 0.95rem; margin: 0 0 10px; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 0.3rem 0 0.5rem; color: var(--or-clair); }
+h2 {
+  font-size: 1.2rem;
+  margin: 2rem 0 0.8rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--bordure);
+  color: var(--or-clair);
+}
+h3 { font-size: 1rem; margin: 1.2rem 0 6px; color: var(--or-clair); }
+.intro { margin: 0 0 0.8rem; color: var(--texte-doux); }
+.encadre {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 0 0 12px;
+  font-size: 0.92rem;
+  color: var(--texte-doux);
+}
+.encadre p { margin: 0.25rem 0; }
+.encadre strong { color: var(--texte); }
+.encadre ul { margin: 0.3rem 0 0.2rem; padding-left: 1.2rem; }
+.encadre li { margin: 0.15rem 0; }
+code, .mono {
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+}
+code {
+  background: #0f1a16;
+  border: 1px solid var(--bordure);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+.meta { font-size: 0.86rem; color: var(--texte-doux); margin: 0 0 4px; }
+.sommaire { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; padding: 0; list-style: none; }
+.sommaire a {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--bordure);
+  border-radius: 999px;
+  background: var(--carte);
+  text-decoration: none;
+  font-size: 0.86rem;
+}
+.sommaire a:hover, .sommaire a:focus { border-color: var(--or); }
+.effet { margin: 0 0 26px; }
+.video-cadre {
+  margin: 0 0 12px;
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.video-cadre video { display: block; width: 100%; height: auto; background: #050a09; }
+.video-cadre figcaption {
+  padding: 10px 13px;
+  font-size: 0.9rem;
+  border-top: 1px solid var(--carte-bord);
+  overflow-wrap: anywhere;
+}
+.captures { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 0 0 14px; }
+@media (min-width: 760px) {
+  .captures { grid-template-columns: 1fr 1fr; }
+}
+.captures figure {
+  margin: 0;
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.captures img { display: block; width: 100%; height: auto; background: #050a09; }
+.captures figcaption {
+  padding: 8px 11px;
+  font-size: 0.86rem;
+  border-top: 1px solid var(--carte-bord);
+  color: var(--texte);
+  overflow-wrap: anywhere;
+}
+.captures .fichier {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.76rem;
+  color: var(--texte-doux);
+}
+.tableau {
+  overflow-x: auto;
+  margin: 0 0 14px;
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  background: var(--carte);
+}
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 0.86rem; }
+th, td { padding: 7px 9px; text-align: left; border-bottom: 1px solid var(--bordure); vertical-align: top; }
+th { color: var(--or-clair); font-weight: 600; background: var(--carte2); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+.fiche {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin: 0 0 14px;
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  padding: 4px 14px;
+}
+.fiche dt {
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+  margin-top: 10px;
+}
+.fiche dd { margin: 2px 0 8px; }
+@media (min-width: 760px) {
+  .fiche { grid-template-columns: 230px minmax(0, 1fr); column-gap: 14px; }
+  .fiche dt { margin-top: 0; padding: 7px 0; border-top: 1px solid var(--bordure); }
+  .fiche dd { margin: 0; padding: 7px 0; border-top: 1px solid var(--bordure); }
+  .fiche dt:first-of-type, .fiche dd:first-of-type { border-top: 0; }
+}
+.defauts { margin: 0 0 14px; padding-left: 1.2rem; font-size: 0.9rem; color: var(--texte-doux); }
+.defauts li { margin: 0.2rem 0; }
+.defauts strong { color: var(--texte); }
+.note { font-size: 0.86rem; color: var(--texte-doux); margin: 0 0 12px; }
+footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
+</style>
+</head>
+<body>
+<div class="page">
+  <p class="retour"><a href="../">← Retour aux prototypes</a> · <a href="../armes-armures/">Armes et armures →</a></p>
+
+  <header>
+    <h1>Sorts et effets 3D</h1>
+    <p class="meta">Publication du 28/12/2026 · État du mod : build 42 (référence <code>3620dabe</code>, branche <code>flux/jeu-journal</code>)</p>
+    <p class="intro">Cette page présente les <strong>4 effets 3D existants</strong> du mod (boule de feu, météore, rocher, onde de choc) : vidéos, captures et fiches de calculs. Ce ne sont pas de nouveaux sorts : ce sont les effets 3D du POC, rattachés aux attaques et pouvoirs déjà en place.</p>
+  </header>
+
+  <section class="encadre" aria-label="À lire avant">
+    <p><strong>À lire avant.</strong> Deux POC coexistent dans le mod :</p>
+    <ul>
+      <li><strong>POC GeckoLib</strong> (<code>effets-3d-pouvoirs</code>) : 4 effets (rocher, boule de feu, onde de choc, météore) en cubes GeckoLib. Le design cubique a été rejeté (O1) ; le rocher et l'onde de choc sont restés en GeckoLib.</li>
+      <li><strong>POC réaliste</strong> (<code>effets-3d-realistes</code>) : la boule de feu et le météore sont rendus par un renderer custom (maillages, langues de flamme, braises, anneau d'impact).</li>
+    </ul>
+    <p><strong>Défauts signalés dans le brief / le rapport POC :</strong> E1 (majeur) saturation additive blanc-jaune en plein jour pour la boule de feu et le météore réalistes ; E3 (mineur) traînée du météore en teintes chaudes au lieu du violet/cristal ; E4 variante azur/focalisateur non sélectionnable en jeu. Le code du build 42 contient des correctifs de phase A (<code>facteurAdditif</code>, <code>DATA_VARIANTE</code> lue par <code>Effet3dRealisteRenderer</code>, textures neutres, pipeline jour <code>effet_alpha</code>) ; leur validation en jeu (it3) est à confirmer. POC GeckoLib : O1 design cubique rejeté, O2 particules de départ plein écran en 1ʳᵉ personne, O3 explosion quasi noire face à un mur, O4 rocher sombre ; rochers sans raycast sol (calés sur <code>zone.centre.y</code>) ; variantes = teintes de particules seulement.</p>
+    <p>Les valeurs chiffrées sont celles du code et des documents existants (sources citées en fin de page, en texte). Aucune valeur n'est inventée ; quand une donnée n'existe pas, il est écrit « non chiffré à ce stade ».</p>
+  </section>
+
+  <nav aria-label="Sommaire">
+    <ul class="sommaire">
+      <li><a href="#boule-de-feu">Boule de feu</a></li>
+      <li><a href="#meteore">Météore</a></li>
+      <li><a href="#rocher">Rocher</a></li>
+      <li><a href="#onde-de-choc">Onde de choc</a></li>
+      <li><a href="#attaques">13 attaques</a></li>
+      <li><a href="#pouvoirs">16 pouvoirs</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===================== BOULE DE FEU ===================== -->
+  <section id="boule-de-feu" class="effet">
+    <h2>1. Boule de feu (réaliste)</h2>
+
+    <figure class="video-cadre">
+      <video controls preload="metadata" playsinline poster="captures/poster-boule-de-feu.png" width="1280" height="720">
+        <source src="videos/boule-de-feu.mp4" type="video/mp4">
+        Votre navigateur ne prend pas en charge la lecture vidéo.
+      </video>
+      <figcaption>Boule de feu réaliste — vol de la sphère enflammée puis impact (vidéo 1280×720).</figcaption>
+    </figure>
+
+    <h3>Captures clés</h3>
+    <div class="captures">
+      <figure>
+        <img src="captures/preview-boule-de-feu-realiste.png" alt="Preview 3D de la boule de feu réaliste : flamme et volume lisse" width="1280" height="720" loading="lazy">
+        <figcaption>Preview 3D — boule de feu réaliste en vol.<span class="fichier">captures/preview-boule-de-feu-realiste.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/preview-boule-de-feu-jour.png" alt="Preview phase A : boule de feu réaliste en plein jour, saturation additive" width="1280" height="720" loading="lazy">
+        <figcaption>Phase A — boule de feu en plein jour (saturation additive E1 signalée).<span class="fichier">captures/preview-boule-de-feu-jour.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/preview-boule-de-feu-nuit.png" alt="Preview phase A : boule de feu réaliste de nuit" width="1280" height="720" loading="lazy">
+        <figcaption>Phase A — boule de feu de nuit (rendu net et coloré).<span class="fichier">captures/preview-boule-de-feu-nuit.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/preview-boule-de-feu-focalisateur-jour.png" alt="Preview phase A : boule de feu variante focalisateur azur en plein jour" width="1280" height="720" loading="lazy">
+        <figcaption>Phase A — variante focalisateur (azur) en plein jour.<span class="fichier">captures/preview-boule-de-feu-focalisateur-jour.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/boule-de-feu-vol.png" alt="En jeu : boule de feu réaliste en vol au-dessus du port" width="1280" height="720" loading="lazy">
+        <figcaption>En jeu — boule de feu en vol.<span class="fichier">captures/boule-de-feu-vol.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/boule-de-feu-impact.png" alt="En jeu : impact de la boule de feu réaliste en plein jour" width="1280" height="720" loading="lazy">
+        <figcaption>En jeu — impact en plein jour.<span class="fichier">captures/boule-de-feu-impact.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/boule-de-feu-nuit-impact.png" alt="En jeu : impact de la boule de feu réaliste de nuit" width="1280" height="720" loading="lazy">
+        <figcaption>En jeu — impact de nuit.<span class="fichier">captures/boule-de-feu-nuit-impact.png</span></figcaption>
+      </figure>
+    </div>
+
+    <h3>Fiche effets et calculs</h3>
+    <dl class="fiche">
+      <dt>Déclencheurs</dt>
+      <dd>Attaques <code>trident_du_roi_noye</code> (« Courroux du roi noyé ») et <code>focalisateur_du_phare</code> (« Faisceau du phare ») — effet 3D <code>effet_boule_de_feu</code>.</dd>
+      <dt>Primitive</dt>
+      <dd><code>PROJECTILE_MAGIQUE</code> (les deux attaques).</dd>
+      <dt>Mana</dt>
+      <dd>35 (trident du roi noyé) · 34 (focalisateur du phare).</dd>
+      <dt>Recharge</dt>
+      <dd>20 s (trident) · 18 s (focalisateur).</dd>
+      <dt>Occupation</dt>
+      <dd>24 ticks (1,2 s) · 22 ticks (1,1 s).</dd>
+      <dt>Portée</dt>
+      <dd>24 blocs (trident) · 28 blocs (focalisateur).</dd>
+      <dt>Dégâts</dt>
+      <dd>12,0 PV à l'impact direct (les deux attaques).</dd>
+      <dt>Éclat</dt>
+      <dd>Sphère de 2,5 blocs autour de l'impact : 4,0 PV par cible secondaire, jusqu'à 4 cibles secondaires (max 5 cibles au total, 1 directe + 4 éclats). Même ralentissement que l'impact direct.</dd>
+      <dt>Ralentissement</dt>
+      <dd>20 % pendant 40 ticks (2 s).</dd>
+      <dt>Vitesse du projectile</dt>
+      <dd>1,0 bloc/tick (trident) · 1,3 bloc/tick (focalisateur) ; sous-pas : <code>ceil(vitesse / 0,25)</code> = 4 (trident) · 6 (focalisateur).</dd>
+      <dt>Effet 3D — vol</dt>
+      <dd>30 ticks (1,5 s), boucle 12 ticks, fondu entrée 3 / sortie 3 ; maillage <code>boule_vol</code> ellipsoïde 16×10 = 160 quads ; 12 langues de flamme + halo ; 14 braises ; 200 quads.</dd>
+      <dt>Effet 3D — impact</dt>
+      <dd>12 ticks (0,6 s), fondu 2 / 4 ; anneau 64 segments ; 8 langues + 3 flashs + lueur au sol ; 22 braises ; 109 quads.</dd>
+      <dt>Plafond</dt>
+      <dd>250 quads par instance d'effet.</dd>
+      <dt>Entité</dt>
+      <dd>Durée de vie 30 ticks, hitbox 1,0×1,0, animations <code>vol</code> (boucle 0,6 s) + <code>explosion</code> (0,5 s).</dd>
+      <dt>Variantes</dt>
+      <dd><code>trident</code> (défaut, bord <code>#E03612</code>, cœur <code>#F5A623</code>) · <code>focalisateur</code> (bord <code>#0A5AA8</code>, cœur <code>#1680D0</code>). La variante <code>arcaniste</code> de la boule de feu n'existe pas dans le catalogue actuel (seules <code>trident</code> et <code>focalisateur</code> sont définies) : elle est prévue en phase C, non disponible en build 42.</dd>
+      <dt>Rendu</dt>
+      <dd>Pipeline additif C1 actif (<code>tideworn:pipeline/effet_additif</code>), repli A <code>entityTranslucentEmissive</code>.</dd>
+    </dl>
+
+    <h3>Défauts signalés (brief / rapport POC)</h3>
+    <ul class="defauts">
+      <li><strong>E1 (majeur)</strong> : en plein jour, l'additif sature les flammes en blanc-jaune (bords et cœur peu lisibles) ; rendu net et coloré de nuit. Correctif phase A dans le code (<code>facteurAdditif</code>, pipeline jour <code>effet_alpha</code>), à confirmer en jeu.</li>
+      <li><strong>E4</strong> : la variante azur/focalisateur n'était pas sélectionnable en jeu (seule la variante par défaut l'était). Correctif phase A dans le code (<code>DATA_VARIANTE</code> lue par <code>Effet3dRealisteRenderer</code>), à confirmer en jeu.</li>
+    </ul>
+
+    <h3>POC GeckoLib (version antérieure)</h3>
+    <figure class="video-cadre">
+      <video controls preload="metadata" playsinline poster="captures/boule-de-feu-geckolib-impact.png" width="1280" height="720">
+        <source src="videos/boule-de-feu-geckolib.mp4" type="video/mp4">
+        Votre navigateur ne prend pas en charge la lecture vidéo.
+      </video>
+      <figcaption>Boule de feu GeckoLib (POC) — version cubique antérieure (vidéo 1280×720).</figcaption>
+    </figure>
+    <div class="captures">
+      <figure>
+        <img src="captures/boule-de-feu-geckolib-impact.png" alt="En jeu : impact de la boule de feu GeckoLib (POC)" width="1280" height="720" loading="lazy">
+        <figcaption>En jeu — impact de la boule de feu GeckoLib (POC).<span class="fichier">captures/boule-de-feu-geckolib-impact.png</span></figcaption>
+      </figure>
+    </div>
+    <p class="note">Limites du POC GeckoLib : O1 design cubique rejeté, O2 particules de départ plein écran en 1ʳᵉ personne, O3 explosion quasi noire face à un mur. Variantes = teintes de particules seulement.</p>
+  </section>
+
+  <!-- ===================== MÉTÉORE ===================== -->
+  <section id="meteore" class="effet">
+    <h2>2. Météore (réaliste)</h2>
+
+    <figure class="video-cadre">
+      <video controls preload="metadata" playsinline poster="captures/poster-meteore.png" width="1280" height="720">
+        <source src="videos/meteore.mp4" type="video/mp4">
+        Votre navigateur ne prend pas en charge la lecture vidéo.
+      </video>
+      <figcaption>Météore réaliste — chute de la roche, traînée de flamme puis impact (vidéo 1280×720).</figcaption>
+    </figure>
+
+    <h3>Captures clés</h3>
+    <div class="captures">
+      <figure>
+        <img src="captures/preview-meteore-realiste.png" alt="Preview 3D du météore réaliste : roche lisse et traînée de flamme" width="1280" height="720" loading="lazy">
+        <figcaption>Preview 3D — météore réaliste pendant la chute.<span class="fichier">captures/preview-meteore-realiste.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/preview-meteore-jour.png" alt="Preview phase A : météore réaliste en plein jour" width="1280" height="720" loading="lazy">
+        <figcaption>Phase A — météore en plein jour.<span class="fichier">captures/preview-meteore-jour.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/preview-meteore-nuit.png" alt="Preview phase A : météore réaliste de nuit" width="1280" height="720" loading="lazy">
+        <figcaption>Phase A — météore de nuit.<span class="fichier">captures/preview-meteore-nuit.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/meteore-chute.png" alt="En jeu : météore réaliste pendant la chute" width="1280" height="720" loading="lazy">
+        <figcaption>En jeu — météore pendant la chute.<span class="fichier">captures/meteore-chute.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/meteore-impact.png" alt="En jeu : impact du météore réaliste en plein jour" width="1280" height="720" loading="lazy">
+        <figcaption>En jeu — impact en plein jour.<span class="fichier">captures/meteore-impact.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/meteore-nuit-impact.png" alt="En jeu : impact du météore réaliste de nuit" width="1280" height="720" loading="lazy">
+        <figcaption>En jeu — impact de nuit.<span class="fichier">captures/meteore-nuit-impact.png</span></figcaption>
+      </figure>
+    </div>
+
+    <h3>Fiche effets et calculs</h3>
+    <dl class="fiche">
+      <dt>Déclencheur</dt>
+      <dd>Pouvoir <code>meteore_arcanique</code> (« Météore arcanique », classe Arcaniste, slot 3, nœud <code>arcaniste_r4</code>) — effet 3D <code>effet_meteore</code>.</dd>
+      <dt>Primitive</dt>
+      <dd><code>DEGATS_ZONE</code>.</dd>
+      <dt>Mana</dt>
+      <dd>32.</dd>
+      <dt>Recharge</dt>
+      <dd>26 s.</dd>
+      <dt>Occupation</dt>
+      <dd>24 ticks (1,2 s).</dd>
+      <dt>Portée</dt>
+      <dd>20 blocs (repli 8 blocs).</dd>
+      <dt>Rayon / zone</dt>
+      <dd>4,5 blocs.</dd>
+      <dt>Impact</dt>
+      <dd>20 ticks (1,0 s) : l'effet 3D est spawné au point visé au lancement ; les dégâts sont appliqués à <code>impactTick</code> 20 dans une sphère de 4,5 blocs autour du point visé.</dd>
+      <dt>Dégâts</dt>
+      <dd>14,0 PV.</dd>
+      <dt>Recul</dt>
+      <dd>0,8.</dd>
+      <dt>Cibles</dt>
+      <dd>6 max.</dd>
+      <dt>Effet 3D — durée</dt>
+      <dd>28 ticks (1,4 s) ; chute 22 ticks, hauteur de chute 2,25 blocs.</dd>
+      <dt>Effet 3D — roche</dt>
+      <dd>Maillage <code>roche_meteore</code> : sphère bruitée 18×10 = 180 quads ; 55 grès / 125 ardoise.</dd>
+      <dt>Effet 3D — traînée</dt>
+      <dd>12 langues + halo.</dd>
+      <dt>Effet 3D — impact</dt>
+      <dd>Ticks 22..28 : flash + anneau au sol (échelle 0,55 → 1,65) + 4 langues en gerbe ; 12 + 18 braises ; 248 quads.</dd>
+      <dt>Plafond</dt>
+      <dd>250 quads par instance d'effet.</dd>
+      <dt>Entité</dt>
+      <dd>Durée de vie 28 ticks, hitbox 1,2×1,2, animation <code>action</code> 1,1 s.</dd>
+      <dt>Variante</dt>
+      <dd><code>arcaniste</code> (bord <code>#5B3FE0</code>, cœur <code>#7E66FF</code>).</dd>
+    </dl>
+
+    <h3>Défauts signalés (brief / rapport POC)</h3>
+    <ul class="defauts">
+      <li><strong>E1 (majeur)</strong> : saturation additive blanc-jaune en plein jour. Correctif phase A dans le code (<code>facteurAdditif</code>, pipeline jour <code>effet_alpha</code>), à confirmer en jeu.</li>
+      <li><strong>E3 (mineur)</strong> : traînée du météore en teintes chaudes orange/blanc au lieu du violet/cristal attendu. Correctif phase A dans le code (textures neutres), à confirmer en jeu.</li>
+    </ul>
+
+    <h3>POC GeckoLib (version antérieure)</h3>
+    <figure class="video-cadre">
+      <video controls preload="metadata" playsinline poster="captures/poster-meteore-geckolib.png" width="1280" height="720">
+        <source src="videos/meteore-geckolib.mp4" type="video/mp4">
+        Votre navigateur ne prend pas en charge la lecture vidéo.
+      </video>
+      <figcaption>Météore GeckoLib (POC) — version cubique antérieure (vidéo 1280×720).</figcaption>
+    </figure>
+    <p class="note">Limites du POC GeckoLib : O1 design cubique rejeté, O2 particules de départ plein écran en 1ʳᵉ personne, O3 explosion quasi noire face à un mur.</p>
+  </section>
+
+  <!-- ===================== ROCHER ===================== -->
+  <section id="rocher" class="effet">
+    <h2>3. Rocher (GeckoLib)</h2>
+
+    <figure class="video-cadre">
+      <video controls preload="metadata" playsinline poster="captures/poster-rocher.png" width="1280" height="720">
+        <source src="videos/rocher.mp4" type="video/mp4">
+        Votre navigateur ne prend pas en charge la lecture vidéo.
+      </video>
+      <figcaption>Rocher GeckoLib — chute, impact et éclats (vidéo 1280×720).</figcaption>
+    </figure>
+
+    <h3>Captures clés</h3>
+    <div class="captures">
+      <figure>
+        <img src="captures/preview-rocher.png" alt="Preview 3D du rocher GeckoLib : bloc de pierre cubique" width="1280" height="720" loading="lazy">
+        <figcaption>Preview 3D — rocher GeckoLib.<span class="fichier">captures/preview-rocher.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/rocher-impact.png" alt="En jeu : rocher GeckoLib à l'impact" width="1280" height="720" loading="lazy">
+        <figcaption>En jeu — rocher à l'impact.<span class="fichier">captures/rocher-impact.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/rocher-eclats.png" alt="En jeu : rocher GeckoLib qui éclate en éclats" width="1280" height="720" loading="lazy">
+        <figcaption>En jeu — rocher qui éclate en éclats.<span class="fichier">captures/rocher-eclats.png</span></figcaption>
+      </figure>
+    </div>
+
+    <h3>Fiche effets et calculs</h3>
+    <dl class="fiche">
+      <dt>Déclencheur</dt>
+      <dd>Attaque <code>baton_maree_noire</code> (« Marée noire », bâton de la marée noire) — effet 3D <code>effet_rocher</code>.</dd>
+      <dt>Primitive</dt>
+      <dd><code>ZONE_AU_SOL</code>.</dd>
+      <dt>Mana</dt>
+      <dd>42.</dd>
+      <dt>Recharge</dt>
+      <dd>23 s.</dd>
+      <dt>Occupation</dt>
+      <dd>80 ticks (4,0 s).</dd>
+      <dt>Rayon / zone</dt>
+      <dd>Rayon d'attaque 5 blocs ; rayon de la zone au sol 4,5 blocs.</dd>
+      <dt>Impulsions</dt>
+      <dd>4 impulsions toutes les 20 ticks sur 80 ticks (la première est immédiate).</dd>
+      <dt>Dégâts</dt>
+      <dd>3,0 PV par impulsion.</dd>
+      <dt>Ralentissement</dt>
+      <dd>35 % pendant 25 ticks par impulsion.</dd>
+      <dt>Cibles</dt>
+      <dd>8 max.</dd>
+      <dt>Délai</dt>
+      <dd>20 ticks.</dd>
+      <dt>Rochers</dt>
+      <dd>1 à 3 rochers par impulsion : <code>nombreRochers(phase) = 1 + phase % 3</code>, répartis dans le rayon (<code>FRACTION_RAYON_MAX = 0,68</code>).</dd>
+      <dt>Effet 3D</dt>
+      <dd>GeckoLib : animation <code>action</code> 1,3 s, durée de vie 30 ticks, hitbox 1,2×1,2.</dd>
+      <dt>Dégâts propres à l'effet 3D</dt>
+      <dd>Non chiffré à ce stade : l'effet 3D est purement visuel, les dégâts sont ceux de l'attaque (3,0 PV par impulsion).</dd>
+    </dl>
+
+    <h3>Défauts connus</h3>
+    <ul class="defauts">
+      <li><strong>O1</strong> : design GeckoLib cubique rejeté par l'utilisateur (pivot 2026-12-22).</li>
+      <li><strong>O4</strong> : rocher sombre.</li>
+      <li>Rochers sans raycast sol (calés sur <code>zone.centre.y</code>).</li>
+      <li>Variantes = teintes de particules seulement.</li>
+    </ul>
+  </section>
+
+  <!-- ===================== ONDE DE CHOC ===================== -->
+  <section id="onde-de-choc" class="effet">
+    <h2>4. Onde de choc (GeckoLib)</h2>
+
+    <figure class="video-cadre">
+      <video controls preload="metadata" playsinline poster="captures/poster-onde-de-choc.png" width="1280" height="720">
+        <source src="videos/onde-de-choc.mp4" type="video/mp4">
+        Votre navigateur ne prend pas en charge la lecture vidéo.
+      </video>
+      <figcaption>Onde de choc GeckoLib — expansion de l'anneau au sol (vidéo 1280×720).</figcaption>
+    </figure>
+
+    <h3>Captures clés</h3>
+    <div class="captures">
+      <figure>
+        <img src="captures/preview-onde-de-choc.png" alt="Preview 3D de l'onde de choc GeckoLib : anneau annulaire" width="1280" height="720" loading="lazy">
+        <figcaption>Preview 3D — onde de choc GeckoLib.<span class="fichier">captures/preview-onde-de-choc.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/onde-de-choc-expansion.png" alt="En jeu : onde de choc GeckoLib en cours d'expansion" width="1280" height="720" loading="lazy">
+        <figcaption>En jeu — onde de choc en cours d'expansion.<span class="fichier">captures/onde-de-choc-expansion.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="captures/onde-de-choc-expansion-max.png" alt="En jeu : onde de choc GeckoLib à son expansion maximale" width="1280" height="720" loading="lazy">
+        <figcaption>En jeu — expansion maximale.<span class="fichier">captures/onde-de-choc-expansion-max.png</span></figcaption>
+      </figure>
+    </div>
+
+    <h3>Fiche effets et calculs</h3>
+    <dl class="fiche">
+      <dt>Déclencheurs</dt>
+      <dd>Attaques <code>masse_des_abysses</code> (« Tremblement des abysses ») et <code>relique_du_roi_noye</code> (« Colère du roi noyé ») — effet 3D <code>effet_onde_de_choc</code>.</dd>
+      <dt>Primitive</dt>
+      <dd><code>ONDE_DE_CHOC</code> (les deux attaques).</dd>
+      <dt>Mana</dt>
+      <dd>32 (masse des abysses) · 40 (relique du roi noyé).</dd>
+      <dt>Recharge</dt>
+      <dd>18 s · 24 s.</dd>
+      <dt>Occupation</dt>
+      <dd>12 ticks (0,6 s) · 8 ticks (0,4 s).</dd>
+      <dt>Rayon / zone</dt>
+      <dd>Sphère de rayon 5 blocs (masse) · 6 blocs (relique), ligne de vue requise.</dd>
+      <dt>Dégâts</dt>
+      <dd>16,0 PV (masse) · 14,0 PV (relique).</dd>
+      <dt>Recul</dt>
+      <dd>1,2 (masse) · 1,1 (relique).</dd>
+      <dt>Ralentissement</dt>
+      <dd>25 % pendant 30 ticks (masse) · 30 % pendant 40 ticks (relique).</dd>
+      <dt>Cibles</dt>
+      <dd>8 max.</dd>
+      <dt>Délai</dt>
+      <dd>7 ticks (masse) · 4 ticks (relique).</dd>
+      <dt>Effet 3D</dt>
+      <dd>GeckoLib : animation <code>onde</code> 0,8 s, durée de vie 20 ticks, hitbox 2,4×0,8.</dd>
+      <dt>Dégâts propres à l'effet 3D</dt>
+      <dd>Non chiffré à ce stade : l'effet 3D est purement visuel, les dégâts sont ceux de l'attaque.</dd>
+    </dl>
+
+    <h3>Défauts connus</h3>
+    <ul class="defauts">
+      <li><strong>O1</strong> : design GeckoLib cubique rejeté par l'utilisateur (pivot 2026-12-22).</li>
+      <li><strong>O3</strong> : explosion quasi noire face à un mur.</li>
+    </ul>
+  </section>
+
+  <!-- ===================== 13 ATTAQUES ===================== -->
+  <section id="attaques">
+    <h2>5. Les 13 attaques (valeurs réelles)</h2>
+    <p class="note">Valeurs lues dans <code>AttaqueCatalogue.java</code> et <code>AttaqueEngine.java</code>. « Occupation » = durée pendant laquelle le lanceur est occupé (ticks) ; « Délai » = délai avant application (ticks) ; « Ralent. » = pourcentage / durée en ticks. Les 13 attaques couvrent les 10 armes et 3 items animés.</p>
+    <div class="tableau">
+      <table>
+        <thead>
+          <tr>
+            <th>Arme / item</th>
+            <th>Attaque</th>
+            <th>Primitive</th>
+            <th class="num">Mana</th>
+            <th class="num">Recharge (s)</th>
+            <th class="num">Occup. (t)</th>
+            <th class="num">Portée (blocs)</th>
+            <th class="num">Rayon (blocs)</th>
+            <th class="num">Dégâts (PV)</th>
+            <th class="num">Recul</th>
+            <th>Ralent.</th>
+            <th class="num">Cibles max</th>
+            <th class="num">Délai (t)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Couteau de quai</td><td>Bond du quai</td><td>RUEE</td><td class="num">10</td><td class="num">5</td><td class="num">4</td><td class="num">5</td><td class="num">2</td><td class="num">5,0</td><td class="num">0,2</td><td>—</td><td class="num">1</td><td class="num">0</td></tr>
+          <tr><td>Épée d'écume</td><td>Écume tranchante</td><td>ECUME</td><td class="num">14</td><td class="num">7</td><td class="num">1</td><td class="num">4</td><td class="num">0</td><td class="num">8,0</td><td class="num">0,3</td><td>20 % / 40 t</td><td class="num">4</td><td class="num">0</td></tr>
+          <tr><td>Hache des quais</td><td>Tourbillon des quais</td><td>TOURNOYANT</td><td class="num">18</td><td class="num">10</td><td class="num">48</td><td class="num">0</td><td class="num">4</td><td class="num">11,0</td><td class="num">0,5</td><td>—</td><td class="num">6</td><td class="num">8</td></tr>
+          <tr><td>Bâton du veilleur</td><td>Lueur du veilleur</td><td>SOIN</td><td class="num">22</td><td class="num">12</td><td class="num">1</td><td class="num">0</td><td class="num">4</td><td class="num">0 (soin 4,0)</td><td class="num">0</td><td>—</td><td class="num">3</td><td class="num">0</td></tr>
+          <tr><td>Arc des brumes</td><td>Volée des brumes</td><td>VOLEE</td><td class="num">24</td><td class="num">14</td><td class="num">1</td><td class="num">16</td><td class="num">0</td><td class="num">4,0</td><td class="num">0</td><td>—</td><td class="num">5</td><td class="num">0</td></tr>
+          <tr><td>Harpon des épaves</td><td>Trait des épaves</td><td>TRACTION</td><td class="num">26</td><td class="num">15</td><td class="num">1</td><td class="num">12</td><td class="num">0</td><td class="num">9,0</td><td class="num">0</td><td>20 % / 40 t</td><td class="num">1</td><td class="num">0</td></tr>
+          <tr><td>Masse des abysses</td><td>Tremblement des abysses</td><td>ONDE_DE_CHOC</td><td class="num">32</td><td class="num">18</td><td class="num">12</td><td class="num">0</td><td class="num">5</td><td class="num">16,0</td><td class="num">1,2</td><td>25 % / 30 t</td><td class="num">8</td><td class="num">7</td></tr>
+          <tr><td>Trident du roi noyé</td><td>Courroux du roi noyé</td><td>PROJECTILE_MAGIQUE</td><td class="num">35</td><td class="num">20</td><td class="num">24</td><td class="num">24</td><td class="num">0</td><td class="num">12,0</td><td class="num">0</td><td>20 % / 40 t</td><td class="num">5</td><td class="num">0</td></tr>
+          <tr><td>Bâton de la marée noire</td><td>Marée noire</td><td>ZONE_AU_SOL</td><td class="num">42</td><td class="num">23</td><td class="num">80</td><td class="num">0</td><td class="num">5</td><td class="num">3,0</td><td class="num">0</td><td>35 % / 25 t</td><td class="num">8</td><td class="num">20</td></tr>
+          <tr><td>Lame du port englouti</td><td>Faille du port englouti</td><td>DEGATS_ZONE</td><td class="num">45</td><td class="num">25</td><td class="num">1</td><td class="num">7</td><td class="num">0</td><td class="num">14,0</td><td class="num">0,6</td><td>—</td><td class="num">6</td><td class="num">0</td></tr>
+          <tr><td>Orbe des marées</td><td>Bénédiction des marées</td><td>BENEDICTION</td><td class="num">26</td><td class="num">16</td><td class="num">1</td><td class="num">0</td><td class="num">8</td><td class="num">0 (soin 4,0)</td><td class="num">0</td><td>—</td><td class="num">4</td><td class="num">0</td></tr>
+          <tr><td>Focalisateur du phare</td><td>Faisceau du phare</td><td>PROJECTILE_MAGIQUE</td><td class="num">34</td><td class="num">18</td><td class="num">22</td><td class="num">28</td><td class="num">0</td><td class="num">12,0</td><td class="num">0</td><td>20 % / 40 t</td><td class="num">5</td><td class="num">0</td></tr>
+          <tr><td>Relique du roi noyé</td><td>Colère du roi noyé</td><td>ONDE_DE_CHOC</td><td class="num">40</td><td class="num">24</td><td class="num">8</td><td class="num">0</td><td class="num">6</td><td class="num">14,0</td><td class="num">1,1</td><td>30 % / 40 t</td><td class="num">8</td><td class="num">4</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Notes : l'arc des brumes exige Furtivité + clic droit. Les attaques de soin (bâton du veilleur, orbe des marées) ont un support d'alliés (<code>support = true</code>). Constantes <code>AttaqueEngine</code> : <code>RAYON_HACHE</code> 3,5 ; <code>RAYON_MAREE_NOIRE</code> 4,5 ; <code>VITESSE_TRIDENT</code> 1,0 ; <code>VITESSE_FOCALISATEUR</code> 1,3 ; <code>PAS_PROJECTILE</code> 0,25 ; <code>RAYON_ECLAT_PROJECTILE</code> 2,5 ; <code>DEGATS_ECLAT_PROJECTILE</code> 4,0 ; <code>INTERVALLE_ZONE</code> 20 ; <code>IMPULSIONS_ZONE</code> 4 ; <code>DUREE_ZONE_TICKS</code> 80 ; <code>DISTANCE_RUEE</code> 5,0 ; <code>RAYON_RUEE</code> 1,5 ; <code>PAS_RUEE</code> 4 ; <code>DUREE_RESISTANCE_BENEDICTION</code> 100 ; <code>RETOMBEE_ECUME_TICKS</code> 6.</p>
+  </section>
+
+  <!-- ===================== 16 POUVOIRS ===================== -->
+  <section id="pouvoirs">
+    <h2>6. Les 16 pouvoirs de classe (valeurs réelles)</h2>
+    <p class="note">Valeurs lues dans <code>classes.json</code> (4 classes × 4 pouvoirs). Plafonds <code>PowerRules</code> : impulsion de zone ≤ 4 PV, soin ≤ 5 PV, recul ≤ 1,0, ralentissement ≤ 30 %, cibles ≤ 8, portée ≤ 24, rayon ≤ 12, recharge plancher 4 s.</p>
+    <div class="tableau">
+      <table>
+        <thead>
+          <tr>
+            <th>Classe</th>
+            <th>Pouvoir</th>
+            <th>Primitive</th>
+            <th class="num">Mana</th>
+            <th class="num">Recharge (s)</th>
+            <th class="num">Occup. (t)</th>
+            <th class="num">Portée (blocs)</th>
+            <th class="num">Rayon (blocs)</th>
+            <th class="num">Durée (t)</th>
+            <th class="num">Impact (t)</th>
+            <th class="num">Dégâts (PV)</th>
+            <th class="num">Soin (PV)</th>
+            <th class="num">Recul</th>
+            <th class="num">Ralent.</th>
+            <th class="num">Cibles max</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Guerrier des quais</td><td>Frappe du quai</td><td>DEGATS_ZONE</td><td class="num">12</td><td class="num">6</td><td class="num">8</td><td class="num">3,0</td><td class="num">3,0</td><td class="num">0</td><td class="num">6</td><td class="num">7,0</td><td class="num">0</td><td class="num">0,6</td><td class="num">0</td><td class="num">4</td></tr>
+          <tr><td>Guerrier des quais</td><td>Cri du contremaître</td><td>ONDE_DE_CHOC</td><td class="num">16</td><td class="num">14</td><td class="num">12</td><td class="num">5,0</td><td class="num">5,0</td><td class="num">0</td><td class="num">8</td><td class="num">5,0</td><td class="num">0</td><td class="num">0,9</td><td class="num">0,25</td><td class="num">6</td></tr>
+          <tr><td>Guerrier des quais</td><td>Mur de boucliers</td><td>BENEDICTION</td><td class="num">20</td><td class="num">18</td><td class="num">10</td><td class="num">4,0</td><td class="num">4,0</td><td class="num">0</td><td class="num">8</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td></tr>
+          <tr><td>Guerrier des quais</td><td>Charge du bélier</td><td>RUEE</td><td class="num">24</td><td class="num">22</td><td class="num">15</td><td class="num">6,0</td><td class="num">1,2</td><td class="num">0</td><td class="num">12</td><td class="num">13,0</td><td class="num">0</td><td class="num">1,0</td><td class="num">0,20</td><td class="num">1</td></tr>
+          <tr><td>Arcaniste</td><td>Trait arcanique</td><td>PROJECTILE_MAGIQUE</td><td class="num">14</td><td class="num">5</td><td class="num">8</td><td class="num">22,0</td><td class="num">1,5</td><td class="num">0</td><td class="num">5</td><td class="num">7,0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">3</td></tr>
+          <tr><td>Arcaniste</td><td>Éclat arcanique</td><td>ZONE_AU_SOL</td><td class="num">20</td><td class="num">10</td><td class="num">20</td><td class="num">16,0</td><td class="num">3,5</td><td class="num">60</td><td class="num">10</td><td class="num">2,5</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">5</td></tr>
+          <tr><td>Arcaniste</td><td>Bouclier arcanique</td><td>BENEDICTION</td><td class="num">22</td><td class="num">20</td><td class="num">6</td><td class="num">0</td><td class="num">1,4</td><td class="num">0</td><td class="num">6</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td></tr>
+          <tr><td>Arcaniste</td><td>Météore arcanique</td><td>DEGATS_ZONE</td><td class="num">32</td><td class="num">26</td><td class="num">24</td><td class="num">20,0</td><td class="num">4,5</td><td class="num">0</td><td class="num">20</td><td class="num">14,0</td><td class="num">0</td><td class="num">0,8</td><td class="num">0</td><td class="num">6</td></tr>
+          <tr><td>Mage des marées</td><td>Vague de marée</td><td>ECUME</td><td class="num">16</td><td class="num">8</td><td class="num">12</td><td class="num">6,0</td><td class="num">6,0</td><td class="num">0</td><td class="num">8</td><td class="num">6,0</td><td class="num">0</td><td class="num">0,5</td><td class="num">0,25</td><td class="num">5</td></tr>
+          <tr><td>Mage des marées</td><td>Source de lumière</td><td>BENEDICTION</td><td class="num">20</td><td class="num">14</td><td class="num">12</td><td class="num">5,0</td><td class="num">5,0</td><td class="num">0</td><td class="num">10</td><td class="num">0</td><td class="num">4,0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td></tr>
+          <tr><td>Mage des marées</td><td>Chaîne d'éclairs</td><td>VOLEE</td><td class="num">24</td><td class="num">18</td><td class="num">16</td><td class="num">14,0</td><td class="num">0</td><td class="num">0</td><td class="num">10</td><td class="num">6,0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">3</td></tr>
+          <tr><td>Mage des marées</td><td>Colonne des marées</td><td>ZONE_AU_SOL</td><td class="num">30</td><td class="num">24</td><td class="num">22</td><td class="num">18,0</td><td class="num">4,5</td><td class="num">80</td><td class="num">15</td><td class="num">3,0</td><td class="num">0</td><td class="num">0</td><td class="num">0,30</td><td class="num">6</td></tr>
+          <tr><td>Rôdeur des brumes</td><td>Trait des brumes</td><td>VOLEE</td><td class="num">12</td><td class="num">6</td><td class="num">7</td><td class="num">18,0</td><td class="num">0</td><td class="num">0</td><td class="num">4</td><td class="num">7,0</td><td class="num">0</td><td class="num">0</td><td class="num">0,20</td><td class="num">1</td></tr>
+          <tr><td>Rôdeur des brumes</td><td>Pas de brume</td><td>RUEE</td><td class="num">14</td><td class="num">12</td><td class="num">6</td><td class="num">5,0</td><td class="num">0,8</td><td class="num">0</td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td></tr>
+          <tr><td>Rôdeur des brumes</td><td>Piège de brume</td><td>ZONE_AU_SOL</td><td class="num">22</td><td class="num">18</td><td class="num">10</td><td class="num">8,0</td><td class="num">3,0</td><td class="num">100</td><td class="num">8</td><td class="num">2,0</td><td class="num">0</td><td class="num">0</td><td class="num">0,30</td><td class="num">6</td></tr>
+          <tr><td>Rôdeur des brumes</td><td>Pluie de flèches</td><td>DEGATS_ZONE</td><td class="num">28</td><td class="num">22</td><td class="num">34</td><td class="num">16,0</td><td class="num">4,0</td><td class="num">0</td><td class="num">12</td><td class="num">3,5</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">6</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================== SOURCES ===================== -->
+  <section id="sources">
+    <h2>7. Sources des valeurs</h2>
+    <ul class="defauts">
+      <li><code>mod/src/main/java/dev/tideworn/items/attaque/AttaqueCatalogue.java</code> — 13 attaques (mana, recharge, occupation, rayon, portée, angle, dégâts, soin, recul, ralentissement, durée, cibles, support, délai).</li>
+      <li><code>mod/src/main/java/dev/tideworn/items/attaque/AttaqueEngine.java</code> — constantes de calcul (rayons, vitesses, sous-pas, éclat, zone, ruée, bénédiction).</li>
+      <li><code>mod/src/main/resources/data/tideworn/classes/classes.json</code> — 16 pouvoirs (4 classes × 4).</li>
+      <li><code>mod/src/main/java/dev/tideworn/classes/power/PowerRules.java</code> — plafonds de validation.</li>
+      <li><code>mod/src/main/java/dev/tideworn/effets/Effet3dCatalogue.java</code>, <code>Effet3dLayout.java</code>, <code>Effet3dService.java</code> — déclencheurs, durées, hitbox, rochers.</li>
+      <li><code>mod/src/main/java/dev/tideworn/effets/realistes/Effet3dRealisteCatalogue.java</code> — stades, variantes, maillages, quads.</li>
+      <li><code>docs/technique/effets-3d-pouvoirs.md</code>, <code>docs/technique/effets-3d-realistes.md</code> — paramètres des effets.</li>
+      <li><code>docs/rapports/effets-3d-pouvoirs.md</code>, <code>docs/rapports/effets-3d-realistes.md</code> — limites O1–O4, défauts E1/E3/E4.</li>
+      <li><code>docs/plans/effets-3d-generalises.md</code> — journal phase A (E1/E3/E4, itérations).</li>
+      <li><code>mod/src/main/resources/assets/tideworn/lang/fr_fr.json</code> — noms et descriptions des attaques et pouvoirs.</li>
+    </ul>
+    <p class="note">Le rapport de test en jeu <code>docs/rapports/effets-3d-generalises-phase-a-test-en-jeu.md</code> n'est pas présent dans ce dépôt de travail ; les défauts jour/nuit sont donc sourcés depuis le brief et le plan <code>effets-3d-generalises</code>.</p>
+  </section>
+
+  <footer>
+    <p><a href="../">← Retour aux prototypes</a> · <a href="../armes-armures/">Armes et armures →</a></p>
+    <p>Tideworn — galerie statique (v1, 28/12/2026). Aucun script, aucune ressource externe.</p>
+  </footer>
+</div>
+</body>
+</html>
