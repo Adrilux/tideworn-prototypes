@@ -403,7 +403,9 @@
     var total = model.pages.length;
     var next = Math.max(0, Math.min(total - 1, target));
     var p = model.pnj;
-    tw.emitAction('dialogue.next', { pnjId: p ? p.id : null, page: next });
+    /* Le bridge réserve le champ « page » (page courante) : la cible de pagination voyage dans
+       « targetPage » (0-based) pour ne pas être écrasée. */
+    tw.emitAction('dialogue.next', { pnjId: p ? p.id : null, targetPage: next });
     if (tw.isDemo && tw.isDemo()) {
       model.page = next;
       renderAll();
@@ -426,7 +428,9 @@
     var menu = menuInfo(p);
     if (!menu || !p || !p.menu) return;
     tw.emitAction(menu.action, { pnjId: p.id, menuId: p.menu.id });
-    if (tw.hasHost && tw.hasHost()) {
+    /* Avec hôte, la navigation est pilotée par le serveur (menu_open → écran WebGUI) :
+       aucune navigation file:// locale (pages inlinées, chemin absent). */
+    if (!(tw.hasHost && tw.hasHost())) {
       if (menu.kind === 'marchand') {
         window.location.assign(relativeHref('../marchand/index.html', 'menu', p.menu.id));
       } else {
@@ -437,6 +441,7 @@
 
   function navigateFromBridge(detail) {
     if (!detail || !detail.page) return;
+    if (tw.hasHost && tw.hasHost()) return;
     var p = model.pnj;
     if (detail.page === 'marchand') {
       var menuId = detail.menu || (p && p.menu ? p.menu.id : '');
