@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tideworn — Inventaire · Écran E</title>
+  <title>Tideworn — Inventaire · Le Cabinet de Curiosités</title>
   <link rel="stylesheet" href="../shared/theme.css">
   <link rel="stylesheet" href="../shared/components.css">
   <link rel="stylesheet" href="inventaire.css">
@@ -12,146 +12,178 @@
   <script src="../shared/bridge.js"></script>
   <script src="inventaire.js" defer></script>
 </head>
-<body data-page="inventaire" style="--accent:#9BE4FF">
-
-  <a class="skip-link" href="#contenu">Aller au contenu</a>
-
-  <div class="app inv-app">
-
-    <header class="topbar">
-      <a class="brand" href="../e1-menu/" data-screen="MAIN" aria-label="Tideworn — Menu">
-        <span class="brand-emblem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wave"/></svg></span>
-        <span class="brand-text">
-          <span class="brand-name">TIDEWORN</span>
-          <span class="brand-sub">Port des Marées</span>
-        </span>
-      </a>
-      <nav class="topnav" aria-label="Navigation principale">
-        <a class="topnav-item" href="../e1-menu/" data-screen="MAIN"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><span class="nav-label">Menu</span></a>
-        <a class="topnav-item" href="../e2-personnage/" data-screen="CHARACTER"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-perso"/></svg><span class="nav-label">Personnage</span></a>
-        <a class="topnav-item" href="../e3-competences/" data-screen="SKILLS"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-comp"/></svg><span class="nav-label">Compétences</span></a>
-        <a class="topnav-item" href="../e4-argent/" data-screen="ECONOMY"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-argent"/></svg><span class="nav-label">Argent</span></a>
-        <a class="topnav-item" href="../e5-quetes/" data-screen="QUESTS"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-quete"/></svg><span class="nav-label">Quêtes</span></a>
-        <a class="topnav-item" href="../e6-equipement/" data-screen="GEAR"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-equip"/></svg><span class="nav-label">Équipement</span></a>
-        <a class="topnav-item" href="../e7-reglages/" data-screen="OPTIONS"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-reglages"/></svg><span class="nav-label">Réglages</span></a>
-        <a class="topnav-item" href="../e8-coffres/" data-screen="LOOTBOXES"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffre"/></svg><span class="nav-label">Coffres</span></a>
-        <a class="topnav-item est-actif" href="../inventaire/" data-screen="INVENTORY" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inventaire"/></svg><span class="nav-label">Inventaire</span></a>
-      </nav>
-      <div class="player-chip" aria-label="Profil du joueur">
-        <span class="avatar" id="chip-initial" aria-hidden="true">P</span>
-        <span class="who"><b id="chip-name">Player528</b><span id="chip-level">Niveau 24</span></span>
-        <span class="pill-coin" title="Pièces"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coin"/></svg><b id="chip-coins">12 850</b></span>
-        <span class="pill-wornium" title="Wornium"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wornium"/></svg><b id="chip-wornium">180</b></span>
+<body data-page="inventaire">
+<div class="bureau">
+  <div class="ecran">
+    <header class="entete">
+      <div class="entete-titres">
+        <p class="sur-titre">Le Journal du Veilleur · Hors journal</p>
+        <h1 class="titre-ecran">Inventaire</h1>
+        <p class="sous-titre">Le Cabinet de Curiosités — objets possédés : sac et équipement</p>
+      </div>
+      <div class="entete-cote">
+        <p class="compteur" aria-label="Occupation du sac"><strong id="compteur-nb">0</strong> <span aria-hidden="true">/</span> 27 <span class="compteur-mot">emplacements</span></p>
+        <p class="touches" aria-label="Rappel des touches">
+          <span class="touche-groupe"><kbd>E</kbd> Inventaire</span>
+          <span class="touche-sep" aria-hidden="true"></span>
+          <span class="touche-groupe"><kbd>Échap</kbd> Fermer</span>
+          <span class="touche-sep" aria-hidden="true"></span>
+          <span class="touche-groupe"><kbd>M</kbd> Carte</span>
+        </p>
       </div>
     </header>
+    <div class="filet-or" aria-hidden="true"></div>
 
-    <main id="contenu" class="contenu inv-main" tabindex="-1">
-
-      <div id="inv-corps" class="stack inv-corps">
-
-        <header class="page-head">
-          <span class="page-head-icone"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inventaire"/></svg></span>
-          <p class="sur-titre">Inventaire · Écran E</p>
-          <h1 class="titre-ecran" id="inv-titre">Inventaire</h1>
-          <p class="sous-titre" id="inv-sous-titre">Sac de Player528 — 45 emplacements, filtres par type et recherche locale.</p>
-          <span class="liseret-accent"></span>
+    <main class="plateau">
+      <!-- GAUCHE : Statistiques -->
+      <aside class="boite boite-stats" aria-label="Statistiques">
+        <header class="boite-tete">
+          <h2>Statistiques</h2>
+          <span class="ornement" aria-hidden="true">◆</span>
         </header>
-
-        <div class="page-grid page-grid-large inv-layout">
-
-          <section class="panel glass ornate inv-sac" aria-labelledby="inv-sac-titre">
-            <div class="panel-head">
-              <h2 class="panel-title" id="inv-sac-titre">Sac</h2>
-              <div class="inv-head-meta">
-                <span class="badge inv-badge-plein" id="inv-badge-plein" hidden>
-                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>
-                  <span>Sac plein</span>
-                </span>
-                <span class="panel-meta" id="inv-capacite">14 / 45 emplacements</span>
-              </div>
-            </div>
-
-            <div class="panel-body inv-sac-corps">
-              <div class="inv-toolbar" id="inv-toolbar">
-                <div class="tabs inv-tabs" id="inv-tabs" role="tablist" aria-label="Filtrer les objets par type">
-                  <button class="tab est-actif" type="button" role="tab" id="inv-tab-tous" data-filtre="tous" aria-selected="true" aria-controls="inv-panel" tabindex="0">
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inventaire"/></svg>
-                    <span>Tous</span>
-                  </button>
-                  <button class="tab" type="button" role="tab" id="inv-tab-armes" data-filtre="armes" aria-selected="false" aria-controls="inv-panel" tabindex="-1">
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
-                    <span>Armes</span>
-                  </button>
-                  <button class="tab" type="button" role="tab" id="inv-tab-armures" data-filtre="armures" aria-selected="false" aria-controls="inv-panel" tabindex="-1">
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg>
-                    <span>Armures</span>
-                  </button>
-                  <button class="tab" type="button" role="tab" id="inv-tab-objets" data-filtre="objets" aria-selected="false" aria-controls="inv-panel" tabindex="-1">
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffre"/></svg>
-                    <span>Objets</span>
-                  </button>
-                  <button class="tab" type="button" role="tab" id="inv-tab-quetes" data-filtre="quetes" aria-selected="false" aria-controls="inv-panel" tabindex="-1">
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-quete"/></svg>
-                    <span>Quêtes</span>
-                  </button>
-                </div>
-                <div class="inv-search">
-                  <svg class="icon inv-search-icone" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
-                  <input class="input-recherche" id="inv-recherche" type="search" placeholder="Rechercher un objet…" aria-label="Rechercher un objet" autocomplete="off" spellcheck="false">
-                </div>
-              </div>
-
-              <div class="inv-filtre-vide" id="inv-filtre-vide" role="status" aria-live="polite" hidden></div>
-
-              <div class="inv-grille-zone" id="inv-panel" role="tabpanel" aria-labelledby="inv-tab-tous">
-                <div class="inv-grid" id="inv-grid" role="group" aria-label="Grille du sac — 45 emplacements"></div>
-                <div class="inv-hotbar-bloc">
-                  <span class="inv-hotbar-label" id="inv-hotbar-label">Barre rapide</span>
-                  <div class="inv-hotbar" id="inv-hotbar" role="group" aria-labelledby="inv-hotbar-label"></div>
-                </div>
-              </div>
-
-              <div class="etat-vide" id="inv-vide" role="status" hidden>
-                <span class="etat-vide-icone" aria-hidden="true">
-                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inventaire"/></svg>
-                </span>
-                <p class="etat-vide-titre" id="inv-vide-titre">Aucun objet dans le sac.</p>
-                <p class="etat-vide-texte" id="inv-vide-texte">Les objets ramassés, achetés ou gagnés apparaîtront dans les 45 emplacements du sac.</p>
-              </div>
-            </div>
-
-            <div class="panel-foot inv-pied">
-              <span class="inv-pied-label">Solde du joueur</span>
-              <div class="row-inline inv-pied-pills">
-                <span class="pill-coin" title="Pièces"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coin"/></svg><b id="inv-pieces">12 850</b></span>
-                <span class="pill-wornium" title="Wornium"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wornium"/></svg><b id="inv-wornium">180</b></span>
-              </div>
-            </div>
-          </section>
-
-          <aside class="panel glass ornate inv-detail-panel" aria-labelledby="inv-detail-titre">
-            <div class="panel-head">
-              <h2 class="panel-title" id="inv-detail-titre">Fiche objet</h2>
-              <span class="panel-meta" id="inv-detail-meta">Aucune sélection</span>
-            </div>
-            <div class="panel-body inv-detail-corps" id="inv-detail" aria-live="polite"></div>
-          </aside>
-
+        <div class="identite">
+          <span class="identite-puce" aria-hidden="true">◆</span>
+          <div>
+            <p class="identite-nom" id="identite-nom">—</p>
+            <p class="identite-titre" id="identite-titre">—</p>
+          </div>
         </div>
-      </div>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-ligne"><span class="stat-label">Vie</span><span class="stat-val" id="stat-vie">—</span></div>
+            <div class="stat-jauge" aria-hidden="true"><span id="jauge-vie"></span></div>
+          </div>
+          <div class="stat">
+            <div class="stat-ligne"><span class="stat-label">Endurance</span><span class="stat-val" id="stat-endurance">—</span></div>
+            <div class="stat-jauge stat-jauge--cyan" aria-hidden="true"><span id="jauge-endurance"></span></div>
+          </div>
+          <div class="stat">
+            <div class="stat-ligne"><span class="stat-label">Dégâts</span><span class="stat-val" id="stat-degats">—</span></div>
+            <p class="stat-sub" id="stat-degats-sub">aucune arme équipée</p>
+          </div>
+          <div class="stat">
+            <div class="stat-ligne"><span class="stat-label">Critique</span><span class="stat-val" id="stat-critique">—</span></div>
+            <p class="stat-sub" id="stat-critique-sub"></p>
+          </div>
+          <div class="stat">
+            <div class="stat-ligne"><span class="stat-label">Vitesse</span><span class="stat-val" id="stat-vitesse">—</span></div>
+            <p class="stat-sub" id="stat-vitesse-sub"></p>
+          </div>
+          <div class="stat">
+            <div class="stat-ligne"><span class="stat-label">Niveau / XP</span><span class="stat-val" id="stat-niveau">—</span></div>
+            <p class="stat-sub" id="stat-niveau-sub"></p>
+            <div class="stat-jauge stat-jauge--xp" aria-hidden="true"><span id="jauge-xp"></span></div>
+          </div>
+        </div>
+      </aside>
 
-      <section class="etat-indisponible glass ornate" id="etat-indisponible" hidden aria-labelledby="indispo-titre">
-        <span class="etat-indisponible-icone"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg></span>
-        <p class="etat-indisponible-texte" id="indispo-titre">Menu indisponible pour l’instant.</p>
-        <a class="btn btn-or" href="../e1-menu/">
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg>
-          <span>Retour au menu</span>
-        </a>
+      <!-- CENTRE : fenêtre Inventaire (forme vanilla) -->
+      <section class="fenetre" aria-label="Inventaire — grille 9 × 3, armure, équipement et barre rapide">
+        <span class="coin coin-tl" aria-hidden="true"></span>
+        <span class="coin coin-tr" aria-hidden="true"></span>
+        <span class="coin coin-bl" aria-hidden="true"></span>
+        <span class="coin coin-br" aria-hidden="true"></span>
+        <header class="fenetre-tete">
+          <h2>Inventaire</h2>
+          <span class="fenetre-meta">Grille <strong>9 × 3</strong> · barre rapide <strong>9</strong></span>
+        </header>
+        <div class="fenetre-corps">
+          <div class="colonne" aria-label="Armure — 4 emplacements">
+            <p class="colonne-titre">Armure</p>
+            <div id="colonne-armure" class="colonne-liste"></div>
+          </div>
+          <div class="centre-inv">
+            <div class="grille" id="grille" role="group" aria-label="Sac — grille 9 × 3, 27 emplacements"></div>
+            <div class="barre-bloc">
+              <div class="barre-tete">
+                <p class="colonne-titre">Barre rapide</p>
+                <span class="fenetre-meta">9 cases</span>
+              </div>
+              <div class="grille" id="barre-rapide" role="group" aria-label="Barre rapide — 9 cases"></div>
+            </div>
+          </div>
+          <div class="colonne" aria-label="Équipement — arme, arme de spécialité et accessoire">
+            <p class="colonne-titre">Équipement</p>
+            <div id="colonne-equip" class="colonne-liste"></div>
+          </div>
+        </div>
+        <footer class="fenetre-aide">
+          <div class="fenetre-aide-ligne">
+            <span><strong>Clic droit</strong> sur un objet — Forger, Équiper ou Déséquiper.</span>
+            <span class="retour" id="retour" role="status" aria-live="polite"></span>
+          </div>
+          <div class="legende-rarete" aria-label="Légende des raretés : commun, peu commun, rare, épique, légendaire">
+            <span class="legende-titre">Rareté</span>
+            <span class="legende-item"><span class="pastille" data-rarete="common" aria-hidden="true"></span>Commun</span>
+            <span class="legende-item"><span class="pastille" data-rarete="uncommon" aria-hidden="true"></span>Peu commun</span>
+            <span class="legende-item"><span class="pastille" data-rarete="rare" aria-hidden="true"></span>Rare</span>
+            <span class="legende-item"><span class="pastille" data-rarete="epic" aria-hidden="true"></span>Épique</span>
+            <span class="legende-item"><span class="pastille" data-rarete="legendary" aria-hidden="true"></span>Légendaire</span>
+          </div>
+        </footer>
       </section>
 
+      <!-- DROITE : Raccourcis -->
+      <aside class="boite boite-raccourcis" aria-label="Raccourcis">
+        <header class="boite-tete">
+          <h2>Raccourcis</h2>
+          <span class="ornement" aria-hidden="true">◆</span>
+        </header>
+        <div class="raccourcis-principaux">
+          <button class="btn-nav btn-nav--menu" type="button" data-vue="bureau" data-menu="Menu" aria-label="Ouvrir le menu du Journal (bureau)">
+            <span class="ico" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-inventaire"/></svg></span>
+            <span class="libelle">Menu</span>
+            <span class="chev" aria-hidden="true">›</span>
+          </button>
+          <button class="btn-nav btn-nav--secondaire" type="button" data-vue="e3-competences" data-menu="Compétences" aria-label="Ouvrir Compétences — fermer l’inventaire">
+            <span class="ico" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-comp"/></svg></span>
+            <span>Compétences</span><span class="chev" aria-hidden="true">›</span>
+          </button>
+          <button class="btn-nav btn-nav--secondaire" type="button" data-vue="e8-coffres" data-menu="Coffres" aria-label="Ouvrir Coffres — fermer l’inventaire">
+            <span class="ico" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-coffre"/></svg></span>
+            <span>Coffres</span><span class="chev" aria-hidden="true">›</span>
+          </button>
+        </div>
+        <div class="raccourcis-sep">Autres menus</div>
+        <div class="raccourcis-secondaires">
+          <button class="btn-nav btn-nav--secondaire" type="button" data-vue="e5-quetes" data-menu="Quêtes" aria-label="Ouvrir Quêtes — fermer l’inventaire">
+            <span class="ico" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-quete"/></svg></span>
+            <span>Quêtes</span><span class="chev" aria-hidden="true">›</span>
+          </button>
+          <button class="btn-nav btn-nav--secondaire" type="button" data-vue="compagnons" data-menu="Compagnons" aria-label="Ouvrir Compagnons — fermer l’inventaire">
+            <span class="ico" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-wave"/></svg></span>
+            <span>Compagnons</span><span class="chev" aria-hidden="true">›</span>
+          </button>
+          <button class="btn-nav btn-nav--secondaire" type="button" data-vue="e2-personnage" data-menu="Personnage" aria-label="Ouvrir Personnage — fermer l’inventaire">
+            <span class="ico" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-perso"/></svg></span>
+            <span>Personnage</span><span class="chev" aria-hidden="true">›</span>
+          </button>
+          <button class="btn-nav btn-nav--secondaire" type="button" data-vue="e4-argent" data-menu="Argent" aria-label="Ouvrir Argent — fermer l’inventaire">
+            <span class="ico" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-argent"/></svg></span>
+            <span>Argent</span><span class="chev" aria-hidden="true">›</span>
+          </button>
+          <button class="btn-nav btn-nav--secondaire" type="button" data-vue="e7-reglages" data-menu="Réglages" aria-label="Ouvrir Réglages — fermer l’inventaire">
+            <span class="ico" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-reglages"/></svg></span>
+            <span>Réglages</span><span class="chev" aria-hidden="true">›</span>
+          </button>
+        </div>
+      </aside>
     </main>
-  </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <footer class="pied">
+      <span>Le Journal du Veilleur — Inventaire · « Le Cabinet de Curiosités »</span>
+      <span>Tideworn.</span>
+    </footer>
+  </div>
+</div>
+
+<!-- Infobulle -->
+<div class="infobulle" id="infobulle" role="tooltip" hidden></div>
+
+<!-- Menu contextuel -->
+<div class="menu-contextuel" id="menu-contextuel" role="menu" aria-label="Actions de l’objet" hidden></div>
+
+<!-- Toast -->
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>
