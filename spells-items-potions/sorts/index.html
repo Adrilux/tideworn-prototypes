@@ -6,165 +6,28 @@
 <link rel="icon" href="data:,">
 <meta name="description" content="Tideworn — sorts et effets 3D : boule de feu, météore, rocher, onde de choc, éclair en chaîne, cristal arcanique. Vidéos, captures, correction jour/nuit, calculs de sorts et prototypes.">
 <title>Sorts et effets 3D — Tideworn</title>
-<style>
-:root {
-  --fond: #070d0b;
-  --carte: #0b1210;
-  --carte2: #121c18;
-  --carte-bord: #27362f;
-  --or: #c9a24a;
-  --or-clair: #e8ce80;
-  --texte: #eaf2f7;
-  --texte-doux: #c3d0ca;
-  --bordure: #2a3a34;
-  --ok: #7fd6a4;
-  --alerte: #e8a06a;
-}
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--fond);
-  color: var(--texte);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: 16px;
-  line-height: 1.55;
-}
-.page { max-width: 1120px; margin: 0 auto; padding: 14px 14px 40px; }
-a { color: var(--or-clair); }
-a:hover, a:focus { color: #ffffff; }
-.retour { font-size: 0.95rem; margin: 0 0 10px; }
-h1 { font-size: 1.6rem; line-height: 1.25; margin: 0.3rem 0 0.5rem; color: var(--or-clair); }
-h2 {
-  font-size: 1.2rem;
-  margin: 2rem 0 0.8rem;
-  padding-bottom: 0.35rem;
-  border-bottom: 1px solid var(--bordure);
-  color: var(--or-clair);
-}
-h3 { font-size: 1rem; margin: 1.2rem 0 6px; color: var(--or-clair); }
-.intro { margin: 0 0 0.8rem; color: var(--texte-doux); }
-.encadre {
-  background: var(--carte);
-  border: 1px solid var(--carte-bord);
-  border-radius: 10px;
-  padding: 10px 14px;
-  margin: 0 0 12px;
-  font-size: 0.92rem;
-  color: var(--texte-doux);
-}
-.encadre p { margin: 0.25rem 0; }
-.encadre strong { color: var(--texte); }
-.encadre ul { margin: 0.3rem 0 0.2rem; padding-left: 1.2rem; }
-.encadre li { margin: 0.15rem 0; }
-code, .mono {
-  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
-}
-code {
-  background: #0f1a16;
-  border: 1px solid var(--bordure);
-  border-radius: 4px;
-  padding: 1px 5px;
-  font-size: 0.88em;
-  overflow-wrap: anywhere;
-}
-.meta { font-size: 0.86rem; color: var(--texte-doux); margin: 0 0 4px; }
-.sommaire { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; padding: 0; list-style: none; }
-.sommaire a {
-  display: inline-block;
-  padding: 4px 10px;
-  border: 1px solid var(--bordure);
-  border-radius: 999px;
-  background: var(--carte);
-  text-decoration: none;
-  font-size: 0.86rem;
-}
-.sommaire a:hover, .sommaire a:focus { border-color: var(--or); }
-.effet { margin: 0 0 26px; }
-.video-cadre {
-  margin: 0 0 12px;
-  background: var(--carte);
-  border: 1px solid var(--carte-bord);
-  border-radius: 10px;
-  overflow: hidden;
-}
-.video-cadre video { display: block; width: 100%; height: auto; background: #050a09; }
-.video-cadre figcaption {
-  padding: 10px 13px;
-  font-size: 0.9rem;
-  border-top: 1px solid var(--carte-bord);
-  overflow-wrap: anywhere;
-}
-.captures { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 0 0 14px; }
-@media (min-width: 760px) {
-  .captures { grid-template-columns: 1fr 1fr; }
-}
-.captures figure {
-  margin: 0;
-  background: var(--carte);
-  border: 1px solid var(--carte-bord);
-  border-radius: 10px;
-  overflow: hidden;
-}
-.captures img { display: block; width: 100%; height: auto; background: #050a09; }
-.captures figcaption {
-  padding: 8px 11px;
-  font-size: 0.86rem;
-  border-top: 1px solid var(--carte-bord);
-  color: var(--texte);
-  overflow-wrap: anywhere;
-}
-.captures .fichier {
-  display: block;
-  margin-top: 3px;
-  font-size: 0.76rem;
-  color: var(--texte-doux);
-}
-.tableau {
-  overflow-x: auto;
-  margin: 0 0 14px;
-  border: 1px solid var(--carte-bord);
-  border-radius: 10px;
-  background: var(--carte);
-}
-table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 0.86rem; }
-th, td { padding: 7px 9px; text-align: left; border-bottom: 1px solid var(--bordure); vertical-align: top; }
-th { color: var(--or-clair); font-weight: 600; background: var(--carte2); white-space: nowrap; }
-tr:last-child td { border-bottom: 0; }
-td.num, th.num { text-align: right; white-space: nowrap; }
-.fiche {
-  display: grid;
-  grid-template-columns: 1fr;
-  margin: 0 0 14px;
-  background: var(--carte);
-  border: 1px solid var(--carte-bord);
-  border-radius: 10px;
-  padding: 4px 14px;
-}
-.fiche dt {
-  font-size: 0.76rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--texte-doux);
-  margin-top: 10px;
-}
-.fiche dd { margin: 2px 0 8px; }
-@media (min-width: 760px) {
-  .fiche { grid-template-columns: 230px minmax(0, 1fr); column-gap: 14px; }
-  .fiche dt { margin-top: 0; padding: 7px 0; border-top: 1px solid var(--bordure); }
-  .fiche dd { margin: 0; padding: 7px 0; border-top: 1px solid var(--bordure); }
-  .fiche dt:first-of-type, .fiche dd:first-of-type { border-top: 0; }
-}
-.defauts { margin: 0 0 14px; padding-left: 1.2rem; font-size: 0.9rem; color: var(--texte-doux); }
-.defauts li { margin: 0.2rem 0; }
-.defauts strong { color: var(--texte); }
-.note { font-size: 0.86rem; color: var(--texte-doux); margin: 0 0 12px; }
-footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
-</style>
+<link rel="canonical" href="../sorts/">
+<meta property="og:title" content="Sorts et effets 3D — Tideworn">
+<meta property="og:description" content="Tideworn — sorts et effets 3D : boule de feu, météore, rocher, onde de choc, éclair en chaîne, cristal arcanique. Vidéos, captures, correction jour/nuit, calculs de sorts et prototypes.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Tideworn">
+<meta property="og:image" content="captures/poster-boule-de-feu.png">
+<meta property="og:url" content="../sorts/">
+<link rel="stylesheet" href="../galerie.css">
+<link rel="stylesheet" href="sorts.css">
+<script type="application/ld+json">{"@type":"CollectionPage","name":"Sorts et effets 3D — Tideworn","description":"Tideworn — sorts et effets 3D : boule de feu, météore, rocher, onde de choc, éclair en chaîne, cristal arcanique. Vidéos, captures, correction jour/nuit, calculs de sorts et prototypes.","url":"../sorts/","inLanguage":"fr","mainEntity":{"@type":"ItemList","numberOfItems":6,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"CreativeWork","name":"Boule de feu (réaliste)","url":"#boule-de-feu","description":"Effet 3D réaliste : vol de la sphère enflammée puis impact."}},{"@type":"ListItem","position":2,"item":{"@type":"CreativeWork","name":"Météore (réaliste)","url":"#meteore","description":"Effet 3D réaliste : chute et explosion d'un météore."}},{"@type":"ListItem","position":3,"item":{"@type":"CreativeWork","name":"Rocher (GeckoLib)","url":"#rocher","description":"Effet 3D GeckoLib : rocher projeté."}},{"@type":"ListItem","position":4,"item":{"@type":"CreativeWork","name":"Onde de choc (GeckoLib)","url":"#onde-de-choc","description":"Effet 3D GeckoLib : onde de choc au sol."}},{"@type":"ListItem","position":5,"item":{"@type":"CreativeWork","name":"Éclair en chaîne (effet_eclair)","url":"#eclair","description":"Nouveau sort du lot A : éclair en chaîne (aperçu généré, pas de capture en jeu)."}},{"@type":"ListItem","position":6,"item":{"@type":"CreativeWork","name":"Cristal arcanique (effet_cristal)","url":"#cristal","description":"Nouveau sort du lot A : cristal arcanique (aperçu généré, pas de capture en jeu)."}}]}}</script>
+<script src="../galerie.js" defer></script>
+<script src="./comparateur.js" defer></script>
+<script src="./cartes.js" defer></script>
+<script src="./apercus.js" defer></script>
 </head>
-<body>
+<body data-page="sorts">
+<a class="skip" href="#contenu">Aller au contenu</a>
 <div class="page">
-  <p class="retour"><a href="../">← Retour aux prototypes</a> · <a href="../armes-armures/">Armes et armures →</a> · <a href="../potions/">Potions custom →</a></p>
+  <nav class="fil" aria-label="Fil d'Ariane"><ol><li><a href="../../">Prototypes</a></li><li><a href="../">Sorts, armes/armures et potions</a></li><li><a href="./" aria-current="page">Sorts et effets 3D</a></li></ol></nav>
+
+  <main id="contenu" tabindex="-1">
 
   <header>
     <h1>Sorts et effets 3D</h1>
@@ -195,6 +58,7 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
       <li><a href="#calculs">Calculs de sorts</a></li>
       <li><a href="#prototypes">Prototypes P1/P2/P3</a></li>
       <li><a href="#attaques">13 attaques</a></li>
+      <li><a href="#timelines">Timelines des sorts</a></li>
       <li><a href="#pouvoirs">16 pouvoirs</a></li>
       <li><a href="#sources">Sources</a></li>
     </ul>
@@ -244,7 +108,36 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
       </figure>
     </div>
 
-    <h3>Fiche effets et calculs</h3>
+    <h3>Comparateur avant/après — jour / nuit</h3>
+    <div class="comparateur" data-comparateur>
+      <div class="comparateur-scene">
+        <img src="captures/preview-boule-de-feu-jour.png" alt="Boule de feu réaliste en plein jour (avant)" width="1280" height="720" loading="lazy">
+        <img class="comparateur-apres" src="captures/preview-boule-de-feu-nuit.png" alt="Boule de feu réaliste de nuit (après)" width="1280" height="720" loading="lazy">
+      </div>
+      <div class="comparateur-controle" hidden>
+        <label for="cmp-boule-de-feu">Glisser pour comparer</label>
+        <input id="cmp-boule-de-feu" type="range" min="0" max="100" step="1" value="50" aria-label="Comparateur boule de feu : avant jour, après nuit">
+      </div>
+      <p class="comparateur-legende"><span>Avant — jour</span><span>Après — nuit</span></p>
+    </div>
+
+        <h3>Aperçu animé (Canvas 2D)</h3>
+    <div class="apercu" data-apercu="boule-de-feu">
+      <canvas data-apercu-canvas width="640" height="360" role="img" aria-label="Aperçu animé — Boule de feu (Canvas 2D à partir des textures réelles)" tabindex="0"></canvas>
+      <img class="apercu-poster" src="captures/poster-boule-de-feu.png" alt="Boule de feu — image fixe (poster de la vidéo en jeu)" width="1280" height="720" loading="lazy">
+      <div class="apercu-corps">
+        <p class="apercu-badge">Aperçu animé généré à partir des textures réelles — pas une capture en jeu</p>
+        <h4>Boule de feu — aperçu animé</h4>
+        <p data-apercu-etat role="status" aria-live="polite">Prêt — cliquez sur Lecture pour lancer l'aperçu animé.</p>
+        <div class="apercu-commandes">
+          <button type="button" class="btn" data-apercu-lecture aria-pressed="false">Lecture</button>
+          <button type="button" class="btn btn-secondaire" data-apercu-pause aria-pressed="true">Pause</button>
+          <button type="button" class="btn btn-secondaire" data-apercu-reset>Réinitialiser</button>
+        </div>
+      </div>
+    </div>
+
+<h3>Fiche effets et calculs</h3>
     <dl class="fiche">
       <dt>Déclencheurs</dt>
       <dd>Attaques <code>trident_du_roi_noye</code> (« Courroux du roi noyé ») et <code>focalisateur_du_phare</code> (« Faisceau du phare ») — effet 3D <code>effet_boule_de_feu</code>.</dd>
@@ -343,7 +236,36 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
       </figure>
     </div>
 
-    <h3>Fiche effets et calculs</h3>
+    <h3>Comparateur avant/après — jour / nuit</h3>
+    <div class="comparateur" data-comparateur>
+      <div class="comparateur-scene">
+        <img src="captures/preview-meteore-jour.png" alt="Météore réaliste en plein jour (avant)" width="1280" height="720" loading="lazy">
+        <img class="comparateur-apres" src="captures/preview-meteore-nuit.png" alt="Météore réaliste de nuit (après)" width="1280" height="720" loading="lazy">
+      </div>
+      <div class="comparateur-controle" hidden>
+        <label for="cmp-meteore">Glisser pour comparer</label>
+        <input id="cmp-meteore" type="range" min="0" max="100" step="1" value="50" aria-label="Comparateur météore : avant jour, après nuit">
+      </div>
+      <p class="comparateur-legende"><span>Avant — jour</span><span>Après — nuit</span></p>
+    </div>
+
+        <h3>Aperçu animé (Canvas 2D)</h3>
+    <div class="apercu" data-apercu="meteore">
+      <canvas data-apercu-canvas width="640" height="360" role="img" aria-label="Aperçu animé — Météore (Canvas 2D à partir des textures réelles)" tabindex="0"></canvas>
+      <img class="apercu-poster" src="captures/poster-meteore.png" alt="Météore — image fixe (poster de la vidéo en jeu)" width="1280" height="720" loading="lazy">
+      <div class="apercu-corps">
+        <p class="apercu-badge">Aperçu animé généré à partir des textures réelles — pas une capture en jeu</p>
+        <h4>Météore — aperçu animé</h4>
+        <p data-apercu-etat role="status" aria-live="polite">Prêt — cliquez sur Lecture pour lancer l'aperçu animé.</p>
+        <div class="apercu-commandes">
+          <button type="button" class="btn" data-apercu-lecture aria-pressed="false">Lecture</button>
+          <button type="button" class="btn btn-secondaire" data-apercu-pause aria-pressed="true">Pause</button>
+          <button type="button" class="btn btn-secondaire" data-apercu-reset>Réinitialiser</button>
+        </div>
+      </div>
+    </div>
+
+<h3>Fiche effets et calculs</h3>
     <dl class="fiche">
       <dt>Déclencheur</dt>
       <dd>Pouvoir <code>meteore_arcanique</code> (« Météore arcanique », classe Arcaniste, slot 3, nœud <code>arcaniste_r4</code>) — effet 3D <code>effet_meteore</code>.</dd>
@@ -428,7 +350,23 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
       </figure>
     </div>
 
-    <h3>Fiche effets et calculs</h3>
+        <h3>Aperçu animé (Canvas 2D)</h3>
+    <div class="apercu" data-apercu="rocher">
+      <canvas data-apercu-canvas width="640" height="360" role="img" aria-label="Aperçu animé — Rocher GeckoLib (Canvas 2D à partir des textures réelles)" tabindex="0"></canvas>
+      <img class="apercu-poster" src="captures/poster-rocher.png" alt="Rocher GeckoLib — image fixe (poster de la vidéo en jeu)" width="1280" height="720" loading="lazy">
+      <div class="apercu-corps">
+        <p class="apercu-badge">Aperçu animé généré à partir des textures réelles — pas une capture en jeu</p>
+        <h4>Rocher GeckoLib — aperçu animé</h4>
+        <p data-apercu-etat role="status" aria-live="polite">Prêt — cliquez sur Lecture pour lancer l'aperçu animé.</p>
+        <div class="apercu-commandes">
+          <button type="button" class="btn" data-apercu-lecture aria-pressed="false">Lecture</button>
+          <button type="button" class="btn btn-secondaire" data-apercu-pause aria-pressed="true">Pause</button>
+          <button type="button" class="btn btn-secondaire" data-apercu-reset>Réinitialiser</button>
+        </div>
+      </div>
+    </div>
+
+<h3>Fiche effets et calculs</h3>
     <dl class="fiche">
       <dt>Déclencheur</dt>
       <dd>Attaque <code>baton_maree_noire</code> (« Marée noire », bâton de la marée noire) — effet 3D <code>effet_rocher</code>.</dd>
@@ -497,7 +435,23 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
       </figure>
     </div>
 
-    <h3>Fiche effets et calculs</h3>
+        <h3>Aperçu animé (Canvas 2D)</h3>
+    <div class="apercu" data-apercu="onde-de-choc">
+      <canvas data-apercu-canvas width="640" height="360" role="img" aria-label="Aperçu animé — Onde de choc GeckoLib (Canvas 2D à partir des textures réelles)" tabindex="0"></canvas>
+      <img class="apercu-poster" src="captures/poster-onde-de-choc.png" alt="Onde de choc GeckoLib — image fixe (poster de la vidéo en jeu)" width="1280" height="720" loading="lazy">
+      <div class="apercu-corps">
+        <p class="apercu-badge">Aperçu animé généré à partir des textures réelles — pas une capture en jeu</p>
+        <h4>Onde de choc GeckoLib — aperçu animé</h4>
+        <p data-apercu-etat role="status" aria-live="polite">Prêt — cliquez sur Lecture pour lancer l'aperçu animé.</p>
+        <div class="apercu-commandes">
+          <button type="button" class="btn" data-apercu-lecture aria-pressed="false">Lecture</button>
+          <button type="button" class="btn btn-secondaire" data-apercu-pause aria-pressed="true">Pause</button>
+          <button type="button" class="btn btn-secondaire" data-apercu-reset>Réinitialiser</button>
+        </div>
+      </div>
+    </div>
+
+<h3>Fiche effets et calculs</h3>
     <dl class="fiche">
       <dt>Déclencheurs</dt>
       <dd>Attaques <code>masse_des_abysses</code> (« Tremblement des abysses ») et <code>relique_du_roi_noye</code> (« Colère du roi noyé ») — effet 3D <code>effet_onde_de_choc</code>.</dd>
@@ -551,7 +505,36 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
       </figure>
     </div>
 
-    <h3>Fiche effets et calculs</h3>
+    <h3>Comparateur avant/après — jour / nuit</h3>
+    <div class="comparateur" data-comparateur>
+      <div class="comparateur-scene">
+        <img src="captures/apercu-genere-eclair-jour.png" alt="Aperçu généré — pas de capture en jeu : éclair en chaîne en plein jour (avant)" width="1280" height="720" loading="lazy">
+        <img class="comparateur-apres" src="captures/apercu-genere-eclair-nuit.png" alt="Aperçu généré — pas de capture en jeu : éclair en chaîne de nuit (après)" width="1280" height="720" loading="lazy">
+      </div>
+      <div class="comparateur-controle" hidden>
+        <label for="cmp-eclair">Glisser pour comparer</label>
+        <input id="cmp-eclair" type="range" min="0" max="100" step="1" value="50" aria-label="Comparateur éclair en chaîne : avant jour, après nuit">
+      </div>
+      <p class="comparateur-legende"><span>Avant — jour</span><span>Après — nuit</span></p>
+    </div>
+
+        <h3>Aperçu animé (Canvas 2D)</h3>
+    <div class="apercu" data-apercu="eclair">
+      <canvas data-apercu-canvas width="640" height="360" role="img" aria-label="Aperçu animé — Éclair en chaîne (Canvas 2D à partir des textures réelles)" tabindex="0"></canvas>
+      <img class="apercu-poster" src="captures/apercu-genere-eclair-jour.png" alt="Aperçu généré — pas de capture en jeu : éclair en chaîne (image fixe)" width="1280" height="720" loading="lazy">
+      <div class="apercu-corps">
+        <p class="apercu-badge">Aperçu animé généré à partir des textures réelles — pas une capture en jeu</p>
+        <h4>Éclair en chaîne — aperçu animé</h4>
+        <p data-apercu-etat role="status" aria-live="polite">Prêt — cliquez sur Lecture pour lancer l'aperçu animé.</p>
+        <div class="apercu-commandes">
+          <button type="button" class="btn" data-apercu-lecture aria-pressed="false">Lecture</button>
+          <button type="button" class="btn btn-secondaire" data-apercu-pause aria-pressed="true">Pause</button>
+          <button type="button" class="btn btn-secondaire" data-apercu-reset>Réinitialiser</button>
+        </div>
+      </div>
+    </div>
+
+<h3>Fiche effets et calculs</h3>
     <dl class="fiche">
       <dt>Déclencheur</dt>
       <dd>Pouvoir <code>chaine_eclairs</code> (« Chaîne d'éclairs », classe Mage des marées, slot 3) — effet 3D <code>effet_eclair</code>. Hook VFX uniquement : aucune valeur de jeu modifiée (mana 24, recharge 18 s, occupation 16 ticks, portée 14 blocs, dégâts 6,0 PV, 3 cibles max).</dd>
@@ -595,7 +578,36 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
       </figure>
     </div>
 
-    <h3>Fiche effets et calculs</h3>
+    <h3>Comparateur avant/après — jour / nuit</h3>
+    <div class="comparateur" data-comparateur>
+      <div class="comparateur-scene">
+        <img src="captures/apercu-genere-cristal-jour.png" alt="Aperçu généré — pas de capture en jeu : cristal arcanique en plein jour (avant)" width="1280" height="720" loading="lazy">
+        <img class="comparateur-apres" src="captures/apercu-genere-cristal-nuit.png" alt="Aperçu généré — pas de capture en jeu : cristal arcanique de nuit (après)" width="1280" height="720" loading="lazy">
+      </div>
+      <div class="comparateur-controle" hidden>
+        <label for="cmp-cristal">Glisser pour comparer</label>
+        <input id="cmp-cristal" type="range" min="0" max="100" step="1" value="50" aria-label="Comparateur cristal arcanique : avant jour, après nuit">
+      </div>
+      <p class="comparateur-legende"><span>Avant — jour</span><span>Après — nuit</span></p>
+    </div>
+
+        <h3>Aperçu animé (Canvas 2D)</h3>
+    <div class="apercu" data-apercu="cristal">
+      <canvas data-apercu-canvas width="640" height="360" role="img" aria-label="Aperçu animé — Cristal arcanique (Canvas 2D à partir des textures réelles)" tabindex="0"></canvas>
+      <img class="apercu-poster" src="captures/apercu-genere-cristal-jour.png" alt="Aperçu généré — pas de capture en jeu : cristal arcanique (image fixe)" width="1280" height="720" loading="lazy">
+      <div class="apercu-corps">
+        <p class="apercu-badge">Aperçu animé généré à partir des textures réelles — pas une capture en jeu</p>
+        <h4>Cristal arcanique — aperçu animé</h4>
+        <p data-apercu-etat role="status" aria-live="polite">Prêt — cliquez sur Lecture pour lancer l'aperçu animé.</p>
+        <div class="apercu-commandes">
+          <button type="button" class="btn" data-apercu-lecture aria-pressed="false">Lecture</button>
+          <button type="button" class="btn btn-secondaire" data-apercu-pause aria-pressed="true">Pause</button>
+          <button type="button" class="btn btn-secondaire" data-apercu-reset>Réinitialiser</button>
+        </div>
+      </div>
+    </div>
+
+<h3>Fiche effets et calculs</h3>
     <dl class="fiche">
       <dt>Déclencheur</dt>
       <dd>Pouvoir <code>eclat_arcanique</code> (« Éclat arcanique », classe Arcaniste, slot 2) — effet 3D <code>effet_cristal</code>. Hook VFX uniquement : aucune valeur de jeu modifiée (mana 20, recharge 10 s, occupation 20 ticks, portée 16 blocs, rayon 3,5 blocs, durée 60 ticks, impact 10 ticks, dégâts 2,5 PV, 5 cibles max).</dd>
@@ -637,8 +649,9 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     <h3>Paramètres de retune</h3>
     <div class="tableau">
       <table>
+        <caption>Paramètres de retune jour/nuit des effets réalistes (formule et valeur).</caption>
         <thead>
-          <tr><th>Paramètre</th><th>Formule / valeur</th></tr>
+          <tr><th scope="col">Paramètre</th><th scope="col">Formule / valeur</th></tr>
         </thead>
         <tbody>
           <tr><td><code>alphaJour</code></td><td><code>min(0.88, alphaBase × 1.55)</code></td></tr>
@@ -656,8 +669,9 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     <p class="note">Source : <code>docs/design/effets-3d/prototypes/COMPARAISON.md</code> et <code>mesures.json</code> des prototypes. Les seuils de simulation diffèrent légèrement entre P1/P2/P3 : les valeurs se comparent par prototype, pas pixel à pixel.</p>
     <div class="tableau">
       <table>
+        <caption>Cibles du brief et valeurs mesurées par les prototypes P1, P2 et P3.</caption>
         <thead>
-          <tr><th>Effet / période</th><th>Cible du brief</th><th>P1 (renderer custom)</th><th>P2 (GeckoLib + particules)</th><th>P3 (hybride)</th></tr>
+          <tr><th scope="col">Effet / période</th><th scope="col">Cible du brief</th><th scope="col">P1 (renderer custom)</th><th scope="col">P2 (GeckoLib + particules)</th><th scope="col">P3 (hybride)</th></tr>
         </thead>
         <tbody>
           <tr><td><strong>E1 jour</strong></td><td><code>clip240 ≤ 15</code>, <code>warm ≥ 60</code>, <code>B−R ≤ −30</code></td><td>clip 0 ; warm 89.08 ; B−R −135.71</td><td>clip 0 ; warm 100 ; B−R −78.98</td><td>clip 0.00 ; warm 97.74 ; B−R −124.89</td></tr>
@@ -681,8 +695,9 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     <h3>Classes</h3>
     <div class="tableau">
       <table>
+        <caption>Les 6 classes pures du module de calculs de sorts et leur rôle.</caption>
         <thead>
-          <tr><th>Classe</th><th>Rôle</th></tr>
+          <tr><th scope="col">Classe</th><th scope="col">Rôle</th></tr>
         </thead>
         <tbody>
           <tr><td><code>Vecteur3</code></td><td>record <code>(x, y, z)</code> : <code>add</code>, <code>subtract</code>, <code>scale</code>, <code>dot</code>, <code>lengthSquared</code>, <code>length</code>, <code>normalize</code> (ZERO si &lt; 1e-12), <code>distance</code></td></tr>
@@ -709,8 +724,9 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     <h3>Exemples chiffrés</h3>
     <div class="tableau">
       <table>
+        <caption>Exemples chiffrés du module de calculs de sorts.</caption>
         <thead>
-          <tr><th>Cas</th><th>Résultat</th></tr>
+          <tr><th scope="col">Cas</th><th scope="col">Résultat</th></tr>
         </thead>
         <tbody>
           <tr><td><code>trident_du_roi_noye</code> (départ <code>(0,1.62,0)</code>, dir <code>(0,0,1)</code>, v 1.0, portée 24)</td><td>24 ticks, 24 blocs, <code>(0, 1.62, 24)</code></td></tr>
@@ -743,8 +759,9 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     <p class="note">Trois prototypes documentaires et calculatoires (aucun code du mod modifié), livrés en parallèle : <code>docs/design/effets-3d/prototypes/p1|p2|p3/{PROTOTYPE.md,calculs.mjs,mesures.json}</code>. Décision dans <code>docs/design/effets-3d/prototypes/COMPARAISON.md</code>.</p>
     <div class="tableau">
       <table>
+        <caption>Comparaison des prototypes P1, P2 et P3 selon chaque critère.</caption>
         <thead>
-          <tr><th>Critère</th><th>P1 — renderer custom additif/alpha</th><th>P2 — GeckoLib + particules</th><th>P3 — hybride procédural + billboard</th></tr>
+          <tr><th scope="col">Critère</th><th scope="col">P1 — renderer custom additif/alpha</th><th scope="col">P2 — GeckoLib + particules</th><th scope="col">P3 — hybride procédural + billboard</th></tr>
         </thead>
         <tbody>
           <tr><td><strong>Méthode</strong></td><td>Renderer custom existant (<code>Effet3dRealisteRenderer</code>), maillages lisses + plans + braises ; choix de couche sur <code>estNuit</code></td><td>Entités GeckoLib (<code>Effet3dEntity</code>), modèles <code>.geo.json</code> + animations + atlas</td><td>Renderer custom existant, maillages procéduraux tessellés au démarrage + plans billboard</td></tr>
@@ -770,21 +787,22 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     <p class="note">Valeurs lues dans <code>AttaqueCatalogue.java</code> et <code>AttaqueEngine.java</code>. « Occupation » = durée pendant laquelle le lanceur est occupé (ticks) ; « Délai » = délai avant application (ticks) ; « Ralent. » = pourcentage / durée en ticks. Les 13 attaques couvrent les 10 armes et 3 items animés.</p>
     <div class="tableau">
       <table>
+        <caption>Les 13 attaques : valeurs réelles (mana, recharge, occupation, portée, dégâts, cibles).</caption>
         <thead>
           <tr>
-            <th>Arme / item</th>
-            <th>Attaque</th>
-            <th>Primitive</th>
-            <th class="num">Mana</th>
-            <th class="num">Recharge (s)</th>
-            <th class="num">Occup. (t)</th>
-            <th class="num">Portée (blocs)</th>
-            <th class="num">Rayon (blocs)</th>
-            <th class="num">Dégâts (PV)</th>
-            <th class="num">Recul</th>
-            <th>Ralent.</th>
-            <th class="num">Cibles max</th>
-            <th class="num">Délai (t)</th>
+            <th scope="col">Arme / item</th>
+            <th scope="col">Attaque</th>
+            <th scope="col">Primitive</th>
+            <th scope="col" class="num">Mana</th>
+            <th scope="col" class="num">Recharge (s)</th>
+            <th scope="col" class="num">Occup. (t)</th>
+            <th scope="col" class="num">Portée (blocs)</th>
+            <th scope="col" class="num">Rayon (blocs)</th>
+            <th scope="col" class="num">Dégâts (PV)</th>
+            <th scope="col" class="num">Recul</th>
+            <th scope="col">Ralent.</th>
+            <th scope="col" class="num">Cibles max</th>
+            <th scope="col" class="num">Délai (t)</th>
           </tr>
         </thead>
         <tbody>
@@ -805,31 +823,536 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
       </table>
     </div>
     <p class="note">Notes : l'arc des brumes exige Furtivité + clic droit. Les attaques de soin (bâton du veilleur, orbe des marées) ont un support d'alliés (<code>support = true</code>). Constantes <code>AttaqueEngine</code> : <code>RAYON_HACHE</code> 3,5 ; <code>RAYON_MAREE_NOIRE</code> 4,5 ; <code>VITESSE_TRIDENT</code> 1,0 ; <code>VITESSE_FOCALISATEUR</code> 1,3 ; <code>PAS_PROJECTILE</code> 0,25 ; <code>RAYON_ECLAT_PROJECTILE</code> 2,5 ; <code>DEGATS_ECLAT_PROJECTILE</code> 4,0 ; <code>INTERVALLE_ZONE</code> 20 ; <code>IMPULSIONS_ZONE</code> 4 ; <code>DUREE_ZONE_TICKS</code> 80 ; <code>DISTANCE_RUEE</code> 5,0 ; <code>RAYON_RUEE</code> 1,5 ; <code>PAS_RUEE</code> 4 ; <code>DUREE_RESISTANCE_BENEDICTION</code> 100 ; <code>RETOMBEE_ECUME_TICKS</code> 6.</p>
+
+    <h3>Cartes filtrables des 13 attaques</h3>
+    <div data-bloc-cartes>
+      <div class="filtres" data-filtres hidden>
+        <label>Arme / item
+          <select data-filtre="arme">
+            <option value="">Toutes</option>
+            <option value="Couteau de quai">Couteau de quai</option>
+            <option value="Épée d'écume">Épée d'écume</option>
+            <option value="Hache des quais">Hache des quais</option>
+            <option value="Bâton du veilleur">Bâton du veilleur</option>
+            <option value="Arc des brumes">Arc des brumes</option>
+            <option value="Harpon des épaves">Harpon des épaves</option>
+            <option value="Masse des abysses">Masse des abysses</option>
+            <option value="Trident du roi noyé">Trident du roi noyé</option>
+            <option value="Bâton de la marée noire">Bâton de la marée noire</option>
+            <option value="Lame du port englouti">Lame du port englouti</option>
+            <option value="Orbe des marées">Orbe des marées</option>
+            <option value="Focalisateur du phare">Focalisateur du phare</option>
+            <option value="Relique du roi noyé">Relique du roi noyé</option>
+          </select>
+        </label>
+        <label>Type
+          <select data-filtre="type">
+            <option value="">Tous</option>
+            <option value="RUEE">RUEE</option>
+            <option value="ECUME">ECUME</option>
+            <option value="TOURNOYANT">TOURNOYANT</option>
+            <option value="SOIN">SOIN</option>
+            <option value="VOLEE">VOLEE</option>
+            <option value="TRACTION">TRACTION</option>
+            <option value="ONDE_DE_CHOC">ONDE_DE_CHOC</option>
+            <option value="PROJECTILE_MAGIQUE">PROJECTILE_MAGIQUE</option>
+            <option value="ZONE_AU_SOL">ZONE_AU_SOL</option>
+            <option value="DEGATS_ZONE">DEGATS_ZONE</option>
+            <option value="BENEDICTION">BENEDICTION</option>
+          </select>
+        </label>
+        <label>Trier par
+          <select data-tri>
+            <option value="">Ordre du tableau</option>
+            <option value="mana" data-sens="asc">Mana (croissant)</option>
+            <option value="recharge" data-sens="asc">Recharge (croissante)</option>
+            <option value="degats" data-sens="desc">Dégâts (décroissants)</option>
+          </select>
+        </label>
+        <label>Rechercher un sort ou un pouvoir
+          <input type="search" data-filtre="recherche" placeholder="Nom, arme, primitive…">
+        </label>
+      </div>
+      <p class="compteur" data-compteur data-libelle="attaques affichées" data-libelle-singulier="attaque affichée" aria-live="polite">13 attaques affichées</p>
+      <div class="vide" data-vide hidden>
+        <p>Aucun résultat pour ces filtres.</p>
+        <button type="button" class="btn btn-secondaire" data-reset>Réinitialiser les filtres</button>
+      </div>
+      <div class="grille-cartes" data-grille>
+        <article class="carte-pouvoir" data-carte data-recherche="Bond du quai Couteau de quai RUEE" data-arme="Couteau de quai" data-type="RUEE" data-mana="10" data-recharge="5" data-degats="5,0">
+          <h4>Bond du quai</h4>
+          <p class="meta-ligne"><span>Couteau de quai</span><span>RUEE</span></p>
+          <p class="stats"><span>Mana 10</span><span>Recharge 5 s</span><span>Dégâts 5,0 PV</span><span>Portée 5 blocs</span><span>Cibles max 1</span></p>
+          <p class="effet">Occupation 4 t · Rayon 2 blocs · Recul 0,2 · Ralent. — · Délai 0 t</p>
+        </article>
+        <article class="carte-pouvoir" data-carte data-recherche="Écume tranchante Épée d'écume ECUME" data-arme="Épée d'écume" data-type="ECUME" data-mana="14" data-recharge="7" data-degats="8,0">
+          <h4>Écume tranchante</h4>
+          <p class="meta-ligne"><span>Épée d'écume</span><span>ECUME</span></p>
+          <p class="stats"><span>Mana 14</span><span>Recharge 7 s</span><span>Dégâts 8,0 PV</span><span>Portée 4 blocs</span><span>Cibles max 4</span></p>
+          <p class="effet">Occupation 1 t · Rayon 0 bloc · Recul 0,3 · Ralent. 20 % / 40 t · Délai 0 t</p>
+        </article>
+        <article class="carte-pouvoir" data-carte data-recherche="Tourbillon des quais Hache des quais TOURNOYANT" data-arme="Hache des quais" data-type="TOURNOYANT" data-mana="18" data-recharge="10" data-degats="11,0">
+          <h4>Tourbillon des quais</h4>
+          <p class="meta-ligne"><span>Hache des quais</span><span>TOURNOYANT</span></p>
+          <p class="stats"><span>Mana 18</span><span>Recharge 10 s</span><span>Dégâts 11,0 PV</span><span>Portée 0 bloc</span><span>Cibles max 6</span></p>
+          <p class="effet">Occupation 48 t · Rayon 4 blocs · Recul 0,5 · Ralent. — · Délai 8 t</p>
+        </article>
+        <article class="carte-pouvoir" data-carte data-recherche="Lueur du veilleur Bâton du veilleur SOIN" data-arme="Bâton du veilleur" data-type="SOIN" data-mana="22" data-recharge="12" data-degats="0">
+          <h4>Lueur du veilleur</h4>
+          <p class="meta-ligne"><span>Bâton du veilleur</span><span>SOIN</span></p>
+          <p class="stats"><span>Mana 22</span><span>Recharge 12 s</span><span>Dégâts 0 (soin 4,0)</span><span>Portée 0 bloc</span><span>Cibles max 3</span></p>
+          <p class="effet">Occupation 1 t · Rayon 4 blocs · Recul 0 · Ralent. — · Délai 0 t</p>
+        </article>
+        <article class="carte-pouvoir" data-carte data-recherche="Volée des brumes Arc des brumes VOLEE" data-arme="Arc des brumes" data-type="VOLEE" data-mana="24" data-recharge="14" data-degats="4,0">
+          <h4>Volée des brumes</h4>
+          <p class="meta-ligne"><span>Arc des brumes</span><span>VOLEE</span></p>
+          <p class="stats"><span>Mana 24</span><span>Recharge 14 s</span><span>Dégâts 4,0 PV</span><span>Portée 16 blocs</span><span>Cibles max 5</span></p>
+          <p class="effet">Occupation 1 t · Rayon 0 bloc · Recul 0 · Ralent. — · Délai 0 t</p>
+        </article>
+        <article class="carte-pouvoir" data-carte data-recherche="Trait des épaves Harpon des épaves TRACTION" data-arme="Harpon des épaves" data-type="TRACTION" data-mana="26" data-recharge="15" data-degats="9,0">
+          <h4>Trait des épaves</h4>
+          <p class="meta-ligne"><span>Harpon des épaves</span><span>TRACTION</span></p>
+          <p class="stats"><span>Mana 26</span><span>Recharge 15 s</span><span>Dégâts 9,0 PV</span><span>Portée 12 blocs</span><span>Cibles max 1</span></p>
+          <p class="effet">Occupation 1 t · Rayon 0 bloc · Recul 0 · Ralent. 20 % / 40 t · Délai 0 t</p>
+        </article>
+        <article class="carte-pouvoir" data-carte data-recherche="Tremblement des abysses Masse des abysses ONDE_DE_CHOC" data-arme="Masse des abysses" data-type="ONDE_DE_CHOC" data-mana="32" data-recharge="18" data-degats="16,0">
+          <h4>Tremblement des abysses</h4>
+          <p class="meta-ligne"><span>Masse des abysses</span><span>ONDE_DE_CHOC</span></p>
+          <p class="stats"><span>Mana 32</span><span>Recharge 18 s</span><span>Dégâts 16,0 PV</span><span>Portée 0 bloc</span><span>Cibles max 8</span></p>
+          <p class="effet">Occupation 12 t · Rayon 5 blocs · Recul 1,2 · Ralent. 25 % / 30 t · Délai 7 t</p>
+        </article>
+        <article class="carte-pouvoir" data-carte data-recherche="Courroux du roi noyé Trident du roi noyé PROJECTILE_MAGIQUE" data-arme="Trident du roi noyé" data-type="PROJECTILE_MAGIQUE" data-mana="35" data-recharge="20" data-degats="12,0">
+          <h4>Courroux du roi noyé</h4>
+          <p class="meta-ligne"><span>Trident du roi noyé</span><span>PROJECTILE_MAGIQUE</span></p>
+          <p class="stats"><span>Mana 35</span><span>Recharge 20 s</span><span>Dégâts 12,0 PV</span><span>Portée 24 blocs</span><span>Cibles max 5</span></p>
+          <p class="effet">Occupation 24 t · Rayon 0 bloc · Recul 0 · Ralent. 20 % / 40 t · Délai 0 t</p>
+        </article>
+        <article class="carte-pouvoir" data-carte data-recherche="Marée noire Bâton de la marée noire ZONE_AU_SOL" data-arme="Bâton de la marée noire" data-type="ZONE_AU_SOL" data-mana="42" data-recharge="23" data-degats="3,0">
+          <h4>Marée noire</h4>
+          <p class="meta-ligne"><span>Bâton de la marée noire</span><span>ZONE_AU_SOL</span></p>
+          <p class="stats"><span>Mana 42</span><span>Recharge 23 s</span><span>Dégâts 3,0 PV</span><span>Portée 0 bloc</span><span>Cibles max 8</span></p>
+          <p class="effet">Occupation 80 t · Rayon 5 blocs · Recul 0 · Ralent. 35 % / 25 t · Délai 20 t</p>
+        </article>
+        <article class="carte-pouvoir" data-carte data-recherche="Faille du port englouti Lame du port englouti DEGATS_ZONE" data-arme="Lame du port englouti" data-type="DEGATS_ZONE" data-mana="45" data-recharge="25" data-degats="14,0">
+          <h4>Faille du port englouti</h4>
+          <p class="meta-ligne"><span>Lame du port englouti</span><span>DEGATS_ZONE</span></p>
+          <p class="stats"><span>Mana 45</span><span>Recharge 25 s</span><span>Dégâts 14,0 PV</span><span>Portée 7 blocs</span><span>Cibles max 6</span></p>
+          <p class="effet">Occupation 1 t · Rayon 0 bloc · Recul 0,6 · Ralent. — · Délai 0 t</p>
+        </article>
+        <article class="carte-pouvoir" data-carte data-recherche="Bénédiction des marées Orbe des marées BENEDICTION" data-arme="Orbe des marées" data-type="BENEDICTION" data-mana="26" data-recharge="16" data-degats="0">
+          <h4>Bénédiction des marées</h4>
+          <p class="meta-ligne"><span>Orbe des marées</span><span>BENEDICTION</span></p>
+          <p class="stats"><span>Mana 26</span><span>Recharge 16 s</span><span>Dégâts 0 (soin 4,0)</span><span>Portée 0 bloc</span><span>Cibles max 4</span></p>
+          <p class="effet">Occupation 1 t · Rayon 8 blocs · Recul 0 · Ralent. — · Délai 0 t</p>
+        </article>
+        <article class="carte-pouvoir" data-carte data-recherche="Faisceau du phare Focalisateur du phare PROJECTILE_MAGIQUE" data-arme="Focalisateur du phare" data-type="PROJECTILE_MAGIQUE" data-mana="34" data-recharge="18" data-degats="12,0">
+          <h4>Faisceau du phare</h4>
+          <p class="meta-ligne"><span>Focalisateur du phare</span><span>PROJECTILE_MAGIQUE</span></p>
+          <p class="stats"><span>Mana 34</span><span>Recharge 18 s</span><span>Dégâts 12,0 PV</span><span>Portée 28 blocs</span><span>Cibles max 5</span></p>
+          <p class="effet">Occupation 22 t · Rayon 0 bloc · Recul 0 · Ralent. 20 % / 40 t · Délai 0 t</p>
+        </article>
+        <article class="carte-pouvoir" data-carte data-recherche="Colère du roi noyé Relique du roi noyé ONDE_DE_CHOC" data-arme="Relique du roi noyé" data-type="ONDE_DE_CHOC" data-mana="40" data-recharge="24" data-degats="14,0">
+          <h4>Colère du roi noyé</h4>
+          <p class="meta-ligne"><span>Relique du roi noyé</span><span>ONDE_DE_CHOC</span></p>
+          <p class="stats"><span>Mana 40</span><span>Recharge 24 s</span><span>Dégâts 14,0 PV</span><span>Portée 0 bloc</span><span>Cibles max 8</span></p>
+          <p class="effet">Occupation 8 t · Rayon 6 blocs · Recul 1,1 · Ralent. 30 % / 40 t · Délai 4 t</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== TIMELINES ===================== -->
+  <section id="timelines" data-timelines>
+    <h2>11. Timelines des sorts (5 sorts du lot E + 13 attaques)</h2>
+    <p class="note">Frises statiques (CSS, sans JavaScript) : occupation (ticks → secondes, 20 ticks = 1 s), recharge, mana, dégâts, portée et cibles max. Valeurs reprises strictement des fiches et du tableau des 13 attaques (aucune invention). Les barres sont proportionnelles au maximum de chaque colonne (occupation 80 ticks, recharge 26 s, mana 45, dégâts 16,0 PV, portée 28 blocs, cibles 8).</p>
+    <h3>Les 5 sorts du lot E</h3>
+    <div class="tableau">
+      <table>
+        <caption>Les 5 sorts du lot E : valeurs réelles (mana, recharge, occupation, dégâts, portée, cibles max).</caption>
+        <thead>
+          <tr><th scope="col">Sort</th><th scope="col">Origine</th><th scope="col" class="num">Mana</th><th scope="col" class="num">Recharge (s)</th><th scope="col" class="num">Occup. (t)</th><th scope="col">Dégâts</th><th scope="col">Portée</th><th scope="col" class="num">Cibles max</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Courroux du roi noyé</td><td>Trident du roi noyé · PROJECTILE_MAGIQUE</td><td class="num">35</td><td class="num">20</td><td class="num">24</td><td>12 PV</td><td>24 blocs</td><td class="num">5</td></tr>
+          <tr><td>Faisceau du phare</td><td>Focalisateur du phare · PROJECTILE_MAGIQUE</td><td class="num">34</td><td class="num">18</td><td class="num">22</td><td>12 PV</td><td>28 blocs</td><td class="num">5</td></tr>
+          <tr><td>Chaîne d'éclairs</td><td>Mage des marées · VOLEE</td><td class="num">24</td><td class="num">18</td><td class="num">16</td><td>6 PV par cible</td><td>14 blocs (rebond 5 blocs)</td><td class="num">3</td></tr>
+          <tr><td>Éclat arcanique</td><td>Arcaniste · ZONE_AU_SOL</td><td class="num">20</td><td class="num">10</td><td class="num">20</td><td>2,5 PV × 3 impulsions</td><td>16 blocs (rayon 3,5 blocs)</td><td class="num">5</td></tr>
+          <tr><td>Météore arcanique</td><td>Arcaniste · DEGATS_ZONE</td><td class="num">32</td><td class="num">26</td><td class="num">24</td><td>14 PV</td><td>20 blocs (rayon 4,5 blocs)</td><td class="num">6</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="timelines-liste">
+      <div class="timeline">
+        <p class="timeline-titre"><strong>Courroux du roi noyé</strong><span>Trident du roi noyé · PROJECTILE_MAGIQUE</span></p>
+        <div class="timeline-pistes">
+        <div class="timeline-piste"><span class="piste-nom">Occupation</span><span class="piste-barre"><span style="width: 30%"></span></span><span class="piste-val">Occupation 24 ticks (1,2 s)</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Recharge</span><span class="piste-barre"><span style="width: 76.9%"></span></span><span class="piste-val">Recharge 20 s</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Mana</span><span class="piste-barre"><span style="width: 77.8%"></span></span><span class="piste-val">Mana 35</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Dégâts</span><span class="piste-barre"><span style="width: 75%"></span></span><span class="piste-val">Dégâts 12 PV</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Portée</span><span class="piste-barre"><span style="width: 85.7%"></span></span><span class="piste-val">Portée 24 blocs</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Cibles max</span><span class="piste-barre"><span style="width: 62.5%"></span></span><span class="piste-val">Cibles max 5</span></div>
+        </div>
+      </div>
+      <div class="timeline">
+        <p class="timeline-titre"><strong>Faisceau du phare</strong><span>Focalisateur du phare · PROJECTILE_MAGIQUE</span></p>
+        <div class="timeline-pistes">
+        <div class="timeline-piste"><span class="piste-nom">Occupation</span><span class="piste-barre"><span style="width: 27.5%"></span></span><span class="piste-val">Occupation 22 ticks (1,1 s)</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Recharge</span><span class="piste-barre"><span style="width: 69.2%"></span></span><span class="piste-val">Recharge 18 s</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Mana</span><span class="piste-barre"><span style="width: 75.6%"></span></span><span class="piste-val">Mana 34</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Dégâts</span><span class="piste-barre"><span style="width: 75%"></span></span><span class="piste-val">Dégâts 12 PV</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Portée</span><span class="piste-barre"><span style="width: 100%"></span></span><span class="piste-val">Portée 28 blocs</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Cibles max</span><span class="piste-barre"><span style="width: 62.5%"></span></span><span class="piste-val">Cibles max 5</span></div>
+        </div>
+      </div>
+      <div class="timeline">
+        <p class="timeline-titre"><strong>Chaîne d'éclairs</strong><span>Mage des marées · VOLEE</span></p>
+        <div class="timeline-pistes">
+        <div class="timeline-piste"><span class="piste-nom">Occupation</span><span class="piste-barre"><span style="width: 20%"></span></span><span class="piste-val">Occupation 16 ticks (0,8 s)</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Recharge</span><span class="piste-barre"><span style="width: 69.2%"></span></span><span class="piste-val">Recharge 18 s</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Mana</span><span class="piste-barre"><span style="width: 53.3%"></span></span><span class="piste-val">Mana 24</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Dégâts</span><span class="piste-barre"><span style="width: 37.5%"></span></span><span class="piste-val">Dégâts 6 PV par cible</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Portée</span><span class="piste-barre"><span style="width: 50%"></span></span><span class="piste-val">Portée 14 blocs (rebond 5 blocs)</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Cibles max</span><span class="piste-barre"><span style="width: 37.5%"></span></span><span class="piste-val">Cibles max 3</span></div>
+        </div>
+      </div>
+      <div class="timeline">
+        <p class="timeline-titre"><strong>Éclat arcanique</strong><span>Arcaniste · ZONE_AU_SOL</span></p>
+        <div class="timeline-pistes">
+        <div class="timeline-piste"><span class="piste-nom">Occupation</span><span class="piste-barre"><span style="width: 25%"></span></span><span class="piste-val">Occupation 20 ticks (1,0 s)</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Recharge</span><span class="piste-barre"><span style="width: 38.5%"></span></span><span class="piste-val">Recharge 10 s</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Mana</span><span class="piste-barre"><span style="width: 44.4%"></span></span><span class="piste-val">Mana 20</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Dégâts</span><span class="piste-barre"><span style="width: 15.6%"></span></span><span class="piste-val">Dégâts 2,5 PV × 3 impulsions</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Portée</span><span class="piste-barre"><span style="width: 57.1%"></span></span><span class="piste-val">Portée 16 blocs (rayon 3,5 blocs)</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Cibles max</span><span class="piste-barre"><span style="width: 62.5%"></span></span><span class="piste-val">Cibles max 5</span></div>
+        </div>
+      </div>
+      <div class="timeline">
+        <p class="timeline-titre"><strong>Météore arcanique</strong><span>Arcaniste · DEGATS_ZONE</span></p>
+        <div class="timeline-pistes">
+        <div class="timeline-piste"><span class="piste-nom">Occupation</span><span class="piste-barre"><span style="width: 30%"></span></span><span class="piste-val">Occupation 24 ticks (1,2 s)</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Recharge</span><span class="piste-barre"><span style="width: 100%"></span></span><span class="piste-val">Recharge 26 s</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Mana</span><span class="piste-barre"><span style="width: 71.1%"></span></span><span class="piste-val">Mana 32</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Dégâts</span><span class="piste-barre"><span style="width: 87.5%"></span></span><span class="piste-val">Dégâts 14 PV</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Portée</span><span class="piste-barre"><span style="width: 71.4%"></span></span><span class="piste-val">Portée 20 blocs (rayon 4,5 blocs)</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Cibles max</span><span class="piste-barre"><span style="width: 75%"></span></span><span class="piste-val">Cibles max 6</span></div>
+        </div>
+      </div>
+    </div>
+    <h3>Les 13 attaques</h3>
+    <div class="timelines-liste">
+      <div class="timeline">
+        <p class="timeline-titre"><strong>Bond du quai</strong><span>Couteau de quai · RUEE</span></p>
+        <div class="timeline-pistes">
+        <div class="timeline-piste"><span class="piste-nom">Occupation</span><span class="piste-barre"><span style="width: 5%"></span></span><span class="piste-val">Occupation 4 ticks (0,2 s)</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Recharge</span><span class="piste-barre"><span style="width: 19.2%"></span></span><span class="piste-val">Recharge 5 s</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Mana</span><span class="piste-barre"><span style="width: 22.2%"></span></span><span class="piste-val">Mana 10</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Dégâts</span><span class="piste-barre"><span style="width: 31.3%"></span></span><span class="piste-val">Dégâts 5,0 PV</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Portée</span><span class="piste-barre"><span style="width: 17.9%"></span></span><span class="piste-val">Portée 5 blocs</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Cibles max</span><span class="piste-barre"><span style="width: 12.5%"></span></span><span class="piste-val">Cibles max 1</span></div>
+        </div>
+      </div>
+      <div class="timeline">
+        <p class="timeline-titre"><strong>Écume tranchante</strong><span>Épée d'écume · ECUME</span></p>
+        <div class="timeline-pistes">
+        <div class="timeline-piste"><span class="piste-nom">Occupation</span><span class="piste-barre"><span style="width: 1.3%"></span></span><span class="piste-val">Occupation 1 ticks (0,05 s)</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Recharge</span><span class="piste-barre"><span style="width: 26.9%"></span></span><span class="piste-val">Recharge 7 s</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Mana</span><span class="piste-barre"><span style="width: 31.1%"></span></span><span class="piste-val">Mana 14</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Dégâts</span><span class="piste-barre"><span style="width: 50%"></span></span><span class="piste-val">Dégâts 8,0 PV</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Portée</span><span class="piste-barre"><span style="width: 14.3%"></span></span><span class="piste-val">Portée 4 blocs</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Cibles max</span><span class="piste-barre"><span style="width: 50%"></span></span><span class="piste-val">Cibles max 4</span></div>
+        </div>
+      </div>
+      <div class="timeline">
+        <p class="timeline-titre"><strong>Tourbillon des quais</strong><span>Hache des quais · TOURNOYANT</span></p>
+        <div class="timeline-pistes">
+        <div class="timeline-piste"><span class="piste-nom">Occupation</span><span class="piste-barre"><span style="width: 60%"></span></span><span class="piste-val">Occupation 48 ticks (2,4 s)</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Recharge</span><span class="piste-barre"><span style="width: 38.5%"></span></span><span class="piste-val">Recharge 10 s</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Mana</span><span class="piste-barre"><span style="width: 40%"></span></span><span class="piste-val">Mana 18</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Dégâts</span><span class="piste-barre"><span style="width: 68.8%"></span></span><span class="piste-val">Dégâts 11,0 PV</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Portée</span><span class="piste-barre"><span style="width: 0%"></span></span><span class="piste-val">Portée 0 bloc</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Cibles max</span><span class="piste-barre"><span style="width: 75%"></span></span><span class="piste-val">Cibles max 6</span></div>
+        </div>
+      </div>
+      <div class="timeline">
+        <p class="timeline-titre"><strong>Lueur du veilleur</strong><span>Bâton du veilleur · SOIN</span></p>
+        <div class="timeline-pistes">
+        <div class="timeline-piste"><span class="piste-nom">Occupation</span><span class="piste-barre"><span style="width: 1.3%"></span></span><span class="piste-val">Occupation 1 ticks (0,05 s)</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Recharge</span><span class="piste-barre"><span style="width: 46.2%"></span></span><span class="piste-val">Recharge 12 s</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Mana</span><span class="piste-barre"><span style="width: 48.9%"></span></span><span class="piste-val">Mana 22</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Dégâts</span><span class="piste-barre"><span style="width: 0%"></span></span><span class="piste-val">Dégâts 0 (soin 4,0)</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Portée</span><span class="piste-barre"><span style="width: 0%"></span></span><span class="piste-val">Portée 0 bloc</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Cibles max</span><span class="piste-barre"><span style="width: 37.5%"></span></span><span class="piste-val">Cibles max 3</span></div>
+        </div>
+      </div>
+      <div class="timeline">
+        <p class="timeline-titre"><strong>Volée des brumes</strong><span>Arc des brumes · VOLEE</span></p>
+        <div class="timeline-pistes">
+        <div class="timeline-piste"><span class="piste-nom">Occupation</span><span class="piste-barre"><span style="width: 1.3%"></span></span><span class="piste-val">Occupation 1 ticks (0,05 s)</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Recharge</span><span class="piste-barre"><span style="width: 53.8%"></span></span><span class="piste-val">Recharge 14 s</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Mana</span><span class="piste-barre"><span style="width: 53.3%"></span></span><span class="piste-val">Mana 24</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Dégâts</span><span class="piste-barre"><span style="width: 25%"></span></span><span class="piste-val">Dégâts 4,0 PV</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Portée</span><span class="piste-barre"><span style="width: 57.1%"></span></span><span class="piste-val">Portée 16 blocs</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Cibles max</span><span class="piste-barre"><span style="width: 62.5%"></span></span><span class="piste-val">Cibles max 5</span></div>
+        </div>
+      </div>
+      <div class="timeline">
+        <p class="timeline-titre"><strong>Trait des épaves</strong><span>Harpon des épaves · TRACTION</span></p>
+        <div class="timeline-pistes">
+        <div class="timeline-piste"><span class="piste-nom">Occupation</span><span class="piste-barre"><span style="width: 1.3%"></span></span><span class="piste-val">Occupation 1 ticks (0,05 s)</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Recharge</span><span class="piste-barre"><span style="width: 57.7%"></span></span><span class="piste-val">Recharge 15 s</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Mana</span><span class="piste-barre"><span style="width: 57.8%"></span></span><span class="piste-val">Mana 26</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Dégâts</span><span class="piste-barre"><span style="width: 56.3%"></span></span><span class="piste-val">Dégâts 9,0 PV</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Portée</span><span class="piste-barre"><span style="width: 42.9%"></span></span><span class="piste-val">Portée 12 blocs</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Cibles max</span><span class="piste-barre"><span style="width: 12.5%"></span></span><span class="piste-val">Cibles max 1</span></div>
+        </div>
+      </div>
+      <div class="timeline">
+        <p class="timeline-titre"><strong>Tremblement des abysses</strong><span>Masse des abysses · ONDE_DE_CHOC</span></p>
+        <div class="timeline-pistes">
+        <div class="timeline-piste"><span class="piste-nom">Occupation</span><span class="piste-barre"><span style="width: 15%"></span></span><span class="piste-val">Occupation 12 ticks (0,6 s)</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Recharge</span><span class="piste-barre"><span style="width: 69.2%"></span></span><span class="piste-val">Recharge 18 s</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Mana</span><span class="piste-barre"><span style="width: 71.1%"></span></span><span class="piste-val">Mana 32</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Dégâts</span><span class="piste-barre"><span style="width: 100%"></span></span><span class="piste-val">Dégâts 16,0 PV</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Portée</span><span class="piste-barre"><span style="width: 0%"></span></span><span class="piste-val">Portée 0 bloc</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Cibles max</span><span class="piste-barre"><span style="width: 100%"></span></span><span class="piste-val">Cibles max 8</span></div>
+        </div>
+      </div>
+      <div class="timeline">
+        <p class="timeline-titre"><strong>Courroux du roi noyé</strong><span>Trident du roi noyé · PROJECTILE_MAGIQUE</span></p>
+        <div class="timeline-pistes">
+        <div class="timeline-piste"><span class="piste-nom">Occupation</span><span class="piste-barre"><span style="width: 30%"></span></span><span class="piste-val">Occupation 24 ticks (1,2 s)</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Recharge</span><span class="piste-barre"><span style="width: 76.9%"></span></span><span class="piste-val">Recharge 20 s</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Mana</span><span class="piste-barre"><span style="width: 77.8%"></span></span><span class="piste-val">Mana 35</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Dégâts</span><span class="piste-barre"><span style="width: 75%"></span></span><span class="piste-val">Dégâts 12,0 PV</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Portée</span><span class="piste-barre"><span style="width: 85.7%"></span></span><span class="piste-val">Portée 24 blocs</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Cibles max</span><span class="piste-barre"><span style="width: 62.5%"></span></span><span class="piste-val">Cibles max 5</span></div>
+        </div>
+      </div>
+      <div class="timeline">
+        <p class="timeline-titre"><strong>Marée noire</strong><span>Bâton de la marée noire · ZONE_AU_SOL</span></p>
+        <div class="timeline-pistes">
+        <div class="timeline-piste"><span class="piste-nom">Occupation</span><span class="piste-barre"><span style="width: 100%"></span></span><span class="piste-val">Occupation 80 ticks (4,0 s)</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Recharge</span><span class="piste-barre"><span style="width: 88.5%"></span></span><span class="piste-val">Recharge 23 s</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Mana</span><span class="piste-barre"><span style="width: 93.3%"></span></span><span class="piste-val">Mana 42</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Dégâts</span><span class="piste-barre"><span style="width: 18.8%"></span></span><span class="piste-val">Dégâts 3,0 PV</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Portée</span><span class="piste-barre"><span style="width: 0%"></span></span><span class="piste-val">Portée 0 bloc</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Cibles max</span><span class="piste-barre"><span style="width: 100%"></span></span><span class="piste-val">Cibles max 8</span></div>
+        </div>
+      </div>
+      <div class="timeline">
+        <p class="timeline-titre"><strong>Faille du port englouti</strong><span>Lame du port englouti · DEGATS_ZONE</span></p>
+        <div class="timeline-pistes">
+        <div class="timeline-piste"><span class="piste-nom">Occupation</span><span class="piste-barre"><span style="width: 1.3%"></span></span><span class="piste-val">Occupation 1 ticks (0,05 s)</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Recharge</span><span class="piste-barre"><span style="width: 96.2%"></span></span><span class="piste-val">Recharge 25 s</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Mana</span><span class="piste-barre"><span style="width: 100%"></span></span><span class="piste-val">Mana 45</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Dégâts</span><span class="piste-barre"><span style="width: 87.5%"></span></span><span class="piste-val">Dégâts 14,0 PV</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Portée</span><span class="piste-barre"><span style="width: 25%"></span></span><span class="piste-val">Portée 7 blocs</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Cibles max</span><span class="piste-barre"><span style="width: 75%"></span></span><span class="piste-val">Cibles max 6</span></div>
+        </div>
+      </div>
+      <div class="timeline">
+        <p class="timeline-titre"><strong>Bénédiction des marées</strong><span>Orbe des marées · BENEDICTION</span></p>
+        <div class="timeline-pistes">
+        <div class="timeline-piste"><span class="piste-nom">Occupation</span><span class="piste-barre"><span style="width: 1.3%"></span></span><span class="piste-val">Occupation 1 ticks (0,05 s)</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Recharge</span><span class="piste-barre"><span style="width: 61.5%"></span></span><span class="piste-val">Recharge 16 s</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Mana</span><span class="piste-barre"><span style="width: 57.8%"></span></span><span class="piste-val">Mana 26</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Dégâts</span><span class="piste-barre"><span style="width: 0%"></span></span><span class="piste-val">Dégâts 0 (soin 4,0)</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Portée</span><span class="piste-barre"><span style="width: 0%"></span></span><span class="piste-val">Portée 0 bloc</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Cibles max</span><span class="piste-barre"><span style="width: 50%"></span></span><span class="piste-val">Cibles max 4</span></div>
+        </div>
+      </div>
+      <div class="timeline">
+        <p class="timeline-titre"><strong>Faisceau du phare</strong><span>Focalisateur du phare · PROJECTILE_MAGIQUE</span></p>
+        <div class="timeline-pistes">
+        <div class="timeline-piste"><span class="piste-nom">Occupation</span><span class="piste-barre"><span style="width: 27.5%"></span></span><span class="piste-val">Occupation 22 ticks (1,1 s)</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Recharge</span><span class="piste-barre"><span style="width: 69.2%"></span></span><span class="piste-val">Recharge 18 s</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Mana</span><span class="piste-barre"><span style="width: 75.6%"></span></span><span class="piste-val">Mana 34</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Dégâts</span><span class="piste-barre"><span style="width: 75%"></span></span><span class="piste-val">Dégâts 12,0 PV</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Portée</span><span class="piste-barre"><span style="width: 100%"></span></span><span class="piste-val">Portée 28 blocs</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Cibles max</span><span class="piste-barre"><span style="width: 62.5%"></span></span><span class="piste-val">Cibles max 5</span></div>
+        </div>
+      </div>
+      <div class="timeline">
+        <p class="timeline-titre"><strong>Colère du roi noyé</strong><span>Relique du roi noyé · ONDE_DE_CHOC</span></p>
+        <div class="timeline-pistes">
+        <div class="timeline-piste"><span class="piste-nom">Occupation</span><span class="piste-barre"><span style="width: 10%"></span></span><span class="piste-val">Occupation 8 ticks (0,4 s)</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Recharge</span><span class="piste-barre"><span style="width: 92.3%"></span></span><span class="piste-val">Recharge 24 s</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Mana</span><span class="piste-barre"><span style="width: 88.9%"></span></span><span class="piste-val">Mana 40</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Dégâts</span><span class="piste-barre"><span style="width: 87.5%"></span></span><span class="piste-val">Dégâts 14,0 PV</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Portée</span><span class="piste-barre"><span style="width: 0%"></span></span><span class="piste-val">Portée 0 bloc</span></div>
+        <div class="timeline-piste"><span class="piste-nom">Cibles max</span><span class="piste-barre"><span style="width: 100%"></span></span><span class="piste-val">Cibles max 8</span></div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- ===================== 16 POUVOIRS ===================== -->
   <section id="pouvoirs">
-    <h2>11. Les 16 pouvoirs de classe (valeurs réelles)</h2>
+    <h2>12. Les 16 pouvoirs de classe (valeurs réelles)</h2>
     <p class="note">Valeurs lues dans <code>classes.json</code> (4 classes × 4 pouvoirs). Plafonds <code>PowerRules</code> : impulsion de zone ≤ 4 PV, soin ≤ 5 PV, recul ≤ 1,0, ralentissement ≤ 30 %, cibles ≤ 8, portée ≤ 24, rayon ≤ 12, recharge plancher 4 s.</p>
+
+    <h3>Cartes filtrables des 16 pouvoirs</h3>
+    <div data-bloc-cartes>
+      <div class="filtres" data-filtres hidden>
+        <label>Classe
+          <select data-filtre="classe">
+            <option value="">Toutes</option>
+            <option value="Guerrier des quais">Guerrier des quais</option>
+            <option value="Arcaniste">Arcaniste</option>
+            <option value="Mage des marées">Mage des marées</option>
+            <option value="Rôdeur des brumes">Rôdeur des brumes</option>
+          </select>
+        </label>
+        <label>Type
+          <select data-filtre="type">
+            <option value="">Tous</option>
+            <option value="DEGATS_ZONE">DEGATS_ZONE</option>
+            <option value="ONDE_DE_CHOC">ONDE_DE_CHOC</option>
+            <option value="BENEDICTION">BENEDICTION</option>
+            <option value="RUEE">RUEE</option>
+            <option value="PROJECTILE_MAGIQUE">PROJECTILE_MAGIQUE</option>
+            <option value="ZONE_AU_SOL">ZONE_AU_SOL</option>
+            <option value="ECUME">ECUME</option>
+            <option value="VOLEE">VOLEE</option>
+          </select>
+        </label>
+        <label>Trier par
+          <select data-tri>
+            <option value="">Ordre du tableau</option>
+            <option value="mana" data-sens="asc">Mana (croissant)</option>
+            <option value="recharge" data-sens="asc">Recharge (croissante)</option>
+            <option value="degats" data-sens="desc">Dégâts (décroissants)</option>
+          </select>
+        </label>
+        <label>Rechercher un sort ou un pouvoir
+          <input type="search" data-filtre="recherche" placeholder="Nom, classe, primitive…">
+        </label>
+      </div>
+      <p class="compteur" data-compteur data-libelle="pouvoirs affichés" data-libelle-singulier="pouvoir affiché" aria-live="polite">16 pouvoirs affichés</p>
+      <div class="vide" data-vide hidden>
+        <p>Aucun résultat pour ces filtres.</p>
+        <button type="button" class="btn btn-secondaire" data-reset>Réinitialiser les filtres</button>
+      </div>
+      <div class="grille-cartes" data-grille>
+        <article class="carte-pouvoir" data-carte data-recherche="Frappe du quai Guerrier des quais DEGATS_ZONE" data-classe="Guerrier des quais" data-type="DEGATS_ZONE" data-mana="12" data-recharge="6" data-degats="7,0">
+          <h4>Frappe du quai</h4>
+          <p class="meta-ligne"><span>Guerrier des quais</span><span>DEGATS_ZONE</span></p>
+          <p class="stats"><span>Mana 12</span><span>Recharge 6 s</span><span>Dégâts 7,0 PV</span><span>Portée 3,0 blocs</span><span>Cibles max 4</span></p>
+          <p class="effet">Occupation 8 t · Rayon 3,0 blocs · Durée 0 t · Impact 6 t · Recul 0,6 · Ralent. 0</p>
+        </article>
+        <article class="carte-pouvoir" data-carte data-recherche="Cri du contremaître Guerrier des quais ONDE_DE_CHOC" data-classe="Guerrier des quais" data-type="ONDE_DE_CHOC" data-mana="16" data-recharge="14" data-degats="5,0">
+          <h4>Cri du contremaître</h4>
+          <p class="meta-ligne"><span>Guerrier des quais</span><span>ONDE_DE_CHOC</span></p>
+          <p class="stats"><span>Mana 16</span><span>Recharge 14 s</span><span>Dégâts 5,0 PV</span><span>Portée 5,0 blocs</span><span>Cibles max 6</span></p>
+          <p class="effet">Occupation 12 t · Rayon 5,0 blocs · Durée 0 t · Impact 8 t · Recul 0,9 · Ralent. 0,25</p>
+        </article>
+        <article class="carte-pouvoir" data-carte data-recherche="Mur de boucliers Guerrier des quais BENEDICTION" data-classe="Guerrier des quais" data-type="BENEDICTION" data-mana="20" data-recharge="18" data-degats="0">
+          <h4>Mur de boucliers</h4>
+          <p class="meta-ligne"><span>Guerrier des quais</span><span>BENEDICTION</span></p>
+          <p class="stats"><span>Mana 20</span><span>Recharge 18 s</span><span>Dégâts 0 PV</span><span>Portée 4,0 blocs</span><span>Cibles max 1</span></p>
+          <p class="effet">Occupation 10 t · Rayon 4,0 blocs · Durée 0 t · Impact 8 t · Recul 0 · Ralent. 0</p>
+        </article>
+        <article class="carte-pouvoir" data-carte data-recherche="Charge du bélier Guerrier des quais RUEE" data-classe="Guerrier des quais" data-type="RUEE" data-mana="24" data-recharge="22" data-degats="13,0">
+          <h4>Charge du bélier</h4>
+          <p class="meta-ligne"><span>Guerrier des quais</span><span>RUEE</span></p>
+          <p class="stats"><span>Mana 24</span><span>Recharge 22 s</span><span>Dégâts 13,0 PV</span><span>Portée 6,0 blocs</span><span>Cibles max 1</span></p>
+          <p class="effet">Occupation 15 t · Rayon 1,2 blocs · Durée 0 t · Impact 12 t · Recul 1,0 · Ralent. 0,20</p>
+        </article>
+        <article class="carte-pouvoir" data-carte data-recherche="Trait arcanique Arcaniste PROJECTILE_MAGIQUE" data-classe="Arcaniste" data-type="PROJECTILE_MAGIQUE" data-mana="14" data-recharge="5" data-degats="7,0">
+          <h4>Trait arcanique</h4>
+          <p class="meta-ligne"><span>Arcaniste</span><span>PROJECTILE_MAGIQUE</span></p>
+          <p class="stats"><span>Mana 14</span><span>Recharge 5 s</span><span>Dégâts 7,0 PV</span><span>Portée 22,0 blocs</span><span>Cibles max 3</span></p>
+          <p class="effet">Occupation 8 t · Rayon 1,5 blocs · Durée 0 t · Impact 5 t · Recul 0 · Ralent. 0</p>
+        </article>
+        <article class="carte-pouvoir" data-carte data-recherche="Éclat arcanique Arcaniste ZONE_AU_SOL" data-classe="Arcaniste" data-type="ZONE_AU_SOL" data-mana="20" data-recharge="10" data-degats="2,5">
+          <h4>Éclat arcanique</h4>
+          <p class="meta-ligne"><span>Arcaniste</span><span>ZONE_AU_SOL</span></p>
+          <p class="stats"><span>Mana 20</span><span>Recharge 10 s</span><span>Dégâts 2,5 PV</span><span>Portée 16,0 blocs</span><span>Cibles max 5</span></p>
+          <p class="effet">Occupation 20 t · Rayon 3,5 blocs · Durée 60 t · Impact 10 t · Recul 0 · Ralent. 0</p>
+        </article>
+        <article class="carte-pouvoir" data-carte data-recherche="Bouclier arcanique Arcaniste BENEDICTION" data-classe="Arcaniste" data-type="BENEDICTION" data-mana="22" data-recharge="20" data-degats="0">
+          <h4>Bouclier arcanique</h4>
+          <p class="meta-ligne"><span>Arcaniste</span><span>BENEDICTION</span></p>
+          <p class="stats"><span>Mana 22</span><span>Recharge 20 s</span><span>Dégâts 0 PV</span><span>Portée 0 bloc</span><span>Cibles max 1</span></p>
+          <p class="effet">Occupation 6 t · Rayon 1,4 blocs · Durée 0 t · Impact 6 t · Recul 0 · Ralent. 0</p>
+        </article>
+        <article class="carte-pouvoir" data-carte data-recherche="Météore arcanique Arcaniste DEGATS_ZONE" data-classe="Arcaniste" data-type="DEGATS_ZONE" data-mana="32" data-recharge="26" data-degats="14,0">
+          <h4>Météore arcanique</h4>
+          <p class="meta-ligne"><span>Arcaniste</span><span>DEGATS_ZONE</span></p>
+          <p class="stats"><span>Mana 32</span><span>Recharge 26 s</span><span>Dégâts 14,0 PV</span><span>Portée 20,0 blocs</span><span>Cibles max 6</span></p>
+          <p class="effet">Occupation 24 t · Rayon 4,5 blocs · Durée 0 t · Impact 20 t · Recul 0,8 · Ralent. 0</p>
+        </article>
+        <article class="carte-pouvoir" data-carte data-recherche="Vague de marée Mage des marées ECUME" data-classe="Mage des marées" data-type="ECUME" data-mana="16" data-recharge="8" data-degats="6,0">
+          <h4>Vague de marée</h4>
+          <p class="meta-ligne"><span>Mage des marées</span><span>ECUME</span></p>
+          <p class="stats"><span>Mana 16</span><span>Recharge 8 s</span><span>Dégâts 6,0 PV</span><span>Portée 6,0 blocs</span><span>Cibles max 5</span></p>
+          <p class="effet">Occupation 12 t · Rayon 6,0 blocs · Durée 0 t · Impact 8 t · Recul 0,5 · Ralent. 0,25</p>
+        </article>
+        <article class="carte-pouvoir" data-carte data-recherche="Source de lumière Mage des marées BENEDICTION" data-classe="Mage des marées" data-type="BENEDICTION" data-mana="20" data-recharge="14" data-degats="0">
+          <h4>Source de lumière</h4>
+          <p class="meta-ligne"><span>Mage des marées</span><span>BENEDICTION</span></p>
+          <p class="stats"><span>Mana 20</span><span>Recharge 14 s</span><span>Dégâts 0 PV</span><span>Soin 4,0 PV</span><span>Portée 5,0 blocs</span><span>Cibles max 1</span></p>
+          <p class="effet">Occupation 12 t · Rayon 5,0 blocs · Durée 0 t · Impact 10 t · Recul 0 · Ralent. 0</p>
+        </article>
+        <article class="carte-pouvoir" data-carte data-recherche="Chaîne d'éclairs Mage des marées VOLEE" data-classe="Mage des marées" data-type="VOLEE" data-mana="24" data-recharge="18" data-degats="6,0">
+          <h4>Chaîne d'éclairs</h4>
+          <p class="meta-ligne"><span>Mage des marées</span><span>VOLEE</span></p>
+          <p class="stats"><span>Mana 24</span><span>Recharge 18 s</span><span>Dégâts 6,0 PV</span><span>Portée 14,0 blocs</span><span>Cibles max 3</span></p>
+          <p class="effet">Occupation 16 t · Rayon 0 bloc · Durée 0 t · Impact 10 t · Recul 0 · Ralent. 0</p>
+        </article>
+        <article class="carte-pouvoir" data-carte data-recherche="Colonne des marées Mage des marées ZONE_AU_SOL" data-classe="Mage des marées" data-type="ZONE_AU_SOL" data-mana="30" data-recharge="24" data-degats="3,0">
+          <h4>Colonne des marées</h4>
+          <p class="meta-ligne"><span>Mage des marées</span><span>ZONE_AU_SOL</span></p>
+          <p class="stats"><span>Mana 30</span><span>Recharge 24 s</span><span>Dégâts 3,0 PV</span><span>Portée 18,0 blocs</span><span>Cibles max 6</span></p>
+          <p class="effet">Occupation 22 t · Rayon 4,5 blocs · Durée 80 t · Impact 15 t · Recul 0 · Ralent. 0,30</p>
+        </article>
+        <article class="carte-pouvoir" data-carte data-recherche="Trait des brumes Rôdeur des brumes VOLEE" data-classe="Rôdeur des brumes" data-type="VOLEE" data-mana="12" data-recharge="6" data-degats="7,0">
+          <h4>Trait des brumes</h4>
+          <p class="meta-ligne"><span>Rôdeur des brumes</span><span>VOLEE</span></p>
+          <p class="stats"><span>Mana 12</span><span>Recharge 6 s</span><span>Dégâts 7,0 PV</span><span>Portée 18,0 blocs</span><span>Cibles max 1</span></p>
+          <p class="effet">Occupation 7 t · Rayon 0 bloc · Durée 0 t · Impact 4 t · Recul 0 · Ralent. 0,20</p>
+        </article>
+        <article class="carte-pouvoir" data-carte data-recherche="Pas de brume Rôdeur des brumes RUEE" data-classe="Rôdeur des brumes" data-type="RUEE" data-mana="14" data-recharge="12" data-degats="0">
+          <h4>Pas de brume</h4>
+          <p class="meta-ligne"><span>Rôdeur des brumes</span><span>RUEE</span></p>
+          <p class="stats"><span>Mana 14</span><span>Recharge 12 s</span><span>Dégâts 0 PV</span><span>Portée 5,0 blocs</span><span>Cibles max 1</span></p>
+          <p class="effet">Occupation 6 t · Rayon 0,8 blocs · Durée 0 t · Impact 2 t · Recul 0 · Ralent. 0</p>
+        </article>
+        <article class="carte-pouvoir" data-carte data-recherche="Piège de brume Rôdeur des brumes ZONE_AU_SOL" data-classe="Rôdeur des brumes" data-type="ZONE_AU_SOL" data-mana="22" data-recharge="18" data-degats="2,0">
+          <h4>Piège de brume</h4>
+          <p class="meta-ligne"><span>Rôdeur des brumes</span><span>ZONE_AU_SOL</span></p>
+          <p class="stats"><span>Mana 22</span><span>Recharge 18 s</span><span>Dégâts 2,0 PV</span><span>Portée 8,0 blocs</span><span>Cibles max 6</span></p>
+          <p class="effet">Occupation 10 t · Rayon 3,0 blocs · Durée 100 t · Impact 8 t · Recul 0 · Ralent. 0,30</p>
+        </article>
+        <article class="carte-pouvoir" data-carte data-recherche="Pluie de flèches Rôdeur des brumes DEGATS_ZONE" data-classe="Rôdeur des brumes" data-type="DEGATS_ZONE" data-mana="28" data-recharge="22" data-degats="3,5">
+          <h4>Pluie de flèches</h4>
+          <p class="meta-ligne"><span>Rôdeur des brumes</span><span>DEGATS_ZONE</span></p>
+          <p class="stats"><span>Mana 28</span><span>Recharge 22 s</span><span>Dégâts 3,5 PV</span><span>Portée 16,0 blocs</span><span>Cibles max 6</span></p>
+          <p class="effet">Occupation 34 t · Rayon 4,0 blocs · Durée 0 t · Impact 12 t · Recul 0 · Ralent. 0</p>
+        </article>
+      </div>
+    </div>
     <div class="tableau">
       <table>
+        <caption>Les 16 pouvoirs de classe : valeurs réelles (mana, recharge, occupation, portée, durée, dégâts, soin).</caption>
         <thead>
           <tr>
-            <th>Classe</th>
-            <th>Pouvoir</th>
-            <th>Primitive</th>
-            <th class="num">Mana</th>
-            <th class="num">Recharge (s)</th>
-            <th class="num">Occup. (t)</th>
-            <th class="num">Portée (blocs)</th>
-            <th class="num">Rayon (blocs)</th>
-            <th class="num">Durée (t)</th>
-            <th class="num">Impact (t)</th>
-            <th class="num">Dégâts (PV)</th>
-            <th class="num">Soin (PV)</th>
-            <th class="num">Recul</th>
-            <th class="num">Ralent.</th>
-            <th class="num">Cibles max</th>
+            <th scope="col">Classe</th>
+            <th scope="col">Pouvoir</th>
+            <th scope="col">Primitive</th>
+            <th scope="col" class="num">Mana</th>
+            <th scope="col" class="num">Recharge (s)</th>
+            <th scope="col" class="num">Occup. (t)</th>
+            <th scope="col" class="num">Portée (blocs)</th>
+            <th scope="col" class="num">Rayon (blocs)</th>
+            <th scope="col" class="num">Durée (t)</th>
+            <th scope="col" class="num">Impact (t)</th>
+            <th scope="col" class="num">Dégâts (PV)</th>
+            <th scope="col" class="num">Soin (PV)</th>
+            <th scope="col" class="num">Recul</th>
+            <th scope="col" class="num">Ralent.</th>
+            <th scope="col" class="num">Cibles max</th>
           </tr>
         </thead>
         <tbody>
@@ -856,7 +1379,7 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
 
   <!-- ===================== SOURCES ===================== -->
   <section id="sources">
-    <h2>12. Sources des valeurs</h2>
+    <h2>13. Sources des valeurs</h2>
     <ul class="defauts">
       <li><code>mod/src/main/java/dev/tideworn/items/attaque/AttaqueCatalogue.java</code> — 13 attaques (mana, recharge, occupation, rayon, portée, angle, dégâts, soin, recul, ralentissement, durée, cibles, support, délai).</li>
       <li><code>mod/src/main/java/dev/tideworn/items/attaque/AttaqueEngine.java</code> — constantes de calcul (rayons, vitesses, sous-pas, éclat, zone, ruée, bénédiction).</li>
@@ -879,9 +1402,11 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     <p class="note">Le rapport de test en jeu <code>docs/rapports/effets-3d-generalises-phase-a-test-en-jeu.md</code> n'est pas présent dans ce dépôt de travail ; les cibles jour/nuit sont sourcées depuis le brief, le plan <code>effets-3d-generalises</code> et <code>COMPARAISON.md</code>. Aucun test en jeu n'a été exécuté pour le lot A (mode Hidden strict) : les corrections jour/nuit et les nouveaux sorts restent à confirmer en jeu.</p>
   </section>
 
+  </main>
+
   <footer>
     <p><a href="../">← Retour aux prototypes</a> · <a href="../armes-armures/">Armes et armures →</a> · <a href="../potions/">Potions custom →</a></p>
-    <p>Tideworn — galerie statique (v2, 28/12/2026, build 43). Aucun script, aucune ressource externe.</p>
+    <p>Galerie locale (v2, 28/12/2026, build 43). Scripts locaux uniquement, aucune ressource externe.</p>
   </footer>
 </div>
 </body>
