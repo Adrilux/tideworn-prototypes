@@ -1,0 +1,53 @@
+/* hub.css — styles propres au hub spells-items-potions (cartes familles, encart de cadrage). */
+.cartes { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 760px) {
+  .cartes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.carte {
+  display: flex;
+  flex-direction: column;
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--texte);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+a.carte:hover, a.carte:focus-visible {
+  border-color: var(--or);
+  color: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+.carte img {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #050a09;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.carte img.carte-planche {
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: #0a0f0d;
+  image-rendering: pixelated;
+}
+.carte-corps { padding: 12px 14px 14px; }
+.carte-corps h3 { font-size: 1.05rem; margin: 0 0 4px; }
+.carte-corps p { margin: 0; font-size: 0.9rem; color: var(--texte-doux); }
+.carte-badge {
+  display: inline-block;
+  margin: 0 0 6px;
+  padding: 2px 9px;
+  border: 1px solid var(--or);
+  border-radius: 999px;
+  color: var(--or-clair);
+  font-size: 0.76rem;
+}
+.carte-avenir { border-style: dashed; }
+.carte-avenir .carte-corps h3 { color: var(--texte-doux); }
+.carte-avenir .carte-corps p { color: var(--texte-doux); }
+.cadrage { border-color: var(--or); }
+.cadrage p { margin: 0; color: var(--texte); }
