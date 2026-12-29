@@ -1,23 +1,51 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "version": "v2",
   "build": 43,
   "reference": "11dc18e6",
   "branche": "flux/jeu-journal",
   "perimetre": "docs/publication/spells-items-potions",
   "fichiers": {
-    "total": 84,
+    "total": 126,
     "html": 4,
-    "png": 70,
+    "png": 87,
     "mp4": 9,
-    "json": 1
+    "json": 2,
+    "js": 15,
+    "css": 5,
+    "glb": 3,
+    "three": 7
   },
-  "poids_total_octets": 25836033,
+  "poids_total_octets": 30330633,
   "budget_octets": 62914560,
   "pages": {
     "index.html": {
       "url_externe": 0,
-      "script": 0,
+      "script": 2,
+      "script_local": 1,
+      "script_module": 0,
+      "script_comparateur": 0,
+      "script_cartes": 0,
+      "script_apercus": 0,
+      "script_simulateur": 0,
+      "timelines": 0,
+      "apercus": 0,
+      "jauges": 0,
+      "simulateur": 0,
+      "scenario_mana": 0,
+      "comparateurs": 0,
+      "lightbox_liens": 0,
+      "lightbox_dialog": 0,
+      "blocs_cartes": 0,
+      "cartes": 0,
+      "filtres": 0,
+      "compteurs_aria_live": 0,
+      "etats_vides": 0,
+      "boutons_reset": 0,
+      "import_map": 0,
+      "json_ld": 1,
+      "visionneuse_canvas_aria": 0,
+      "visionneuse_noscript": 0,
       "lang_fr": true,
       "icon": 1,
       "img": 3,
@@ -30,14 +58,49 @@
       "chemin_local": 0,
       "import_css": 0,
       "url_css": 0,
-      "eval_fetch_localstorage": 0
+      "eval_fetch_localstorage": 0,
+      "on_inline": 0,
+      "iframe_object_embed": 0,
+      "skip_link": 1,
+      "main_contenu": 1,
+      "aria_current_page": 1,
+      "canonical": 1,
+      "og": 4,
+      "tableaux": 1,
+      "captions": 1,
+      "th": 3,
+      "th_sans_scope": 0
     },
     "sorts/index.html": {
       "url_externe": 0,
-      "script": 0,
+      "script": 5,
+      "script_local": 1,
+      "script_module": 0,
+      "script_comparateur": 1,
+      "script_cartes": 1,
+      "script_apercus": 1,
+      "script_simulateur": 0,
+      "timelines": 18,
+      "apercus": 6,
+      "jauges": 0,
+      "simulateur": 0,
+      "scenario_mana": 0,
+      "comparateurs": 4,
+      "lightbox_liens": 0,
+      "lightbox_dialog": 0,
+      "blocs_cartes": 2,
+      "cartes": 29,
+      "filtres": 2,
+      "compteurs_aria_live": 8,
+      "etats_vides": 2,
+      "boutons_reset": 2,
+      "import_map": 0,
+      "json_ld": 1,
+      "visionneuse_canvas_aria": 0,
+      "visionneuse_noscript": 0,
       "lang_fr": true,
       "icon": 1,
-      "img": 24,
+      "img": 38,
       "img_sans_alt": 0,
       "img_sans_lazy": 0,
       "img_sans_dimensions": 0,
@@ -47,14 +110,49 @@
       "chemin_local": 0,
       "import_css": 0,
       "url_css": 0,
-      "eval_fetch_localstorage": 0
+      "eval_fetch_localstorage": 0,
+      "on_inline": 0,
+      "iframe_object_embed": 0,
+      "skip_link": 1,
+      "main_contenu": 1,
+      "aria_current_page": 1,
+      "canonical": 1,
+      "og": 4,
+      "tableaux": 8,
+      "captions": 8,
+      "th": 51,
+      "th_sans_scope": 0
     },
     "armes-armures/index.html": {
       "url_externe": 0,
-      "script": 0,
+      "script": 6,
+      "script_local": 1,
+      "script_module": 1,
+      "script_comparateur": 1,
+      "script_cartes": 1,
+      "script_apercus": 0,
+      "script_simulateur": 0,
+      "timelines": 0,
+      "apercus": 0,
+      "jauges": 14,
+      "simulateur": 0,
+      "scenario_mana": 0,
+      "comparateurs": 1,
+      "lightbox_liens": 27,
+      "lightbox_dialog": 1,
+      "blocs_cartes": 2,
+      "cartes": 30,
+      "filtres": 2,
+      "compteurs_aria_live": 3,
+      "etats_vides": 2,
+      "boutons_reset": 2,
+      "import_map": 1,
+      "json_ld": 1,
+      "visionneuse_canvas_aria": 1,
+      "visionneuse_noscript": 1,
       "lang_fr": true,
       "icon": 1,
-      "img": 28,
+      "img": 31,
       "img_sans_alt": 0,
       "img_sans_lazy": 0,
       "img_sans_dimensions": 0,
@@ -64,14 +162,49 @@
       "chemin_local": 0,
       "import_css": 0,
       "url_css": 0,
-      "eval_fetch_localstorage": 0
+      "eval_fetch_localstorage": 0,
+      "on_inline": 0,
+      "iframe_object_embed": 0,
+      "skip_link": 1,
+      "main_contenu": 1,
+      "aria_current_page": 1,
+      "canonical": 1,
+      "og": 4,
+      "tableaux": 10,
+      "captions": 10,
+      "th": 78,
+      "th_sans_scope": 0
     },
     "potions/index.html": {
       "url_externe": 0,
-      "script": 0,
+      "script": 4,
+      "script_local": 1,
+      "script_module": 0,
+      "script_comparateur": 0,
+      "script_cartes": 1,
+      "script_apercus": 0,
+      "script_simulateur": 1,
+      "timelines": 0,
+      "apercus": 0,
+      "jauges": 9,
+      "simulateur": 1,
+      "scenario_mana": 1,
+      "comparateurs": 0,
+      "lightbox_liens": 0,
+      "lightbox_dialog": 0,
+      "blocs_cartes": 1,
+      "cartes": 9,
+      "filtres": 1,
+      "compteurs_aria_live": 2,
+      "etats_vides": 1,
+      "boutons_reset": 1,
+      "import_map": 0,
+      "json_ld": 1,
+      "visionneuse_canvas_aria": 0,
+      "visionneuse_noscript": 0,
       "lang_fr": true,
       "icon": 1,
-      "img": 10,
+      "img": 19,
       "img_sans_alt": 0,
       "img_sans_lazy": 0,
       "img_sans_dimensions": 0,
@@ -81,34 +214,1620 @@
       "chemin_local": 0,
       "import_css": 0,
       "url_css": 0,
-      "eval_fetch_localstorage": 0
+      "eval_fetch_localstorage": 0,
+      "on_inline": 0,
+      "iframe_object_embed": 0,
+      "skip_link": 1,
+      "main_contenu": 1,
+      "aria_current_page": 1,
+      "canonical": 1,
+      "og": 4,
+      "tableaux": 8,
+      "captions": 8,
+      "th": 38,
+      "th_sans_scope": 0
     }
   },
   "medias": {
-    "copies": 79,
+    "copies": 96,
     "references_uniques": 79,
     "manquants": 0,
-    "orphelins": 0
+    "orphelins": 17,
+    "orphelins_note": "9 textures source 32×32 (potions/textures/*.png) et 8 textures d'effets (sorts/textures/*.png), publiées et contrôlées par verifier-site.mjs (SPELLS_TEXTURES, SPELLS_SORTS_TEXTURES)."
   },
   "liens": {
-    "total": 45,
+    "total": 50,
     "morts": 0
+  },
+  "scripts_autorises": {
+    "galerie.js": {
+      "local": true,
+      "defer": true,
+      "url_externe": 0,
+      "eval": 0,
+      "innerHTML": 0,
+      "fetch": 0,
+      "stockage": 0
+    },
+    "visionneuse3d.js": {
+      "local": true,
+      "module": true,
+      "import_map": true,
+      "url_externe": 0,
+      "eval": 0,
+      "innerHTML": 0,
+      "fetch": 0,
+      "stockage": 0
+    },
+    "sorts/comparateur.js": {
+      "local": true,
+      "defer": true,
+      "url_externe": 0,
+      "eval": 0,
+      "innerHTML": 0,
+      "fetch": 0,
+      "stockage": 0
+    },
+    "sorts/cartes.js": {
+      "local": true,
+      "defer": true,
+      "url_externe": 0,
+      "eval": 0,
+      "innerHTML": 0,
+      "fetch": 0,
+      "stockage": 0
+    },
+    "sorts/apercus.js": {
+      "local": true,
+      "defer": true,
+      "url_externe": 0,
+      "eval": 0,
+      "innerHTML": 0,
+      "fetch": 0,
+      "stockage": 0
+    },
+    "armes-armures/comparateur.js": {
+      "local": true,
+      "defer": true,
+      "url_externe": 0,
+      "eval": 0,
+      "innerHTML": 0,
+      "fetch": 0,
+      "stockage": 0
+    },
+    "armes-armures/cartes.js": {
+      "local": true,
+      "defer": true,
+      "url_externe": 0,
+      "eval": 0,
+      "innerHTML": 0,
+      "fetch": 0,
+      "stockage": 0
+    },
+    "potions/cartes.js": {
+      "local": true,
+      "defer": true,
+      "url_externe": 0,
+      "eval": 0,
+      "innerHTML": 0,
+      "fetch": 0,
+      "stockage": 0
+    },
+    "potions/simulateur.js": {
+      "local": true,
+      "defer": true,
+      "url_externe": 0,
+      "eval": 0,
+      "innerHTML": 0,
+      "fetch": 0,
+      "stockage": 0
+    },
+    "json_ld": 4,
+    "import_map": 1
+  },
+  "mise_en_valeur": {
+    "comparateurs": {
+      "sorts": 4,
+      "armes_armures": 1,
+      "clavier_sorts": {
+        "avant": {
+          "value": "50",
+          "pos": "50%",
+          "focus": true
+        },
+        "droite": {
+          "value": "52",
+          "pos": "52%",
+          "focus": true
+        },
+        "gauche": {
+          "value": "51",
+          "pos": "51%",
+          "focus": true
+        }
+      },
+      "clavier_armes_armures": {
+        "avant": {
+          "value": "50",
+          "pos": "50%",
+          "focus": true
+        },
+        "droite": {
+          "value": "52",
+          "pos": "52%",
+          "focus": true
+        },
+        "gauche": {
+          "value": "51",
+          "pos": "51%",
+          "focus": true
+        }
+      }
+    },
+    "lightbox": {
+      "liens": 27,
+      "liensAvecHref": 27,
+      "dialogPresent": true,
+      "ariaModal": "true",
+      "ariaLabelledby": "lightbox-titre",
+      "ouvert": false,
+      "apres_clic": {
+        "ouvert": true,
+        "src": "captures/fanal-atlas-3d-tison-du-fanal.png",
+        "alt": "Atlas 512×512 du tison du fanal (rendu 3D HD)",
+        "legende": "Atlas 512×512 — tison du fanal.",
+        "titre": "Capture 1 / 27",
+        "focusFermer": true,
+        "focusDansDialog": true
+      },
+      "apres_droite": {
+        "titre": "Capture 2 / 27",
+        "src": "captures/fanal-atlas-3d-hache-du-fanal.png"
+      },
+      "shift_tab": {
+        "surSuiv": true,
+        "tag": "BUTTON"
+      },
+      "tab": {
+        "surFermer": true
+      },
+      "apres_echap": {
+        "ouvert": false,
+        "focusSurDeclencheur": true,
+        "focusTag": "A",
+        "focusClasse": "lightbox-lien"
+      }
+    },
+    "cartes": {
+      "sorts": {
+        "attaques": {
+          "total": 13,
+          "visibles": 13,
+          "compteur": "13 attaques affichées",
+          "ariaLive": "polite",
+          "videVisible": false,
+          "videTexte": "Aucun résultat pour ces filtres. Réinitialiser les filtres",
+          "filtresVisibles": true,
+          "premier": {
+            "nom": "Bond du quai",
+            "mana": "10",
+            "degats": "5,0",
+            "dps": null,
+            "recharge": "5",
+            "valeur": null,
+            "armure": null,
+            "robustesse": null,
+            "durabilite": null
+          }
+        },
+        "pouvoirs": {
+          "total": 16,
+          "visibles": 16,
+          "compteur": "16 pouvoirs affichés",
+          "ariaLive": "polite",
+          "videVisible": false,
+          "videTexte": "Aucun résultat pour ces filtres. Réinitialiser les filtres",
+          "filtresVisibles": true,
+          "premier": {
+            "nom": "Frappe du quai",
+            "mana": "12",
+            "degats": "7,0",
+            "dps": null,
+            "recharge": "6",
+            "valeur": null,
+            "armure": null,
+            "robustesse": null,
+            "durabilite": null
+          }
+        }
+      },
+      "armes_armures": {
+        "armes": {
+          "total": 14,
+          "visibles": 14,
+          "compteur": "14 armes affichées",
+          "ariaLive": "polite",
+          "videVisible": false,
+          "videTexte": "Aucun résultat pour ces filtres. Réinitialiser les filtres",
+          "filtresVisibles": true,
+          "premier": {
+            "nom": "Couteau de quai · Commun",
+            "mana": null,
+            "degats": "3,0",
+            "dps": "7,2",
+            "recharge": null,
+            "valeur": null,
+            "armure": null,
+            "robustesse": null,
+            "durabilite": "180"
+          }
+        },
+        "armures": {
+          "total": 16,
+          "visibles": 16,
+          "compteur": "16 armures affichées",
+          "ariaLive": "polite",
+          "videVisible": false,
+          "videTexte": "Aucun résultat pour ces filtres. Réinitialiser les filtres",
+          "filtresVisibles": true,
+          "premier": {
+            "nom": "Casque d'écume · Commun",
+            "mana": null,
+            "degats": null,
+            "dps": null,
+            "recharge": null,
+            "valeur": null,
+            "armure": "2",
+            "robustesse": "0",
+            "durabilite": "176"
+          }
+        }
+      },
+      "potions": {
+        "total": 9,
+        "visibles": 9,
+        "compteur": "9 potions affichées",
+        "ariaLive": "polite",
+        "videVisible": false,
+        "videTexte": "Aucune potion ne correspond à ces filtres. Réinitialiser les filtres",
+        "filtresVisibles": true,
+        "premier": {
+          "nom": "Potion de vie · Commun",
+          "mana": null,
+          "degats": null,
+          "dps": null,
+          "recharge": "15",
+          "valeur": "6",
+          "armure": null,
+          "robustesse": null,
+          "durabilite": null
+        }
+      }
+    },
+    "filtres_tri": {
+      "sorts": {
+        "attaques": {
+          "initial": {
+            "total": 13,
+            "visibles": 13,
+            "compteur": "13 attaques affichées",
+            "ariaLive": "polite",
+            "videVisible": false,
+            "videTexte": "Aucun résultat pour ces filtres. Réinitialiser les filtres",
+            "filtresVisibles": true,
+            "premier": {
+              "nom": "Bond du quai",
+              "mana": "10",
+              "degats": "5,0",
+              "dps": null,
+              "recharge": "5",
+              "valeur": null,
+              "armure": null,
+              "robustesse": null,
+              "durabilite": null
+            }
+          },
+          "soin": {
+            "total": 13,
+            "visibles": 1,
+            "compteur": "1 attaque affichée",
+            "ariaLive": "polite",
+            "videVisible": false,
+            "videTexte": "Aucun résultat pour ces filtres. Réinitialiser les filtres",
+            "filtresVisibles": true,
+            "premier": {
+              "nom": "Lueur du veilleur",
+              "mana": "22",
+              "degats": "0",
+              "dps": null,
+              "recharge": "12",
+              "valeur": null,
+              "armure": null,
+              "robustesse": null,
+              "durabilite": null
+            }
+          },
+          "vide": {
+            "total": 13,
+            "visibles": 0,
+            "compteur": "0 attaque affichée",
+            "ariaLive": "polite",
+            "videVisible": true,
+            "videTexte": "Aucun résultat pour ces filtres. Réinitialiser les filtres",
+            "filtresVisibles": true,
+            "premier": null
+          },
+          "reset": {
+            "total": 13,
+            "visibles": 13,
+            "compteur": "13 attaques affichées",
+            "ariaLive": "polite",
+            "videVisible": false,
+            "videTexte": "Aucun résultat pour ces filtres. Réinitialiser les filtres",
+            "filtresVisibles": true,
+            "premier": {
+              "nom": "Bond du quai",
+              "mana": "10",
+              "degats": "5,0",
+              "dps": null,
+              "recharge": "5",
+              "valeur": null,
+              "armure": null,
+              "robustesse": null,
+              "durabilite": null
+            }
+          },
+          "triMana": {
+            "total": 13,
+            "visibles": 13,
+            "compteur": "13 attaques affichées",
+            "ariaLive": "polite",
+            "videVisible": false,
+            "videTexte": "Aucun résultat pour ces filtres. Réinitialiser les filtres",
+            "filtresVisibles": true,
+            "premier": {
+              "nom": "Bond du quai",
+              "mana": "10",
+              "degats": "5,0",
+              "dps": null,
+              "recharge": "5",
+              "valeur": null,
+              "armure": null,
+              "robustesse": null,
+              "durabilite": null
+            }
+          },
+          "triDegats": {
+            "total": 13,
+            "visibles": 13,
+            "compteur": "13 attaques affichées",
+            "ariaLive": "polite",
+            "videVisible": false,
+            "videTexte": "Aucun résultat pour ces filtres. Réinitialiser les filtres",
+            "filtresVisibles": true,
+            "premier": {
+              "nom": "Tremblement des abysses",
+              "mana": "32",
+              "degats": "16,0",
+              "dps": null,
+              "recharge": "18",
+              "valeur": null,
+              "armure": null,
+              "robustesse": null,
+              "durabilite": null
+            }
+          },
+          "recherche": {
+            "total": 13,
+            "visibles": 1,
+            "compteur": "1 attaque affichée",
+            "ariaLive": "polite",
+            "videVisible": false,
+            "videTexte": "Aucun résultat pour ces filtres. Réinitialiser les filtres",
+            "filtresVisibles": true,
+            "premier": {
+              "nom": "Marée noire",
+              "mana": "42",
+              "degats": "3,0",
+              "dps": null,
+              "recharge": "23",
+              "valeur": null,
+              "armure": null,
+              "robustesse": null,
+              "durabilite": null
+            }
+          }
+        },
+        "pouvoirs": {
+          "initial": {
+            "total": 16,
+            "visibles": 16,
+            "compteur": "16 pouvoirs affichés",
+            "ariaLive": "polite",
+            "videVisible": false,
+            "videTexte": "Aucun résultat pour ces filtres. Réinitialiser les filtres",
+            "filtresVisibles": true,
+            "premier": {
+              "nom": "Frappe du quai",
+              "mana": "12",
+              "degats": "7,0",
+              "dps": null,
+              "recharge": "6",
+              "valeur": null,
+              "armure": null,
+              "robustesse": null,
+              "durabilite": null
+            }
+          },
+          "classe": {
+            "total": 16,
+            "visibles": 4,
+            "compteur": "4 pouvoirs affichés",
+            "ariaLive": "polite",
+            "videVisible": false,
+            "videTexte": "Aucun résultat pour ces filtres. Réinitialiser les filtres",
+            "filtresVisibles": true,
+            "premier": {
+              "nom": "Trait arcanique",
+              "mana": "14",
+              "degats": "7,0",
+              "dps": null,
+              "recharge": "5",
+              "valeur": null,
+              "armure": null,
+              "robustesse": null,
+              "durabilite": null
+            }
+          },
+          "vide": {
+            "total": 16,
+            "visibles": 0,
+            "compteur": "0 pouvoir affiché",
+            "ariaLive": "polite",
+            "videVisible": true,
+            "videTexte": "Aucun résultat pour ces filtres. Réinitialiser les filtres",
+            "filtresVisibles": true,
+            "premier": null
+          },
+          "reset": {
+            "total": 16,
+            "visibles": 16,
+            "compteur": "16 pouvoirs affichés",
+            "ariaLive": "polite",
+            "videVisible": false,
+            "videTexte": "Aucun résultat pour ces filtres. Réinitialiser les filtres",
+            "filtresVisibles": true,
+            "premier": {
+              "nom": "Frappe du quai",
+              "mana": "12",
+              "degats": "7,0",
+              "dps": null,
+              "recharge": "6",
+              "valeur": null,
+              "armure": null,
+              "robustesse": null,
+              "durabilite": null
+            }
+          },
+          "triDegats": {
+            "total": 16,
+            "visibles": 16,
+            "compteur": "16 pouvoirs affichés",
+            "ariaLive": "polite",
+            "videVisible": false,
+            "videTexte": "Aucun résultat pour ces filtres. Réinitialiser les filtres",
+            "filtresVisibles": true,
+            "premier": {
+              "nom": "Météore arcanique",
+              "mana": "32",
+              "degats": "14,0",
+              "dps": null,
+              "recharge": "26",
+              "valeur": null,
+              "armure": null,
+              "robustesse": null,
+              "durabilite": null
+            }
+          },
+          "recherche": {
+            "total": 16,
+            "visibles": 1,
+            "compteur": "1 pouvoir affiché",
+            "ariaLive": "polite",
+            "videVisible": false,
+            "videTexte": "Aucun résultat pour ces filtres. Réinitialiser les filtres",
+            "filtresVisibles": true,
+            "premier": {
+              "nom": "Éclat arcanique",
+              "mana": "20",
+              "degats": "2,5",
+              "dps": null,
+              "recharge": "10",
+              "valeur": null,
+              "armure": null,
+              "robustesse": null,
+              "durabilite": null
+            }
+          }
+        }
+      },
+      "armes_armures": {
+        "armes": {
+          "initial": {
+            "total": 14,
+            "visibles": 14,
+            "compteur": "14 armes affichées",
+            "ariaLive": "polite",
+            "videVisible": false,
+            "videTexte": "Aucun résultat pour ces filtres. Réinitialiser les filtres",
+            "filtresVisibles": true,
+            "premier": {
+              "nom": "Couteau de quai · Commun",
+              "mana": null,
+              "degats": "3,0",
+              "dps": "7,2",
+              "recharge": null,
+              "valeur": null,
+              "armure": null,
+              "robustesse": null,
+              "durabilite": "180"
+            }
+          },
+          "fanal": {
+            "total": 14,
+            "visibles": 4,
+            "compteur": "4 armes affichées",
+            "ariaLive": "polite",
+            "videVisible": false,
+            "videTexte": "Aucun résultat pour ces filtres. Réinitialiser les filtres",
+            "filtresVisibles": true,
+            "premier": {
+              "nom": "Tison du fanal · Peu commun",
+              "mana": null,
+              "degats": "3,8",
+              "dps": "9,1",
+              "recharge": null,
+              "valeur": null,
+              "armure": null,
+              "robustesse": null,
+              "durabilite": "340"
+            }
+          },
+          "vide": {
+            "total": 14,
+            "visibles": 0,
+            "compteur": "0 arme affichée",
+            "ariaLive": "polite",
+            "videVisible": true,
+            "videTexte": "Aucun résultat pour ces filtres. Réinitialiser les filtres",
+            "filtresVisibles": true,
+            "premier": null
+          },
+          "reset": {
+            "total": 14,
+            "visibles": 14,
+            "compteur": "14 armes affichées",
+            "ariaLive": "polite",
+            "videVisible": false,
+            "videTexte": "Aucun résultat pour ces filtres. Réinitialiser les filtres",
+            "filtresVisibles": true,
+            "premier": {
+              "nom": "Couteau de quai · Commun",
+              "mana": null,
+              "degats": "3,0",
+              "dps": "7,2",
+              "recharge": null,
+              "valeur": null,
+              "armure": null,
+              "robustesse": null,
+              "durabilite": "180"
+            }
+          },
+          "triDps": {
+            "total": 14,
+            "visibles": 14,
+            "compteur": "14 armes affichées",
+            "ariaLive": "polite",
+            "videVisible": false,
+            "videTexte": "Aucun résultat pour ces filtres. Réinitialiser les filtres",
+            "filtresVisibles": true,
+            "premier": {
+              "nom": "Lame du port englouti · Légendaire",
+              "mana": null,
+              "degats": "9,0",
+              "dps": "14,4",
+              "recharge": null,
+              "valeur": null,
+              "armure": null,
+              "robustesse": null,
+              "durabilite": "2400"
+            }
+          },
+          "triDegats": {
+            "total": 14,
+            "visibles": 14,
+            "compteur": "14 armes affichées",
+            "ariaLive": "polite",
+            "videVisible": false,
+            "videTexte": "Aucun résultat pour ces filtres. Réinitialiser les filtres",
+            "filtresVisibles": true,
+            "premier": {
+              "nom": "Masse du grand fanal · Légendaire",
+              "mana": null,
+              "degats": "13,5",
+              "dps": "8,1",
+              "recharge": null,
+              "valeur": null,
+              "armure": null,
+              "robustesse": null,
+              "durabilite": "2200"
+            }
+          },
+          "triDurabilite": {
+            "total": 14,
+            "visibles": 14,
+            "compteur": "14 armes affichées",
+            "ariaLive": "polite",
+            "videVisible": false,
+            "videTexte": "Aucun résultat pour ces filtres. Réinitialiser les filtres",
+            "filtresVisibles": true,
+            "premier": {
+              "nom": "Lame du port englouti · Légendaire",
+              "mana": null,
+              "degats": "9,0",
+              "dps": "14,4",
+              "recharge": null,
+              "valeur": null,
+              "armure": null,
+              "robustesse": null,
+              "durabilite": "2400"
+            }
+          }
+        },
+        "armures": {
+          "initial": {
+            "total": 16,
+            "visibles": 16,
+            "compteur": "16 armures affichées",
+            "ariaLive": "polite",
+            "videVisible": false,
+            "videTexte": "Aucun résultat pour ces filtres. Réinitialiser les filtres",
+            "filtresVisibles": true,
+            "premier": {
+              "nom": "Casque d'écume · Commun",
+              "mana": null,
+              "degats": null,
+              "dps": null,
+              "recharge": null,
+              "valeur": null,
+              "armure": "2",
+              "robustesse": "0",
+              "durabilite": "176"
+            }
+          },
+          "fanal": {
+            "total": 16,
+            "visibles": 4,
+            "compteur": "4 armures affichées",
+            "ariaLive": "polite",
+            "videVisible": false,
+            "videTexte": "Aucun résultat pour ces filtres. Réinitialiser les filtres",
+            "filtresVisibles": true,
+            "premier": {
+              "nom": "Casque du fanal · Épique",
+              "mana": null,
+              "degats": null,
+              "dps": null,
+              "recharge": null,
+              "valeur": null,
+              "armure": "3",
+              "robustesse": "2",
+              "durabilite": "420"
+            }
+          },
+          "casque": {
+            "total": 16,
+            "visibles": 1,
+            "compteur": "1 armure affichée",
+            "ariaLive": "polite",
+            "videVisible": false,
+            "videTexte": "Aucun résultat pour ces filtres. Réinitialiser les filtres",
+            "filtresVisibles": true,
+            "premier": {
+              "nom": "Casque du fanal · Épique",
+              "mana": null,
+              "degats": null,
+              "dps": null,
+              "recharge": null,
+              "valeur": null,
+              "armure": "3",
+              "robustesse": "2",
+              "durabilite": "420"
+            }
+          },
+          "vide": {
+            "total": 16,
+            "visibles": 0,
+            "compteur": "0 armure affichée",
+            "ariaLive": "polite",
+            "videVisible": true,
+            "videTexte": "Aucun résultat pour ces filtres. Réinitialiser les filtres",
+            "filtresVisibles": true,
+            "premier": null
+          },
+          "reset": {
+            "total": 16,
+            "visibles": 16,
+            "compteur": "16 armures affichées",
+            "ariaLive": "polite",
+            "videVisible": false,
+            "videTexte": "Aucun résultat pour ces filtres. Réinitialiser les filtres",
+            "filtresVisibles": true,
+            "premier": {
+              "nom": "Casque d'écume · Commun",
+              "mana": null,
+              "degats": null,
+              "dps": null,
+              "recharge": null,
+              "valeur": null,
+              "armure": "2",
+              "robustesse": "0",
+              "durabilite": "176"
+            }
+          },
+          "triArmure": {
+            "total": 16,
+            "visibles": 16,
+            "compteur": "16 armures affichées",
+            "ariaLive": "polite",
+            "videVisible": false,
+            "videTexte": "Aucun résultat pour ces filtres. Réinitialiser les filtres",
+            "filtresVisibles": true,
+            "premier": {
+              "nom": "Plastron du roi noyé · Légendaire",
+              "mana": null,
+              "degats": null,
+              "dps": null,
+              "recharge": null,
+              "valeur": null,
+              "armure": "9",
+              "robustesse": "4",
+              "durabilite": "672"
+            }
+          },
+          "triDurabilite": {
+            "total": 16,
+            "visibles": 16,
+            "compteur": "16 armures affichées",
+            "ariaLive": "polite",
+            "videVisible": false,
+            "videTexte": "Aucun résultat pour ces filtres. Réinitialiser les filtres",
+            "filtresVisibles": true,
+            "premier": {
+              "nom": "Plastron du roi noyé · Légendaire",
+              "mana": null,
+              "degats": null,
+              "dps": null,
+              "recharge": null,
+              "valeur": null,
+              "armure": "9",
+              "robustesse": "4",
+              "durabilite": "672"
+            }
+          }
+        }
+      },
+      "potions": {
+        "potions": {
+          "initial": {
+            "total": 9,
+            "visibles": 9,
+            "compteur": "9 potions affichées",
+            "ariaLive": "polite",
+            "videVisible": false,
+            "videTexte": "Aucune potion ne correspond à ces filtres. Réinitialiser les filtres",
+            "filtresVisibles": true,
+            "premier": {
+              "nom": "Potion de vie · Commun",
+              "mana": null,
+              "degats": null,
+              "dps": null,
+              "recharge": "15",
+              "valeur": "6",
+              "armure": null,
+              "robustesse": null,
+              "durabilite": null
+            }
+          },
+          "instantanees": {
+            "total": 9,
+            "visibles": 3,
+            "compteur": "3 potions affichées",
+            "ariaLive": "polite",
+            "videVisible": false,
+            "videTexte": "Aucune potion ne correspond à ces filtres. Réinitialiser les filtres",
+            "filtresVisibles": true,
+            "premier": {
+              "nom": "Potion de vie · Commun",
+              "mana": null,
+              "degats": null,
+              "dps": null,
+              "recharge": "15",
+              "valeur": "6",
+              "armure": null,
+              "robustesse": null,
+              "durabilite": null
+            }
+          },
+          "legendaire": {
+            "total": 9,
+            "visibles": 1,
+            "compteur": "1 potion affichée",
+            "ariaLive": "polite",
+            "videVisible": false,
+            "videTexte": "Aucune potion ne correspond à ces filtres. Réinitialiser les filtres",
+            "filtresVisibles": true,
+            "premier": {
+              "nom": "Potion de vie majeure · Légendaire",
+              "mana": null,
+              "degats": null,
+              "dps": null,
+              "recharge": "45",
+              "valeur": "12",
+              "armure": null,
+              "robustesse": null,
+              "durabilite": null
+            }
+          },
+          "vide": {
+            "total": 9,
+            "visibles": 0,
+            "compteur": "0 potion affichée",
+            "ariaLive": "polite",
+            "videVisible": true,
+            "videTexte": "Aucune potion ne correspond à ces filtres. Réinitialiser les filtres",
+            "filtresVisibles": true,
+            "premier": null
+          },
+          "reset": {
+            "total": 9,
+            "visibles": 9,
+            "compteur": "9 potions affichées",
+            "ariaLive": "polite",
+            "videVisible": false,
+            "videTexte": "Aucune potion ne correspond à ces filtres. Réinitialiser les filtres",
+            "filtresVisibles": true,
+            "premier": {
+              "nom": "Potion de vie · Commun",
+              "mana": null,
+              "degats": null,
+              "dps": null,
+              "recharge": "15",
+              "valeur": "6",
+              "armure": null,
+              "robustesse": null,
+              "durabilite": null
+            }
+          },
+          "triRecharge": {
+            "total": 9,
+            "visibles": 9,
+            "compteur": "9 potions affichées",
+            "ariaLive": "polite",
+            "videVisible": false,
+            "videTexte": "Aucune potion ne correspond à ces filtres. Réinitialiser les filtres",
+            "filtresVisibles": true,
+            "premier": {
+              "nom": "Potion de vie · Commun",
+              "mana": null,
+              "degats": null,
+              "dps": null,
+              "recharge": "15",
+              "valeur": "6",
+              "armure": null,
+              "robustesse": null,
+              "durabilite": null
+            }
+          },
+          "triValeur": {
+            "total": 9,
+            "visibles": 9,
+            "compteur": "9 potions affichées",
+            "ariaLive": "polite",
+            "videVisible": false,
+            "videTexte": "Aucune potion ne correspond à ces filtres. Réinitialiser les filtres",
+            "filtresVisibles": true,
+            "premier": {
+              "nom": "Potion de mana · Commun",
+              "mana": null,
+              "degats": null,
+              "dps": null,
+              "recharge": "20",
+              "valeur": "40",
+              "armure": null,
+              "robustesse": null,
+              "durabilite": null
+            }
+          }
+        }
+      }
+    },
+    "timelines_jauges_simulateur": {
+      "timelines": {
+        "section": true,
+        "total": 18,
+        "titres": [
+          "Courroux du roi noyé",
+          "Faisceau du phare",
+          "Chaîne d'éclairs",
+          "Éclat arcanique",
+          "Météore arcanique",
+          "Bond du quai",
+          "Écume tranchante",
+          "Tourbillon des quais",
+          "Lueur du veilleur",
+          "Volée des brumes",
+          "Trait des épaves",
+          "Tremblement des abysses",
+          "Courroux du roi noyé",
+          "Marée noire",
+          "Faille du port englouti",
+          "Bénédiction des marées",
+          "Faisceau du phare",
+          "Colère du roi noyé"
+        ],
+        "pistes": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "valeurs": [
+          "Occupation 24 ticks (1,2 s)",
+          "Recharge 20 s",
+          "Mana 35",
+          "Dégâts 12 PV",
+          "Portée 24 blocs",
+          "Cibles max 5"
+        ],
+        "barres": [
+          "30%",
+          "76.9%",
+          "77.8%",
+          "75%",
+          "85.7%",
+          "62.5%"
+        ],
+        "visibles": 18
+      },
+      "apercus": {
+        "total": 6,
+        "ids": [
+          "boule-de-feu",
+          "meteore",
+          "rocher",
+          "onde-de-choc",
+          "eclair",
+          "cristal"
+        ],
+        "badges": [
+          "Aperçu animé généré à partir des textures réelles — pas une capture en jeu",
+          "Aperçu animé généré à partir des textures réelles — pas une capture en jeu",
+          "Aperçu animé généré à partir des textures réelles — pas une capture en jeu",
+          "Aperçu animé généré à partir des textures réelles — pas une capture en jeu",
+          "Aperçu animé généré à partir des textures réelles — pas une capture en jeu",
+          "Aperçu animé généré à partir des textures réelles — pas une capture en jeu"
+        ],
+        "canvas": [
+          {
+            "w": 640,
+            "h": 360,
+            "aria": "Aperçu animé — Boule de feu (Canvas 2D à partir des textures réelles)",
+            "tabindex": "0"
+          },
+          {
+            "w": 640,
+            "h": 360,
+            "aria": "Aperçu animé — Météore (Canvas 2D à partir des textures réelles)",
+            "tabindex": "0"
+          },
+          {
+            "w": 640,
+            "h": 360,
+            "aria": "Aperçu animé — Rocher GeckoLib (Canvas 2D à partir des textures réelles)",
+            "tabindex": "0"
+          },
+          {
+            "w": 640,
+            "h": 360,
+            "aria": "Aperçu animé — Onde de choc GeckoLib (Canvas 2D à partir des textures réelles)",
+            "tabindex": "0"
+          },
+          {
+            "w": 640,
+            "h": 360,
+            "aria": "Aperçu animé — Éclair en chaîne (Canvas 2D à partir des textures réelles)",
+            "tabindex": "0"
+          },
+          {
+            "w": 640,
+            "h": 360,
+            "aria": "Aperçu animé — Cristal arcanique (Canvas 2D à partir des textures réelles)",
+            "tabindex": "0"
+          }
+        ],
+        "posters": [
+          {
+            "src": "captures/poster-boule-de-feu.png",
+            "visible": false
+          },
+          {
+            "src": "captures/poster-meteore.png",
+            "visible": false
+          },
+          {
+            "src": "captures/poster-rocher.png",
+            "visible": false
+          },
+          {
+            "src": "captures/poster-onde-de-choc.png",
+            "visible": false
+          },
+          {
+            "src": "captures/apercu-genere-eclair-jour.png",
+            "visible": false
+          },
+          {
+            "src": "captures/apercu-genere-cristal-jour.png",
+            "visible": false
+          }
+        ],
+        "boutons": [
+          [
+            "Lecture",
+            "Pause",
+            "Réinitialiser"
+          ],
+          [
+            "Lecture",
+            "Pause",
+            "Réinitialiser"
+          ],
+          [
+            "Lecture",
+            "Pause",
+            "Réinitialiser"
+          ],
+          [
+            "Lecture",
+            "Pause",
+            "Réinitialiser"
+          ],
+          [
+            "Lecture",
+            "Pause",
+            "Réinitialiser"
+          ],
+          [
+            "Lecture",
+            "Pause",
+            "Réinitialiser"
+          ]
+        ],
+        "etats": [
+          "Prêt — cliquez sur Lecture pour lancer l'aperçu animé.",
+          "Prêt — cliquez sur Lecture pour lancer l'aperçu animé.",
+          "Prêt — cliquez sur Lecture pour lancer l'aperçu animé.",
+          "Prêt — cliquez sur Lecture pour lancer l'aperçu animé.",
+          "Prêt — cliquez sur Lecture pour lancer l'aperçu animé.",
+          "Prêt — cliquez sur Lecture pour lancer l'aperçu animé."
+        ],
+        "sansCanvas": 0
+      },
+      "apercu_lecture": {
+        "lecturePressed": "true",
+        "pausePressed": "false",
+        "etat": "Lecture en cours — aperçu animé (Canvas 2D à partir des textures réelles).",
+        "maxLum": 765,
+        "pixels": 2584,
+        "somme": 11217459
+      },
+      "apercu_lecture_2": {
+        "lecturePressed": "true",
+        "pausePressed": "false",
+        "etat": "Lecture en cours — aperçu animé (Canvas 2D à partir des textures réelles).",
+        "maxLum": 765,
+        "pixels": 2666,
+        "somme": 11223163
+      },
+      "apercu_pause": {
+        "lecturePressed": "false",
+        "pausePressed": "true",
+        "etat": "Pause — aperçu figé à t = 1,2 s.",
+        "maxLum": 765,
+        "pixels": 2763,
+        "somme": 11242693
+      },
+      "apercu_reset": {
+        "lecturePressed": "false",
+        "pausePressed": "true",
+        "etat": "Prêt — cliquez sur Lecture pour lancer l'aperçu animé.",
+        "maxLum": 765,
+        "pixels": 2811,
+        "somme": 11268348
+      },
+      "jauges_ehp": {
+        "total": 2,
+        "ids": [
+          "ehp-10",
+          "ehp-20"
+        ],
+        "jauges": [
+          7,
+          7
+        ],
+        "titres": [
+          "EHP à 10 dégâts",
+          "EHP à 20 dégâts"
+        ],
+        "valeurs": [
+          [
+            {
+              "nom": "Écume",
+              "val": "30,4",
+              "largeur": "21.7%",
+              "vanilla": false,
+              "fanal": false
+            },
+            {
+              "nom": "Abysses",
+              "val": "80,0",
+              "largeur": "57.1%",
+              "vanilla": false,
+              "fanal": false
+            },
+            {
+              "nom": "Fanal",
+              "val": "90,0",
+              "largeur": "64.3%",
+              "vanilla": false,
+              "fanal": true
+            },
+            {
+              "nom": "Roi noyé",
+              "val": "140,0",
+              "largeur": "100%",
+              "vanilla": false,
+              "fanal": false
+            },
+            {
+              "nom": "Fer (vanilla)",
+              "val": "33,3",
+              "largeur": "23.8%",
+              "vanilla": true,
+              "fanal": false
+            },
+            {
+              "nom": "Diamant (vanilla)",
+              "val": "66,7",
+              "largeur": "47.6%",
+              "vanilla": true,
+              "fanal": false
+            },
+            {
+              "nom": "Netherite (vanilla)",
+              "val": "71,4",
+              "largeur": "51%",
+              "vanilla": true,
+              "fanal": false
+            }
+          ],
+          [
+            {
+              "nom": "Écume",
+              "val": "23,9",
+              "largeur": "17.1%",
+              "vanilla": false,
+              "fanal": false
+            },
+            {
+              "nom": "Abysses",
+              "val": "60,0",
+              "largeur": "42.9%",
+              "vanilla": false,
+              "fanal": false
+            },
+            {
+              "nom": "Fanal",
+              "val": "68,8",
+              "largeur": "49.1%",
+              "vanilla": false,
+              "fanal": true
+            },
+            {
+              "nom": "Roi noyé",
+              "val": "140,0",
+              "largeur": "100%",
+              "vanilla": false,
+              "fanal": false
+            },
+            {
+              "nom": "Fer (vanilla)",
+              "val": "25,0",
+              "largeur": "17.9%",
+              "vanilla": true,
+              "fanal": false
+            },
+            {
+              "nom": "Diamant (vanilla)",
+              "val": "50,0",
+              "largeur": "35.7%",
+              "vanilla": true,
+              "fanal": false
+            },
+            {
+              "nom": "Netherite (vanilla)",
+              "val": "55,6",
+              "largeur": "39.7%",
+              "vanilla": true,
+              "fanal": false
+            }
+          ]
+        ],
+        "visibles": 2
+      },
+      "jauges_potions": {
+        "total": 3,
+        "ids": [
+          "soin-soutenable",
+          "bouclier",
+          "soin-potion"
+        ],
+        "jauges": [
+          5,
+          1,
+          3
+        ],
+        "valeurs": [
+          [
+            {
+              "nom": "Potion de vie",
+              "val": "0,400"
+            },
+            {
+              "nom": "Potion de vie majeure",
+              "val": "0,267"
+            },
+            {
+              "nom": "Potion de bouclier",
+              "val": "0,267"
+            },
+            {
+              "nom": "Régénération",
+              "val": "0,084"
+            },
+            {
+              "nom": "Soin soutenable 1,018 PV/s",
+              "val": "1,018"
+            }
+          ],
+          [
+            {
+              "nom": "Bouclier max 8 PV",
+              "val": "8 PV"
+            }
+          ],
+          [
+            {
+              "nom": "Potion de vie",
+              "val": "6 PV"
+            },
+            {
+              "nom": "Potion de vie majeure",
+              "val": "12 PV"
+            },
+            {
+              "nom": "Potion de bouclier",
+              "val": "8 PV"
+            }
+          ]
+        ],
+        "visibles": 3
+      },
+      "scenario_mana": {
+        "present": true,
+        "etapes": 4,
+        "textes": [
+          "100 → 0Réserve vidée",
+          "0 → 40Potion 1 (+40)",
+          "40 → 80Potion 2 (+40)",
+          "80 → 100Potion 3 (+20, plafond 100)"
+        ],
+        "actives": 1
+      },
+      "simulateur_initial": {
+        "lancerPressed": "false",
+        "pausePressed": "true",
+        "lancerDisabled": false,
+        "pauseDisabled": false,
+        "etat": "Cooldown global 3 s · Recharge 15–60 s — t = 0,0 s — cooldown global 3 s actif : potion de vie acceptée (recharge 15 s), majeure et bouclier bloqués.",
+        "journalActifs": 3,
+        "journalTotal": 7,
+        "etapesManaActives": 1,
+        "canvas": {
+          "w": 640,
+          "h": 280,
+          "aria": "Simulateur de cooldowns des potions sur 60 s : cooldown global 3 s et recharges 15 à 60 s",
+          "tabindex": "0"
+        },
+        "pixels": 5419,
+        "sansCanvas": false
+      },
+      "simulateur_lancer": {
+        "lancerPressed": "true",
+        "pausePressed": "false",
+        "lancerDisabled": false,
+        "pauseDisabled": false,
+        "etat": "Cooldown global 3 s · Recharge 15–60 s — t = 0,9 s — cooldown global 3 s actif : potion de vie acceptée (recharge 15 s), majeure et bouclier bloqués.",
+        "journalActifs": 3,
+        "journalTotal": 7,
+        "etapesManaActives": 1,
+        "canvas": {
+          "w": 640,
+          "h": 280,
+          "aria": "Simulateur de cooldowns des potions sur 60 s : cooldown global 3 s et recharges 15 à 60 s",
+          "tabindex": "0"
+        },
+        "pixels": 5397,
+        "sansCanvas": false
+      },
+      "simulateur_pause": {
+        "lancerPressed": "false",
+        "pausePressed": "true",
+        "lancerDisabled": false,
+        "pauseDisabled": false,
+        "etat": "Cooldown global 3 s · Recharge 15–60 s — t = 0,9 s — cooldown global 3 s actif : potion de vie acceptée (recharge 15 s), majeure et bouclier bloqués.",
+        "journalActifs": 3,
+        "journalTotal": 7,
+        "etapesManaActives": 1,
+        "canvas": {
+          "w": 640,
+          "h": 280,
+          "aria": "Simulateur de cooldowns des potions sur 60 s : cooldown global 3 s et recharges 15 à 60 s",
+          "tabindex": "0"
+        },
+        "pixels": 5433,
+        "sansCanvas": false
+      },
+      "simulateur_reset": {
+        "lancerPressed": "false",
+        "pausePressed": "true",
+        "lancerDisabled": false,
+        "pauseDisabled": false,
+        "etat": "Cooldown global 3 s · Recharge 15–60 s — t = 0,0 s — cooldown global 3 s actif : potion de vie acceptée (recharge 15 s), majeure et bouclier bloqués.",
+        "journalActifs": 3,
+        "journalTotal": 7,
+        "etapesManaActives": 1,
+        "canvas": {
+          "w": 640,
+          "h": 280,
+          "aria": "Simulateur de cooldowns des potions sur 60 s : cooldown global 3 s et recharges 15 à 60 s",
+          "tabindex": "0"
+        },
+        "pixels": 5419,
+        "sansCanvas": false
+      },
+      "reduced_motion_sorts": {
+        "total": 6,
+        "sansCanvas": 6,
+        "canvasVisibles": 0,
+        "postersVisibles": 6,
+        "etats": [
+          "Animation désactivée (prefers-reduced-motion) — image fixe affichée.",
+          "Animation désactivée (prefers-reduced-motion) — image fixe affichée.",
+          "Animation désactivée (prefers-reduced-motion) — image fixe affichée.",
+          "Animation désactivée (prefers-reduced-motion) — image fixe affichée.",
+          "Animation désactivée (prefers-reduced-motion) — image fixe affichée.",
+          "Animation désactivée (prefers-reduced-motion) — image fixe affichée."
+        ],
+        "boutonsDesactives": 6
+      },
+      "reduced_motion_potions": {
+        "lancerPressed": "false",
+        "pausePressed": "true",
+        "pauseDisabled": true,
+        "etat": "Mode pas à pas (prefers-reduced-motion) — Cooldown global 3 s · Recharge 15–60 s — t = 0,0 s — cooldown global 3 s actif : potion de vie acceptée (recharge 15 s), majeure et bouclier bloqués.",
+        "apres_pas": {
+          "etat": "Mode pas à pas (prefers-reduced-motion) — Cooldown global 3 s · Recharge 15–60 s — t = 3,0 s — cooldown global relancé par la majeure (3 s) : bouclier bloqué, potion de vie en recharge (12 s restantes).",
+          "journalActifs": 7,
+          "etapesManaActives": 1
+        }
+      }
+    },
+    "sans_js": {
+      "sorts": {
+        "jsClass": false,
+        "comparateurs": [
+          {
+            "imgs": 2,
+            "imgsVisibles": 2,
+            "controleMasque": true
+          },
+          {
+            "imgs": 2,
+            "imgsVisibles": 2,
+            "controleMasque": true
+          },
+          {
+            "imgs": 2,
+            "imgsVisibles": 2,
+            "controleMasque": true
+          },
+          {
+            "imgs": 2,
+            "imgsVisibles": 2,
+            "controleMasque": true
+          }
+        ],
+        "filtresMasques": [
+          true,
+          true
+        ],
+        "cartes": 29,
+        "cartesVisibles": 29,
+        "tableaux": 8,
+        "tableauxVisibles": 8,
+        "lightboxLiens": 0,
+        "lightboxLiensHref": 0,
+        "dialogOuvert": null,
+        "timelines": 18,
+        "timelinesVisibles": 18,
+        "apercus": 6,
+        "apercusPostersVisibles": 6,
+        "apercusCanvasVisibles": 0,
+        "jauges": 0,
+        "jaugesVisibles": 0,
+        "jaugesBarres": 0,
+        "simulateurSceneVisible": null,
+        "simulateurJournal": 0,
+        "simulateurJournalVisible": null,
+        "scenarioMana": 0,
+        "scenarioManaVisible": false
+      },
+      "armes_armures": {
+        "jsClass": false,
+        "comparateurs": [
+          {
+            "imgs": 2,
+            "imgsVisibles": 2,
+            "controleMasque": true
+          }
+        ],
+        "filtresMasques": [
+          true,
+          true
+        ],
+        "cartes": 30,
+        "cartesVisibles": 30,
+        "tableaux": 10,
+        "tableauxVisibles": 10,
+        "lightboxLiens": 27,
+        "lightboxLiensHref": 27,
+        "dialogOuvert": false,
+        "timelines": 0,
+        "timelinesVisibles": 0,
+        "apercus": 0,
+        "apercusPostersVisibles": 0,
+        "apercusCanvasVisibles": 0,
+        "jauges": 2,
+        "jaugesVisibles": 2,
+        "jaugesBarres": 14,
+        "simulateurSceneVisible": null,
+        "simulateurJournal": 0,
+        "simulateurJournalVisible": null,
+        "scenarioMana": 0,
+        "scenarioManaVisible": false
+      },
+      "potions": {
+        "jsClass": false,
+        "comparateurs": [],
+        "filtresMasques": [
+          true
+        ],
+        "cartes": 9,
+        "cartesVisibles": 9,
+        "tableaux": 8,
+        "tableauxVisibles": 8,
+        "lightboxLiens": 0,
+        "lightboxLiensHref": 0,
+        "dialogOuvert": null,
+        "timelines": 0,
+        "timelinesVisibles": 0,
+        "apercus": 0,
+        "apercusPostersVisibles": 0,
+        "apercusCanvasVisibles": 0,
+        "jauges": 3,
+        "jaugesVisibles": 3,
+        "jaugesBarres": 9,
+        "simulateurSceneVisible": false,
+        "simulateurJournal": 7,
+        "simulateurJournalVisible": true,
+        "scenarioMana": 4,
+        "scenarioManaVisible": true
+      }
+    },
+    "aria_live": "polite"
+  },
+  "visionneuse_3d": {
+    "armes": 3,
+    "animations": [
+      "idle",
+      "cast",
+      "attack"
+    ],
+    "three_fichiers": 7,
+    "three_octets": 2481904,
+    "glb_fichiers": 3,
+    "glb_octets": 1258844,
+    "import_map": {
+      "three": "./three/build/three.module.js",
+      "three/addons/": "./three/examples/jsm/"
+    },
+    "webgl_headless": true,
+    "etat_headless": "Modèle chargé : Bâton de la marée noire — animation idle.",
+    "repli_webgl": "WebGL n'est pas disponible dans ce navigateur : la visionneuse 3D est désactivée. Les vidéos et captures ci-dessous montrent quand même les modèles HD.",
+    "erreur_glb": "Le modèle 3D n'a pas pu être chargé. Les vidéos et captures ci-dessous montrent l'arme.",
+    "chargement": "Chargement de la visionneuse 3D…",
+    "reduced_motion": {
+      "lecturePressed": "false",
+      "pausePressed": "true"
+    }
   },
   "chrome_headless": {
     "desktop_1280x720": {
       "pages": 4,
-      "requetes": 86,
+      "requetes": 124,
       "requetes_favicon": 0,
       "erreurs_console": 0,
-      "ressources_404": 0
+      "ressources_404": 0,
+      "requetes_externes": 0,
+      "debordements": 0,
+      "images_chargees": "84/84"
+    },
+    "tablette_768x1024": {
+      "pages": 4,
+      "requetes": 124,
+      "requetes_favicon": 0,
+      "erreurs_console": 0,
+      "ressources_404": 0,
+      "requetes_externes": 0,
+      "debordements": 0,
+      "images_chargees": "84/84"
     },
     "mobile_390x844": {
       "pages": 4,
-      "requetes": 86,
+      "requetes": 124,
       "requetes_favicon": 0,
       "erreurs_console": 0,
-      "ressources_404": 0
+      "ressources_404": 0,
+      "requetes_externes": 0,
+      "debordements": 0,
+      "images_chargees": "84/84"
     },
-    "requetes_methode": "Requêtes réseau uniques par page (document HTML + images + vidéos + posters, URLs dédupliquées) : 4 + 36 + 35 + 11 = 86. Les requêtes data: (icônes des contrôles vidéo du navigateur, 12 au total) sont exclues du comptage."
+    "requetes_methode": "Requêtes réseau par page (document HTML + CSS + JS + images + vidéos + posters + GLB) : 7 + 50 + 51 + 16 = 124. Les requêtes data: (icônes des contrôles vidéo du navigateur) et blob: (texture intégrée du GLB, créée en mémoire par GLTFLoader) sont exclues du comptage."
   }
 }
