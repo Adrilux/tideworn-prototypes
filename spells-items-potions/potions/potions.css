@@ -1,0 +1,20 @@
+/* potions.css — styles propres à la page Potions custom. */
+.carte-potion .rare { font-size: 0.78rem; }
+.carte-potion .stats span { white-space: nowrap; }
+.carte-potion .effet { margin: 0 0 4px; }
+.carte-potion .lore { margin: 0; font-size: 0.8rem; color: var(--texte-doux); font-style: italic; }
+.badge-honnete-visible {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 5px 12px;
+  border: 1px solid var(--alerte);
+  border-radius: 999px;
+  color: var(--alerte);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.jauges-potons { display: grid; gap: 8px; margin: 0 0 14px; }
+/* Simulateur : sans JavaScript (ou sans Canvas), le canvas est masqué ; le journal et le tableau restent visibles. */
+.simulateur-scene { display: none; }
+.js .simulateur-scene { display: block; }
+.js .simulateur.sans-canvas .simulateur-scene { display: none; }
