@@ -1,0 +1,65 @@
+/* armes-armures.css — styles propres à la page Armes et armures. */
+.carte-objet .rare { font-size: 0.78rem; }
+.carte-objet .objet-stats { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 0 0 6px; font-size: 0.82rem; }
+.carte-objet .objet-stats span { white-space: nowrap; }
+.carte-objet .part { margin: 0; font-size: 0.82rem; color: var(--texte-doux); }
+.particularites-grille { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 0 0 14px; }
+@media (min-width: 760px) {
+  .particularites-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.carte-particularite {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  padding: 10px 13px;
+  font-size: 0.86rem;
+}
+.carte-particularite h4 { margin: 0 0 4px; }
+.carte-particularite p { margin: 0 0 4px; color: var(--texte-doux); }
+.carte-particularite p strong { color: var(--texte); }
+.carte-particularite .recharge { color: var(--or-clair); font-size: 0.8rem; }
+.comparateur-planche { max-width: 720px; }
+.comparateur-planche .comparateur-scene { align-items: start; }
+.comparateur-planche .comparateur-scene img { max-height: 520px; object-fit: contain; }
+/* Recadrage de la planche avant/après (1644×1882) sur la région « avant » du bâton de la
+   marée noire : x 24..536, y 142..654 (512×512). Sans JS, la scène reste une grille de
+   deux carrés côte à côte ; avec JS, le carré « avant » remplit la scène et l'atlas 512×512
+   se superpose avec un clip-path piloté par --pos. */
+.comparateur-planche .comparateur-avant-crop {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border: 1px solid var(--carte-bord);
+  border-radius: 8px;
+  background: #050a09;
+}
+.comparateur-planche .comparateur-avant-crop img {
+  position: absolute;
+  left: -4.6875%;
+  top: -27.734375%;
+  width: 321.09375%;
+  height: 367.578125%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  object-fit: fill;
+}
+.js .comparateur-planche .comparateur-scene { aspect-ratio: 1 / 1; }
+.js .comparateur-planche .comparateur-avant-crop { position: absolute; inset: 0; border: 0; border-radius: 0; }
+.js .comparateur-planche .comparateur-scene .comparateur-apres { max-height: none; }
+/* Visionneuse 3D : canvas masqué si WebGL absent, spinner CSS pendant le chargement du GLB. */
+.visionneuse-scene canvas[hidden] { display: none; }
+.visionneuse-etat.en-cours::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  vertical-align: -1px;
+  border: 2px solid var(--bordure);
+  border-top-color: var(--or);
+  border-radius: 50%;
+  animation: v3d-tourne 0.9s linear infinite;
+}
+@keyframes v3d-tourne { to { transform: rotate(360deg); } }
