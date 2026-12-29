@@ -1,0 +1,552 @@
+{
+  "version": "v3",
+  "build": 48,
+  "buildHistorique": 43,
+  "statut": "complet",
+  "miseAJour": "2026-12-29",
+  "titre": "Tideworn — Assets 2026",
+  "description": "Galerie v3 « assets 2026 » : effets 3D/VFX et pouvoirs, armes/armures/potions/icônes, tests en jeu façon vrai joueur. Structure additive publiée dans assets-2026/ ; les trois lots sont intégrés : lot 1 (effets 3D, VFX, particules), lot 2 (armes, armures, potions, tooltips, créatures) et lot 3 (tests en jeu façon vrai joueur : potions, Fanal, non-régression, parcours, cas limites, abus). Build 48 ; build 43 conservé comme référence historique.",
+  "schema": {
+    "build": "build 48 (build cumulé signé installé dans dist/tideworn) ; buildHistorique = 43 (référence historique, sauvegarde dist/backup/build43).",
+    "sections": "Chaque section porte id, titre, description, source (lot d'origine), lot (numéro), statut (integre | en-attente), sourceCaptures et rapport (références documentaires ; le rapport est un fichier existant pour les sections integre) et captures (tableau d'objets { fichier, legende, alt } ; fichier relatif au dossier assets-2026/).",
+    "pouvoirs": "16 pouvoirs : nom exact (identifiant), libelle lisible, image (chemin relatif depuis assets-2026/index.html vers le PNG publié dans webgui/).",
+    "classes": "4 classes : nom exact (identifiant), libelle lisible, image (chemin relatif depuis assets-2026/index.html vers le PNG publié dans webgui/)."
+  },
+  "sections": [
+    {
+      "id": "effets-3d",
+      "titre": "Effets 3D, VFX & pouvoirs",
+      "description": "Effets 3D, VFX, particules et pouvoirs retravaillés (qualité 2026, lisibilité jour/nuit) : boule de feu et focalisateur du phare en C4 (état final testé en jeu), particules A3 avant/après. Rocher, onde de choc, météore, cristal et éclair ne sont pas couverts par les captures du lot 1.",
+      "source": "assets-tests-joueur-effets",
+      "sourceCaptures": "docs/rapports/captures/assets-tests-joueur-effets/",
+      "rapport": "docs/rapports/assets-tests-joueur-effets-test-en-jeu.md",
+      "lot": 1,
+      "statut": "integre",
+      "captures": [
+        {
+          "fichier": "effets-3d/boule-de-feu-jour-c4-f04.png",
+          "legende": "Boule de feu — jour (C4, état final) : impact à 711 ms, flamme orange-rouge, SURF20 3 888 px, warm 89,5 %",
+          "alt": "Capture en jeu de la boule de feu de jour (C4) : flamme orange-rouge au point d'impact sur le sable, HUD complet, trident du roi noyé en main."
+        },
+        {
+          "fichier": "effets-3d/boule-de-feu-jour-c4-ref.png",
+          "legende": "Boule de feu — jour (C4) : frame de référence sans effet (contrôle de mesure)",
+          "alt": "Frame de référence de la séquence boule de feu jour (C4) sans effet visible : ciel, sable, HUD et trident du roi noyé en main."
+        },
+        {
+          "fichier": "effets-3d/boule-de-feu-nuit-c4-n04.png",
+          "legende": "Boule de feu — nuit (C4) : impact chaud à 791 ms, 4 756 px, cœur 96,1 %",
+          "alt": "Capture en jeu de la boule de feu de nuit (C4) : orbe jaune chaud au point d'impact, lueur au sol, HUD complet."
+        },
+        {
+          "fichier": "effets-3d/boule-de-feu-nuit-c4-ref.png",
+          "legende": "Boule de feu — nuit (C4) : frame de référence sans effet (contrôle de mesure)",
+          "alt": "Frame de référence de la séquence boule de feu nuit (C4) sans effet visible : scène nocturne, HUD et trident du roi noyé en main."
+        },
+        {
+          "fichier": "effets-3d/focalisateur-jour-c4-f02.png",
+          "legende": "Focalisateur — jour (C4) : orbe bleu sombre et halo à 315 ms, cœur 8 193 px",
+          "alt": "Capture en jeu du focalisateur du phare de jour (C4) : orbe bleu sombre entouré d'un halo au centre de l'écran."
+        },
+        {
+          "fichier": "effets-3d/focalisateur-jour-c4-ref.png",
+          "legende": "Focalisateur — jour (C4) : frame de référence sans effet (contrôle de mesure)",
+          "alt": "Frame de référence de la séquence focalisateur jour (C4) sans effet visible : ciel, sable et HUD."
+        },
+        {
+          "fichier": "effets-3d/focalisateur-nuit-c4-n03.png",
+          "legende": "Focalisateur — nuit (C4) : orbe azur à 516 ms, écrêtage 6,5 % (cœur 6,7 %)",
+          "alt": "Capture en jeu du focalisateur du phare de nuit (C4) : orbe azur lumineux au centre de l'écran, écrêtage maîtrisé."
+        },
+        {
+          "fichier": "effets-3d/focalisateur-nuit-c4-ref.png",
+          "legende": "Focalisateur — nuit (C4) : frame de référence sans effet (contrôle de mesure)",
+          "alt": "Frame de référence de la séquence focalisateur nuit (C4) sans effet visible : scène nocturne et HUD."
+        },
+        {
+          "fichier": "effets-3d/particules-avant-x16-clair.png",
+          "legende": "Particules — planche des 12 textures ×16 sur fond clair, avant correction (A3)",
+          "alt": "Planche des 12 textures de particules Tideworn agrandies ×16 sur fond clair, état avant correction A3."
+        },
+        {
+          "fichier": "effets-3d/particules-apres-x16-clair.png",
+          "legende": "Particules — planche des 12 textures ×16 sur fond clair, après correction (A3)",
+          "alt": "Planche des 12 textures de particules Tideworn agrandies ×16 sur fond clair, état après correction A3."
+        },
+        {
+          "fichier": "effets-3d/particules-avant-x16-sombre.png",
+          "legende": "Particules — planche des 12 textures ×16 sur fond sombre, avant correction (A3)",
+          "alt": "Planche des 12 textures de particules Tideworn agrandies ×16 sur fond sombre, état avant correction A3."
+        },
+        {
+          "fichier": "effets-3d/particules-apres-x16-sombre.png",
+          "legende": "Particules — planche des 12 textures ×16 sur fond sombre, après correction (A3)",
+          "alt": "Planche des 12 textures de particules Tideworn agrandies ×16 sur fond sombre, état après correction A3."
+        },
+        {
+          "fichier": "effets-3d/comparaison-5-corrigees-x16.png",
+          "legende": "Comparaison des 5 particules corrigées ×16 (avant/après, fond sombre et clair)",
+          "alt": "Tableau comparatif avant/après des 5 textures de particules corrigées (rune_spark, arcane_shard, droplet_fall, mist_puff, abyss_ash) agrandies ×16 sur fond sombre et clair."
+        }
+      ]
+    },
+    {
+      "id": "items",
+      "titre": "Armes, armures, potions & icônes",
+      "description": "Sélection de 39 captures sur 76 du lot 2 : armes 3D HD (17 items : 14 armes + 3 items animés ; 6 armes en main 1re personne, 3 en 3e personne face, cast et attaque de l'épée d'écume), sets d'armures (Écume, Abysses, Roi noyé, Fanal, face et dos), potions custom (9 potions, correctif fioles colorées et tooltips or/blanc non italiques), tooltips d'items, créatures A5 (6 espèces). Les sons (36 sons) ne sont pas capturables : preuve par logs dans les rapports. Détail : docs/rapports/assets-tests-joueur-items-test-en-jeu.md et docs/rapports/assets-tests-joueur-items-potions-fix.md.",
+      "source": "assets-tests-joueur-items",
+      "sourceCaptures": "docs/rapports/captures/assets-tests-joueur-items/",
+      "rapport": "docs/rapports/assets-tests-joueur-items-test-en-jeu.md",
+      "lot": 2,
+      "statut": "integre",
+      "captures": [
+        {
+          "fichier": "items/potions-01-creatif-onglet.png",
+          "legende": "Potions — onglet créatif `Potions Tideworn` : 9 fioles colorées (correctif)",
+          "alt": "Capture en jeu de l'onglet créatif Potions Tideworn : 9 potions custom aux fioles colorées distinctes, aucun damier magenta."
+        },
+        {
+          "fichier": "items/potions-01b-zoom-onglet.png",
+          "legende": "Potions — zoom ×6 de la rangée des 9 fioles (correctif)",
+          "alt": "Zoom ×6 de la rangée des 9 potions de l'onglet créatif : fioles rouge, or, bleu, gris-vert, vert, gris, jaune, orange et brun."
+        },
+        {
+          "fichier": "items/potions-02-tooltip-vie-majeure.png",
+          "legende": "Tooltip `potion_de_vie_majeure` : nom or non italique, effet, recharge et pile en français (correctif)",
+          "alt": "Capture en jeu du tooltip de Potion de vie majeure : nom or non italique, Rend 12 PV (6 cœurs), Recharge 45 s, Pile max 4, lore magenta italique."
+        },
+        {
+          "fichier": "items/potions-02b-zoom-tooltip-vie-majeure.png",
+          "legende": "Tooltip `potion_de_vie_majeure` — zoom ×4 (nom or non italique)",
+          "alt": "Zoom ×4 du tooltip de Potion de vie majeure : nom or non italique et lignes d'effet en français."
+        },
+        {
+          "fichier": "items/potions-03-tooltip-vie.png",
+          "legende": "Tooltip `potion_de_vie` : nom blanc non italique, textes français sans clé brute (correctif)",
+          "alt": "Capture en jeu du tooltip de Potion de vie : nom blanc non italique, Rend 6 PV (3 cœurs), Recharge 15 s, Pile max 8, lore magenta italique."
+        },
+        {
+          "fichier": "items/potions-03b-zoom-tooltip-vie.png",
+          "legende": "Tooltip `potion_de_vie` — zoom ×4 (nom blanc non italique)",
+          "alt": "Zoom ×4 du tooltip de Potion de vie : nom blanc non italique et lignes d'effet en français."
+        },
+        {
+          "fichier": "items/potions-04-main-vie-majeure.png",
+          "legende": "Potion de vie majeure — fiole HD en main (1re personne), HUD et hotbar",
+          "alt": "Capture en jeu de la Potion de vie majeure tenue en main en 1re personne : fiole à liquide doré et bouchon de liège, HUD vie 20/26 et mana 100/100."
+        },
+        {
+          "fichier": "items/potions-05-inventaire.png",
+          "legende": "Potions — inventaire créatif : onglet `Potions Tideworn` et 4 potions en barre rapide (x4, x8, x8, x4)",
+          "alt": "Capture en jeu de l'inventaire créatif : onglet Potions Tideworn et quatre potions dans la barre rapide avec icônes colorées."
+        },
+        {
+          "fichier": "items/potions-05b-inventaire-survie.png",
+          "legende": "Potions — inventaire de survie WebGUI « Le Cabinet de Curiosités » : 6/27 emplacements, quantités x4/x8/x8/x4 (icônes génériques WebGUI)",
+          "alt": "Capture en jeu de l'inventaire de survie WebGUI Le Cabinet de Curiosités : 6 emplacements sur 27 occupés, quatre potions en grille et deux en barre rapide."
+        },
+        {
+          "fichier": "items/creatif-onglet-armes.png",
+          "legende": "Onglet créatif `Tideworn` : 14 armes et 3 items animés",
+          "alt": "Capture en jeu de l'onglet créatif Tideworn : 17 emplacements occupés par 14 armes et 3 items animés."
+        },
+        {
+          "fichier": "items/creatif-onglet-armures.png",
+          "legende": "Onglet créatif `Armures Tideworn` : 16 pièces d'armure (4 sets)",
+          "alt": "Capture en jeu de l'onglet créatif Armures Tideworn : 16 pièces d'armure réparties en 4 sets."
+        },
+        {
+          "fichier": "items/tooltip-epee-ecume.png",
+          "legende": "Tooltip `epee_ecume` : nom blanc non italique, titre or « Écume tranchante », coût 14 mana, recharge 7 s",
+          "alt": "Capture en jeu du tooltip de l'Épée d'écume : nom blanc, titre or Écume tranchante, description, coût 14 mana, recharge 7 s et attributs."
+        },
+        {
+          "fichier": "items/tooltip-casque-ecume.png",
+          "legende": "Tooltip `casque_ecume` : pièce du set Écume",
+          "alt": "Capture en jeu du tooltip du Casque d'écume : nom, attributs et lore en français."
+        },
+        {
+          "fichier": "items/tooltip-tison-fanal.png",
+          "legende": "Tooltip `tison_du_fanal` : arme du set Fanal",
+          "alt": "Capture en jeu du tooltip du Tison du Fanal : nom, attributs et lore en français."
+        },
+        {
+          "fichier": "items/arme-epee-ecume-1p.png",
+          "legende": "Épée d'écume — rendu 3D en main (1re personne)",
+          "alt": "Capture en jeu de l'Épée d'écume tenue en main en 1re personne, modèle 3D HD."
+        },
+        {
+          "fichier": "items/arme-trident-du-roi-noye-1p.png",
+          "legende": "Trident du roi noyé — rendu 3D en main (1re personne)",
+          "alt": "Capture en jeu du Trident du roi noyé tenu en main en 1re personne, modèle 3D HD."
+        },
+        {
+          "fichier": "items/arme-focalisateur-du-phare-1p.png",
+          "legende": "Focalisateur du phare — rendu 3D en main (1re personne)",
+          "alt": "Capture en jeu du Focalisateur du phare tenu en main en 1re personne, modèle 3D HD."
+        },
+        {
+          "fichier": "items/arme-arc-des-brumes-1p.png",
+          "legende": "Arc des brumes — rendu 3D en main (1re personne)",
+          "alt": "Capture en jeu de l'Arc des brumes tenu en main en 1re personne, modèle 3D HD."
+        },
+        {
+          "fichier": "items/arme-masse-des-abysses-1p.png",
+          "legende": "Masse des abysses — rendu 3D en main (1re personne)",
+          "alt": "Capture en jeu de la Masse des abysses tenue en main en 1re personne, modèle 3D HD."
+        },
+        {
+          "fichier": "items/arme-relique-du-roi-noye-1p.png",
+          "legende": "Relique du roi noyé — rendu 3D en main (1re personne)",
+          "alt": "Capture en jeu de la Relique du roi noyé tenue en main en 1re personne, modèle 3D HD."
+        },
+        {
+          "fichier": "items/arme-epee-ecume-3p-face.png",
+          "legende": "Épée d'écume — vue 3e personne de face, arme en main visible",
+          "alt": "Capture en jeu de l'Épée d'écume tenue de face en vue 3e personne."
+        },
+        {
+          "fichier": "items/arme-arc-des-brumes-3p-face.png",
+          "legende": "Arc des brumes — vue 3e personne de face, arme en main visible",
+          "alt": "Capture en jeu de l'Arc des brumes tenu de face en vue 3e personne."
+        },
+        {
+          "fichier": "items/arme-tison-du-fanal-3p-face.png",
+          "legende": "Tison du Fanal — vue 3e personne de face, arme en main visible",
+          "alt": "Capture en jeu du Tison du Fanal tenu de face en vue 3e personne."
+        },
+        {
+          "fichier": "items/cast-epee-ecume.png",
+          "legende": "Épée d'écume — cast : particules blanches/bleues, mana 100 → 91,2, cooldown 0,75",
+          "alt": "Capture en jeu du cast de l'Épée d'écume : particules blanches et bleues, mana 87/100 et indicateur de recharge."
+        },
+        {
+          "fichier": "items/attack-epee-ecume.png",
+          "legende": "Épée d'écume — attaque sur un Noyé des quais (cible 26/26)",
+          "alt": "Capture en jeu de l'attaque de l'Épée d'écume sur un Noyé des quais : HUD de cible 26/26 affiché."
+        },
+        {
+          "fichier": "items/set-ecume-face.png",
+          "legende": "Set Écume — face (casque, plastron, jambières, bottes)",
+          "alt": "Capture en jeu du set d'armure Écume porté de face : palette bleu-gris et blanc, casque à emblème circulaire."
+        },
+        {
+          "fichier": "items/set-ecume-dos.png",
+          "legende": "Set Écume — dos",
+          "alt": "Capture en jeu du set d'armure Écume porté de dos."
+        },
+        {
+          "fichier": "items/set-abysses-face.png",
+          "legende": "Set Abysses — face",
+          "alt": "Capture en jeu du set d'armure Abysses porté de face : palette vert-sombre et rouge."
+        },
+        {
+          "fichier": "items/set-abysses-dos.png",
+          "legende": "Set Abysses — dos",
+          "alt": "Capture en jeu du set d'armure Abysses porté de dos."
+        },
+        {
+          "fichier": "items/set-roi-noye-face.png",
+          "legende": "Set Roi noyé — face",
+          "alt": "Capture en jeu du set d'armure Roi noyé porté de face : palette or et bleu."
+        },
+        {
+          "fichier": "items/set-roi-noye-dos.png",
+          "legende": "Set Roi noyé — dos",
+          "alt": "Capture en jeu du set d'armure Roi noyé porté de dos."
+        },
+        {
+          "fichier": "items/set-fanal-face.png",
+          "legende": "Set Fanal — face",
+          "alt": "Capture en jeu du set d'armure Fanal porté de face : palette or et brun."
+        },
+        {
+          "fichier": "items/set-fanal-dos.png",
+          "legende": "Set Fanal — dos",
+          "alt": "Capture en jeu du set d'armure Fanal porté de dos."
+        },
+        {
+          "fichier": "items/creature-rodeur-des-quais.png",
+          "legende": "Rôdeur des quais — créature A5 (24 PV)",
+          "alt": "Capture en jeu du Rôdeur des quais, créature A5 à 24 PV, modèle et texture GeckoLib."
+        },
+        {
+          "fichier": "items/creature-crabier-des-abysses.png",
+          "legende": "Crabier des abysses — créature A5 (32 PV)",
+          "alt": "Capture en jeu du Crabier des abysses, créature A5 à 32 PV, modèle et texture GeckoLib."
+        },
+        {
+          "fichier": "items/creature-noye-des-quais.png",
+          "legende": "Noyé des quais — créature A5 (26 PV)",
+          "alt": "Capture en jeu du Noyé des quais, créature A5 à 26 PV, HUD de cible affiché."
+        },
+        {
+          "fichier": "items/creature-golem-de-corail.png",
+          "legende": "Golem de corail — créature A5 (110 PV)",
+          "alt": "Capture en jeu du Golem de corail, créature A5 à 110 PV, HUD de cible affiché."
+        },
+        {
+          "fichier": "items/creature-meduse-des-brumes.png",
+          "legende": "Méduse des brumes — créature A5 (22 PV)",
+          "alt": "Capture en jeu de la Méduse des brumes, créature A5 à 22 PV, modèle et texture GeckoLib."
+        },
+        {
+          "fichier": "items/creature-roi-noye.png",
+          "legende": "Roi noyé — créature A5 (420 PV)",
+          "alt": "Capture en jeu du Roi noyé, créature A5 à 420 PV, HUD de cible affiché."
+        }
+      ]
+    },
+    {
+      "id": "tests",
+      "titre": "Tests en jeu façon vrai joueur",
+      "description": "Tests en jeu façon vrai joueur (lot 3) : potions P1–P17 (passe 1 puis passe 2 après correctif critique C1 ; P6–P12 et P17 non rejoués après correction), Fanal F1–F10 (4 armes + set, passes 1 à 3), non-régression des 13 attaques et des 16 pouvoirs à la touche réelle + refus mana, parcours complet du nouveau joueur (onboarding, classe, compétences, quête, marchand, combat, réclamation), cas limites (10) et abus (9/9). Verdict global CONFORME (vérification indépendante : 0 bloquant, 0 majeur, 5 mineurs) avec réserves listées : 15 écarts résolus (14 corrigés par le lot B et re-vérifiés en jeu, 1 résolu sans correctif : C15) et 9 écarts ouverts O1–O9 (2 hauts O1/O8, 4 moyens O2/O3/O4/O6, 2 bas O7/O9, 1 faible de harnais O5). Sélection de 43 captures sur 183 fichiers sources (182 PNG + 1 preuve .txt) ; le dossier _work/ (logs et preuves texte) n'est pas publié. Détail : docs/rapports/assets-tests-joueur-tests-final.md.",
+      "source": "assets-tests-joueur-tests",
+      "sourceCaptures": "docs/rapports/captures/assets-tests-joueur-tests/",
+      "rapport": "docs/rapports/assets-tests-joueur-tests-final.md",
+      "lot": 3,
+      "statut": "integre",
+      "captures": [
+        {
+          "fichier": "tests/potions-02-hotbar-9-potions.png",
+          "legende": "Potions P1 — 9 potions données par /give dans la hotbar (icônes en damier magenta, écart O1)",
+          "alt": "Capture en jeu de la hotbar contenant les 9 potions Tideworn données par /give, icônes en damier magenta/noir."
+        },
+        {
+          "fichier": "tests/potions-06-p2-vie-soin.png",
+          "legende": "Potions P2 (passe 1) — potion_de_vie à PV 10/20 : clic sans effet (écart critique C1, corrigé ensuite)",
+          "alt": "Capture en jeu de la potion de vie à 10 PV sur 20 : aucune action bar, stack x8 inchangé, écart critique C1."
+        },
+        {
+          "fichier": "tests/potions-07-p3-vie-majeure.png",
+          "legende": "Potions P3 (passe 1) — potion_de_vie_majeure à PV 4/20 : clic sans effet (écart C1)",
+          "alt": "Capture en jeu de la potion de vie majeure à 4 PV sur 20 : aucune action bar, stack x4 inchangé."
+        },
+        {
+          "fichier": "tests/potions-09-p5-bouclier.png",
+          "legende": "Potions P5 (passe 1) — potion_de_bouclier : absorption 0, aucun effet, stack x4 (écart C1)",
+          "alt": "Capture en jeu de la potion de bouclier : aucune absorption, aucun effet visible, stack x4."
+        },
+        {
+          "fichier": "tests/potions-11-tooltip-vie.png",
+          "legende": "Potions P14 — tooltip de potion_de_vie : nom blanc, Rend 6 PV (3 cœurs), Recharge 15 s, Pile max 8, lore 2 lignes",
+          "alt": "Capture en jeu du tooltip de Potion de vie : nom blanc non italique, Rend 6 PV (3 cœurs), Recharge 15 s, Pile max 8, lore magenta italique."
+        },
+        {
+          "fichier": "tests/potions-12-tooltip-vie-majeure.png",
+          "legende": "Potions P14 — tooltip de potion_de_vie_majeure : nom doré non italique, Rend 12 PV (6 cœurs), Recharge 45 s, Pile max 4",
+          "alt": "Capture en jeu du tooltip de Potion de vie majeure : nom doré non italique, Rend 12 PV (6 cœurs), Recharge 45 s, Pile max 4."
+        },
+        {
+          "fichier": "tests/potions-13-chat-fr-potion.png",
+          "legende": "Potions P16 — HUD « Potion de vie majeure » en français, aucune clé brute à l'écran",
+          "alt": "Capture en jeu du HUD affichant Potion de vie majeure en français, hotbar avec la potion."
+        },
+        {
+          "fichier": "tests/passe2-01-p2-vie-soin.png",
+          "legende": "Potions P2 (passe 2, C1 corrigé) — PV 10 → 16/20, action bar « Vous buvez Potion de vie », stack 8 → 7, cooldown 15 s",
+          "alt": "Capture en jeu après consommation de la potion de vie : vie 16/20, action bar Vous buvez Potion de vie, stack 7, indicateur de recharge."
+        },
+        {
+          "fichier": "tests/passe2-03-p4-mana.png",
+          "legende": "Potions P4 (passe 2) — potion_de_mana : mana 33 → 73 (+40), affichée 86/100 après régénération, action bar « Vous buvez Potion de mana », stack 2",
+          "alt": "Capture en jeu après consommation de la potion de mana : mana 86/100, action bar Vous buvez Potion de mana, stack 2, cooldown 20 s."
+        },
+        {
+          "fichier": "tests/passe2-05-p13-refus-vie-pleine.png",
+          "legende": "Potions P13 (passe 2) — PV 20/20 : refus silencieux, stack 7 inchangé, aucune action bar",
+          "alt": "Capture en jeu de la potion de vie à PV pleins 20/20 : refus silencieux, stack 7 inchangé, aucune action bar."
+        },
+        {
+          "fichier": "tests/fanal-01-tooltip-hache.png",
+          "legende": "Fanal F2 — tooltip de la Hache du fanal : Éclat du fanal, 6 s, +9 / -3",
+          "alt": "Capture en jeu du tooltip de la Hache du fanal : nom, Éclat du fanal, coût 0 mana, recharge 6 s, attributs +9 / -3 et lore."
+        },
+        {
+          "fichier": "tests/fanal-03-set-equipe.png",
+          "legende": "Fanal F4 — set Fanal complet équipé, vue 3e personne de face (casque, plastron, jambières, bottes cuivre)",
+          "alt": "Capture en jeu du set d'armure Fanal complet porté de face en vue 3e personne : pièces cuivre, armure 20, dureté 10, +6 PV."
+        },
+        {
+          "fichier": "tests/fanal-06-braise-vive.png",
+          "legende": "Fanal F5 — Braise vive : cible noye_des_quais enflammée après un coup de tison_du_fanal (+350 ms)",
+          "alt": "Capture en jeu de la Braise vive : Noyé des quais enflammé après un coup de Tison du fanal, HUD de cible affiché."
+        },
+        {
+          "fichier": "tests/fanal-07-eclat.png",
+          "legende": "Fanal F6 — Éclat du fanal : cible marquée (Luminescence) après un coup de hache_du_fanal, dégâts aux ennemis proches",
+          "alt": "Capture en jeu de l'Éclat du fanal : Noyé des quais marqué d'un contour de Luminescence après un coup de Hache du fanal."
+        },
+        {
+          "fichier": "tests/fanal-09-jugement.png",
+          "legende": "Fanal F8 — Jugement du fanal : coup de masse_du_grand_fanal sur noye_des_quais avec meduse_des_brumes dans la nova (+350 ms)",
+          "alt": "Capture en jeu du Jugement du fanal : Noyé des quais et Méduse des brumes touchés par la nova de la Masse du grand fanal."
+        },
+        {
+          "fichier": "tests/fanal-passe3-01-f7-clarte.png",
+          "legende": "Fanal F7 (passe 3, C12 corrigé) — Clarté du fanal : cible noye_des_quais marquée Luminescence après le coup de lance (≥ 3 blocs)",
+          "alt": "Capture en jeu de la Clarté du fanal : Noyé des quais marqué de Luminescence après un coup de Lance du fanal à distance."
+        },
+        {
+          "fichier": "tests/fanal-passe3-02-f8-jugement.png",
+          "legende": "Fanal F8 (passe 3, C12 corrigé) — Jugement du fanal : cible noye_des_quais + meduse_des_brumes après le coup de masse",
+          "alt": "Capture en jeu du Jugement du fanal après correctif i-frames : Noyé des quais et Méduse des brumes touchés, Vision nocturne active."
+        },
+        {
+          "fichier": "tests/nonreg-att-01-ruee.png",
+          "legende": "Attaque 1 couteau_de_quai — ruée vers la cible noye_des_quais (+350 ms)",
+          "alt": "Capture en jeu de la ruée du Couteau de quai vers un Noyé des quais, HUD de cible affiché."
+        },
+        {
+          "fichier": "tests/nonreg-att-02-ecume.png",
+          "legende": "Attaque 2 epee_ecume — cône d'écume sur 3 cibles (+100 ms)",
+          "alt": "Capture en jeu du cône d'écume de l'Épée d'écume touchant trois créatures alignées."
+        },
+        {
+          "fichier": "tests/nonreg-att-06-harpon.png",
+          "legende": "Attaque 6 harpon_des_epaves — impact du harpon sur la cible à 8 blocs (+350 ms)",
+          "alt": "Capture en jeu de l'impact du Harpon des épaves sur un Noyé des quais à distance."
+        },
+        {
+          "fichier": "tests/nonreg-att-07-onde.png",
+          "legende": "Attaque 7 masse_des_abysses — onde de choc différée sur la cible à ~2,7 blocs (+500 ms)",
+          "alt": "Capture en jeu de l'onde de choc de la Masse des abysses sur un Noyé des quais."
+        },
+        {
+          "fichier": "tests/nonreg-att-08-trident.png",
+          "legende": "Attaque 8 trident_du_roi_noye — projectile sur cible A + éclat sur cible B meduse_des_brumes (+700 ms)",
+          "alt": "Capture en jeu du projectile du Trident du roi noyé touchant un Noyé des quais et une Méduse des brumes proche."
+        },
+        {
+          "fichier": "tests/nonreg-att-09-maree.png",
+          "legende": "Attaque 9 baton_maree_noire — zone au sol (rayon 4,5) sur noye_des_quais à ~2,2 blocs (+350 ms)",
+          "alt": "Capture en jeu de la zone au sol du Bâton de marée noire autour d'un Noyé des quais."
+        },
+        {
+          "fichier": "tests/nonreg-att-10-lame.png",
+          "legende": "Attaque 10 lame_port_englouti — arc 130° sur cible A face (2,1 blocs) + cible B dos hors arc (+350 ms)",
+          "alt": "Capture en jeu de l'arc de la Lame du port englouti touchant une cible de face et épargnant une cible de dos."
+        },
+        {
+          "fichier": "tests/nonreg-att-11-orbe.png",
+          "legende": "Attaque 11 orbe_des_marees — soin +4 PV et Résistance 5 s sur le lanceur (+350 ms)",
+          "alt": "Capture en jeu de l'Orbe des marées : soin du lanceur et effet de Résistance affiché."
+        },
+        {
+          "fichier": "tests/nonreg-att-12-focalisateur.png",
+          "legende": "Attaque 12 focalisateur_du_phare — projectile sur cible A + éclat sur cible B meduse_des_brumes (+500 ms)",
+          "alt": "Capture en jeu du projectile du Focalisateur du phare touchant un Noyé des quais et une Méduse des brumes proche."
+        },
+        {
+          "fichier": "tests/nonreg-att-13-relique.png",
+          "legende": "Attaque 13 relique_du_roi_noye — onde de choc différée sur la cible à 2,1 blocs (+500 ms)",
+          "alt": "Capture en jeu de l'onde de choc de la Relique du roi noyé sur un Noyé des quais."
+        },
+        {
+          "fichier": "tests/nonreg-e9-boule-nuit-1.png",
+          "legende": "Rejeu visuel E9 (C14 corrigé) — boule de feu du focalisateur de nuit, projectile en vol à +200 ms, poussière réduite",
+          "alt": "Capture en jeu de la boule de feu du Focalisateur du phare de nuit : projectile en vol avec petites particules de poussière."
+        },
+        {
+          "fichier": "tests/nonreg-refus-mana.png",
+          "legende": "Refus mana — mana 27/100 < coût 42 : action bar « Mana insuffisant », cible intacte (+350 ms)",
+          "alt": "Capture en jeu du refus Mana insuffisant : bâton de marée noire en main, mana 27/100, cible intacte."
+        },
+        {
+          "fichier": "tests/nonreg-pouvoir-P1.png",
+          "legende": "Pouvoir P1 frappe_du_quai (Guerrier, touche V) — cône 110° sur cible à 2 blocs, 24,0 → 15,6",
+          "alt": "Capture en jeu du pouvoir Frappe du quai lancé à la touche V sur un Noyé des quais."
+        },
+        {
+          "fichier": "tests/nonreg-pouvoir-P16.png",
+          "legende": "Pouvoir P16 pluie_de_fleches (Rôdeur des brumes, touche X) — zone au sol (anneaux) sur noye_des_quais à 8 blocs, 3 impulsions (+500 ms)",
+          "alt": "Capture en jeu du pouvoir Pluie de flèches : anneaux au sol autour d'un Noyé des quais, HUD de cible 18/26."
+        },
+        {
+          "fichier": "tests/parcours-01-onboarding.png",
+          "legende": "Parcours — connexion du joueur neuf : HUD, overlay d'onboarding absent (overlay='null')",
+          "alt": "Capture en jeu à la connexion d'un joueur neuf : HUD complet, aucun overlay d'onboarding affiché."
+        },
+        {
+          "fichier": "tests/parcours-16-quete-seuil.png",
+          "legende": "Parcours E5 — « Le sel des mares » acceptée (En cours, 0/2) au tableau des quêtes",
+          "alt": "Capture en jeu du tableau des quêtes E5 : quête Le sel des mares acceptée, onglet En cours, progression 0/2."
+        },
+        {
+          "fichier": "tests/parcours-19-marchand-eudes.png",
+          "legende": "Parcours — marchand « Auberge des Quatre-Vents » (PNJ-01 Eudes) : 4 articles, solde 0, « Pièces insuffisantes. »",
+          "alt": "Capture en jeu de la page marchand Auberge des Quatre-Vents : quatre articles, solde 0 pièce, boutons d'achat grisés."
+        },
+        {
+          "fichier": "tests/parcours-23-combat.png",
+          "legende": "Parcours — arène, combat au hache_des_quais : HUD « Le sel des mares 1/2 », XP 25/100, Vie 18/18",
+          "alt": "Capture en jeu du combat contre un Rôdeur des quais à la hache des quais : HUD de quête 1/2, XP 25/100, vie 18/18."
+        },
+        {
+          "fichier": "tests/parcours-25-quete-reclamee.png",
+          "legende": "Parcours E5 — « Terminées 1 » : « Le sel des mares » TERMINÉE, 50 XP + 25 pièces, solde 50 pièces",
+          "alt": "Capture en jeu de l'onglet Terminées du tableau des quêtes : Le sel des mares terminée, récompense 50 XP et 25 pièces."
+        },
+        {
+          "fichier": "tests/parcours-33a-modale-inventaire-plein.png",
+          "legende": "Cas limite — modale « Acheter 1 Soupe du soir pour 25 pièces ? » avec inventaire plein (36/36)",
+          "alt": "Capture en jeu de la modale de confirmation d'achat d'une Soupe du soir alors que l'inventaire est plein."
+        },
+        {
+          "fichier": "tests/parcours-37-toast-classe-p3.png",
+          "legende": "Parcours (passe 3, C8 corrigé) — après clic réel : « Guerrier des quais ACTIVE », toast « Classe active : Guerrier des quais. » (sans %s)",
+          "alt": "Capture en jeu de l'écran personnage E2 après choix de classe : Guerrier des quais active et toast Classe active : Guerrier des quais."
+        },
+        {
+          "fichier": "tests/parcours-41-double-acceptation.png",
+          "legende": "Abus 1 — après 6 clics réels sur « Accepter » : 1 seule acceptation, modale « Abandonner cette quête ? » ouverte par le clic suivant",
+          "alt": "Capture en jeu après six clics sur Accepter : une seule acceptation enregistrée, modale d'abandon de quête affichée."
+        },
+        {
+          "fichier": "tests/parcours-43-cooldown-global.png",
+          "legende": "Abus 3 — trait_des_brumes puis pas_de_brume enchaînés : overlay « Action en cours », mana 93/100, slot 1 non lancé",
+          "alt": "Capture en jeu après enchaînement de deux pouvoirs : overlay Action en cours, mana 93/100, second pouvoir refusé."
+        },
+        {
+          "fichier": "tests/parcours-45-spam-paquets.png",
+          "legende": "Abus 5 — après 20 class_select en rafale : 1 seul changement (arcaniste), HUD Vie 18/18, Mana 115/115, aucune erreur",
+          "alt": "Capture en jeu après vingt paquets de changement de classe en rafale : un seul changement appliqué, HUD vie 18/18 et mana 115/115."
+        },
+        {
+          "fichier": "tests/parcours-51-double-consommation.png",
+          "legende": "Abus 4 — double utilisation de potion_de_vie : 1 seule consommée (compteur 1), Vie 24/24, overlay « Vous buvez Potion de vie »",
+          "alt": "Capture en jeu après double utilisation d'une potion de vie : une seule potion consommée, vie 24/24, action bar Vous buvez Potion de vie."
+        },
+        {
+          "fichier": "tests/parcours-56-ledger-class-change-p5.png",
+          "legende": "Parcours (passe 5, C11 corrigé) — changement payant Arcaniste → Guerrier des quais : 150 pièces débitées, ledger class_change écrit, solde 25 pièces",
+          "alt": "Capture en jeu de l'écran personnage après changement payant de classe : Guerrier des quais active, toast Classe active, solde 25 pièces d'or."
+        }
+      ]
+    }
+  ],
+  "pouvoirs": [
+    { "nom": "pouvoir_bouclier_arcanique", "libelle": "Bouclier arcanique", "image": "../webgui/e3-competences/img/pouvoirs/pouvoir_bouclier_arcanique.png" },
+    { "nom": "pouvoir_charge_du_belier", "libelle": "Charge du bélier", "image": "../webgui/e3-competences/img/pouvoirs/pouvoir_charge_du_belier.png" },
+    { "nom": "pouvoir_chaine_eclairs", "libelle": "Chaîne d'éclairs", "image": "../webgui/e3-competences/img/pouvoirs/pouvoir_chaine_eclairs.png" },
+    { "nom": "pouvoir_colonne_des_marees", "libelle": "Colonne des marées", "image": "../webgui/e3-competences/img/pouvoirs/pouvoir_colonne_des_marees.png" },
+    { "nom": "pouvoir_cri_du_contremaitre", "libelle": "Cri du contremaître", "image": "../webgui/e3-competences/img/pouvoirs/pouvoir_cri_du_contremaitre.png" },
+    { "nom": "pouvoir_eclat_arcanique", "libelle": "Éclat arcanique", "image": "../webgui/e3-competences/img/pouvoirs/pouvoir_eclat_arcanique.png" },
+    { "nom": "pouvoir_frappe_du_quai", "libelle": "Frappe du quai", "image": "../webgui/e3-competences/img/pouvoirs/pouvoir_frappe_du_quai.png" },
+    { "nom": "pouvoir_meteore_arcanique", "libelle": "Météore arcanique", "image": "../webgui/e3-competences/img/pouvoirs/pouvoir_meteore_arcanique.png" },
+    { "nom": "pouvoir_mur_de_boucliers", "libelle": "Mur de boucliers", "image": "../webgui/e3-competences/img/pouvoirs/pouvoir_mur_de_boucliers.png" },
+    { "nom": "pouvoir_pas_de_brume", "libelle": "Pas de brume", "image": "../webgui/e3-competences/img/pouvoirs/pouvoir_pas_de_brume.png" },
+    { "nom": "pouvoir_piege_de_brume", "libelle": "Piège de brume", "image": "../webgui/e3-competences/img/pouvoirs/pouvoir_piege_de_brume.png" },
+    { "nom": "pouvoir_pluie_de_fleches", "libelle": "Pluie de flèches", "image": "../webgui/e3-competences/img/pouvoirs/pouvoir_pluie_de_fleches.png" },
+    { "nom": "pouvoir_source_de_lumiere", "libelle": "Source de lumière", "image": "../webgui/e3-competences/img/pouvoirs/pouvoir_source_de_lumiere.png" },
+    { "nom": "pouvoir_trait_arcanique", "libelle": "Trait arcanique", "image": "../webgui/e3-competences/img/pouvoirs/pouvoir_trait_arcanique.png" },
+    { "nom": "pouvoir_trait_des_brumes", "libelle": "Trait des brumes", "image": "../webgui/e3-competences/img/pouvoirs/pouvoir_trait_des_brumes.png" },
+    { "nom": "pouvoir_vague_de_maree", "libelle": "Vague de marée", "image": "../webgui/e3-competences/img/pouvoirs/pouvoir_vague_de_maree.png" }
+  ],
+  "classes": [
+    { "nom": "classe_arcaniste", "libelle": "Arcaniste", "image": "../webgui/e3-competences/img/classes/classe_arcaniste.png" },
+    { "nom": "classe_guerrier_des_quais", "libelle": "Guerrier des quais", "image": "../webgui/e3-competences/img/classes/classe_guerrier_des_quais.png" },
+    { "nom": "classe_mage_des_marees", "libelle": "Mage des marées", "image": "../webgui/e3-competences/img/classes/classe_mage_des_marees.png" },
+    { "nom": "classe_rodeur_des_brumes", "libelle": "Rôdeur des brumes", "image": "../webgui/e3-competences/img/classes/classe_rodeur_des_brumes.png" }
+  ]
+}
