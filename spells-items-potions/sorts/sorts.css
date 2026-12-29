@@ -1,0 +1,54 @@
+/* sorts.css — styles propres à la page Sorts et effets 3D. */
+.effet { margin: 0 0 26px; }
+.cartes-effets { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 0 0 16px; }
+@media (min-width: 700px) {
+  .cartes-effets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) {
+  .cartes-effets { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.carte-effet {
+  display: flex;
+  flex-direction: column;
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--texte);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.carte-effet:hover, .carte-effet:focus-visible {
+  border-color: var(--or);
+  color: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+.carte-effet img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #050a09; }
+.carte-effet-corps { padding: 9px 11px 11px; }
+.carte-effet-corps h3 { margin: 0 0 3px; font-size: 0.98rem; }
+.carte-effet-corps p { margin: 0 0 5px; font-size: 0.8rem; color: var(--texte-doux); }
+.carte-effet-corps .badge { margin: 0; font-size: 0.72rem; padding: 2px 8px; }
+.apercus-grille { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 0 0 14px; }
+@media (min-width: 760px) {
+  .apercus-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) {
+  .apercus-grille { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.comparateurs-grille { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 0 0 14px; }
+@media (min-width: 860px) {
+  .comparateurs-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.timelines-liste { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 0 0 14px; }
+@media (min-width: 900px) {
+  .timelines-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Aperçus animés : sans JavaScript (ou sans Canvas), le poster reste visible et le canvas masqué. */
+.effet .apercu { margin: 0 0 14px; }
+.apercu canvas { display: none; }
+.apercu-poster { display: block; }
+.js .apercu canvas { display: block; }
+.js .apercu-poster { display: none; }
+.js .apercu.sans-canvas canvas { display: none; }
+.js .apercu.sans-canvas .apercu-poster { display: block; }
