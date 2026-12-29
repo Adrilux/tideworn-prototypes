@@ -6,187 +6,35 @@
 <link rel="icon" href="data:,">
 <meta name="description" content="Tideworn — armes et armures custom : 10 armes Port englouti, 12 pièces d'armure (3 sets), 3 armes 3D HD et 8 items Fanal (4 armes, set fanal Épique). Stats, rareté, lore, particularités, captures.">
 <title>Armes et armures — Tideworn</title>
-<style>
-:root {
-  --fond: #070d0b;
-  --carte: #0b1210;
-  --carte2: #121c18;
-  --carte-bord: #27362f;
-  --or: #c9a24a;
-  --or-clair: #e8ce80;
-  --texte: #eaf2f7;
-  --texte-doux: #c3d0ca;
-  --bordure: #2a3a34;
-  --ok: #7fd6a4;
-  --alerte: #e8a06a;
+<link rel="canonical" href="../armes-armures/">
+<meta property="og:title" content="Armes et armures — Tideworn">
+<meta property="og:description" content="Tideworn — armes et armures custom : 10 armes Port englouti, 12 pièces d'armure (3 sets), 3 armes 3D HD et 8 items Fanal (4 armes, set fanal Épique). Stats, rareté, lore, particularités, captures.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Tideworn">
+<meta property="og:image" content="captures/poster-baton-maree-noire.png">
+<meta property="og:url" content="../armes-armures/">
+<link rel="stylesheet" href="../galerie.css">
+<link rel="stylesheet" href="armes-armures.css">
+<script type="application/ld+json">{"@type":"CollectionPage","name":"Armes et armures — Tideworn","description":"Tideworn — armes et armures custom : 10 armes Port englouti, 12 pièces d'armure (3 sets), 3 armes 3D HD et 8 items Fanal (4 armes, set fanal Épique). Stats, rareté, lore, particularités, captures.","url":"../armes-armures/","inLanguage":"fr","mainEntity":{"@type":"ItemList","numberOfItems":4,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"CreativeWork","name":"Les 10 armes « Port englouti »","url":"#armes","description":"10 armes (2 par rareté) : dégâts, vitesse, DPS indicatif, durabilité, portée et particularités."}},{"@type":"ListItem","position":2,"item":{"@type":"CreativeWork","name":"Les 8 items Fanal (set fanal, Épique)","url":"#fanal","description":"4 armes Fanal et 4 pièces du set fanal : stats, particularités chiffrées et EHP."}},{"@type":"ListItem","position":3,"item":{"@type":"CreativeWork","name":"Les 12 pièces d'armure (3 sets)","url":"#armures","description":"Sets Écume, Abysses et Roi noyé : armure, robustesse, recul, PV et durabilité."}},{"@type":"ListItem","position":4,"item":{"@type":"CreativeWork","name":"Les 3 armes 3D HD","url":"#armes-3d-hd","description":"Bâton de la marée noire, couteau de quai, orbe des marées : vidéos, captures et détails techniques."}}]}}</script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./three/build/three.module.js",
+    "three/addons/": "./three/examples/jsm/"
+  }
 }
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--fond);
-  color: var(--texte);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: 16px;
-  line-height: 1.55;
-}
-.page { max-width: 1120px; margin: 0 auto; padding: 14px 14px 40px; }
-a { color: var(--or-clair); }
-a:hover, a:focus { color: #ffffff; }
-.retour { font-size: 0.95rem; margin: 0 0 10px; }
-h1 { font-size: 1.6rem; line-height: 1.25; margin: 0.3rem 0 0.5rem; color: var(--or-clair); }
-h2 {
-  font-size: 1.2rem;
-  margin: 2rem 0 0.8rem;
-  padding-bottom: 0.35rem;
-  border-bottom: 1px solid var(--bordure);
-  color: var(--or-clair);
-}
-h3 { font-size: 1rem; margin: 1.2rem 0 6px; color: var(--or-clair); }
-h4 { font-size: 0.95rem; margin: 0 0 2px; color: var(--or-clair); }
-.intro { margin: 0 0 0.8rem; color: var(--texte-doux); }
-.encadre {
-  background: var(--carte);
-  border: 1px solid var(--carte-bord);
-  border-radius: 10px;
-  padding: 10px 14px;
-  margin: 0 0 12px;
-  font-size: 0.92rem;
-  color: var(--texte-doux);
-}
-.encadre p { margin: 0.25rem 0; }
-.encadre strong { color: var(--texte); }
-.encadre ul { margin: 0.3rem 0 0.2rem; padding-left: 1.2rem; }
-.encadre li { margin: 0.15rem 0; }
-code, .mono {
-  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
-}
-code {
-  background: #0f1a16;
-  border: 1px solid var(--bordure);
-  border-radius: 4px;
-  padding: 1px 5px;
-  font-size: 0.88em;
-  overflow-wrap: anywhere;
-}
-.meta { font-size: 0.86rem; color: var(--texte-doux); margin: 0 0 4px; }
-.sommaire { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; padding: 0; list-style: none; }
-.sommaire a {
-  display: inline-block;
-  padding: 4px 10px;
-  border: 1px solid var(--bordure);
-  border-radius: 999px;
-  background: var(--carte);
-  text-decoration: none;
-  font-size: 0.86rem;
-}
-.sommaire a:hover, .sommaire a:focus { border-color: var(--or); }
-.tableau {
-  overflow-x: auto;
-  margin: 0 0 14px;
-  border: 1px solid var(--carte-bord);
-  border-radius: 10px;
-  background: var(--carte);
-}
-table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 0.86rem; }
-th, td { padding: 7px 9px; text-align: left; border-bottom: 1px solid var(--bordure); vertical-align: top; }
-th { color: var(--or-clair); font-weight: 600; background: var(--carte2); white-space: nowrap; }
-tr:last-child td { border-bottom: 0; }
-td.num, th.num { text-align: right; white-space: nowrap; }
-.rare { font-weight: 600; white-space: nowrap; }
-.r-commun { color: #ffffff; }
-.r-peu-commun { color: #ffff55; }
-.r-rare { color: #55ffff; }
-.r-epique { color: #ff55ff; }
-.r-legendaire { color: #ffaa00; }
-.cartes-objets { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 0 0 14px; }
-@media (min-width: 760px) {
-  .cartes-objets { grid-template-columns: 1fr 1fr; }
-}
-.objet {
-  background: var(--carte);
-  border: 1px solid var(--carte-bord);
-  border-radius: 10px;
-  padding: 10px 13px;
-  font-size: 0.9rem;
-}
-.objet .lore { margin: 4px 0 6px; color: var(--texte-doux); font-style: italic; }
-.objet .lore span { display: block; }
-.objet .stats { margin: 0; font-size: 0.84rem; color: var(--texte); }
-.objet .stats span { display: inline-block; margin-right: 10px; white-space: nowrap; }
-.objet .part { margin: 4px 0 0; font-size: 0.84rem; color: var(--texte-doux); }
-.video-cadre {
-  margin: 0 0 12px;
-  background: var(--carte);
-  border: 1px solid var(--carte-bord);
-  border-radius: 10px;
-  overflow: hidden;
-}
-.video-cadre video { display: block; width: 100%; height: auto; background: #050a09; }
-.video-cadre figcaption {
-  padding: 10px 13px;
-  font-size: 0.9rem;
-  border-top: 1px solid var(--carte-bord);
-  overflow-wrap: anywhere;
-}
-.videos { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 0 0 14px; }
-@media (min-width: 920px) {
-  .videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-.videos .video-cadre { margin: 0; }
-.captures { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 0 0 14px; }
-@media (min-width: 760px) {
-  .captures { grid-template-columns: 1fr 1fr; }
-}
-.captures figure {
-  margin: 0;
-  background: var(--carte);
-  border: 1px solid var(--carte-bord);
-  border-radius: 10px;
-  overflow: hidden;
-}
-.captures img { display: block; width: 100%; height: auto; background: #050a09; }
-.captures figcaption {
-  padding: 8px 11px;
-  font-size: 0.86rem;
-  border-top: 1px solid var(--carte-bord);
-  color: var(--texte);
-  overflow-wrap: anywhere;
-}
-.captures .fichier {
-  display: block;
-  margin-top: 3px;
-  font-size: 0.76rem;
-  color: var(--texte-doux);
-}
-.atlas { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 0 0 14px; }
-@media (min-width: 760px) {
-  .atlas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-.atlas figure {
-  margin: 0;
-  background: var(--carte);
-  border: 1px solid var(--carte-bord);
-  border-radius: 10px;
-  overflow: hidden;
-}
-.atlas img { display: block; width: 100%; height: auto; background: #0a0f0d; image-rendering: pixelated; }
-.atlas figcaption { padding: 8px 11px; font-size: 0.82rem; border-top: 1px solid var(--carte-bord); }
-.atlas .fichier { display: block; margin-top: 3px; font-size: 0.74rem; color: var(--texte-doux); }
-.planche { margin: 0 0 14px; background: var(--carte); border: 1px solid var(--carte-bord); border-radius: 10px; overflow: hidden; }
-.planche img { display: block; width: 100%; height: auto; background: #0a0f0d; image-rendering: pixelated; }
-.planche figcaption { padding: 8px 11px; font-size: 0.86rem; border-top: 1px solid var(--carte-bord); overflow-wrap: anywhere; }
-.planche .fichier { display: block; margin-top: 3px; font-size: 0.76rem; color: var(--texte-doux); }
-.note { font-size: 0.86rem; color: var(--texte-doux); margin: 0 0 12px; }
-.defauts { margin: 0 0 14px; padding-left: 1.2rem; font-size: 0.9rem; color: var(--texte-doux); }
-.defauts li { margin: 0.2rem 0; }
-.defauts strong { color: var(--texte); }
-footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
-</style>
+</script>
+<script src="../galerie.js" defer></script>
+<script src="./comparateur.js" defer></script>
+<script src="./cartes.js" defer></script>
 </head>
-<body>
+<body data-page="armes-armures">
+<a class="skip" href="#contenu">Aller au contenu</a>
 <div class="page">
-  <p class="retour"><a href="../">← Retour aux prototypes</a> · <a href="../sorts/">Sorts et effets 3D →</a> · <a href="../potions/">Potions custom →</a></p>
+  <nav class="fil" aria-label="Fil d'Ariane"><ol><li><a href="../../">Prototypes</a></li><li><a href="../">Sorts, armes/armures et potions</a></li><li><a href="./" aria-current="page">Armes et armures</a></li></ol></nav>
+
+  <main id="contenu" tabindex="-1">
 
   <header>
     <h1>Armes et armures</h1>
@@ -222,19 +70,20 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     <p class="note">Valeurs lues dans <code>docs/design/armes-custom-mmorpg.md</code> (§1.2, §1.3, §4.2). « Dégâts affichés » = valeur totale de l'attribut <code>attack_damage</code> (base joueur 1,0 comprise) ; « Vitesse » = <code>attack_speed</code> en attaques/seconde (base joueur 4,0 comprise) ; « DPS indicatif » = dégâts × vitesse, pour contrôle d'équilibrage uniquement (non affiché en jeu).</p>
     <div class="tableau">
       <table>
+        <caption>Les 10 armes « Port englouti » : rareté, type, dégâts, vitesse, DPS, durabilité et portée.</caption>
         <thead>
           <tr>
-            <th class="num">#</th>
-            <th>Rareté</th>
-            <th>Id</th>
-            <th>Nom</th>
-            <th>Type</th>
-            <th class="num">Dégâts</th>
-            <th class="num">Vitesse (atk/s)</th>
-            <th class="num">DPS</th>
-            <th class="num">Durabilité</th>
-            <th class="num">Portée (blocs)</th>
-            <th>Particularité</th>
+            <th scope="col" class="num">#</th>
+            <th scope="col">Rareté</th>
+            <th scope="col">Id</th>
+            <th scope="col">Nom</th>
+            <th scope="col">Type</th>
+            <th scope="col" class="num">Dégâts</th>
+            <th scope="col" class="num">Vitesse (atk/s)</th>
+            <th scope="col" class="num">DPS</th>
+            <th scope="col" class="num">Durabilité</th>
+            <th scope="col" class="num">Portée (blocs)</th>
+            <th scope="col">Particularité</th>
           </tr>
         </thead>
         <tbody>
@@ -252,6 +101,143 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
       </table>
     </div>
     <p class="note">Raretés et couleurs de nom/tooltip (héritées de <code>Rarity</code> vanilla) : Commun <code>#FFFFFF</code> · Peu commun <code>#FFFF55</code> · Rare <code>#55FFFF</code> · Épique <code>#FF55FF</code> · Légendaire <code>#FFAA00</code>. Portée standard = 3,0 blocs ; les portées accrues sont des modificateurs <code>ADD_VALUE</code> sur la main principale.</p>
+
+    <h3>Cartes filtrables des 14 armes (10 Port englouti + 4 Fanal)</h3>
+    <p class="note">Valeurs reprises des tableaux ci-dessus et de la section 2 (armes Fanal). Les 4 armes Fanal sont détaillées dans la section 2.</p>
+    <div data-bloc-cartes>
+      <div class="filtres" data-filtres hidden>
+        <label>Rareté
+          <select data-filtre="rarete">
+            <option value="">Toutes</option>
+            <option value="Commun">Commun</option>
+            <option value="Peu commun">Peu commun</option>
+            <option value="Rare">Rare</option>
+            <option value="Épique">Épique</option>
+            <option value="Légendaire">Légendaire</option>
+          </select>
+        </label>
+        <label>Type
+          <select data-filtre="type">
+            <option value="">Tous</option>
+            <option value="Dague">Dague</option>
+            <option value="Épée">Épée</option>
+            <option value="Hache">Hache</option>
+            <option value="Bâton de magicien">Bâton de magicien</option>
+            <option value="Arc">Arc</option>
+            <option value="Lance (harpon)">Lance (harpon)</option>
+            <option value="Masse">Masse</option>
+            <option value="Trident (lance)">Trident (lance)</option>
+            <option value="Lance">Lance</option>
+          </select>
+        </label>
+        <label>Set
+          <select data-filtre="set">
+            <option value="">Tous</option>
+            <option value="Port englouti">Port englouti</option>
+            <option value="Fanal">Fanal</option>
+          </select>
+        </label>
+        <label>Trier par
+          <select data-tri>
+            <option value="">Ordre du tableau</option>
+            <option value="dps" data-sens="desc">DPS (décroissant)</option>
+            <option value="degats" data-sens="desc">Dégâts (décroissants)</option>
+            <option value="durabilite" data-sens="desc">Durabilité (décroissante)</option>
+          </select>
+        </label>
+      </div>
+      <p class="compteur" data-compteur data-libelle="armes affichées" data-libelle-singulier="arme affichée" aria-live="polite">14 armes affichées</p>
+      <div class="vide" data-vide hidden>
+        <p>Aucun résultat pour ces filtres.</p>
+        <button type="button" class="btn btn-secondaire" data-reset>Réinitialiser les filtres</button>
+      </div>
+      <div class="grille-cartes" data-grille>
+        <article class="carte-objet" data-carte data-recherche="Couteau de quai Dague Commun Port englouti" data-rarete="Commun" data-type="Dague" data-set="Port englouti" data-dps="7,2" data-degats="3,0" data-durabilite="180">
+          <h4>Couteau de quai <span class="rare r-commun">· Commun</span></h4>
+          <p class="meta-ligne"><span>Dague</span><span>Set Port englouti</span></p>
+          <p class="objet-stats"><span>Dégâts 3,0</span><span>Vitesse 2,4</span><span>DPS 7,2</span><span>Durabilité 180</span><span>Portée 3,0</span></p>
+          <p class="part">Particularité : cadence très rapide, dégâts faibles ; portée standard.</p>
+        </article>
+        <article class="carte-objet" data-carte data-recherche="Épée d'écume Épée Commun Port englouti" data-rarete="Commun" data-type="Épée" data-set="Port englouti" data-dps="8,8" data-degats="5,5" data-durabilite="220">
+          <h4>Épée d'écume <span class="rare r-commun">· Commun</span></h4>
+          <p class="meta-ligne"><span>Épée</span><span>Set Port englouti</span></p>
+          <p class="objet-stats"><span>Dégâts 5,5</span><span>Vitesse 1,6</span><span>DPS 8,8</span><span>Durabilité 220</span><span>Portée 3,0</span></p>
+          <p class="part">Particularité : équilibrée, sans particularité ; portée standard.</p>
+        </article>
+        <article class="carte-objet" data-carte data-recherche="Hache des quais Hache Peu commun Port englouti" data-rarete="Peu commun" data-type="Hache" data-set="Port englouti" data-dps="9,0" data-degats="9,0" data-durabilite="380">
+          <h4>Hache des quais <span class="rare r-peu-commun">· Peu commun</span></h4>
+          <p class="meta-ligne"><span>Hache</span><span>Set Port englouti</span></p>
+          <p class="objet-stats"><span>Dégâts 9,0</span><span>Vitesse 1,0</span><span>DPS 9,0</span><span>Durabilité 380</span><span>Portée 3,0</span></p>
+          <p class="part">Particularité : coup lourd, cadence lente ; portée standard.</p>
+        </article>
+        <article class="carte-objet" data-carte data-recherche="Bâton du veilleur Bâton de magicien Peu commun Port englouti" data-rarete="Peu commun" data-type="Bâton de magicien" data-set="Port englouti" data-dps="9,1" data-degats="6,5" data-durabilite="320">
+          <h4>Bâton du veilleur <span class="rare r-peu-commun">· Peu commun</span></h4>
+          <p class="meta-ligne"><span>Bâton de magicien</span><span>Set Port englouti</span></p>
+          <p class="objet-stats"><span>Dégâts 6,5</span><span>Vitesse 1,4</span><span>DPS 9,1</span><span>Durabilité 320</span><span>Portée 3,5</span></p>
+          <p class="part">Particularité : portée +0,5 (3,5 blocs) ; aucun sort.</p>
+        </article>
+        <article class="carte-objet" data-carte data-recherche="Arc des brumes Arc Rare Port englouti" data-rarete="Rare" data-type="Arc" data-set="Port englouti" data-dps="3,0" data-degats="3,0" data-durabilite="640">
+          <h4>Arc des brumes <span class="rare r-rare">· Rare</span></h4>
+          <p class="meta-ligne"><span>Arc</span><span>Set Port englouti</span></p>
+          <p class="objet-stats"><span>Dégâts 3,0 (mêlée)</span><span>Vitesse 1,0</span><span>DPS 3,0 (mêlée ; tir hors DPS)</span><span>Durabilité 640</span><span>Portée 3,0</span></p>
+          <p class="part">Particularité : arc fonctionnel à tir vanilla (flèches requises) ; dégâts de flèche non modifiés ; corps-à-corps faible.</p>
+        </article>
+        <article class="carte-objet" data-carte data-recherche="Harpon des épaves Lance (harpon) Rare Port englouti" data-rarete="Rare" data-type="Lance (harpon)" data-set="Port englouti" data-dps="10,2" data-degats="8,5" data-durabilite="560">
+          <h4>Harpon des épaves <span class="rare r-rare">· Rare</span></h4>
+          <p class="meta-ligne"><span>Lance (harpon)</span><span>Set Port englouti</span></p>
+          <p class="objet-stats"><span>Dégâts 8,5</span><span>Vitesse 1,2</span><span>DPS 10,2</span><span>Durabilité 560</span><span>Portée 3,5</span></p>
+          <p class="part">Particularité : portée +0,5 (3,5 blocs) ; dégâts moyens, allonge.</p>
+        </article>
+        <article class="carte-objet" data-carte data-recherche="Masse des abysses Masse Épique Port englouti" data-rarete="Épique" data-type="Masse" data-set="Port englouti" data-dps="7,2" data-degats="12,0" data-durabilite="1200">
+          <h4>Masse des abysses <span class="rare r-epique">· Épique</span></h4>
+          <p class="meta-ligne"><span>Masse</span><span>Set Port englouti</span></p>
+          <p class="objet-stats"><span>Dégâts 12,0</span><span>Vitesse 0,6</span><span>DPS 7,2</span><span>Durabilité 1 200</span><span>Portée 3,0</span></p>
+          <p class="part">Particularité : coup le plus lourd du lot (12,0), cadence la plus lente ; portée standard.</p>
+        </article>
+        <article class="carte-objet" data-carte data-recherche="Trident du roi noyé Trident (lance) Épique Port englouti" data-rarete="Épique" data-type="Trident (lance)" data-set="Port englouti" data-dps="11,4" data-degats="9,5" data-durabilite="1650">
+          <h4>Trident du roi noyé <span class="rare r-epique">· Épique</span></h4>
+          <p class="meta-ligne"><span>Trident (lance)</span><span>Set Port englouti</span></p>
+          <p class="objet-stats"><span>Dégâts 9,5</span><span>Vitesse 1,2</span><span>DPS 11,4</span><span>Durabilité 1 650</span><span>Portée 4,0</span></p>
+          <p class="part">Particularité : portée +1,0 (4,0 blocs) ; pas de lancer ni de Riptide.</p>
+        </article>
+        <article class="carte-objet" data-carte data-recherche="Bâton de la marée noire Bâton de magicien Légendaire Port englouti" data-rarete="Légendaire" data-type="Bâton de magicien" data-set="Port englouti" data-dps="12,6" data-degats="9,0" data-durabilite="2150">
+          <h4>Bâton de la marée noire <span class="rare r-legendaire">· Légendaire</span></h4>
+          <p class="meta-ligne"><span>Bâton de magicien</span><span>Set Port englouti</span></p>
+          <p class="objet-stats"><span>Dégâts 9,0</span><span>Vitesse 1,4</span><span>DPS 12,6</span><span>Durabilité 2 150</span><span>Portée 4,0</span></p>
+          <p class="part">Particularité : portée +1,0 (4,0 blocs) ; aucun sort.</p>
+        </article>
+        <article class="carte-objet" data-carte data-recherche="Lame du port englouti Épée Légendaire Port englouti" data-rarete="Légendaire" data-type="Épée" data-set="Port englouti" data-dps="14,4" data-degats="9,0" data-durabilite="2400">
+          <h4>Lame du port englouti <span class="rare r-legendaire">· Légendaire</span></h4>
+          <p class="meta-ligne"><span>Épée</span><span>Set Port englouti</span></p>
+          <p class="objet-stats"><span>Dégâts 9,0</span><span>Vitesse 1,6</span><span>DPS 14,4</span><span>Durabilité 2 400</span><span>Portée 3,0</span></p>
+          <p class="part">Particularité : meilleur DPS du lot ; portée standard.</p>
+        </article>
+        <article class="carte-objet" data-carte data-recherche="Tison du fanal Dague Peu commun Fanal" data-rarete="Peu commun" data-type="Dague" data-set="Fanal" data-dps="9,1" data-degats="3,8" data-durabilite="340">
+          <h4>Tison du fanal <span class="rare r-peu-commun">· Peu commun</span></h4>
+          <p class="meta-ligne"><span>Dague</span><span>Set Fanal</span></p>
+          <p class="objet-stats"><span>Dégâts 3,8</span><span>Vitesse 2,4</span><span>DPS 9,1</span><span>DPS effectif 9,6 (+0,5)</span><span>Durabilité 340</span><span>Portée 3,0</span></p>
+          <p class="part">Particularité : Braise vive — cible enflammée 2 s (2 dégâts de feu), recharge 4 s.</p>
+        </article>
+        <article class="carte-objet" data-carte data-recherche="Hache du fanal Hache Rare Fanal" data-rarete="Rare" data-type="Hache" data-set="Fanal" data-dps="10,0" data-degats="10,0" data-durabilite="600">
+          <h4>Hache du fanal <span class="rare r-rare">· Rare</span></h4>
+          <p class="meta-ligne"><span>Hache</span><span>Set Fanal</span></p>
+          <p class="objet-stats"><span>Dégâts 10,0</span><span>Vitesse 1,0</span><span>DPS 10,0</span><span>DPS effectif 10,0 (10,3+ en groupe)</span><span>Durabilité 600</span><span>Portée 3,0</span></p>
+          <p class="part">Particularité : Éclat du fanal — Luminescence 5 s, autres ennemis dans 3,0 blocs : 2,0 dégâts + Luminescence 5 s, recharge 6 s.</p>
+        </article>
+        <article class="carte-objet" data-carte data-recherche="Lance du fanal Lance Épique Fanal" data-rarete="Épique" data-type="Lance" data-set="Fanal" data-dps="10,8" data-degats="9,0" data-durabilite="1500">
+          <h4>Lance du fanal <span class="rare r-epique">· Épique</span></h4>
+          <p class="meta-ligne"><span>Lance</span><span>Set Fanal</span></p>
+          <p class="objet-stats"><span>Dégâts 9,0</span><span>Vitesse 1,2</span><span>DPS 10,8</span><span>DPS effectif 11,2 (+0,4)</span><span>Durabilité 1 500</span><span>Portée 3,5</span></p>
+          <p class="part">Particularité : Clarté du fanal — à ≥ 3,0 blocs, +2,0 dégâts de feu (une fois) + Luminescence 5 s, recharge 5 s.</p>
+        </article>
+        <article class="carte-objet" data-carte data-recherche="Masse du grand fanal Masse Légendaire Fanal" data-rarete="Légendaire" data-type="Masse" data-set="Fanal" data-dps="8,1" data-degats="13,5" data-durabilite="2200">
+          <h4>Masse du grand fanal <span class="rare r-legendaire">· Légendaire</span></h4>
+          <p class="meta-ligne"><span>Masse</span><span>Set Fanal</span></p>
+          <p class="objet-stats"><span>Dégâts 13,5</span><span>Vitesse 0,6</span><span>DPS 8,1</span><span>DPS effectif 9,0 (+0,9)</span><span>Durabilité 2 200</span><span>Portée 3,0</span></p>
+          <p class="part">Particularité : Jugement du fanal — nova 4,0 blocs : 4,0 dégâts de feu + brûlure 3 s ; porteur : Vision nocturne 10 s, recharge 8 s.</p>
+        </article>
+      </div>
+    </div>
 
     <h3>Lore et particularités</h3>
     <div class="cartes-objets">
@@ -332,20 +318,21 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     <h3>Les 4 armes Fanal</h3>
     <div class="tableau">
       <table>
+        <caption>Les 4 armes Fanal : type, rareté, dégâts, vitesse, DPS et durabilité.</caption>
         <thead>
           <tr>
-            <th class="num">#</th>
-            <th>Id</th>
-            <th>Nom</th>
-            <th>Type</th>
-            <th>Rareté</th>
-            <th class="num">Dégâts</th>
-            <th class="num">Vitesse (atk/s)</th>
-            <th class="num">Durabilité</th>
-            <th class="num">Portée (blocs)</th>
-            <th class="num">DPS</th>
-            <th class="num">DPS effectif</th>
-            <th>Particularité</th>
+            <th scope="col" class="num">#</th>
+            <th scope="col">Id</th>
+            <th scope="col">Nom</th>
+            <th scope="col">Type</th>
+            <th scope="col">Rareté</th>
+            <th scope="col" class="num">Dégâts</th>
+            <th scope="col" class="num">Vitesse (atk/s)</th>
+            <th scope="col" class="num">Durabilité</th>
+            <th scope="col" class="num">Portée (blocs)</th>
+            <th scope="col" class="num">DPS</th>
+            <th scope="col" class="num">DPS effectif</th>
+            <th scope="col">Particularité</th>
           </tr>
         </thead>
         <tbody>
@@ -361,8 +348,9 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     <h3>Modificateurs <code>ADD_VALUE</code> en main principale</h3>
     <div class="tableau">
       <table>
+        <caption>Modificateurs ADD_VALUE en main principale des 4 armes Fanal.</caption>
         <thead>
-          <tr><th>Id</th><th class="num"><code>attack_damage</code></th><th class="num"><code>attack_speed</code></th><th class="num"><code>entity_interaction_range</code></th></tr>
+          <tr><th scope="col">Id</th><th scope="col" class="num"><code>attack_damage</code></th><th scope="col" class="num"><code>attack_speed</code></th><th scope="col" class="num"><code>entity_interaction_range</code></th></tr>
         </thead>
         <tbody>
           <tr><td><code>tison_du_fanal</code></td><td class="num">+2,8</td><td class="num">−1,6</td><td class="num">aucun</td></tr>
@@ -377,17 +365,18 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     <h3>Le set <code>fanal</code> — « La Veille du fanal »</h3>
     <div class="tableau">
       <table>
+        <caption>Le set fanal « La Veille du fanal » : 4 pièces, armure, robustesse, recul, PV et durabilité.</caption>
         <thead>
           <tr>
-            <th>Id</th>
-            <th>Nom</th>
-            <th>Emplacement</th>
-            <th>Rareté</th>
-            <th class="num">Armure</th>
-            <th class="num">Robustesse</th>
-            <th class="num">Recul</th>
-            <th class="num">PV</th>
-            <th class="num">Durabilité</th>
+            <th scope="col">Id</th>
+            <th scope="col">Nom</th>
+            <th scope="col">Emplacement</th>
+            <th scope="col">Rareté</th>
+            <th scope="col" class="num">Armure</th>
+            <th scope="col" class="num">Robustesse</th>
+            <th scope="col" class="num">Recul</th>
+            <th scope="col" class="num">PV</th>
+            <th scope="col" class="num">Durabilité</th>
           </tr>
         </thead>
         <tbody>
@@ -405,17 +394,18 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     <p class="note">Formule EHP (vanilla Java 26.3) : pour des dégâts entrants <code>d</code>, <code>f = 2 + robustesse / 4</code>, <code>réduction = min(20, max(armure / 5, armure − d / f)) / 25</code>, <code>EHP = (20 + PV bonus) / (1 − réduction)</code>. Points de référence : <code>d = 10</code> (coup moyen) et <code>d = 20</code> (coup lourd).</p>
     <div class="tableau">
       <table>
+        <caption>Totaux de set et EHP à 10 et 20 dégâts (sets custom et vanilla).</caption>
         <thead>
           <tr>
-            <th>Set</th>
-            <th>Rareté</th>
-            <th class="num">Armure</th>
-            <th class="num">Robustesse</th>
-            <th class="num">Recul</th>
-            <th class="num">PV</th>
-            <th class="num">Durabilité</th>
-            <th class="num">EHP @10</th>
-            <th class="num">EHP @20</th>
+            <th scope="col">Set</th>
+            <th scope="col">Rareté</th>
+            <th scope="col" class="num">Armure</th>
+            <th scope="col" class="num">Robustesse</th>
+            <th scope="col" class="num">Recul</th>
+            <th scope="col" class="num">PV</th>
+            <th scope="col" class="num">Durabilité</th>
+            <th scope="col" class="num">EHP @10</th>
+            <th scope="col" class="num">EHP @20</th>
           </tr>
         </thead>
         <tbody>
@@ -431,16 +421,40 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     </div>
     <p class="note">Lecture : Fanal vs Abysses — même armure (20, plafond vanilla), +2 robustesse, +0,10 recul, +2 PV, +300 durabilité (+17,0 %) ; EHP 90,0 vs 80,0 à 10 dégâts (+12,5 %), 68,8 vs 60,0 à 20 dégâts (+14,7 %). Fanal vs netherite — +0 armure, −2 robustesse, −0,10 recul, +6 PV, +25 durabilité ; EHP 90,0 vs 71,4 à 10 dégâts (+26,1 %), 68,8 vs 55,6 à 20 dégâts (+23,7 %). Fanal vs Roi noyé — −4 armure, −3 robustesse, −0,15 recul, −2 PV, −250 durabilité (−10,8 %) ; EHP 90,0 vs 140,0 à 10 dégâts (−35,7 %), 68,8 vs 140,0 à 20 dégâts (−50,9 %). Progression interne : Écume (13/1/0/+0/880) &lt; Abysses (20/8/0,20/+4/1 760) &lt; Fanal (20/10/0,30/+6/2 060) &lt; Roi noyé (24/13/0,45/+8/2 310).</p>
 
+    <h3>Jauges EHP comparatives</h3>
+    <p class="note">Barres comparatives à 10 et 20 dégâts, valeurs exactes du tableau ci-dessus. Référence vanilla : Fer, Diamant, Netherite.</p>
+    <p class="jauges-titre">EHP à 10 dégâts</p>
+    <div class="jauges" data-jauges="ehp-10">
+      <div class="jauge"><span class="jauge-nom">Écume</span><span class="jauge-barre"><span style="width: 21.7%"></span></span><span class="jauge-val">30,4</span></div>
+      <div class="jauge"><span class="jauge-nom">Abysses</span><span class="jauge-barre"><span style="width: 57.1%"></span></span><span class="jauge-val">80,0</span></div>
+      <div class="jauge fanal"><span class="jauge-nom">Fanal</span><span class="jauge-barre"><span style="width: 64.3%"></span></span><span class="jauge-val">90,0</span></div>
+      <div class="jauge"><span class="jauge-nom">Roi noyé</span><span class="jauge-barre"><span style="width: 100%"></span></span><span class="jauge-val">140,0</span></div>
+      <div class="jauge vanilla"><span class="jauge-nom">Fer (vanilla)</span><span class="jauge-barre"><span style="width: 23.8%"></span></span><span class="jauge-val">33,3</span></div>
+      <div class="jauge vanilla"><span class="jauge-nom">Diamant (vanilla)</span><span class="jauge-barre"><span style="width: 47.6%"></span></span><span class="jauge-val">66,7</span></div>
+      <div class="jauge vanilla"><span class="jauge-nom">Netherite (vanilla)</span><span class="jauge-barre"><span style="width: 51%"></span></span><span class="jauge-val">71,4</span></div>
+    </div>
+    <p class="jauges-titre">EHP à 20 dégâts</p>
+    <div class="jauges" data-jauges="ehp-20">
+      <div class="jauge"><span class="jauge-nom">Écume</span><span class="jauge-barre"><span style="width: 17.1%"></span></span><span class="jauge-val">23,9</span></div>
+      <div class="jauge"><span class="jauge-nom">Abysses</span><span class="jauge-barre"><span style="width: 42.9%"></span></span><span class="jauge-val">60,0</span></div>
+      <div class="jauge fanal"><span class="jauge-nom">Fanal</span><span class="jauge-barre"><span style="width: 49.1%"></span></span><span class="jauge-val">68,8</span></div>
+      <div class="jauge"><span class="jauge-nom">Roi noyé</span><span class="jauge-barre"><span style="width: 100%"></span></span><span class="jauge-val">140,0</span></div>
+      <div class="jauge vanilla"><span class="jauge-nom">Fer (vanilla)</span><span class="jauge-barre"><span style="width: 17.9%"></span></span><span class="jauge-val">25,0</span></div>
+      <div class="jauge vanilla"><span class="jauge-nom">Diamant (vanilla)</span><span class="jauge-barre"><span style="width: 35.7%"></span></span><span class="jauge-val">50,0</span></div>
+      <div class="jauge vanilla"><span class="jauge-nom">Netherite (vanilla)</span><span class="jauge-barre"><span style="width: 39.7%"></span></span><span class="jauge-val">55,6</span></div>
+    </div>
+
     <h3>Particularités chiffrées</h3>
     <div class="tableau">
       <table>
+        <caption>Particularités chiffrées des 4 armes Fanal et du set fanal.</caption>
         <thead>
           <tr>
-            <th>Porteur</th>
-            <th>Particularité</th>
-            <th>Déclencheur</th>
-            <th>Effet</th>
-            <th class="num">Recharge</th>
+            <th scope="col">Porteur</th>
+            <th scope="col">Particularité</th>
+            <th scope="col">Déclencheur</th>
+            <th scope="col">Effet</th>
+            <th scope="col" class="num">Recharge</th>
           </tr>
         </thead>
         <tbody>
@@ -506,19 +520,27 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     <p class="note">Atlas réels du mod (<code>textures/item/3d/*.png</code>, 512×512 RGBA, grille 4×4 de tuiles 128×128), copiés tels quels. Géométrie Bedrock 1.12.0 : 12 os, 26/28/30/38 cubes, UV multiples de 4 ; animations Bedrock 1.8.0 (<code>idle</code> en boucle, <code>cast</code>, <code>attack</code>, <code>catmullrom</code>).</p>
     <div class="atlas">
       <figure>
-        <img src="captures/fanal-atlas-3d-tison-du-fanal.png" alt="Atlas 512×512 du tison du fanal (rendu 3D HD)" width="512" height="512" loading="lazy">
+        <a class="lightbox-lien" href="captures/fanal-atlas-3d-tison-du-fanal.png" data-legende="Atlas 512×512 — tison du fanal.">
+          <img src="captures/fanal-atlas-3d-tison-du-fanal.png" alt="Atlas 512×512 du tison du fanal (rendu 3D HD)" width="512" height="512" loading="lazy">
+        </a>
         <figcaption>Atlas 512×512 — tison du fanal.<span class="fichier">captures/fanal-atlas-3d-tison-du-fanal.png</span></figcaption>
       </figure>
       <figure>
-        <img src="captures/fanal-atlas-3d-hache-du-fanal.png" alt="Atlas 512×512 de la hache du fanal (rendu 3D HD)" width="512" height="512" loading="lazy">
+        <a class="lightbox-lien" href="captures/fanal-atlas-3d-hache-du-fanal.png" data-legende="Atlas 512×512 — hache du fanal.">
+          <img src="captures/fanal-atlas-3d-hache-du-fanal.png" alt="Atlas 512×512 de la hache du fanal (rendu 3D HD)" width="512" height="512" loading="lazy">
+        </a>
         <figcaption>Atlas 512×512 — hache du fanal.<span class="fichier">captures/fanal-atlas-3d-hache-du-fanal.png</span></figcaption>
       </figure>
       <figure>
-        <img src="captures/fanal-atlas-3d-lance-du-fanal.png" alt="Atlas 512×512 de la lance du fanal (rendu 3D HD)" width="512" height="512" loading="lazy">
+        <a class="lightbox-lien" href="captures/fanal-atlas-3d-lance-du-fanal.png" data-legende="Atlas 512×512 — lance du fanal.">
+          <img src="captures/fanal-atlas-3d-lance-du-fanal.png" alt="Atlas 512×512 de la lance du fanal (rendu 3D HD)" width="512" height="512" loading="lazy">
+        </a>
         <figcaption>Atlas 512×512 — lance du fanal.<span class="fichier">captures/fanal-atlas-3d-lance-du-fanal.png</span></figcaption>
       </figure>
       <figure>
-        <img src="captures/fanal-atlas-3d-masse-du-grand-fanal.png" alt="Atlas 512×512 de la masse du grand fanal (rendu 3D HD)" width="512" height="512" loading="lazy">
+        <a class="lightbox-lien" href="captures/fanal-atlas-3d-masse-du-grand-fanal.png" data-legende="Atlas 512×512 — masse du grand fanal.">
+          <img src="captures/fanal-atlas-3d-masse-du-grand-fanal.png" alt="Atlas 512×512 de la masse du grand fanal (rendu 3D HD)" width="512" height="512" loading="lazy">
+        </a>
         <figcaption>Atlas 512×512 — masse du grand fanal.<span class="fichier">captures/fanal-atlas-3d-masse-du-grand-fanal.png</span></figcaption>
       </figure>
     </div>
@@ -526,11 +548,15 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     <h3>Calques portés du set <code>fanal</code> (64×32, ×8)</h3>
     <div class="captures">
       <figure>
-        <img src="captures/fanal-calque-humanoid.png" alt="Calque porté humanoid du set fanal : texture 64×32 agrandie ×8 (casque, plastron, bottes)" width="512" height="256" loading="lazy">
+        <a class="lightbox-lien" href="captures/fanal-calque-humanoid.png" data-legende="Calque porté humanoid/fanal.png — 64×32 agrandi ×8 (NearestNeighbor).">
+          <img src="captures/fanal-calque-humanoid.png" alt="Calque porté humanoid du set fanal : texture 64×32 agrandie ×8 (casque, plastron, bottes)" width="512" height="256" loading="lazy">
+        </a>
         <figcaption>Calque porté <code>humanoid/fanal.png</code> — 64×32 agrandi ×8 (NearestNeighbor).<span class="fichier">captures/fanal-calque-humanoid.png</span></figcaption>
       </figure>
       <figure>
-        <img src="captures/fanal-calque-humanoid-leggings.png" alt="Calque porté humanoid_leggings du set fanal : texture 64×32 agrandie ×8 (jambières)" width="512" height="256" loading="lazy">
+        <a class="lightbox-lien" href="captures/fanal-calque-humanoid-leggings.png" data-legende="Calque porté humanoid_leggings/fanal.png — 64×32 agrandi ×8 (NearestNeighbor).">
+          <img src="captures/fanal-calque-humanoid-leggings.png" alt="Calque porté humanoid_leggings du set fanal : texture 64×32 agrandie ×8 (jambières)" width="512" height="256" loading="lazy">
+        </a>
         <figcaption>Calque porté <code>humanoid_leggings/fanal.png</code> — 64×32 agrandi ×8 (NearestNeighbor).<span class="fichier">captures/fanal-calque-humanoid-leggings.png</span></figcaption>
       </figure>
     </div>
@@ -545,17 +571,18 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     <h3>Tableau des 12 pièces</h3>
     <div class="tableau">
       <table>
+        <caption>Les 12 pièces d'armure des 3 sets : slot, rareté, armure, robustesse, recul, PV et durabilité.</caption>
         <thead>
           <tr>
-            <th>Id</th>
-            <th>Nom</th>
-            <th>Slot</th>
-            <th>Rareté</th>
-            <th class="num">ARMOR</th>
-            <th class="num">TOUGHNESS</th>
-            <th class="num">Recul</th>
-            <th class="num">PV</th>
-            <th class="num">Durabilité</th>
+            <th scope="col">Id</th>
+            <th scope="col">Nom</th>
+            <th scope="col">Slot</th>
+            <th scope="col">Rareté</th>
+            <th scope="col" class="num">ARMOR</th>
+            <th scope="col" class="num">TOUGHNESS</th>
+            <th scope="col" class="num">Recul</th>
+            <th scope="col" class="num">PV</th>
+            <th scope="col" class="num">Durabilité</th>
           </tr>
         </thead>
         <tbody>
@@ -579,15 +606,16 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     <h3>Totaux par set (set complet équipé)</h3>
     <div class="tableau">
       <table>
+        <caption>Totaux par set complet équipé (armure, robustesse, recul, PV, durabilité).</caption>
         <thead>
           <tr>
-            <th>Set</th>
-            <th class="num">ARMOR</th>
-            <th class="num">TOUGHNESS</th>
-            <th class="num">Recul</th>
-            <th class="num">PV</th>
-            <th class="num">Durabilité totale</th>
-            <th class="num">PV max joueur</th>
+            <th scope="col">Set</th>
+            <th scope="col" class="num">ARMOR</th>
+            <th scope="col" class="num">TOUGHNESS</th>
+            <th scope="col" class="num">Recul</th>
+            <th scope="col" class="num">PV</th>
+            <th scope="col" class="num">Durabilité totale</th>
+            <th scope="col" class="num">PV max joueur</th>
           </tr>
         </thead>
         <tbody>
@@ -601,14 +629,15 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     <h3>Comparaison aux armures vanilla</h3>
     <div class="tableau">
       <table>
+        <caption>Comparaison aux armures vanilla (Fer, Diamant, Netherite).</caption>
         <thead>
           <tr>
-            <th>Référence vanilla</th>
-            <th class="num">ARMOR</th>
-            <th class="num">TOUGHNESS</th>
-            <th class="num">Recul</th>
-            <th class="num">PV</th>
-            <th class="num">Durabilité totale</th>
+            <th scope="col">Référence vanilla</th>
+            <th scope="col" class="num">ARMOR</th>
+            <th scope="col" class="num">TOUGHNESS</th>
+            <th scope="col" class="num">Recul</th>
+            <th scope="col" class="num">PV</th>
+            <th scope="col" class="num">Durabilité totale</th>
           </tr>
         </thead>
         <tbody>
@@ -685,12 +714,187 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
         <p class="stats"><span>ARMOR +4</span><span>TOUGHNESS +3</span><span>Recul +0,10</span><span>PV +2</span><span>Durabilité 546</span></p>
       </article>
     </div>
+
+    <h3>Cartes filtrables des 16 pièces d'armure (12 Port englouti + 4 Fanal)</h3>
+    <p class="note">Valeurs reprises du tableau des 12 pièces et de la section 2 (set <code>fanal</code>). Le type affiché reprend le slot en clair (tête → Casque, torse → Plastron, jambes → Jambières, pieds → Bottes).</p>
+    <div data-bloc-cartes>
+      <div class="filtres" data-filtres hidden>
+        <label>Rareté
+          <select data-filtre="rarete">
+            <option value="">Toutes</option>
+            <option value="Commun">Commun</option>
+            <option value="Peu commun">Peu commun</option>
+            <option value="Rare">Rare</option>
+            <option value="Épique">Épique</option>
+            <option value="Légendaire">Légendaire</option>
+          </select>
+        </label>
+        <label>Type
+          <select data-filtre="type">
+            <option value="">Tous</option>
+            <option value="Casque">Casque</option>
+            <option value="Plastron">Plastron</option>
+            <option value="Jambières">Jambières</option>
+            <option value="Bottes">Bottes</option>
+          </select>
+        </label>
+        <label>Set
+          <select data-filtre="set">
+            <option value="">Tous</option>
+            <option value="Écume">Écume</option>
+            <option value="Abysses">Abysses</option>
+            <option value="Roi noyé">Roi noyé</option>
+            <option value="Fanal">Fanal</option>
+          </select>
+        </label>
+        <label>Trier par
+          <select data-tri>
+            <option value="">Ordre du tableau</option>
+            <option value="durabilite" data-sens="desc">Durabilité (décroissante)</option>
+            <option value="armure" data-sens="desc">Armure (décroissante)</option>
+            <option value="robustesse" data-sens="desc">Robustesse (décroissante)</option>
+          </select>
+        </label>
+      </div>
+      <p class="compteur" data-compteur data-libelle="armures affichées" data-libelle-singulier="armure affichée" aria-live="polite">16 armures affichées</p>
+      <div class="vide" data-vide hidden>
+        <p>Aucun résultat pour ces filtres.</p>
+        <button type="button" class="btn btn-secondaire" data-reset>Réinitialiser les filtres</button>
+      </div>
+      <div class="grille-cartes" data-grille>
+        <article class="carte-objet" data-carte data-recherche="Casque d'écume casque_ecume Casque Commun Écume" data-rarete="Commun" data-type="Casque" data-set="Écume" data-durabilite="176" data-armure="2" data-robustesse="0">
+          <h4>Casque d'écume <span class="rare r-commun">· Commun</span></h4>
+          <p class="meta-ligne"><span>Casque (tête)</span><span>Set Écume</span></p>
+          <p class="objet-stats"><span>Armure +2</span><span>Robustesse 0</span><span>Recul 0</span><span>PV 0</span><span>Durabilité 176</span></p>
+          <p class="part">Particularité : aucune (pas de bonus de set, aucune recette, aucun sort).</p>
+        </article>
+        <article class="carte-objet" data-carte data-recherche="Plastron d'écume plastron_ecume Plastron Peu commun Écume" data-rarete="Peu commun" data-type="Plastron" data-set="Écume" data-durabilite="264" data-armure="5" data-robustesse="1">
+          <h4>Plastron d'écume <span class="rare r-peu-commun">· Peu commun</span></h4>
+          <p class="meta-ligne"><span>Plastron (torse)</span><span>Set Écume</span></p>
+          <p class="objet-stats"><span>Armure +5</span><span>Robustesse +1</span><span>Recul 0</span><span>PV 0</span><span>Durabilité 264</span></p>
+          <p class="part">Particularité : aucune (pas de bonus de set, aucune recette, aucun sort).</p>
+        </article>
+        <article class="carte-objet" data-carte data-recherche="Jambières d'écume jambieres_ecume Jambières Peu commun Écume" data-rarete="Peu commun" data-type="Jambières" data-set="Écume" data-durabilite="242" data-armure="4" data-robustesse="0">
+          <h4>Jambières d'écume <span class="rare r-peu-commun">· Peu commun</span></h4>
+          <p class="meta-ligne"><span>Jambières (jambes)</span><span>Set Écume</span></p>
+          <p class="objet-stats"><span>Armure +4</span><span>Robustesse 0</span><span>Recul 0</span><span>PV 0</span><span>Durabilité 242</span></p>
+          <p class="part">Particularité : aucune (pas de bonus de set, aucune recette, aucun sort).</p>
+        </article>
+        <article class="carte-objet" data-carte data-recherche="Bottes d'écume bottes_ecume Bottes Commun Écume" data-rarete="Commun" data-type="Bottes" data-set="Écume" data-durabilite="198" data-armure="2" data-robustesse="0">
+          <h4>Bottes d'écume <span class="rare r-commun">· Commun</span></h4>
+          <p class="meta-ligne"><span>Bottes (pieds)</span><span>Set Écume</span></p>
+          <p class="objet-stats"><span>Armure +2</span><span>Robustesse 0</span><span>Recul 0</span><span>PV 0</span><span>Durabilité 198</span></p>
+          <p class="part">Particularité : aucune (pas de bonus de set, aucune recette, aucun sort).</p>
+        </article>
+        <article class="carte-objet" data-carte data-recherche="Casque des abysses casque_abysses Casque Rare Abysses" data-rarete="Rare" data-type="Casque" data-set="Abysses" data-durabilite="352" data-armure="3" data-robustesse="2">
+          <h4>Casque des abysses <span class="rare r-rare">· Rare</span></h4>
+          <p class="meta-ligne"><span>Casque (tête)</span><span>Set Abysses</span></p>
+          <p class="objet-stats"><span>Armure +3</span><span>Robustesse +2</span><span>Recul 0</span><span>PV 0</span><span>Durabilité 352</span></p>
+          <p class="part">Particularité : aucune (pas de bonus de set, aucune recette, aucun sort).</p>
+        </article>
+        <article class="carte-objet" data-carte data-recherche="Plastron des abysses plastron_abysses Plastron Épique Abysses" data-rarete="Épique" data-type="Plastron" data-set="Abysses" data-durabilite="512" data-armure="8" data-robustesse="2">
+          <h4>Plastron des abysses <span class="rare r-epique">· Épique</span></h4>
+          <p class="meta-ligne"><span>Plastron (torse)</span><span>Set Abysses</span></p>
+          <p class="objet-stats"><span>Armure +8</span><span>Robustesse +2</span><span>Recul +0,10</span><span>PV +2</span><span>Durabilité 512</span></p>
+          <p class="part">Particularité : aucune (pas de bonus de set, aucune recette, aucun sort).</p>
+        </article>
+        <article class="carte-objet" data-carte data-recherche="Jambières des abysses jambieres_abysses Jambières Épique Abysses" data-rarete="Épique" data-type="Jambières" data-set="Abysses" data-durabilite="480" data-armure="6" data-robustesse="2">
+          <h4>Jambières des abysses <span class="rare r-epique">· Épique</span></h4>
+          <p class="meta-ligne"><span>Jambières (jambes)</span><span>Set Abysses</span></p>
+          <p class="objet-stats"><span>Armure +6</span><span>Robustesse +2</span><span>Recul +0,05</span><span>PV +2</span><span>Durabilité 480</span></p>
+          <p class="part">Particularité : aucune (pas de bonus de set, aucune recette, aucun sort).</p>
+        </article>
+        <article class="carte-objet" data-carte data-recherche="Bottes des abysses bottes_abysses Bottes Rare Abysses" data-rarete="Rare" data-type="Bottes" data-set="Abysses" data-durabilite="416" data-armure="3" data-robustesse="2">
+          <h4>Bottes des abysses <span class="rare r-rare">· Rare</span></h4>
+          <p class="meta-ligne"><span>Bottes (pieds)</span><span>Set Abysses</span></p>
+          <p class="objet-stats"><span>Armure +3</span><span>Robustesse +2</span><span>Recul +0,05</span><span>PV 0</span><span>Durabilité 416</span></p>
+          <p class="part">Particularité : aucune (pas de bonus de set, aucune recette, aucun sort).</p>
+        </article>
+        <article class="carte-objet" data-carte data-recherche="Casque du roi noyé casque_roi_noye Casque Légendaire Roi noyé" data-rarete="Légendaire" data-type="Casque" data-set="Roi noyé" data-durabilite="462" data-armure="4" data-robustesse="3">
+          <h4>Casque du roi noyé <span class="rare r-legendaire">· Légendaire</span></h4>
+          <p class="meta-ligne"><span>Casque (tête)</span><span>Set Roi noyé</span></p>
+          <p class="objet-stats"><span>Armure +4</span><span>Robustesse +3</span><span>Recul +0,10</span><span>PV +2</span><span>Durabilité 462</span></p>
+          <p class="part">Particularité : aucune (pas de bonus de set, aucune recette, aucun sort).</p>
+        </article>
+        <article class="carte-objet" data-carte data-recherche="Plastron du roi noyé plastron_roi_noye Plastron Légendaire Roi noyé" data-rarete="Légendaire" data-type="Plastron" data-set="Roi noyé" data-durabilite="672" data-armure="9" data-robustesse="4">
+          <h4>Plastron du roi noyé <span class="rare r-legendaire">· Légendaire</span></h4>
+          <p class="meta-ligne"><span>Plastron (torse)</span><span>Set Roi noyé</span></p>
+          <p class="objet-stats"><span>Armure +9</span><span>Robustesse +4</span><span>Recul +0,15</span><span>PV +2</span><span>Durabilité 672</span></p>
+          <p class="part">Particularité : aucune (pas de bonus de set, aucune recette, aucun sort).</p>
+        </article>
+        <article class="carte-objet" data-carte data-recherche="Jambières du roi noyé jambieres_roi_noye Jambières Légendaire Roi noyé" data-rarete="Légendaire" data-type="Jambières" data-set="Roi noyé" data-durabilite="630" data-armure="7" data-robustesse="3">
+          <h4>Jambières du roi noyé <span class="rare r-legendaire">· Légendaire</span></h4>
+          <p class="meta-ligne"><span>Jambières (jambes)</span><span>Set Roi noyé</span></p>
+          <p class="objet-stats"><span>Armure +7</span><span>Robustesse +3</span><span>Recul +0,10</span><span>PV +2</span><span>Durabilité 630</span></p>
+          <p class="part">Particularité : aucune (pas de bonus de set, aucune recette, aucun sort).</p>
+        </article>
+        <article class="carte-objet" data-carte data-recherche="Bottes du roi noyé bottes_roi_noye Bottes Légendaire Roi noyé" data-rarete="Légendaire" data-type="Bottes" data-set="Roi noyé" data-durabilite="546" data-armure="4" data-robustesse="3">
+          <h4>Bottes du roi noyé <span class="rare r-legendaire">· Légendaire</span></h4>
+          <p class="meta-ligne"><span>Bottes (pieds)</span><span>Set Roi noyé</span></p>
+          <p class="objet-stats"><span>Armure +4</span><span>Robustesse +3</span><span>Recul +0,10</span><span>PV +2</span><span>Durabilité 546</span></p>
+          <p class="part">Particularité : aucune (pas de bonus de set, aucune recette, aucun sort).</p>
+        </article>
+        <article class="carte-objet" data-carte data-recherche="Casque du fanal casque_fanal Casque Épique Fanal" data-rarete="Épique" data-type="Casque" data-set="Fanal" data-durabilite="420" data-armure="3" data-robustesse="2">
+          <h4>Casque du fanal <span class="rare r-epique">· Épique</span></h4>
+          <p class="meta-ligne"><span>Casque</span><span>Set Fanal</span></p>
+          <p class="objet-stats"><span>Armure 3</span><span>Robustesse 2</span><span>Recul 0,05</span><span>PV +1</span><span>Durabilité 420</span></p>
+          <p class="part">Particularité : pièce du set fanal — La Veille du fanal (set complet) : Veille (Vision nocturne 60 ticks toutes les 20 ticks) ; Braise (si le joueur brûle, Résistance au feu 8 s, recharge 20 s).</p>
+        </article>
+        <article class="carte-objet" data-carte data-recherche="Plastron du fanal plastron_fanal Plastron Épique Fanal" data-rarete="Épique" data-type="Plastron" data-set="Fanal" data-durabilite="600" data-armure="8" data-robustesse="3">
+          <h4>Plastron du fanal <span class="rare r-epique">· Épique</span></h4>
+          <p class="meta-ligne"><span>Plastron</span><span>Set Fanal</span></p>
+          <p class="objet-stats"><span>Armure 8</span><span>Robustesse 3</span><span>Recul 0,10</span><span>PV +2</span><span>Durabilité 600</span></p>
+          <p class="part">Particularité : pièce du set fanal — La Veille du fanal (set complet) : Veille (Vision nocturne 60 ticks toutes les 20 ticks) ; Braise (si le joueur brûle, Résistance au feu 8 s, recharge 20 s).</p>
+        </article>
+        <article class="carte-objet" data-carte data-recherche="Jambières du fanal jambieres_fanal Jambières Épique Fanal" data-rarete="Épique" data-type="Jambières" data-set="Fanal" data-durabilite="560" data-armure="6" data-robustesse="3">
+          <h4>Jambières du fanal <span class="rare r-epique">· Épique</span></h4>
+          <p class="meta-ligne"><span>Jambières</span><span>Set Fanal</span></p>
+          <p class="objet-stats"><span>Armure 6</span><span>Robustesse 3</span><span>Recul 0,10</span><span>PV +2</span><span>Durabilité 560</span></p>
+          <p class="part">Particularité : pièce du set fanal — La Veille du fanal (set complet) : Veille (Vision nocturne 60 ticks toutes les 20 ticks) ; Braise (si le joueur brûle, Résistance au feu 8 s, recharge 20 s).</p>
+        </article>
+        <article class="carte-objet" data-carte data-recherche="Bottes du fanal bottes_fanal Bottes Épique Fanal" data-rarete="Épique" data-type="Bottes" data-set="Fanal" data-durabilite="480" data-armure="3" data-robustesse="2">
+          <h4>Bottes du fanal <span class="rare r-epique">· Épique</span></h4>
+          <p class="meta-ligne"><span>Bottes</span><span>Set Fanal</span></p>
+          <p class="objet-stats"><span>Armure 3</span><span>Robustesse 2</span><span>Recul 0,05</span><span>PV +1</span><span>Durabilité 480</span></p>
+          <p class="part">Particularité : pièce du set fanal — La Veille du fanal (set complet) : Veille (Vision nocturne 60 ticks toutes les 20 ticks) ; Braise (si le joueur brûle, Résistance au feu 8 s, recharge 20 s).</p>
+        </article>
+      </div>
+    </div>
   </section>
 
   <!-- ===================== 3 ARMES 3D HD ===================== -->
   <section id="armes-3d-hd">
     <h2>4. Les 3 armes 3D HD</h2>
     <p class="note">POC GeckoLib HD (3 items seulement, non étendu aux 13 armes — pivot utilisateur). Détails lus dans <code>docs/technique/armes-3d-hd.md</code>.</p>
+
+    <h3>Visionneuse 3D — three.js local, aucune ressource externe</h3>
+    <div class="visionneuse" id="visionneuse-3d">
+      <div class="visionneuse-scene">
+        <canvas id="v3d-canvas" role="img" tabindex="0" aria-label="Visionneuse 3D — Bâton de la marée noire" aria-describedby="v3d-aide"></canvas>
+        <noscript><p class="visionneuse-etat">La visionneuse 3D interactive nécessite JavaScript. Les vidéos, captures et planches ci-dessous restent consultables.</p></noscript>
+      </div>
+      <div class="visionneuse-barre">
+        <label>Arme
+          <select id="v3d-arme" aria-label="Arme">
+            <option value="baton_maree_noire">Bâton de la marée noire</option>
+            <option value="couteau_de_quai">Couteau de quai</option>
+            <option value="orbe_des_marees">Orbe des marées</option>
+          </select>
+        </label>
+        <label>Animation : idle · cast · attack
+          <select id="v3d-anim" aria-label="Animation : idle · cast · attack">
+            <option value="idle">idle</option>
+            <option value="cast">cast</option>
+            <option value="attack">attack</option>
+          </select>
+        </label>
+        <button type="button" class="btn" id="v3d-lecture" aria-pressed="true">Lecture</button>
+        <button type="button" class="btn btn-secondaire" id="v3d-pause" aria-pressed="false">Pause</button>
+        <button type="button" class="btn btn-secondaire" id="v3d-reset">Réinitialiser la vue</button>
+      </div>
+      <p class="visionneuse-etat en-cours" id="v3d-etat" role="status" aria-live="polite">Chargement de la visionneuse 3D…</p>
+      <p class="visionneuse-etat" id="v3d-aide">Tourner : glisser avec la souris ou le doigt, ou flèches du clavier. Zoomer : molette, pincer, ou touches + et −.</p>
+    </div>
 
     <div class="videos">
       <figure class="video-cadre">
@@ -719,14 +923,15 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     <h3>Détails techniques</h3>
     <div class="tableau">
       <table>
+        <caption>Détails techniques des 3 armes 3D HD : géométrie, atlas, animations, GLB et vidéo.</caption>
         <thead>
           <tr>
-            <th>Id</th>
-            <th>Géométrie (os / cubes)</th>
-            <th>Atlas</th>
-            <th>Animations (idle / cast / attack)</th>
-            <th class="num">GLB</th>
-            <th>Vidéo</th>
+            <th scope="col">Id</th>
+            <th scope="col">Géométrie (os / cubes)</th>
+            <th scope="col">Atlas</th>
+            <th scope="col">Animations (idle / cast / attack)</th>
+            <th scope="col" class="num">GLB</th>
+            <th scope="col">Vidéo</th>
           </tr>
         </thead>
         <tbody>
@@ -741,35 +946,65 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     <h3>Previews 3D</h3>
     <div class="captures">
       <figure>
-        <img src="captures/preview-baton-maree-noire.png" alt="Preview 3D du bâton de la marée noire en idle" width="1280" height="720" loading="lazy">
+        <a class="lightbox-lien" href="captures/preview-baton-maree-noire.png" data-legende="Preview 3D — bâton de la marée noire en idle.">
+          <img src="captures/preview-baton-maree-noire.png" alt="Preview 3D du bâton de la marée noire en idle" width="1280" height="720" loading="lazy">
+        </a>
         <figcaption>Preview 3D — bâton de la marée noire en idle.<span class="fichier">captures/preview-baton-maree-noire.png</span></figcaption>
       </figure>
       <figure>
-        <img src="captures/preview-couteau-de-quai.png" alt="Preview 3D du couteau de quai en idle" width="1280" height="720" loading="lazy">
+        <a class="lightbox-lien" href="captures/preview-couteau-de-quai.png" data-legende="Preview 3D — couteau de quai en idle.">
+          <img src="captures/preview-couteau-de-quai.png" alt="Preview 3D du couteau de quai en idle" width="1280" height="720" loading="lazy">
+        </a>
         <figcaption>Preview 3D — couteau de quai en idle.<span class="fichier">captures/preview-couteau-de-quai.png</span></figcaption>
       </figure>
       <figure>
-        <img src="captures/preview-orbe-des-marees.png" alt="Preview 3D de l'orbe des marées en idle" width="1280" height="720" loading="lazy">
+        <a class="lightbox-lien" href="captures/preview-orbe-des-marees.png" data-legende="Preview 3D — orbe des marées en idle.">
+          <img src="captures/preview-orbe-des-marees.png" alt="Preview 3D de l'orbe des marées en idle" width="1280" height="720" loading="lazy">
+        </a>
         <figcaption>Preview 3D — orbe des marées en idle.<span class="fichier">captures/preview-orbe-des-marees.png</span></figcaption>
       </figure>
       <figure>
-        <img src="captures/planche-avant-apres.png" alt="Planche avant/après : ancien atlas 128×128 agrandi ×4, nouvel atlas 512×512 et capture de la preview 3D pour chaque item" width="1644" height="1882" loading="lazy">
+        <a class="lightbox-lien" href="captures/planche-avant-apres.png" data-legende="Planche avant/après — ancien atlas 128×128 agrandi ×4, nouvel atlas 512×512 et preview 3D.">
+          <img src="captures/planche-avant-apres.png" alt="Planche avant/après : ancien atlas 128×128 agrandi ×4, nouvel atlas 512×512 et capture de la preview 3D pour chaque item" width="1644" height="1882" loading="lazy">
+        </a>
         <figcaption>Planche avant/après — ancien atlas 128×128 agrandi ×4, nouvel atlas 512×512 et preview 3D.<span class="fichier">captures/planche-avant-apres.png</span></figcaption>
       </figure>
     </div>
 
+    <h3>Comparateur avant/après — atlas 128×128 / 512×512</h3>
+    <div class="comparateur comparateur-planche" data-comparateur>
+      <div class="comparateur-scene">
+        <div class="comparateur-avant-crop">
+          <img src="captures/planche-avant-apres.png" alt="Avant — ancien atlas 128×128 agrandi ×4 (voisin le plus proche) du bâton de la marée noire" width="1644" height="1882" loading="lazy">
+        </div>
+        <img class="comparateur-apres" src="captures/atlas-baton-maree-noire.png" alt="Après — nouvel atlas 512×512 du bâton de la marée noire" width="512" height="512" loading="lazy">
+      </div>
+      <div class="comparateur-controle" hidden>
+        <label for="cmp-atlas">Glisser pour comparer</label>
+        <input id="cmp-atlas" type="range" min="0" max="100" step="1" value="50" aria-label="Comparateur atlas du bâton de la marée noire : avant 128×128, après 512×512">
+      </div>
+      <p class="comparateur-legende"><span>Avant — atlas 128×128</span><span>Après — atlas 512×512</span></p>
+    </div>
+    <p class="note">Comparateur sur le bâton de la marée noire : à gauche l'ancien atlas 128×128 agrandi ×4 (voisin le plus proche, extrait de la planche avant/après), à droite le nouvel atlas 512×512. La planche complète des 3 armes reste visible ci-dessus.</p>
+
     <h3>Atlas 512×512</h3>
     <div class="atlas">
       <figure>
-        <img src="captures/atlas-baton-maree-noire.png" alt="Nouvel atlas 512×512 du bâton de la marée noire" width="512" height="512" loading="lazy">
+        <a class="lightbox-lien" href="captures/atlas-baton-maree-noire.png" data-legende="Atlas 512×512 — bâton de la marée noire.">
+          <img src="captures/atlas-baton-maree-noire.png" alt="Nouvel atlas 512×512 du bâton de la marée noire" width="512" height="512" loading="lazy">
+        </a>
         <figcaption>Atlas 512×512 — bâton de la marée noire.<span class="fichier">captures/atlas-baton-maree-noire.png</span></figcaption>
       </figure>
       <figure>
-        <img src="captures/atlas-couteau-de-quai.png" alt="Nouvel atlas 512×512 du couteau de quai" width="512" height="512" loading="lazy">
+        <a class="lightbox-lien" href="captures/atlas-couteau-de-quai.png" data-legende="Atlas 512×512 — couteau de quai.">
+          <img src="captures/atlas-couteau-de-quai.png" alt="Nouvel atlas 512×512 du couteau de quai" width="512" height="512" loading="lazy">
+        </a>
         <figcaption>Atlas 512×512 — couteau de quai.<span class="fichier">captures/atlas-couteau-de-quai.png</span></figcaption>
       </figure>
       <figure>
-        <img src="captures/atlas-orbe-des-marees.png" alt="Nouvel atlas 512×512 de l'orbe des marées" width="512" height="512" loading="lazy">
+        <a class="lightbox-lien" href="captures/atlas-orbe-des-marees.png" data-legende="Atlas 512×512 — orbe des marées.">
+          <img src="captures/atlas-orbe-des-marees.png" alt="Nouvel atlas 512×512 de l'orbe des marées" width="512" height="512" loading="lazy">
+        </a>
         <figcaption>Atlas 512×512 — orbe des marées.<span class="fichier">captures/atlas-orbe-des-marees.png</span></figcaption>
       </figure>
     </div>
@@ -777,19 +1012,27 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     <h3>Captures en jeu</h3>
     <div class="captures">
       <figure>
-        <img src="captures/ingame-baton-main.png" alt="En jeu : bâton de la marée noire tenu en main à la première personne" width="1280" height="720" loading="lazy">
+        <a class="lightbox-lien" href="captures/ingame-baton-main.png" data-legende="En jeu — bâton de la marée noire en main.">
+          <img src="captures/ingame-baton-main.png" alt="En jeu : bâton de la marée noire tenu en main à la première personne" width="1280" height="720" loading="lazy">
+        </a>
         <figcaption>En jeu — bâton de la marée noire en main.<span class="fichier">captures/ingame-baton-main.png</span></figcaption>
       </figure>
       <figure>
-        <img src="captures/ingame-orbe-main.png" alt="En jeu : orbe des marées tenu en main à la première personne" width="1280" height="720" loading="lazy">
+        <a class="lightbox-lien" href="captures/ingame-orbe-main.png" data-legende="En jeu — orbe des marées en main.">
+          <img src="captures/ingame-orbe-main.png" alt="En jeu : orbe des marées tenu en main à la première personne" width="1280" height="720" loading="lazy">
+        </a>
         <figcaption>En jeu — orbe des marées en main.<span class="fichier">captures/ingame-orbe-main.png</span></figcaption>
       </figure>
       <figure>
-        <img src="captures/ingame-couteau-attack.png" alt="En jeu : couteau de quai pendant l'animation d'attaque" width="1280" height="720" loading="lazy">
+        <a class="lightbox-lien" href="captures/ingame-couteau-attack.png" data-legende="En jeu — couteau de quai pendant l'attaque.">
+          <img src="captures/ingame-couteau-attack.png" alt="En jeu : couteau de quai pendant l'animation d'attaque" width="1280" height="720" loading="lazy">
+        </a>
         <figcaption>En jeu — couteau de quai pendant l'attaque.<span class="fichier">captures/ingame-couteau-attack.png</span></figcaption>
       </figure>
       <figure>
-        <img src="captures/ingame-baton-cast.png" alt="En jeu : bâton de la marée noire pendant l'animation de cast" width="1280" height="720" loading="lazy">
+        <a class="lightbox-lien" href="captures/ingame-baton-cast.png" data-legende="En jeu — bâton de la marée noire pendant le cast.">
+          <img src="captures/ingame-baton-cast.png" alt="En jeu : bâton de la marée noire pendant l'animation de cast" width="1280" height="720" loading="lazy">
+        </a>
         <figcaption>En jeu — bâton de la marée noire pendant le cast.<span class="fichier">captures/ingame-baton-cast.png</span></figcaption>
       </figure>
     </div>
@@ -801,43 +1044,63 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     <p class="note">Captures en jeu des 10 armes 2D HD (inventaire, écrans E6/E2, tooltips, zooms). Source : <code>docs/rapports/captures/armes-textures-hd/</code>.</p>
     <div class="captures">
       <figure>
-        <img src="captures/armes-inventaire-10.png" alt="Inventaire vanilla : les 10 armes en grille et 9 en barre d'action, tooltip de l'arc des brumes" width="854" height="480" loading="lazy">
+        <a class="lightbox-lien" href="captures/armes-inventaire-10.png" data-legende="Inventaire vanilla — 10 armes en grille, tooltip de l'arc des brumes.">
+          <img src="captures/armes-inventaire-10.png" alt="Inventaire vanilla : les 10 armes en grille et 9 en barre d'action, tooltip de l'arc des brumes" width="854" height="480" loading="lazy">
+        </a>
         <figcaption>Inventaire vanilla — 10 armes en grille, tooltip de l'arc des brumes.<span class="fichier">captures/armes-inventaire-10.png</span></figcaption>
       </figure>
       <figure>
-        <img src="captures/armes-e6-equipement.png" alt="Écran E6 Équipement : équipement porté, main principale et grille des 10 armes" width="854" height="480" loading="lazy">
+        <a class="lightbox-lien" href="captures/armes-e6-equipement.png" data-legende="Écran E6 Équipement — équipement porté et grille des 10 armes.">
+          <img src="captures/armes-e6-equipement.png" alt="Écran E6 Équipement : équipement porté, main principale et grille des 10 armes" width="854" height="480" loading="lazy">
+        </a>
         <figcaption>Écran E6 Équipement — équipement porté et grille des 10 armes.<span class="fichier">captures/armes-e6-equipement.png</span></figcaption>
       </figure>
       <figure>
-        <img src="captures/armes-e2-personnage.png" alt="Écran E2 Personnage : fiche du personnage Player1, niveau 2" width="854" height="480" loading="lazy">
+        <a class="lightbox-lien" href="captures/armes-e2-personnage.png" data-legende="Écran E2 Personnage — fiche du personnage.">
+          <img src="captures/armes-e2-personnage.png" alt="Écran E2 Personnage : fiche du personnage Player1, niveau 2" width="854" height="480" loading="lazy">
+        </a>
         <figcaption>Écran E2 Personnage — fiche du personnage.<span class="fichier">captures/armes-e2-personnage.png</span></figcaption>
       </figure>
       <figure>
-        <img src="captures/armes-tooltip-baton-maree-noire.png" alt="Inventaire vanilla : tooltip du bâton de la marée noire (nom or, lore 2 lignes, +8 / -2.6 / +1)" width="854" height="480" loading="lazy">
+        <a class="lightbox-lien" href="captures/armes-tooltip-baton-maree-noire.png" data-legende="Tooltip — bâton de la marée noire (nom or, lore 2 lignes).">
+          <img src="captures/armes-tooltip-baton-maree-noire.png" alt="Inventaire vanilla : tooltip du bâton de la marée noire (nom or, lore 2 lignes, +8 / -2.6 / +1)" width="854" height="480" loading="lazy">
+        </a>
         <figcaption>Tooltip — bâton de la marée noire (nom or, lore 2 lignes).<span class="fichier">captures/armes-tooltip-baton-maree-noire.png</span></figcaption>
       </figure>
       <figure>
-        <img src="captures/armes-tooltip-masse-abysses.png" alt="Inventaire vanilla : tooltip de la masse des abysses (nom violet, lore 2 lignes, +11 / -3.4)" width="854" height="480" loading="lazy">
+        <a class="lightbox-lien" href="captures/armes-tooltip-masse-abysses.png" data-legende="Tooltip — masse des abysses (nom violet, lore 2 lignes).">
+          <img src="captures/armes-tooltip-masse-abysses.png" alt="Inventaire vanilla : tooltip de la masse des abysses (nom violet, lore 2 lignes, +11 / -3.4)" width="854" height="480" loading="lazy">
+        </a>
         <figcaption>Tooltip — masse des abysses (nom violet, lore 2 lignes).<span class="fichier">captures/armes-tooltip-masse-abysses.png</span></figcaption>
       </figure>
       <figure>
-        <img src="captures/armes-ref-textures-10.png" alt="Planche de référence des 10 textures sources 128×128, grille 5×2 agrandie ×4" width="2656" height="1072" loading="lazy">
+        <a class="lightbox-lien" href="captures/armes-ref-textures-10.png" data-legende="Planche de référence — 10 textures sources 128×128 (grille 5×2, ×4).">
+          <img src="captures/armes-ref-textures-10.png" alt="Planche de référence des 10 textures sources 128×128, grille 5×2 agrandie ×4" width="2656" height="1072" loading="lazy">
+        </a>
         <figcaption>Planche de référence — 10 textures sources 128×128 (grille 5×2, ×4).<span class="fichier">captures/armes-ref-textures-10.png</span></figcaption>
       </figure>
       <figure>
-        <img src="captures/armes-zoom-hud-slots.png" alt="Zoom ×4 de la barre d'action HUD : 9 armes HD et slot 10 verrouillé" width="1512" height="312" loading="lazy">
+        <a class="lightbox-lien" href="captures/armes-zoom-hud-slots.png" data-legende="Zoom ×4 — barre d'action HUD (9 armes HD + slot 10 verrouillé).">
+          <img src="captures/armes-zoom-hud-slots.png" alt="Zoom ×4 de la barre d'action HUD : 9 armes HD et slot 10 verrouillé" width="1512" height="312" loading="lazy">
+        </a>
         <figcaption>Zoom ×4 — barre d'action HUD (9 armes HD + slot 10 verrouillé).<span class="fichier">captures/armes-zoom-hud-slots.png</span></figcaption>
       </figure>
       <figure>
-        <img src="captures/armes-zoom-tooltip-arc.png" alt="Zoom ×4 du tooltip de l'arc des brumes (nom aqua) et des armes autour" width="1584" height="544" loading="lazy">
+        <a class="lightbox-lien" href="captures/armes-zoom-tooltip-arc.png" data-legende="Zoom ×4 — tooltip de l'arc des brumes (nom aqua).">
+          <img src="captures/armes-zoom-tooltip-arc.png" alt="Zoom ×4 du tooltip de l'arc des brumes (nom aqua) et des armes autour" width="1584" height="544" loading="lazy">
+        </a>
         <figcaption>Zoom ×4 — tooltip de l'arc des brumes (nom aqua).<span class="fichier">captures/armes-zoom-tooltip-arc.png</span></figcaption>
       </figure>
       <figure>
-        <img src="captures/armes-zoom-e6-inventaire.png" alt="Zoom ×4 de la grille E6 : case 1 couteau à case 9 bâton, ligne 2 lame du port englouti" width="1656" height="520" loading="lazy">
+        <a class="lightbox-lien" href="captures/armes-zoom-e6-inventaire.png" data-legende="Zoom ×4 — grille E6 (case 1 couteau → case 9 bâton, ligne 2 lame du port englouti).">
+          <img src="captures/armes-zoom-e6-inventaire.png" alt="Zoom ×4 de la grille E6 : case 1 couteau à case 9 bâton, ligne 2 lame du port englouti" width="1656" height="520" loading="lazy">
+        </a>
         <figcaption>Zoom ×4 — grille E6 (case 1 couteau → case 9 bâton, ligne 2 lame du port englouti).<span class="fichier">captures/armes-zoom-e6-inventaire.png</span></figcaption>
       </figure>
       <figure>
-        <img src="captures/armes-zoom-e2-main.png" alt="Zoom ×3 de la ligne E2 : bâton de la marée noire en main principale" width="2400" height="375" loading="lazy">
+        <a class="lightbox-lien" href="captures/armes-zoom-e2-main.png" data-legende="Zoom ×3 — ligne E2 : bâton de la marée noire en main principale.">
+          <img src="captures/armes-zoom-e2-main.png" alt="Zoom ×3 de la ligne E2 : bâton de la marée noire en main principale" width="2400" height="375" loading="lazy">
+        </a>
         <figcaption>Zoom ×3 — ligne E2 : bâton de la marée noire en main principale.<span class="fichier">captures/armes-zoom-e2-main.png</span></figcaption>
       </figure>
     </div>
@@ -862,10 +1125,27 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     <p class="note">Aucun test en jeu n'a été exécuté pour le lot B (mode Hidden strict) : les 8 items Fanal sont documentés à partir du code, des tests JUnit (33 tests) et des visuels réels du mod ; leur rendu GeckoLib et leurs particularités restent à confirmer en jeu.</p>
   </section>
 
+  </main>
+
   <footer>
     <p><a href="../">← Retour aux prototypes</a> · <a href="../sorts/">Sorts et effets 3D →</a> · <a href="../potions/">Potions custom →</a></p>
-    <p>Tideworn — galerie statique (v2, 28/12/2026, build 43). Aucun script, aucune ressource externe.</p>
+    <p>Galerie locale (v2, 28/12/2026, build 43). Scripts locaux uniquement, aucune ressource externe.</p>
   </footer>
 </div>
+<dialog class="lightbox" id="lightbox" aria-modal="true" aria-labelledby="lightbox-titre">
+  <div class="lightbox-corps">
+    <div class="lightbox-entete">
+      <p id="lightbox-titre">Capture</p>
+      <button type="button" class="btn btn-secondaire" data-lightbox-fermer>Fermer</button>
+    </div>
+    <img class="lightbox-image" src="captures/preview-baton-maree-noire.png" alt="Capture agrandie" width="1280" height="720" loading="lazy">
+    <p class="lightbox-legende" data-lightbox-legende></p>
+    <div class="lightbox-nav">
+      <button type="button" class="btn btn-secondaire" data-lightbox-prec>← Précédente</button>
+      <button type="button" class="btn btn-secondaire" data-lightbox-suiv>Suivante →</button>
+    </div>
+  </div>
+</dialog>
+<script type="module" src="./visionneuse3d.js"></script>
 </body>
 </html>
