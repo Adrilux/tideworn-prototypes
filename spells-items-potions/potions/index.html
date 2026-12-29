@@ -6,173 +6,27 @@
 <link rel="icon" href="data:,">
 <meta name="description" content="Tideworn — 9 potions custom : catalogue, visuels réels 32×32, effets, durées, recharges, cooldown global 3 s et équilibrage chiffré.">
 <title>Potions custom — Tideworn</title>
-<style>
-:root {
-  --fond: #070d0b;
-  --carte: #0b1210;
-  --carte2: #121c18;
-  --carte-bord: #27362f;
-  --or: #c9a24a;
-  --or-clair: #e8ce80;
-  --texte: #eaf2f7;
-  --texte-doux: #c3d0ca;
-  --bordure: #2a3a34;
-  --ok: #7fd6a4;
-  --alerte: #e8a06a;
-}
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--fond);
-  color: var(--texte);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: 16px;
-  line-height: 1.55;
-}
-.page { max-width: 1120px; margin: 0 auto; padding: 14px 14px 40px; }
-a { color: var(--or-clair); }
-a:hover, a:focus { color: #ffffff; }
-.retour { font-size: 0.95rem; margin: 0 0 10px; }
-h1 { font-size: 1.6rem; line-height: 1.25; margin: 0.3rem 0 0.5rem; color: var(--or-clair); }
-h2 {
-  font-size: 1.2rem;
-  margin: 2rem 0 0.8rem;
-  padding-bottom: 0.35rem;
-  border-bottom: 1px solid var(--bordure);
-  color: var(--or-clair);
-}
-h3 { font-size: 1rem; margin: 1.2rem 0 6px; color: var(--or-clair); }
-.intro { margin: 0 0 0.8rem; color: var(--texte-doux); }
-.encadre {
-  background: var(--carte);
-  border: 1px solid var(--carte-bord);
-  border-radius: 10px;
-  padding: 10px 14px;
-  margin: 0 0 12px;
-  font-size: 0.92rem;
-  color: var(--texte-doux);
-}
-.encadre p { margin: 0.25rem 0; }
-.encadre strong { color: var(--texte); }
-.encadre ul { margin: 0.3rem 0 0.2rem; padding-left: 1.2rem; }
-.encadre li { margin: 0.15rem 0; }
-code, .mono {
-  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
-}
-code {
-  background: #0f1a16;
-  border: 1px solid var(--bordure);
-  border-radius: 4px;
-  padding: 1px 5px;
-  font-size: 0.88em;
-  overflow-wrap: anywhere;
-}
-.meta { font-size: 0.86rem; color: var(--texte-doux); margin: 0 0 4px; }
-.sommaire { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; padding: 0; list-style: none; }
-.sommaire a {
-  display: inline-block;
-  padding: 4px 10px;
-  border: 1px solid var(--bordure);
-  border-radius: 999px;
-  background: var(--carte);
-  text-decoration: none;
-  font-size: 0.86rem;
-}
-.sommaire a:hover, .sommaire a:focus { border-color: var(--or); }
-.captures { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 0 0 14px; }
-@media (min-width: 760px) {
-  .captures { grid-template-columns: 1fr 1fr; }
-}
-.captures figure {
-  margin: 0;
-  background: var(--carte);
-  border: 1px solid var(--carte-bord);
-  border-radius: 10px;
-  overflow: hidden;
-}
-.captures img { display: block; width: 100%; height: auto; background: #050a09; }
-.captures figcaption {
-  padding: 8px 11px;
-  font-size: 0.86rem;
-  border-top: 1px solid var(--carte-bord);
-  color: var(--texte);
-  overflow-wrap: anywhere;
-}
-.captures .fichier {
-  display: block;
-  margin-top: 3px;
-  font-size: 0.76rem;
-  color: var(--texte-doux);
-}
-.planche { margin: 0 0 14px; background: var(--carte); border: 1px solid var(--carte-bord); border-radius: 10px; overflow: hidden; }
-.planche img { display: block; width: 100%; height: auto; background: #0a0f0d; image-rendering: pixelated; }
-.planche figcaption { padding: 8px 11px; font-size: 0.86rem; border-top: 1px solid var(--carte-bord); overflow-wrap: anywhere; }
-.planche .fichier { display: block; margin-top: 3px; font-size: 0.76rem; color: var(--texte-doux); }
-.vignettes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 14px; }
-@media (min-width: 760px) {
-  .vignettes { grid-template-columns: repeat(9, minmax(0, 1fr)); }
-}
-.vignettes figure {
-  margin: 0;
-  background: var(--carte);
-  border: 1px solid var(--carte-bord);
-  border-radius: 10px;
-  overflow: hidden;
-  text-align: center;
-}
-.vignettes img { display: block; width: 100%; height: auto; background: #0a0f0d; image-rendering: pixelated; }
-.vignettes figcaption { padding: 5px 4px 7px; font-size: 0.72rem; line-height: 1.25; border-top: 1px solid var(--carte-bord); overflow-wrap: anywhere; }
-.tableau {
-  overflow-x: auto;
-  margin: 0 0 14px;
-  border: 1px solid var(--carte-bord);
-  border-radius: 10px;
-  background: var(--carte);
-}
-table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 0.86rem; }
-th, td { padding: 7px 9px; text-align: left; border-bottom: 1px solid var(--bordure); vertical-align: top; }
-th { color: var(--or-clair); font-weight: 600; background: var(--carte2); white-space: nowrap; }
-tr:last-child td { border-bottom: 0; }
-td.num, th.num { text-align: right; white-space: nowrap; }
-.rare { font-weight: 600; white-space: nowrap; }
-.r-commun { color: #ffffff; }
-.r-peu-commun { color: #ffff55; }
-.r-rare { color: #55ffff; }
-.r-legendaire { color: #ffaa00; }
-.fiche {
-  display: grid;
-  grid-template-columns: 1fr;
-  margin: 0 0 14px;
-  background: var(--carte);
-  border: 1px solid var(--carte-bord);
-  border-radius: 10px;
-  padding: 4px 14px;
-}
-.fiche dt {
-  font-size: 0.76rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--texte-doux);
-  margin-top: 10px;
-}
-.fiche dd { margin: 2px 0 8px; }
-@media (min-width: 760px) {
-  .fiche { grid-template-columns: 230px minmax(0, 1fr); column-gap: 14px; }
-  .fiche dt { margin-top: 0; padding: 7px 0; border-top: 1px solid var(--bordure); }
-  .fiche dd { margin: 0; padding: 7px 0; border-top: 1px solid var(--bordure); }
-  .fiche dt:first-of-type, .fiche dd:first-of-type { border-top: 0; }
-}
-.defauts { margin: 0 0 14px; padding-left: 1.2rem; font-size: 0.9rem; color: var(--texte-doux); }
-.defauts li { margin: 0.2rem 0; }
-.defauts strong { color: var(--texte); }
-.note { font-size: 0.86rem; color: var(--texte-doux); margin: 0 0 12px; }
-footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
-</style>
+<link rel="canonical" href="../potions/">
+<meta property="og:title" content="Potions custom — Tideworn">
+<meta property="og:description" content="Tideworn — 9 potions custom : catalogue, visuels réels 32×32, effets, durées, recharges, cooldown global 3 s et équilibrage chiffré.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Tideworn">
+<meta property="og:image" content="captures/potions-planche-9.png">
+<meta property="og:url" content="../potions/">
+<link rel="stylesheet" href="../galerie.css">
+<link rel="stylesheet" href="potions.css">
+<script type="application/ld+json">{"@type":"CollectionPage","name":"Potions custom — Tideworn","description":"Tideworn — 9 potions custom : catalogue, visuels réels 32×32, effets, durées, recharges, cooldown global 3 s et équilibrage chiffré.","url":"../potions/","inLanguage":"fr","mainEntity":{"@type":"ItemList","numberOfItems":9,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"CreativeWork","name":"Potion de vie","url":"#catalogue","description":"Soin instantané (sans sur-soin) : +6 PV, recharge 15 s, pile 8, Commun."}},{"@type":"ListItem","position":2,"item":{"@type":"CreativeWork","name":"Potion de vie majeure","url":"#catalogue","description":"Soin instantané (sans sur-soin) : +12 PV, recharge 45 s, pile 4, Légendaire."}},{"@type":"ListItem","position":3,"item":{"@type":"CreativeWork","name":"Potion de mana","url":"#catalogue","description":"Mana instantanée (bornée à la mana max) : +40 mana, recharge 20 s, pile 8, Commun."}},{"@type":"ListItem","position":4,"item":{"@type":"CreativeWork","name":"Potion de bouclier","url":"#catalogue","description":"Absorption (plafond 8 PV) : 8 PV pendant 30 s, recharge 30 s, pile 4, Peu commun."}},{"@type":"ListItem","position":5,"item":{"@type":"CreativeWork","name":"Potion de régénération","url":"#catalogue","description":"Régénération I pendant 8 s, recharge 30 s, pile 4, Peu commun."}},{"@type":"ListItem","position":6,"item":{"@type":"CreativeWork","name":"Potion de résistance","url":"#catalogue","description":"Résistance I pendant 20 s, recharge 40 s, pile 4, Rare."}},{"@type":"ListItem","position":7,"item":{"@type":"CreativeWork","name":"Potion de vitesse","url":"#catalogue","description":"Vitesse I pendant 30 s, recharge 30 s, pile 4, Commun."}},{"@type":"ListItem","position":8,"item":{"@type":"CreativeWork","name":"Potion de force","url":"#catalogue","description":"Force I pendant 15 s, recharge 40 s, pile 4, Rare."}},{"@type":"ListItem","position":9,"item":{"@type":"CreativeWork","name":"Potion anti-feu","url":"#catalogue","description":"Anti-feu I pendant 60 s, recharge 60 s, pile 4, Peu commun."}}]}}</script>
+<script src="../galerie.js" defer></script>
+<script src="./cartes.js" defer></script>
+<script src="./simulateur.js" defer></script>
 </head>
-<body>
+<body data-page="potions">
+<a class="skip" href="#contenu">Aller au contenu</a>
 <div class="page">
-  <p class="retour"><a href="../">← Retour aux prototypes</a> · <a href="../sorts/">Sorts et effets 3D →</a> · <a href="../armes-armures/">Armes et armures →</a></p>
+  <nav class="fil" aria-label="Fil d'Ariane"><ol><li><a href="../../">Prototypes</a></li><li><a href="../">Sorts, armes/armures et potions</a></li><li><a href="./" aria-current="page">Potions custom</a></li></ol></nav>
+
+  <main id="contenu" tabindex="-1">
 
   <header>
     <h1>Potions custom</h1>
@@ -207,19 +61,20 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     <p class="note">Valeurs exactes de <code>PotionCatalogue.POTIONS</code>. Débit soutenable = <code>valeur / cooldownEffectif</code> ; uptime = <code>durée / (durée + cooldownEffectif)</code> ; cooldown effectif = <code>max(cooldown item, cooldown global)</code> = cooldown item pour les 9 potions (15–60 s ≥ 3 s).</p>
     <div class="tableau">
       <table>
+        <caption>Catalogue des 9 potions custom : effet, valeur, durée, recharge, pile, rareté et débit.</caption>
         <thead>
           <tr>
-            <th class="num">#</th>
-            <th>Id</th>
-            <th>Nom</th>
-            <th>Effet</th>
-            <th class="num">Valeur</th>
-            <th class="num">Durée</th>
-            <th class="num">Recharge item</th>
-            <th class="num">Pile max</th>
-            <th>Rareté</th>
-            <th class="num">Débit soutenable</th>
-            <th class="num">Uptime</th>
+            <th scope="col" class="num">#</th>
+            <th scope="col">Id</th>
+            <th scope="col">Nom</th>
+            <th scope="col">Effet</th>
+            <th scope="col" class="num">Valeur</th>
+            <th scope="col" class="num">Durée</th>
+            <th scope="col" class="num">Recharge item</th>
+            <th scope="col" class="num">Pile max</th>
+            <th scope="col">Rareté</th>
+            <th scope="col" class="num">Débit soutenable</th>
+            <th scope="col" class="num">Uptime</th>
           </tr>
         </thead>
         <tbody>
@@ -240,8 +95,9 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     <h3>Lore des 9 potions</h3>
     <div class="tableau">
       <table>
+        <caption>Lore et effet affiché des 9 potions.</caption>
         <thead>
-          <tr><th>Potion</th><th>Lore (2 lignes)</th><th>Effet affiché</th></tr>
+          <tr><th scope="col">Potion</th><th scope="col">Lore (2 lignes)</th><th scope="col">Effet affiché</th></tr>
         </thead>
         <tbody>
           <tr><td>Potion de vie</td><td>Une fiole d'eau de source où trempe une écume pâle. Les dockers en gardent toujours une dans leur poche de toile.</td><td>Rend 6 PV (3 cours).</td></tr>
@@ -255,6 +111,133 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
           <tr><td>Potion anti-feu</td><td>Une eau froide tirée des sources sous-marines. Elle protège des flammes comme la vague éteint un brasier.</td><td>Anti-feu pendant 60 s.</td></tr>
         </tbody>
       </table>
+    </div>
+
+    <h3>Cartes filtrables des 9 potions</h3>
+    <p class="note">Vignettes 256×256 (textures réelles 32×32 agrandies ×8, affichées en 72×72 avec <code>image-rendering: pixelated</code>). Valeurs reprises strictement du catalogue ci-dessus.</p>
+    <div data-bloc-cartes>
+      <div class="filtres" data-filtres hidden>
+        <label>Type
+          <select data-filtre="type">
+            <option value="">Toutes</option>
+            <option value="Instantanée">Instantanée</option>
+            <option value="Temporaire">Temporaire</option>
+          </select>
+        </label>
+        <label>Rareté
+          <select data-filtre="rarete">
+            <option value="">Toutes</option>
+            <option value="Commun">Commun</option>
+            <option value="Peu commun">Peu commun</option>
+            <option value="Rare">Rare</option>
+            <option value="Légendaire">Légendaire</option>
+          </select>
+        </label>
+        <label>Trier par
+          <select data-tri>
+            <option value="">Ordre du tableau</option>
+            <option value="recharge" data-sens="asc">Recharge (croissante)</option>
+            <option value="valeur" data-sens="desc">Valeur (décroissante)</option>
+          </select>
+        </label>
+      </div>
+      <p class="compteur" data-compteur data-libelle="potions affichées" data-libelle-singulier="potion affichée" aria-live="polite">9 potions affichées</p>
+      <div class="vide" data-vide hidden>
+        <p>Aucune potion ne correspond à ces filtres.</p>
+        <button type="button" class="btn btn-secondaire" data-reset>Réinitialiser les filtres</button>
+      </div>
+      <div class="grille-cartes" data-grille>
+        <article class="carte-potion" data-carte data-recherche="Potion de vie potion_de_vie Soin instantané Commun Instantanée" data-type="Instantanée" data-rarete="Commun" data-recharge="15" data-valeur="6">
+          <img src="captures/potion-de-vie.png" alt="Potion de vie : fiole rouge corail avec un cœur, texture 32×32 agrandie ×8" width="256" height="256" loading="lazy">
+          <div class="corps">
+            <h4>Potion de vie <span class="rare r-commun">· Commun</span></h4>
+            <p class="meta-ligne"><span>Instantanée</span><span>Recharge 15 s</span><span>Pile max 8</span></p>
+            <p class="stats"><span>Valeur +6 PV</span><span>Durée —</span></p>
+            <p class="effet">Soin instantané (sans sur-soin) — Rend 6 PV (3 cours).</p>
+            <p class="lore">Une fiole d'eau de source où trempe une écume pâle. Les dockers en gardent toujours une dans leur poche de toile.</p>
+          </div>
+        </article>
+        <article class="carte-potion" data-carte data-recherche="Potion de vie majeure potion_de_vie_majeure Soin instantané Légendaire Instantanée" data-type="Instantanée" data-rarete="Légendaire" data-recharge="45" data-valeur="12">
+          <img src="captures/potion-de-vie-majeure.png" alt="Potion de vie majeure : fiole dorée avec un éclat, texture 32×32 agrandie ×8" width="256" height="256" loading="lazy">
+          <div class="corps">
+            <h4>Potion de vie majeure <span class="rare r-legendaire">· Légendaire</span></h4>
+            <p class="meta-ligne"><span>Instantanée</span><span>Recharge 45 s</span><span>Pile max 4</span></p>
+            <p class="stats"><span>Valeur +12 PV</span><span>Durée —</span></p>
+            <p class="effet">Soin instantané (sans sur-soin) — Rend 12 PV (6 cours).</p>
+            <p class="lore">L'élixir des veillées de tempête, tiré des larmes du phare. On raconte qu'il ranime un homme tombé à la mer.</p>
+          </div>
+        </article>
+        <article class="carte-potion" data-carte data-recherche="Potion de mana potion_de_mana Mana instantanée Commun Instantanée" data-type="Instantanée" data-rarete="Commun" data-recharge="20" data-valeur="40">
+          <img src="captures/potion-de-mana.png" alt="Potion de mana : fiole bleu clair avec une goutte, texture 32×32 agrandie ×8" width="256" height="256" loading="lazy">
+          <div class="corps">
+            <h4>Potion de mana <span class="rare r-commun">· Commun</span></h4>
+            <p class="meta-ligne"><span>Instantanée</span><span>Recharge 20 s</span><span>Pile max 8</span></p>
+            <p class="stats"><span>Valeur +40 mana</span><span>Durée —</span></p>
+            <p class="effet">Mana instantanée (bornée à la mana max) — Rend 40 points de mana.</p>
+            <p class="lore">Une liqueur bleue qui crépite comme la marée montante. Les mages des marées la boivent avant de lancer leurs sorts.</p>
+          </div>
+        </article>
+        <article class="carte-potion" data-carte data-recherche="Potion de bouclier potion_de_bouclier Absorption Peu commun Temporaire" data-type="Temporaire" data-rarete="Peu commun" data-recharge="30" data-valeur="8">
+          <img src="captures/potion-de-bouclier.png" alt="Potion de bouclier : fiole gris pâle avec un bouclier, texture 32×32 agrandie ×8" width="256" height="256" loading="lazy">
+          <div class="corps">
+            <h4>Potion de bouclier <span class="rare r-peu-commun">· Peu commun</span></h4>
+            <p class="meta-ligne"><span>Temporaire</span><span>Recharge 30 s</span><span>Pile max 4</span></p>
+            <p class="stats"><span>Valeur 8 PV</span><span>Durée 30 s</span></p>
+            <p class="effet">Absorption (plafond 8 PV) — Absorption 8 PV pendant 30 s.</p>
+            <p class="lore">Un sirop d'écume figée qui durcit la peau comme une coque. Les plongeurs des abysses s'en enduisent avant de descendre.</p>
+          </div>
+        </article>
+        <article class="carte-potion" data-carte data-recherche="Potion de régénération potion_de_regeneration Régénération Peu commun Temporaire" data-type="Temporaire" data-rarete="Peu commun" data-recharge="30" data-valeur="1">
+          <img src="captures/potion-de-regeneration.png" alt="Potion de régénération : fiole verte avec une feuille, texture 32×32 agrandie ×8" width="256" height="256" loading="lazy">
+          <div class="corps">
+            <h4>Potion de régénération <span class="rare r-peu-commun">· Peu commun</span></h4>
+            <p class="meta-ligne"><span>Temporaire</span><span>Recharge 30 s</span><span>Pile max 4</span></p>
+            <p class="stats"><span>Valeur niveau 1</span><span>Durée 8 s</span></p>
+            <p class="effet">Régénération I (niveau 1) — Régénération I pendant 8 s.</p>
+            <p class="lore">Un baume vert où flottent des brins de varech broyés. Il referme les plaies lentement, comme la mer efface le sable.</p>
+          </div>
+        </article>
+        <article class="carte-potion" data-carte data-recherche="Potion de résistance potion_de_resistance Résistance Rare Temporaire" data-type="Temporaire" data-rarete="Rare" data-recharge="40" data-valeur="1">
+          <img src="captures/potion-de-resistance.png" alt="Potion de résistance : fiole gris-vert avec une enclume, texture 32×32 agrandie ×8" width="256" height="256" loading="lazy">
+          <div class="corps">
+            <h4>Potion de résistance <span class="rare r-rare">· Rare</span></h4>
+            <p class="meta-ligne"><span>Temporaire</span><span>Recharge 40 s</span><span>Pile max 4</span></p>
+            <p class="stats"><span>Valeur niveau 1</span><span>Durée 20 s</span></p>
+            <p class="effet">Résistance I (niveau 1) — Résistance I pendant 20 s.</p>
+            <p class="lore">Une décoction de fer et de corail, âpre au goût. Elle endurcit les os contre les coups des noyés.</p>
+          </div>
+        </article>
+        <article class="carte-potion" data-carte data-recherche="Potion de vitesse potion_de_vitesse Vitesse Commun Temporaire" data-type="Temporaire" data-rarete="Commun" data-recharge="30" data-valeur="1">
+          <img src="captures/potion-de-vitesse.png" alt="Potion de vitesse : fiole jaune pâle avec un éclair, texture 32×32 agrandie ×8" width="256" height="256" loading="lazy">
+          <div class="corps">
+            <h4>Potion de vitesse <span class="rare r-commun">· Commun</span></h4>
+            <p class="meta-ligne"><span>Temporaire</span><span>Recharge 30 s</span><span>Pile max 4</span></p>
+            <p class="stats"><span>Valeur niveau 1</span><span>Durée 30 s</span></p>
+            <p class="effet">Vitesse I (niveau 1) — Vitesse I pendant 30 s.</p>
+            <p class="lore">Une fiole légère, brassée avec l'écume des rapides. Les messagers du port la vident avant de courir les quais.</p>
+          </div>
+        </article>
+        <article class="carte-potion" data-carte data-recherche="Potion de force potion_de_force Force Rare Temporaire" data-type="Temporaire" data-rarete="Rare" data-recharge="40" data-valeur="1">
+          <img src="captures/potion-de-force.png" alt="Potion de force : fiole orange-rouge avec un motif clair, texture 32×32 agrandie ×8" width="256" height="256" loading="lazy">
+          <div class="corps">
+            <h4>Potion de force <span class="rare r-rare">· Rare</span></h4>
+            <p class="meta-ligne"><span>Temporaire</span><span>Recharge 40 s</span><span>Pile max 4</span></p>
+            <p class="stats"><span>Valeur niveau 1</span><span>Durée 15 s</span></p>
+            <p class="effet">Force I (niveau 1) — Force I pendant 15 s.</p>
+            <p class="lore">Un alcool brun où macère la sève des quais. Un seul trait suffit à soulever une ancre rouillée.</p>
+          </div>
+        </article>
+        <article class="carte-potion" data-carte data-recherche="Potion anti-feu potion_anti_feu Anti-feu Peu commun Temporaire" data-type="Temporaire" data-rarete="Peu commun" data-recharge="60" data-valeur="1">
+          <img src="captures/potion-anti-feu.png" alt="Potion anti-feu : fiole ambre avec un motif de flamme, texture 32×32 agrandie ×8" width="256" height="256" loading="lazy">
+          <div class="corps">
+            <h4>Potion anti-feu <span class="rare r-peu-commun">· Peu commun</span></h4>
+            <p class="meta-ligne"><span>Temporaire</span><span>Recharge 60 s</span><span>Pile max 4</span></p>
+            <p class="stats"><span>Valeur niveau 1</span><span>Durée 60 s</span></p>
+            <p class="effet">Anti-feu I (niveau 1) — Anti-feu pendant 60 s.</p>
+            <p class="lore">Une eau froide tirée des sources sous-marines. Elle protège des flammes comme la vague éteint un brasier.</p>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -318,8 +301,9 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     <h3>Formules (<code>PotionEquilibrage</code>, méthodes pures)</h3>
     <div class="tableau">
       <table>
+        <caption>Formules pures de PotionEquilibrage : formule, bornes et comportement.</caption>
         <thead>
-          <tr><th>Fonction</th><th>Formule</th><th>Bornes / comportement</th></tr>
+          <tr><th scope="col">Fonction</th><th scope="col">Formule</th><th scope="col">Bornes / comportement</th></tr>
         </thead>
         <tbody>
           <tr><td><code>soinEffectif(pvActuels, pvMax, soinBrut)</code></td><td><code>max(0, min(pvMax, clamp(pvActuels, 0, pvMax) + soinBrut) − clamp(pvActuels, 0, pvMax))</code></td><td>0 si non fini, <code>pvMax ≤ 0</code> ou <code>soinBrut ≤ 0</code> ; pas de sur-soin (PV pleins → 0 ; 18/20 + 6 → 2)</td></tr>
@@ -338,8 +322,9 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     <h3>Cibles et valeurs mesurées (tests JUnit)</h3>
     <div class="tableau">
       <table>
+        <caption>Cibles et valeurs mesurées par les tests JUnit.</caption>
         <thead>
-          <tr><th>Critère</th><th>Cible</th><th>Valeur mesurée</th></tr>
+          <tr><th scope="col">Critère</th><th scope="col">Cible</th><th scope="col">Valeur mesurée</th></tr>
         </thead>
         <tbody>
           <tr><td>Soin/s <code>potion_de_vie</code></td><td>≤ 0,6 ; &gt; 0,333 (attaque de soin) ; 6 PV &gt; 4 PV</td><td><strong>0,400</strong> (6/15)</td></tr>
@@ -358,11 +343,32 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
       </table>
     </div>
 
+    <h3>Jauges : soin soutenable, bouclier, soin par potion</h3>
+    <p class="jauges-titre">Soin soutenable (PV/s)</p>
+    <div class="jauges jauges-potons" data-jauges="soin-soutenable">
+      <div class="jauge"><span class="jauge-nom">Potion de vie</span><span class="jauge-barre"><span style="width: 39.3%"></span></span><span class="jauge-val">0,400</span></div>
+      <div class="jauge"><span class="jauge-nom">Potion de vie majeure</span><span class="jauge-barre"><span style="width: 26.2%"></span></span><span class="jauge-val">0,267</span></div>
+      <div class="jauge"><span class="jauge-nom">Potion de bouclier</span><span class="jauge-barre"><span style="width: 26.2%"></span></span><span class="jauge-val">0,267</span></div>
+      <div class="jauge"><span class="jauge-nom">Régénération</span><span class="jauge-barre"><span style="width: 8.3%"></span></span><span class="jauge-val">0,084</span></div>
+      <div class="jauge fanal"><span class="jauge-nom">Soin soutenable 1,018 PV/s</span><span class="jauge-barre"><span style="width: 100%"></span></span><span class="jauge-val">1,018</span></div>
+    </div>
+    <p class="jauges-titre">Bouclier max (PV)</p>
+    <div class="jauges jauges-potons" data-jauges="bouclier">
+      <div class="jauge"><span class="jauge-nom">Bouclier max 8 PV</span><span class="jauge-barre"><span style="width: 100%"></span></span><span class="jauge-val">8 PV</span></div>
+    </div>
+    <p class="jauges-titre">Soin par potion (PV)</p>
+    <div class="jauges jauges-potons" data-jauges="soin-potion">
+      <div class="jauge"><span class="jauge-nom">Potion de vie</span><span class="jauge-barre"><span style="width: 50%"></span></span><span class="jauge-val">6 PV</span></div>
+      <div class="jauge"><span class="jauge-nom">Potion de vie majeure</span><span class="jauge-barre"><span style="width: 100%"></span></span><span class="jauge-val">12 PV</span></div>
+      <div class="jauge"><span class="jauge-nom">Potion de bouclier</span><span class="jauge-barre"><span style="width: 66.7%"></span></span><span class="jauge-val">8 PV</span></div>
+    </div>
+
     <h3>Scénario « 3 potions de mana pour reconstituer 100 »</h3>
     <div class="tableau">
       <table>
+        <caption>Scénario « 3 potions de mana pour reconstituer 100 » : mana avant, appel, mana rendue, mana après.</caption>
         <thead>
-          <tr><th>Étape</th><th class="num">Mana avant</th><th>Appel</th><th class="num">Mana rendue</th><th class="num">Mana après</th></tr>
+          <tr><th scope="col">Étape</th><th scope="col" class="num">Mana avant</th><th scope="col">Appel</th><th scope="col" class="num">Mana rendue</th><th scope="col" class="num">Mana après</th></tr>
         </thead>
         <tbody>
           <tr><td>Réserve vidée</td><td class="num">100</td><td><code>ManaService.consume(PLAYER, 100.0)</code></td><td class="num">100 consommée</td><td class="num">0</td></tr>
@@ -373,13 +379,20 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
         </tbody>
       </table>
     </div>
+    <div class="scenario-mana" data-scenario-mana aria-label="Scénario 3 potions de mana pour reconstituer 100">
+      <div class="etape" data-etape="0"><strong>100 → 0</strong>Réserve vidée</div>
+      <div class="etape" data-etape="1"><strong>0 → 40</strong>Potion 1 (+40)</div>
+      <div class="etape" data-etape="2"><strong>40 → 80</strong>Potion 2 (+40)</div>
+      <div class="etape" data-etape="3"><strong>80 → 100</strong>Potion 3 (+20, plafond 100)</div>
+    </div>
     <p class="note">Autres cas couverts par <code>ManaRestoreTest</code> (4 tests) : 30 + 40 → 70 ; <code>restore(100)</code> → 30 rendus → 100 ; <code>restore(10)</code> à 100 → 0 sans écriture ; entrées invalides (<code>UUID null</code>, profil inconnu, 0, −5, <code>NaN</code>, <code>+Infinity</code>, <code>ServerPlayer null</code>) → 0 ; bonus +40 → max 140 ; <code>restore(200)</code> → 100 rendus → 140 ; <code>restore(1)</code> → 0.</p>
 
     <h3>Comparaison des 3 prototypes (A / B / C)</h3>
     <div class="tableau">
       <table>
+        <caption>Comparaison des 3 prototypes A, B et C selon chaque critère mesurable.</caption>
         <thead>
-          <tr><th>Critère mesurable</th><th>Cible</th><th>A — linéaire (retenue)</th><th>B — % / plafonds</th><th>C — hybride à charges</th></tr>
+          <tr><th scope="col">Critère mesurable</th><th scope="col">Cible</th><th scope="col">A — linéaire (retenue)</th><th scope="col">B — % / plafonds</th><th scope="col">C — hybride à charges</th></tr>
         </thead>
         <tbody>
           <tr><td>Soin/s <code>potion_de_vie</code></td><td>≤ 0,6</td><td><strong>0,400</strong> (6/15)</td><td>0,583 (7/12)</td><td>0,167</td></tr>
@@ -412,8 +425,9 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     <h2>4. Cooldowns, non-cumul et garde-fous serveur</h2>
     <div class="tableau">
       <table>
+        <caption>Cooldowns, non-cumul et garde-fous serveur : mécanisme, implémentation, valeurs.</caption>
         <thead>
-          <tr><th>Mécanisme</th><th>Implémentation</th><th>Valeurs / comportement</th></tr>
+          <tr><th scope="col">Mécanisme</th><th scope="col">Implémentation</th><th scope="col">Valeurs / comportement</th></tr>
         </thead>
         <tbody>
           <tr><td>Cooldown par item</td><td><code>PotionCooldowns</code> : <code>Map&lt;UUID, Map&lt;String, Long&gt;&gt;</code> clé <code>(UUID, id)</code></td><td>15–60 s selon potion ; horloge ms injectable (<code>LongSupplier</code>) ; <code>System::currentTimeMillis</code> en jeu</td></tr>
@@ -434,8 +448,9 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     <h3>Scénario « enchaînement vie + majeure + bouclier bloqué par le cooldown global 3 s »</h3>
     <div class="tableau">
       <table>
+        <caption>Scénario « enchaînement vie + majeure + bouclier bloqué par le cooldown global 3 s ».</caption>
         <thead>
-          <tr><th class="num">Instant</th><th>Action</th><th>Recharge item</th><th>Cooldown global</th><th>Résultat</th></tr>
+          <tr><th scope="col" class="num">Instant</th><th scope="col">Action</th><th scope="col">Recharge item</th><th scope="col">Cooldown global</th><th scope="col">Résultat</th></tr>
         </thead>
         <tbody>
           <tr><td class="num">t = 0</td><td>Boire <code>potion_de_vie</code></td><td>15 s</td><td>3 s</td><td>accepté ; action bar « Vous buvez Potion de vie » ; 1 item consommé</td></tr>
@@ -449,6 +464,30 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
       </table>
     </div>
     <p class="note">Ordre serveur dans <code>PotionTidewornItem.use</code> : (1) <code>COOLDOWNS.estBloque(uuid, id)</code> → refus + action bar <code>tideworn.potion.recharge</code> ; (2) <code>PotionApplication.aUnEffet</code> → refus silencieux (<code>FAIL</code>) ; (3) <code>PotionApplication.appliquer</code> ; (4) son <code>SoundEvents.GENERIC_DRINK</code> côté serveur ; (5) <code>COOLDOWNS.demarrer(uuid, id, cooldownItem, 3)</code> ; (6) <code>player.getCooldowns().addCooldown(pile, cooldownItem × 20)</code> ; (7) action bar <code>tideworn.potion.bue</code> ; (8) <code>pile.shrink(1)</code> sauf mode créatif (<code>instabuild</code>).</p>
+
+    <h3>Simulateur de cooldowns (60 s)</h3>
+    <p class="note">Timeline sur 60 s : cooldown global 3 s (bloque toutes les potions), recharge propre de chaque potion (15–60 s), scénario « enchaînement vie + majeure + bouclier bloqué par le cooldown global 3 s ». Valeurs exactes de la page.</p>
+    <div class="simulateur" data-simulateur>
+      <div class="simulateur-scene">
+        <canvas data-sim-canvas width="640" height="280" role="img" aria-label="Simulateur de cooldowns des potions sur 60 s : cooldown global 3 s et recharges 15 à 60 s" tabindex="0"></canvas>
+      </div>
+      <div class="simulateur-commandes">
+        <button type="button" class="btn" data-sim-lancer aria-pressed="false">Lancer le scénario</button>
+        <button type="button" class="btn btn-secondaire" data-sim-pause aria-pressed="true">Pause</button>
+        <button type="button" class="btn btn-secondaire" data-sim-reset>Réinitialiser</button>
+      </div>
+      <p class="simulateur-etat" data-sim-etat role="status" aria-live="polite">t = 0 s — prêt. Cooldown global 3 s · Recharge 15–60 s.</p>
+      <ol class="simulateur-journal" data-sim-journal>
+      <li data-sim-evenement="0">t = 0 s — Boire <code>potion_de_vie</code> : accepté ; 15 s item + 3 s global.</li>
+      <li data-sim-evenement="1">t = 0 s — Tenter <code>potion_de_vie_majeure</code> : refusé (cooldown global 3 s).</li>
+      <li data-sim-evenement="2">t = 0 s — Tenter <code>potion_de_bouclier</code> : refusé (cooldown global 3 s).</li>
+      <li data-sim-evenement="3">t = 2,999 s — Tenter <code>potion_de_vie_majeure</code> : refusé (1 s restante).</li>
+      <li data-sim-evenement="4">t = 3 s — Tenter <code>potion_de_vie_majeure</code> : accepté ; 45 s item + 3 s global.</li>
+      <li data-sim-evenement="5">t = 3 s — Tenter <code>potion_de_bouclier</code> : refusé (cooldown global 3 s relancé).</li>
+      <li data-sim-evenement="6">t = 3 s — Tenter <code>potion_de_vie</code> : refusé (12 s restantes).</li>
+      </ol>
+      <p class="note">Sans JavaScript ou sans Canvas, la frise statique ci-dessus reste visible (valeurs du tableau).</p>
+    </div>
 
     <h3>Limites connues et hors périmètre</h3>
     <ul class="defauts">
@@ -478,9 +517,11 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     <p class="note">Aucun test en jeu n'a été exécuté pour le lot C (mode Hidden strict) : les valeurs sont celles du code et des tests JUnit ; le rendu en jeu reste à confirmer.</p>
   </section>
 
+  </main>
+
   <footer>
     <p><a href="../">← Retour aux prototypes</a> · <a href="../sorts/">Sorts et effets 3D →</a> · <a href="../armes-armures/">Armes et armures →</a></p>
-    <p>Tideworn — galerie statique (v2, 28/12/2026, build 43). Aucun script, aucune ressource externe.</p>
+    <p>Galerie locale (v2, 28/12/2026, build 43). Scripts locaux uniquement, aucune ressource externe.</p>
   </footer>
 </div>
 </body>
