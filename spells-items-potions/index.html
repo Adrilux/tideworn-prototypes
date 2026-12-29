@@ -6,140 +6,25 @@
 <link rel="icon" href="data:,">
 <meta name="description" content="Galerie Tideworn v2 : 6 effets 3D (sorts), 14 armes, 16 pièces d'armure, 3 armes 3D HD, 9 potions custom et stockage des items. État du mod build 43, référence 11dc18e6.">
 <title>Tideworn — Sorts, armes/armures et potions custom</title>
-<style>
-:root {
-  --fond: #070d0b;
-  --carte: #0b1210;
-  --carte2: #121c18;
-  --carte-bord: #27362f;
-  --or: #c9a24a;
-  --or-clair: #e8ce80;
-  --texte: #eaf2f7;
-  --texte-doux: #c3d0ca;
-  --bordure: #2a3a34;
-  --ok: #7fd6a4;
-  --alerte: #e8a06a;
-}
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--fond);
-  color: var(--texte);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: 16px;
-  line-height: 1.55;
-}
-.page { max-width: 1120px; margin: 0 auto; padding: 14px 14px 40px; }
-a { color: var(--or-clair); }
-a:hover, a:focus { color: #ffffff; }
-.retour { font-size: 0.95rem; margin: 0 0 10px; }
-h1 { font-size: 1.6rem; line-height: 1.25; margin: 0.3rem 0 0.5rem; color: var(--or-clair); }
-h2 {
-  font-size: 1.2rem;
-  margin: 2rem 0 0.8rem;
-  padding-bottom: 0.35rem;
-  border-bottom: 1px solid var(--bordure);
-  color: var(--or-clair);
-}
-h3 { font-size: 1rem; margin: 0 0 4px; color: var(--or-clair); }
-.intro { margin: 0 0 0.8rem; color: var(--texte-doux); }
-.encadre {
-  background: var(--carte);
-  border: 1px solid var(--carte-bord);
-  border-radius: 10px;
-  padding: 10px 14px;
-  margin: 0 0 12px;
-  font-size: 0.92rem;
-  color: var(--texte-doux);
-}
-.encadre p { margin: 0.25rem 0; }
-.encadre strong { color: var(--texte); }
-.encadre ul { margin: 0.3rem 0 0.2rem; padding-left: 1.2rem; }
-.encadre li { margin: 0.15rem 0; }
-code, .mono {
-  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
-}
-code {
-  background: #0f1a16;
-  border: 1px solid var(--bordure);
-  border-radius: 4px;
-  padding: 1px 5px;
-  font-size: 0.88em;
-  overflow-wrap: anywhere;
-}
-.meta { font-size: 0.86rem; color: var(--texte-doux); margin: 0 0 4px; }
-.badge {
-  display: inline-block;
-  margin: 6px 0 0;
-  padding: 3px 10px;
-  border: 1px solid var(--or);
-  border-radius: 999px;
-  color: var(--or-clair);
-  font-size: 0.82rem;
-}
-.compteurs { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
-.compteurs li {
-  padding: 4px 10px;
-  border: 1px solid var(--bordure);
-  border-radius: 999px;
-  background: var(--carte);
-  font-size: 0.84rem;
-  color: var(--texte-doux);
-}
-.compteurs strong { color: var(--or-clair); }
-.cartes { display: grid; grid-template-columns: 1fr; gap: 16px; }
-@media (min-width: 760px) {
-  .cartes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-.carte {
-  display: flex;
-  flex-direction: column;
-  background: var(--carte);
-  border: 1px solid var(--carte-bord);
-  border-radius: 12px;
-  overflow: hidden;
-  text-decoration: none;
-  color: var(--texte);
-}
-a.carte:hover, a.carte:focus { border-color: var(--or); color: #ffffff; }
-.carte img {
-  width: 100%;
-  height: auto;
-  display: block;
-  background: #050a09;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-.carte img.carte-planche {
-  aspect-ratio: 1 / 1;
-  object-fit: contain;
-  background: #0a0f0d;
-  image-rendering: pixelated;
-}
-.carte-corps { padding: 12px 14px 14px; }
-.carte-corps h3 { font-size: 1.05rem; margin: 0 0 4px; }
-.carte-corps p { margin: 0; font-size: 0.9rem; color: var(--texte-doux); }
-.carte-avenir { border-style: dashed; }
-.carte-avenir .carte-corps h3 { color: var(--texte-doux); }
-.carte-avenir .carte-corps p { color: var(--texte-doux); }
-.tableau {
-  overflow-x: auto;
-  margin: 0 0 14px;
-  border: 1px solid var(--carte-bord);
-  border-radius: 10px;
-  background: var(--carte);
-}
-table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 0.86rem; }
-th, td { padding: 7px 9px; text-align: left; border-bottom: 1px solid var(--bordure); vertical-align: top; }
-th { color: var(--or-clair); font-weight: 600; background: var(--carte2); white-space: nowrap; }
-tr:last-child td { border-bottom: 0; }
-footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
-</style>
+<link rel="canonical" href="./">
+<meta property="og:title" content="Tideworn — Sorts, armes/armures et potions custom">
+<meta property="og:description" content="Galerie Tideworn v2 : 6 effets 3D (sorts), 14 armes, 16 pièces d'armure, 3 armes 3D HD, 9 potions custom et stockage des items. État du mod build 43, référence 11dc18e6.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Tideworn">
+<meta property="og:image" content="sorts/captures/poster-boule-de-feu.png">
+<meta property="og:url" content="./">
+<link rel="stylesheet" href="galerie.css">
+<link rel="stylesheet" href="hub.css">
+<script type="application/ld+json">{"@type":"CollectionPage","name":"Tideworn — Sorts, armes/armures et potions custom","description":"Galerie Tideworn v2 : 6 effets 3D (sorts), 14 armes, 16 pièces d'armure, 3 armes 3D HD, 9 potions custom et stockage des items. État du mod build 43, référence 11dc18e6.","url":"./","inLanguage":"fr","mainEntity":{"@type":"ItemList","numberOfItems":3,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"CreativeWork","name":"Sorts et effets 3D","url":"sorts/","description":"6 effets 3D : boule de feu, météore, rocher, onde de choc, éclair en chaîne, cristal arcanique.","image":"sorts/captures/poster-boule-de-feu.png"}},{"@type":"ListItem","position":2,"item":{"@type":"CreativeWork","name":"Armes et armures","url":"armes-armures/","description":"10 armes « Port englouti », 12 pièces d'armure, 3 armes 3D HD et 8 items Fanal.","image":"armes-armures/captures/poster-baton-maree-noire.png"}},{"@type":"ListItem","position":3,"item":{"@type":"CreativeWork","name":"Potions custom","url":"potions/","description":"9 potions custom : catalogue, visuels réels 32×32, équilibrage et cooldowns.","image":"potions/captures/potions-planche-9.png"}}]}}</script>
+<script src="./galerie.js" defer></script>
 </head>
-<body>
+<body data-page="hub">
+<a class="skip" href="#contenu">Aller au contenu</a>
 <div class="page">
-  <p class="retour"><a href="../">← Retour aux prototypes</a></p>
+  <nav class="fil" aria-label="Fil d'Ariane"><ol><li><a href="../">Prototypes</a></li><li><a href="./" aria-current="page">Sorts, armes/armures et potions</a></li></ol></nav>
+
+  <main id="contenu" tabindex="-1">
 
   <header>
     <h1>Tideworn — Sorts, armes/armures et potions custom</h1>
@@ -154,6 +39,10 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     </ul>
   </header>
 
+  <section class="encadre cadrage" aria-label="Cadrage">
+    <p>Cette galerie couvre la v2 complète du build 43 : 6 effets 3D, 14 armes, 16 pièces d'armure, 3 armes 3D HD et 9 potions custom. Le site vitrine présente les nouveautés du lot E.</p>
+  </section>
+
   <section class="encadre" aria-label="Résumé du chantier">
     <p><strong>Résumé du chantier v2.</strong> Cette galerie rassemble les résultats du chantier « sorts, items et potions custom » de Tideworn (build 43). La v2 intègre les quatre lots :</p>
     <ul>
@@ -165,11 +54,20 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     <p>La <strong>v1</strong> (build 42) reste consultable dans l'historique Git ; la v2 la remplace intégralement.</p>
   </section>
 
-  <h2>Familles</h2>
+  <nav aria-label="Sommaire">
+    <ul class="sommaire">
+      <li><a href="#familles">Familles</a></li>
+      <li><a href="#stockage">Stockage</a></li>
+      <li><a href="#mention">Mention honnête</a></li>
+    </ul>
+  </nav>
+
+  <h2 id="familles">Familles</h2>
   <div class="cartes">
     <a class="carte" href="sorts/">
       <img src="sorts/captures/poster-boule-de-feu.png" alt="Boule de feu réaliste (effet 3D) : sphère de flammes en vol" width="1280" height="720" loading="lazy">
       <div class="carte-corps">
+        <span class="carte-badge">6 effets 3D</span>
         <h3>Sorts et effets 3D</h3>
         <p>6 effets 3D : boule de feu, météore, rocher, onde de choc (vidéos, captures, fiches) + éclair en chaîne et cristal arcanique (aperçus générés). Correction jour/nuit, module de calculs (6 classes, 46 tests), prototypes P1/P2/P3.</p>
       </div>
@@ -177,6 +75,7 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     <a class="carte" href="armes-armures/">
       <img src="armes-armures/captures/poster-baton-maree-noire.png" alt="Bâton de la marée noire (arme 3D HD) : anneau d'or et perle noire" width="1280" height="720" loading="lazy">
       <div class="carte-corps">
+        <span class="carte-badge">14 armes · 16 armures</span>
         <h3>Armes et armures</h3>
         <p>10 armes « Port englouti », 12 pièces d'armure (3 sets), 3 armes 3D HD et 8 items Fanal (4 armes, set <code>fanal</code> Épique) : stats, rareté, lore, particularités chiffrées et visuels réels.</p>
       </div>
@@ -184,19 +83,21 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     <a class="carte" href="potions/">
       <img class="carte-planche" src="potions/captures/potions-planche-9.png" alt="Planche des 9 potions custom : vie, vie majeure, mana, bouclier, régénération, résistance, vitesse, force, anti-feu" width="832" height="832" loading="lazy">
       <div class="carte-corps">
+        <span class="carte-badge">9 potions</span>
         <h3>Potions custom</h3>
         <p>9 potions à boire : catalogue, visuels réels 32×32, effets, durées, recharges, cooldown global 3 s et équilibrage chiffré (soin soutenable total 1,018 PV/s).</p>
       </div>
     </a>
   </div>
 
-  <h2>Où sont stockés les items ?</h2>
+  <h2 id="stockage">Où sont stockés les items ?</h2>
   <section class="encadre" aria-label="Stockage des items">
     <p><strong>Réponse en bref</strong> (fiche technique <code>docs/technique/stockage-items.md</code>, lot D, 28/12/2026) : le <strong>jeu</strong> (Minecraft 26.3) fournit le registre d'items, l'inventaire et la persistance du monde ; le <strong>mod</strong> fournit les définitions, les visuels et le protocole ; le <strong>serveur</strong> détient l'état faisant autorité.</p>
     <div class="tableau">
       <table>
+        <caption>Stockage des informations d'items : où vit chaque donnée (jeu, mod, serveur).</caption>
         <thead>
-          <tr><th>Information</th><th>Où elle vit</th><th>Détail</th></tr>
+          <tr><th scope="col">Information</th><th scope="col">Où elle vit</th><th scope="col">Détail</th></tr>
         </thead>
         <tbody>
           <tr><td>Définition d'item (id, nom, stats, rareté, lore)</td><td><strong>Mod</strong> (Java, compilé dans le jar)</td><td>Catalogues + <code>Registry.register(BuiltInRegistries.ITEM, ...)</code> ; même jar client et serveur</td></tr>
@@ -211,15 +112,17 @@ footer { margin-top: 30px; font-size: 0.84rem; color: var(--texte-doux); }
     <p>Le serveur est seul juge (inventaire vanilla, SQLite, config) ; le client ne détient que des caches mémoire de session alimentés par les payloads S2C ; aucune donnée d'item n'est écrite côté client. La fiche du lot D a été rédigée avant l'intégration des lots A/B/C (elle recense alors 25 items catalogués + 2 hors catalogue et aucune potion) ; depuis le build 43, le mod compte 14 armes, 16 pièces d'armure et 9 potions, stockées selon le même principe (définitions et visuels dans le mod, état et inventaire côté serveur).</p>
   </section>
 
-  <h2>Mention honnête</h2>
+  <h2 id="mention">Mention honnête</h2>
   <section class="encadre" aria-label="Mention honnête">
     <p>Les contenus publiés ici sont ceux du mod au build 43 : 6 effets 3D (4 existants + 2 nouveaux sorts), 13 attaques et 16 pouvoirs de classe, 14 armes (10 « Port englouti » + 4 Fanal), 16 pièces d'armure (3 sets + set <code>fanal</code>), 3 armes 3D HD et 9 potions custom.</p>
     <p><strong>Aucun test en jeu n'a été exécuté pour les lots A, B et C</strong> (mode Hidden strict) : les corrections jour/nuit et les nouveaux sorts sont validés par les tests et les prototypes mais restent à confirmer en jeu ; les 8 items Fanal et les 9 potions sont documentés à partir du code, des tests JUnit et des visuels réels du mod. Les images des nouveaux sorts sont des <strong>aperçus générés</strong> (rendu logiciel), clairement étiquetés « aperçu généré — pas de capture en jeu ».</p>
     <p>Aucune recette de fabrication ou de brassage n'existe pour les nouveaux items et les potions (onglets créatifs <code>tideworn:armes</code>, <code>tideworn:armures</code>, <code>tideworn:potions</code>).</p>
   </section>
 
+  </main>
+
   <footer>
-    <p>Tideworn — galerie statique (v2, 28/12/2026, build 43). Aucun script, aucune ressource externe.</p>
+    <p>Galerie locale (v2, 28/12/2026, build 43). Scripts locaux uniquement, aucune ressource externe.</p>
   </footer>
 </div>
 </body>
