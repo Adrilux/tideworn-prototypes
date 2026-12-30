@@ -1,13 +1,13 @@
 {
   "version": "v3",
-  "build": 58,
+  "build": 59,
   "buildHistorique": 43,
   "statut": "complet",
   "miseAJour": "2026-12-30",
   "titre": "Tideworn — Assets 2026",
-  "description": "Galerie v3 « assets 2026 » : effets 3D/VFX et pouvoirs, armes/armures/potions/icônes, tests en jeu façon vrai joueur. Structure additive publiée dans assets-2026/ ; les trois lots sont intégrés : lot 1 (effets 3D, VFX, particules), lot 2 (armes, armures, potions, tooltips, créatures) et lot 3 (tests en jeu façon vrai joueur : potions, Fanal, non-régression, parcours, cas limites, abus). Build 58 (build cumulé signé ; distribution locale dist/staging/build58, installée dans dist/tideworn) ; build 43 conservé comme référence historique.",
+  "description": "Galerie v3 « assets 2026 » : effets 3D/VFX et pouvoirs, armes/armures/potions/icônes, tests en jeu façon vrai joueur. Structure additive publiée dans assets-2026/ ; les trois lots sont intégrés : lot 1 (effets 3D, VFX, particules), lot 2 (armes, armures, potions, tooltips, créatures) et lot 3 (tests en jeu façon vrai joueur : potions, Fanal, non-régression, parcours, cas limites, abus). Build 59 (build cumulé signé ; distribution locale dist/staging/build59, installée dans dist/tideworn) ; build 43 conservé comme référence historique.",
   "schema": {
-    "build": "build 58 (build cumulé signé ; distribution locale dist/staging/build58, installée dans dist/tideworn) ; buildHistorique = 43 (référence historique, sauvegarde dist/backup/build43).",
+    "build": "build 59 (build cumulé signé ; distribution locale dist/staging/build59, installée dans dist/tideworn) ; buildHistorique = 43 (référence historique, sauvegarde dist/backup/build43).",
     "sections": "Chaque section porte id, titre, description, source (lot d'origine), lot (numéro), statut (integre | en-attente), sourceCaptures et rapport (références documentaires ; le rapport est un fichier existant pour les sections integre) et captures (tableau d'objets { fichier, legende, alt } ; fichier relatif au dossier assets-2026/).",
     "pouvoirs": "16 pouvoirs : nom exact (identifiant), libelle lisible, image (chemin relatif depuis assets-2026/index.html vers le PNG publié dans webgui/).",
     "classes": "4 classes : nom exact (identifiant), libelle lisible, image (chemin relatif depuis assets-2026/index.html vers le PNG publié dans webgui/)."
